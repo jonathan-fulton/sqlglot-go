@@ -1402,13 +1402,19 @@ func (g *Generator) queryModifiers(e *exp.Expression, sqls ...string) string {
 		g.sql(e, "having"),
 	)
 
-	// AFTER_HAVING_MODIFIER_TRANSFORMS["windows"]
+	// AFTER_HAVING_MODIFIER_TRANSFORMS: class-level order is cluster,
+	// distribute, sort, then the module-level windows and qualify.
 	windows := ""
 	if truthyValue(e.Get("windows")) {
 		windows = g.seg("WINDOW ", " ") + g.expressions(e, exprsOpts{Key: "windows", Flat: true})
 	}
-	// AFTER_HAVING_MODIFIER_TRANSFORMS["qualify"]
-	parts = append(parts, windows, g.sql(e, "qualify"))
+	parts = append(parts,
+		g.sql(e, "cluster"),
+		g.sql(e, "distribute"),
+		g.sql(e, "sort"),
+		windows,
+		g.sql(e, "qualify"),
+	)
 
 	parts = append(parts, g.sql(e, "order"))
 	parts = append(parts, g.offsetLimitModifiers(e, limit.Is(exp.Fetch), limit)...)
