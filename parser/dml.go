@@ -36,42 +36,6 @@ func (p *Parser) parsePartitionedBy() *exp.Expression { return notPorted("parseP
 // _parse_on_property — DDL family.
 func (p *Parser) parseOnProperty() *exp.Expression { return notPorted("parseOnProperty") }
 
-// _parse_from(joins=False, skip_from_token=False, consume_pipe=False) — queries family.
-func (p *Parser) parseFrom(joins, skipFromToken, consumePipe bool) *exp.Expression {
-	return notPorted("parseFrom")
-}
-
-// _parse_joins(alias_tokens=None) — queries family.
-func (p *Parser) parseJoins(aliasTokens map[tokens.TokenType]bool) []*exp.Expression {
-	notPorted("parseJoins")
-	return nil
-}
-
-// _parse_table_part(schema=False) — queries family.
-func (p *Parser) parseTablePart(schema bool) *exp.Expression { return notPorted("parseTablePart") }
-
-// _parse_value(values=True) — queries family.
-func (p *Parser) parseValue(values bool) *exp.Expression { return notPorted("parseValue") }
-
-// _parse_using_identifiers — queries family.
-func (p *Parser) parseUsingIdentifiers() []*exp.Expression {
-	notPorted("parseUsingIdentifiers")
-	return nil
-}
-
-// _parse_into — queries family.
-func (p *Parser) parseInto() *exp.Expression { return notPorted("parseInto") }
-
-// _parse_hint — queries family. Minimal local port: the comment-hint branch
-// requires exp.maybe_parse (full re-parse pipeline) and stays unported; the
-// common no-hint path is faithful.
-func (p *Parser) parseHint() *exp.Expression {
-	if p.match(tokens.HINT) && len(p.prevComments) > 0 {
-		return notPorted("parseHint")
-	}
-	return nil
-}
-
 // ---- Local helpers ----
 
 // stringsToAny converts a string slice into a list arg value.
@@ -704,27 +668,6 @@ func (p *Parser) parseCache() *exp.Expression {
 		"lazy", lazy,
 		"options", options,
 		"expression", p.parseSelect(true, false, true, true),
-	))
-}
-
-// _parse_unpivot_columns — queries-family helper needed by
-// _parse_simplified_pivot; ported as a local copy (not in stubs.go).
-func (p *Parser) parseUnpivotColumns() *exp.Expression {
-	if !p.match(tokens.INTO) {
-		return nil
-	}
-
-	var this any = false
-	if p.matchTextSeq("NAME") {
-		this = anyOrNil(p.parseColumn())
-	}
-	var expressions any = false
-	if p.matchTextSeq("VALUE") {
-		expressions = exp.ToList(p.parseCSV((*Parser).parseColumn))
-	}
-	return p.expr(exp.New(exp.UnpivotColumns,
-		"this", this,
-		"expressions", expressions,
 	))
 }
 

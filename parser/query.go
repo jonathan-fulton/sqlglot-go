@@ -2245,65 +2245,6 @@ func (p *Parser) parseOffset(this *exp.Expression) *exp.Expression {
 	))
 }
 
-// _can_parse_limit_or_offset
-func (p *Parser) canParseLimitOrOffset() bool {
-	matched := false
-	for _, tt := range p.settings.AmbiguousAliasTokens {
-		if p.curr.Type == tt {
-			matched = true
-			break
-		}
-	}
-	if !matched {
-		return false
-	}
-
-	index := p.index
-	result := p.tryParse(func() *exp.Expression { return p.parseLimit(nil, false, false) }, true) != nil
-	if !result {
-		result = p.tryParse(func() *exp.Expression { return p.parseOffset(nil) }, true) != nil
-	}
-	p.retreat(index)
-
-	// MATCH_CONDITION (...) is a special construct that should not be consumed by limit/offset
-	if p.next.Type == tokens.MATCH_CONDITION {
-		result = false
-	}
-
-	return result
-}
-
-// _can_parse_named_window
-func (p *Parser) canParseNamedWindow() bool {
-	// `WINDOW` is in ID_VAR_TOKENS so it could be mistakenly consumed as an implicit alias.
-	// Refuse only when the following tokens look like a named-window clause: `WINDOW <id> AS (`.
-	if !p.matchNA(tokens.WINDOW) {
-		return false
-	}
-
-	name := tokens.Sentinel
-	if p.index+1 < len(p.tokens) {
-		name = p.tokens[p.index+1]
-	}
-	if !name.Valid() || !p.settings.IdVarTokens[name.Type] {
-		return false
-	}
-
-	aliasTok := tokens.Sentinel
-	if p.index+2 < len(p.tokens) {
-		aliasTok = p.tokens[p.index+2]
-	}
-	if !aliasTok.Valid() || aliasTok.Type != tokens.ALIAS {
-		return false
-	}
-
-	body := tokens.Sentinel
-	if p.index+3 < len(p.tokens) {
-		body = p.tokens[p.index+3]
-	}
-	return body.Valid() && body.Type == tokens.L_PAREN
-}
-
 // _parse_limit_by
 func (p *Parser) parseLimitBy() []*exp.Expression {
 	if p.matchTextSeq("BY") {
@@ -2538,7 +2479,7 @@ func (p *Parser) parsePipeSyntaxLimit(query *exp.Expression) *exp.Expression {
 		if co := query.GetExpr("offset"); co != nil {
 			currOffset = toPyNumber(co.Expr())
 		}
-		offsetInto(query, literalNumber(pyNumberAdd(currOffset, toPyNumber(offset.Expr()))))
+		offsetInto(query, literalNumberPy(pyNumberAdd(currOffset, toPyNumber(offset.Expr()))))
 	}
 
 	return query
@@ -2827,14 +2768,6 @@ func (k *kwargs) pairs() []any {
 		out = append(out, key, k.vals[key])
 	}
 	return out
-}
-
-// listOrNil mirrors Python's `list or None` for expression lists.
-func listOrNil(list []*exp.Expression) any {
-	if len(list) == 0 {
-		return nil
-	}
-	return exp.ToList(list)
 }
 
 // matchAnd mirrors Python `cond and parse()`: False when cond is false,
@@ -3211,7 +3144,7 @@ func pyNumberAdd(a, b pyNumber) pyNumber {
 }
 
 // literalNumber mirrors exp.Literal.number.
-func literalNumber(n pyNumber) *exp.Expression {
+func literalNumberPy(n pyNumber) *exp.Expression {
 	var s string
 	if n.isInt {
 		s = strconv.FormatInt(n.i, 10)

@@ -7,7 +7,6 @@ package parser
 
 import (
 	"github.com/jonathanfulton/sqlglot-go/exp"
-	"github.com/jonathanfulton/sqlglot-go/tokens"
 )
 
 func notPorted(name string) *exp.Expression {
