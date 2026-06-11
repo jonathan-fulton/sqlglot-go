@@ -289,11 +289,11 @@ type TypeAnnotator struct {
 
 // NewTypeAnnotator mirrors TypeAnnotator.__init__.
 func NewTypeAnnotator(s schema.Schema, opt AnnotateTypesOptions) (*TypeAnnotator, error) {
-	dialectName := s.DialectName()
-	flags := dialect.FlagsFor(dialectName)
+	baseDialect, flags := dialect.Resolve(s.DialectName())
 	if flags == nil {
-		return nil, fmt.Errorf("annotate_types: unknown dialect %q", dialectName)
+		return nil, fmt.Errorf("annotate_types: unknown dialect %q", s.DialectName())
 	}
+	dialectName := baseDialect
 
 	expressionMetadata := opt.ExpressionMetadata
 	if expressionMetadata == nil {

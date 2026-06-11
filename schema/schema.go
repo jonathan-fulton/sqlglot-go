@@ -314,10 +314,14 @@ func New(mapping map[string]any, dialectName string) (*MappingSchema, error) {
 // NewMappingSchema mirrors MappingSchema.__init__; schemaMapping, visible
 // and udfMapping may be nil.
 func NewMappingSchema(schemaMapping, visible *Mapping, dialectName string, normalize bool, udfMapping *Mapping) (*MappingSchema, error) {
-	flags := dialect.FlagsFor(dialectName)
+	// The dialect spec may carry settings ("mysql, normalization_strategy =
+	// lowercase"); keep the base name for parsing but apply the override to
+	// the flags that drive normalization.
+	baseDialect, flags := dialect.Resolve(dialectName)
 	if flags == nil {
 		return nil, fmt.Errorf("schema: unknown dialect %q", dialectName)
 	}
+	dialectName = baseDialect
 	if schemaMapping == nil {
 		schemaMapping = NewMapping()
 	}
@@ -823,7 +827,7 @@ func (s *MappingSchema) toDataType(schemaType, dialectName string) (*exp.Express
 	flags := s.flags
 	if dialectName == "" {
 		dialectName = s.dialectName
-	} else if flags = dialect.FlagsFor(dialectName); flags == nil {
+	} else if dialectName, flags = dialect.Resolve(dialectName); flags == nil {
 		return nil, schemaErrorf("Failed to build type '%s' in dialect %s.", schemaType, dialectName)
 	}
 

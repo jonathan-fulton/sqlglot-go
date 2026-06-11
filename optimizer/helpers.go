@@ -193,10 +193,11 @@ func qTableParts(table *exp.Expression) []*exp.Expression {
 	return parts
 }
 
-// subqueryUnwrap mirrors Subquery.unwrap.
+// subqueryUnwrap mirrors Subquery.unwrap: walk up while this subquery is a
+// plain wrapper and its parent is also a Subquery.
 func subqueryUnwrap(subquery *exp.Expression) *exp.Expression {
 	expression := subquery
-	for expression.SameParent() && subqueryIsWrapper(expression.Parent()) {
+	for expression.SameParent() && subqueryIsWrapper(expression) {
 		expression = expression.Parent()
 	}
 	return expression
