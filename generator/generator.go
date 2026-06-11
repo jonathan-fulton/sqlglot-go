@@ -112,7 +112,11 @@ type dialectConfig struct {
 	virtual  GenVirtual
 }
 
-var dialectConfigs = map[string]*dialectConfig{}
+var (
+	dialectConfigs       = map[string]*dialectConfig{}
+	dialectConfigParents = map[string]string{}
+	resolvedConfigs      = map[string]*dialectConfig{}
+)
 
 // RegisterDialect wires a dialect's generator overrides; called from init()
 // in per-dialect files.
@@ -121,6 +125,33 @@ func RegisterDialect(name string, handlers map[exp.Kind]handler, virtual GenVirt
 		panic("generator: dialect already registered: " + name)
 	}
 	dialectConfigs[name] = &dialectConfig{handlers: handlers, virtual: virtual}
+}
+
+// RegisterDialectExtending wires a dialect whose Python generator subclasses
+// another dialect's generator; the chain composes lazily on first use.
+func RegisterDialectExtending(name, parent string, handlers map[exp.Kind]handler, virtual GenVirtual) {
+	RegisterDialect(name, handlers, virtual)
+	dialectConfigParents[name] = parent
+}
+
+// configFor resolves a dialect's generator config chain (memoized).
+func configFor(name string) *dialectConfig {
+	if resolved, ok := resolvedConfigs[name]; ok {
+		return resolved
+	}
+	config := dialectConfigs[name]
+	if parent, ok := dialectConfigParents[name]; ok {
+		parentConfig := configFor(parent)
+		if parentConfig != nil {
+			if config == nil {
+				config = &dialectConfig{}
+			}
+			handlers, virtual := ExtendDialect(parentConfig.handlers, config.handlers, parentConfig.virtual, config.virtual)
+			config = &dialectConfig{handlers: handlers, virtual: virtual}
+		}
+	}
+	resolvedConfigs[name] = config
+	return config
 }
 
 // sentinelLineBreak mirrors Generator.SENTINEL_LINE_BREAK.
@@ -262,7 +293,7 @@ func New(dialectName string, opts Options) (*Generator, error) {
 	g.escapedIdentifierEnd = flags.IdentifierEnd + flags.IdentifierEnd
 
 	g.handlers = baseHandlers
-	if config := dialectConfigs[dialectName]; config != nil {
+	if config := configFor(dialectName); config != nil {
 		g.virtual = config.virtual
 		if len(config.handlers) > 0 {
 			merged := make(map[exp.Kind]handler, len(baseHandlers)+len(config.handlers))

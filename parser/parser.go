@@ -51,7 +51,7 @@ func New(dialectName string) (*Parser, error) {
 		DialectName:         dialectName,
 		settings:            settings,
 		flags:               flags,
-		over:                dialectOverrides[dialectName],
+		over:                overridesFor(dialectName),
 	}, nil
 }
 

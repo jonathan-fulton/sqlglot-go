@@ -140,8 +140,14 @@ type Overrides struct {
 }
 
 // dialectOverrides is the per-dialect override registry, populated by
-// per-dialect init() functions.
-var dialectOverrides = map[string]*Overrides{}
+// per-dialect init() functions. Parents resolve lazily (init order across
+// files is alphabetical, so eager composition would break e.g.
+// databricks(spark)).
+var (
+	dialectOverrides       = map[string]*Overrides{}
+	dialectOverrideParents = map[string]string{}
+	resolvedOverrides      = map[string]*Overrides{}
+)
 
 // RegisterDialect wires a dialect's parser overrides.
 func RegisterDialect(name string, over *Overrides) {
@@ -149,6 +155,27 @@ func RegisterDialect(name string, over *Overrides) {
 		panic("parser: dialect already registered: " + name)
 	}
 	dialectOverrides[name] = over
+}
+
+// RegisterDialectExtending wires a dialect whose Python parser subclasses
+// another dialect's parser; the parent chain composes lazily via
+// ExtendOverrides on first use.
+func RegisterDialectExtending(name, parent string, over *Overrides) {
+	RegisterDialect(name, over)
+	dialectOverrideParents[name] = parent
+}
+
+// overridesFor resolves a dialect's override chain (memoized).
+func overridesFor(name string) *Overrides {
+	if resolved, ok := resolvedOverrides[name]; ok {
+		return resolved
+	}
+	over := dialectOverrides[name]
+	if parent, ok := dialectOverrideParents[name]; ok {
+		over = ExtendOverrides(overridesFor(parent), over)
+	}
+	resolvedOverrides[name] = over
+	return over
 }
 
 // negateRange dispatches to a dialect override or the base implementation.
