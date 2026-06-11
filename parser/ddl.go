@@ -893,7 +893,9 @@ func (p *Parser) parseProperty() *exp.Expression {
 func (p *Parser) propertyParser(key string, kw []any) (any, bool) {
 	if p.over != nil && p.over.PropertyParsers != nil {
 		if f, ok := p.over.PropertyParsers[key]; ok {
-			return f(p), true
+			// anyOrNil: a nil expression must become an untyped nil so the
+			// callers' `result != nil` / truthiness checks behave like Python.
+			return anyOrNil(f(p)), true
 		}
 	}
 

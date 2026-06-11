@@ -51,6 +51,7 @@ type GenVirtual struct {
 	AfterHavingModifiers func(g *Generator, e *exp.Expression) []string
 	AfterLimitModifiers  func(g *Generator, e *exp.Expression) []string
 	ColumnParts          func(g *Generator, e *exp.Expression) string
+	CreateableSQL        func(g *Generator, e *exp.Expression, locations map[string][]*exp.Expression) string
 	InUnnestOp           func(g *Generator, unnest *exp.Expression) string
 	LateralOp            func(g *Generator, e *exp.Expression) string
 	LocateProperties     func(g *Generator, properties *exp.Expression) map[string][]*exp.Expression
@@ -66,6 +67,15 @@ type GenVirtual struct {
 
 	// Dialect-level overrides (Python Dialect subclass methods).
 	CanQuote func(g *Generator, identifier *exp.Expression, identify string) bool
+
+	// Target-dialect *parser* class attributes consulted during pivot
+	// generation (Python reads self.dialect.parser_class.*; the generator
+	// package does not depend on the parser package, so dialect files supply
+	// their values here). Zero values are the base parser defaults
+	// (PivotColumnNaming "" means "agg_name_if_aliased").
+	IdentifyPivotStrings bool
+	PrefixedPivotColumns bool
+	PivotColumnNaming    string
 }
 
 // windowsModifier renders the WINDOW clause segment of the after-having

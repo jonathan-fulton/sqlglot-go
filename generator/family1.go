@@ -771,8 +771,16 @@ func (g *Generator) inoutcolumnconstraintSQL(e *exp.Expression) string {
 }
 
 // createable_sql
-func (g *Generator) createableSQL(e *exp.Expression, locations map[string][]*exp.Expression) string {
+func (g *Generator) createableSQLBase(e *exp.Expression, locations map[string][]*exp.Expression) string {
 	return g.sql(e, "this")
+}
+
+// createableSQL dispatches to a dialect override or the base implementation.
+func (g *Generator) createableSQL(e *exp.Expression, locations map[string][]*exp.Expression) string {
+	if f := g.virtual.CreateableSQL; f != nil {
+		return f(g, e, locations)
+	}
+	return g.createableSQLBase(e, locations)
 }
 
 // create_sql
@@ -2585,11 +2593,14 @@ func (g *Generator) pivotInValueAliases(e *exp.Expression) []*exp.Expression {
 		return nil
 	}
 
-	// Base parser attributes; per-dialect parser flags are not available in
-	// the generated Go tables yet.
-	tgtIdentifyPivotStrings := false
-	tgtPrefixedPivotColumns := false
-	tgtPivotColumnNaming := "agg_name_if_aliased"
+	// Target-dialect parser attributes, supplied per dialect via GenVirtual
+	// (zero values are the base parser defaults).
+	tgtIdentifyPivotStrings := g.virtual.IdentifyPivotStrings
+	tgtPrefixedPivotColumns := g.virtual.PrefixedPivotColumns
+	tgtPivotColumnNaming := g.virtual.PivotColumnNaming
+	if tgtPivotColumnNaming == "" {
+		tgtPivotColumnNaming = "agg_name_if_aliased"
+	}
 
 	srcIdentifyPivotStrings := tgtIdentifyPivotStrings
 	if v, ok := e.Get("identify_pivot_strings").(bool); ok {
@@ -3113,7 +3124,11 @@ func (g *Generator) f1CanQuote(identifier *exp.Expression, identify string) bool
 	if f := g.virtual.CanQuote; f != nil {
 		return f(g, identifier, identify)
 	}
+	return g.f1CanQuoteBase(identifier, identify)
+}
 
+// Dialect.can_quote base implementation (super() for dialect overrides).
+func (g *Generator) f1CanQuoteBase(identifier *exp.Expression, identify string) bool {
 	if truthyValue(identifier.Get("quoted")) {
 		return true
 	}

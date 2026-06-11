@@ -816,6 +816,29 @@ func findAllInScope(expression *exp.Expression, fn func(*exp.Expression), kinds 
 	})
 }
 
+// FindAllInScope exposes optimizer.scope.find_all_in_scope for dialect
+// generator transforms (e.g. snowflake's _eliminate_dot_variant_lookup).
+func FindAllInScope(expression *exp.Expression, fn func(*exp.Expression), kinds ...exp.Kind) {
+	findAllInScope(expression, fn, kinds...)
+}
+
+// WalkInScope exposes optimizer.scope.walk_in_scope for dialect generator
+// transforms.
+func WalkInScope(expression *exp.Expression, yield func(*exp.Expression) bool) {
+	walkInScope(expression, yield)
+}
+
+// ScopeReferenceNames exposes the source-reference names of a scope (a
+// minimal port of `{name for name, _ in Scope(expression).references}`).
+func ScopeReferenceNames(expression *exp.Expression) map[string]bool {
+	return tScopeReferenceNames(expression)
+}
+
+// FindNewName exposes helper.find_new_name.
+func FindNewName(taken map[string]bool, base string) string {
+	return findNewName(taken, base)
+}
+
 // tGetSourceAlias mirrors optimizer.scope._get_source_alias.
 func tGetSourceAlias(e *exp.Expression) string {
 	aliasName := e.Alias()
