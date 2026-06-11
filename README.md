@@ -1,0 +1,52 @@
+# sqlglot-go
+
+A Go port of [sqlglot](https://github.com/tobymao/sqlglot) — a no-dependency SQL parser,
+transpiler, and optimizer.
+
+**Status: early development.** This port is driven by the Python project's test fixtures
+through a conformance harness; see the conformance report produced by `make conformance`
+for what currently works.
+
+## Goals
+
+- Faithful port of the Python tokenizer → parser → generator → optimizer pipeline.
+- Structural parity with upstream: ASTs serialize to the same JSON (`serde`) format,
+  generated SQL matches Python's output byte-for-byte on the shared corpus.
+- Zero runtime dependencies.
+
+## Non-goals (initially)
+
+- The Python `executor/` and `planner.py` (a Python SQL engine — use a native Go engine).
+- CLI (`__main__.py`).
+
+## Relationship to upstream
+
+The pinned upstream commit lives in `UPSTREAM_VERSION`. Generated Go sources
+(`// Code generated` headers) and golden test data under `testdata/` are produced from
+that commit by the Python tools in `tools/`:
+
+- `tools/codegen/` — introspects the Python package and emits Go sources
+  (token types, expression kinds, keyword maps, dialect settings).
+- `tools/extract/` — converts the Python dialect test suite and fixtures into
+  language-neutral JSON golden files.
+
+Regenerate with `make codegen` / `make golden` (requires a Python checkout of sqlglot at
+the pinned commit next to this repo, i.e. `../sqlglot`).
+
+## Layout
+
+```
+sqlglot.go            // top-level API: Parse, ParseOne, Transpile
+tokens/               // TokenType, Token, trie, tokenizer
+exp/                  // Expression, generated kinds, builders, serde
+parser/               // base parser + dialect parser overrides
+generator/            // base generator + dialect generator overrides
+dialect/              // Dialect registry & per-dialect wiring
+optimizer/            // rules, scope, schema-aware passes
+internal/conformance/ // fixture loaders, golden runners, skip lists
+testdata/             // copied/generated golden files
+```
+
+## License
+
+MIT, same as upstream. See `LICENSE`.

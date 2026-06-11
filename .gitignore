@@ -1,0 +1,8 @@
+/bin/
+*.test
+*.out
+coverage.html
+.DS_Store
+__pycache__/
+*.pyc
+.venv/
