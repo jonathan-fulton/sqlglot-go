@@ -810,7 +810,7 @@ func (g *Generator) lambdaSQL(e *exp.Expression, arrowSep string, wrap bool) str
 }
 
 // lateral_op
-func (g *Generator) lateralOp(e *exp.Expression) string {
+func (g *Generator) lateralOpBase(e *exp.Expression) string {
 	crossApply := e.Get("cross_apply")
 
 	// https://www.mssqltips.com/sqlservertip/1958/sql-server-cross-apply-and-outer-apply/
@@ -1425,7 +1425,7 @@ func (g *Generator) queryModifiers(e *exp.Expression, sqls ...string) string {
 }
 
 // options_modifier
-func (g *Generator) optionsModifier(e *exp.Expression) string {
+func (g *Generator) optionsModifierBase(e *exp.Expression) string {
 	options := g.expressions(e, exprsOpts{Key: "options"})
 	if options != "" {
 		return " " + options
@@ -1455,7 +1455,7 @@ func (g *Generator) queryoptionSQL(e *exp.Expression) string {
 }
 
 // offset_limit_modifiers
-func (g *Generator) offsetLimitModifiers(e *exp.Expression, fetch bool, limit *exp.Expression) []string {
+func (g *Generator) offsetLimitModifiersBase(e *exp.Expression, fetch bool, limit *exp.Expression) []string {
 	if fetch {
 		return []string{g.sql(e, "offset"), g.sql(limit)}
 	}
@@ -1463,7 +1463,7 @@ func (g *Generator) offsetLimitModifiers(e *exp.Expression, fetch bool, limit *e
 }
 
 // after_limit_modifiers
-func (g *Generator) afterLimitModifiers(e *exp.Expression) []string {
+func (g *Generator) afterLimitModifiersBase(e *exp.Expression) []string {
 	locks := g.expressions(e, exprsOpts{Key: "locks", Sep: " "})
 	if locks != "" {
 		locks = " " + locks
@@ -2383,7 +2383,7 @@ func (g *Generator) inSQL(e *exp.Expression) string {
 }
 
 // in_unnest_op
-func (g *Generator) inUnnestOp(unnest *exp.Expression) string {
+func (g *Generator) inUnnestOpBase(unnest *exp.Expression) string {
 	return "(SELECT " + g.sql(unnest) + ")"
 }
 
@@ -2610,4 +2610,44 @@ func (g *Generator) connectorSQL(e *exp.Expression, op string, stack *[]any) str
 		sep = "\n"
 	}
 	return strings.Join(sqls, sep)
+}
+
+// lateralOp dispatches to a dialect override or the base implementation.
+func (g *Generator) lateralOp(e *exp.Expression) string {
+	if f := g.virtual.LateralOp; f != nil {
+		return f(g, e)
+	}
+	return g.lateralOpBase(e)
+}
+
+// optionsModifier dispatches to a dialect override or the base implementation.
+func (g *Generator) optionsModifier(e *exp.Expression) string {
+	if f := g.virtual.OptionsModifier; f != nil {
+		return f(g, e)
+	}
+	return g.optionsModifierBase(e)
+}
+
+// offsetLimitModifiers dispatches to a dialect override or the base implementation.
+func (g *Generator) offsetLimitModifiers(e *exp.Expression, fetch bool, limit *exp.Expression) []string {
+	if f := g.virtual.OffsetLimitModifiers; f != nil {
+		return f(g, e, fetch, limit)
+	}
+	return g.offsetLimitModifiersBase(e, fetch, limit)
+}
+
+// afterLimitModifiers dispatches to a dialect override or the base implementation.
+func (g *Generator) afterLimitModifiers(e *exp.Expression) []string {
+	if f := g.virtual.AfterLimitModifiers; f != nil {
+		return f(g, e)
+	}
+	return g.afterLimitModifiersBase(e)
+}
+
+// inUnnestOp dispatches to a dialect override or the base implementation.
+func (g *Generator) inUnnestOp(unnest *exp.Expression) string {
+	if f := g.virtual.InUnnestOp; f != nil {
+		return f(g, unnest)
+	}
+	return g.inUnnestOpBase(unnest)
 }

@@ -509,7 +509,7 @@ func (g *Generator) charactersetSQL(e *exp.Expression) string {
 }
 
 // column_parts
-func (g *Generator) columnParts(e *exp.Expression) string {
+func (g *Generator) columnPartsBase(e *exp.Expression) string {
 	var parts []string
 	for _, key := range []string{"catalog", "db", "table", "this"} {
 		part := e.Get(key)
@@ -1867,12 +1867,12 @@ func (g *Generator) propertiesOpts(properties *exp.Expression, prefix, sep, suff
 }
 
 // with_properties
-func (g *Generator) withProperties(properties *exp.Expression) string {
+func (g *Generator) withPropertiesBase(properties *exp.Expression) string {
 	return g.propertiesOpts(properties, g.seg(g.settings.WithPropertiesPrefix, ""), ", ", "", true)
 }
 
 // locate_properties
-func (g *Generator) locateProperties(properties *exp.Expression) map[string][]*exp.Expression {
+func (g *Generator) locatePropertiesBase(properties *exp.Expression) map[string][]*exp.Expression {
 	propertiesLocs := map[string][]*exp.Expression{}
 	for _, p := range properties.Expressions() {
 		pLoc, ok := g.settings.PropertiesLocation[p.Kind()]
@@ -2407,7 +2407,7 @@ func (g *Generator) historicaldataSQL(e *exp.Expression) string {
 }
 
 // table_parts
-func (g *Generator) tableParts(e *exp.Expression) string {
+func (g *Generator) tablePartsBase(e *exp.Expression) string {
 	var parts []string
 	for _, key := range []string{"catalog", "db", "this"} {
 		part := e.Get(key)
@@ -3339,4 +3339,36 @@ var f1PropertyToName = map[exp.Kind]string{
 	exp.SortKeyProperty:       "SORTKEY",
 	exp.EncodeProperty:        "ENCODE",
 	exp.IncludeProperty:       "INCLUDE",
+}
+
+// columnParts dispatches to a dialect override or the base implementation.
+func (g *Generator) columnParts(e *exp.Expression) string {
+	if f := g.virtual.ColumnParts; f != nil {
+		return f(g, e)
+	}
+	return g.columnPartsBase(e)
+}
+
+// withProperties dispatches to a dialect override or the base implementation.
+func (g *Generator) withProperties(properties *exp.Expression) string {
+	if f := g.virtual.WithProperties; f != nil {
+		return f(g, properties)
+	}
+	return g.withPropertiesBase(properties)
+}
+
+// locateProperties dispatches to a dialect override or the base implementation.
+func (g *Generator) locateProperties(properties *exp.Expression) map[string][]*exp.Expression {
+	if f := g.virtual.LocateProperties; f != nil {
+		return f(g, properties)
+	}
+	return g.locatePropertiesBase(properties)
+}
+
+// tableParts dispatches to a dialect override or the base implementation.
+func (g *Generator) tableParts(e *exp.Expression) string {
+	if f := g.virtual.TableParts; f != nil {
+		return f(g, e)
+	}
+	return g.tablePartsBase(e)
 }

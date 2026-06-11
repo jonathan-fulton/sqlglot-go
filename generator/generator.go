@@ -43,6 +43,40 @@ func registerHandlers(m map[exp.Kind]handler) {
 	}
 }
 
+// GenVirtual holds the dialect-overridable non-handler helpers (the Go
+// equivalent of dialect generator subclasses overriding plain methods).
+// Nil fields fall through to the base implementation.
+type GenVirtual struct {
+	AfterLimitModifiers  func(g *Generator, e *exp.Expression) []string
+	ColumnParts          func(g *Generator, e *exp.Expression) string
+	InUnnestOp           func(g *Generator, unnest *exp.Expression) string
+	LateralOp            func(g *Generator, e *exp.Expression) string
+	LocateProperties     func(g *Generator, properties *exp.Expression) map[string][]*exp.Expression
+	OffsetLimitModifiers func(g *Generator, e *exp.Expression, fetch bool, limit *exp.Expression) []string
+	OptionsModifier      func(g *Generator, e *exp.Expression) string
+	ScopeResolution      func(g *Generator, rhs, scopeName string) string
+	TableParts           func(g *Generator, e *exp.Expression) string
+	WithProperties       func(g *Generator, properties *exp.Expression) string
+}
+
+// dialectConfig customizes a Generator for one dialect: extra/overriding
+// handlers and virtual helper overrides.
+type dialectConfig struct {
+	handlers map[exp.Kind]handler
+	virtual  GenVirtual
+}
+
+var dialectConfigs = map[string]*dialectConfig{}
+
+// RegisterDialect wires a dialect's generator overrides; called from init()
+// in per-dialect files.
+func RegisterDialect(name string, handlers map[exp.Kind]handler, virtual GenVirtual) {
+	if _, exists := dialectConfigs[name]; exists {
+		panic("generator: dialect already registered: " + name)
+	}
+	dialectConfigs[name] = &dialectConfig{handlers: handlers, virtual: virtual}
+}
+
 // sentinelLineBreak mirrors Generator.SENTINEL_LINE_BREAK.
 const sentinelLineBreak = "__SQLGLOT__LB__"
 
@@ -76,6 +110,9 @@ type Generator struct {
 	quoteJSONPathKeyUsingBrackets bool
 
 	nameCounter int
+
+	handlers map[exp.Kind]handler
+	virtual  GenVirtual
 }
 
 // Options configures New.
@@ -130,6 +167,21 @@ func New(dialectName string, opts Options) (*Generator, error) {
 		g.escapedByteQuoteEnd = stringEscape + *flags.ByteEnd
 	}
 	g.escapedIdentifierEnd = flags.IdentifierEnd + flags.IdentifierEnd
+
+	g.handlers = baseHandlers
+	if config := dialectConfigs[dialectName]; config != nil {
+		g.virtual = config.virtual
+		if len(config.handlers) > 0 {
+			merged := make(map[exp.Kind]handler, len(baseHandlers)+len(config.handlers))
+			for k, h := range baseHandlers {
+				merged[k] = h
+			}
+			for k, h := range config.handlers {
+				merged[k] = h
+			}
+			g.handlers = merged
+		}
+	}
 
 	return g, nil
 }
@@ -366,7 +418,7 @@ func (g *Generator) sqlNoComment(v any) string {
 
 func (g *Generator) sqlExpression(e *exp.Expression, comment bool) string {
 	var sql string
-	if h, ok := baseHandlers[e.Kind()]; ok {
+	if h, ok := g.handlers[e.Kind()]; ok {
 		sql = h(g, e)
 	} else if e.Is(exp.Func) {
 		sql = g.functionFallbackSQL(e)
@@ -597,7 +649,7 @@ func (g *Generator) tokenSQL(tokenType tokens.TokenType) string {
 // Go equivalent of Python's direct self.foo_sql(e) calls), without the
 // maybe_comment wrapper.
 func (g *Generator) callHandler(kind exp.Kind, e *exp.Expression) string {
-	if h, ok := baseHandlers[kind]; ok {
+	if h, ok := g.handlers[kind]; ok {
 		return h(g, e)
 	}
 	g.unsupported("not ported: handler for " + kind.String())

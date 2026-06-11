@@ -255,12 +255,12 @@ func (p *Parser) canParseNamedWindow() bool {
 }
 
 // _parse_expression
-func (p *Parser) parseExpression() *exp.Expression {
+func (p *Parser) parseExpressionBase() *exp.Expression {
 	return p.parseAlias(p.parseAssignment())
 }
 
 // _parse_assignment
-func (p *Parser) parseAssignment() *exp.Expression {
+func (p *Parser) parseAssignmentBase() *exp.Expression {
 	this := p.parseDisjunction()
 	if this == nil {
 		if _, ok := p.settings.Assignment[p.next.Type]; ok {
@@ -327,7 +327,7 @@ func (p *Parser) parseConjunction() *exp.Expression {
 }
 
 // _parse_equality
-func (p *Parser) parseEquality() *exp.Expression {
+func (p *Parser) parseEqualityBase() *exp.Expression {
 	this := p.parseComparison()
 	for {
 		kind, ok := p.matchKindTable(p.settings.Equality)
@@ -400,6 +400,12 @@ func (p *Parser) parseRange(this *exp.Expression) *exp.Expression {
 // RANGE_PARSERS dispatch (table near parser.py:1187), called after the token
 // was matched. binary_range_parser entries go through binaryRange.
 func (p *Parser) rangeParser(tt tokens.TokenType, this *exp.Expression) *exp.Expression {
+	if p.over != nil && p.over.RangeParsers != nil {
+		if f, ok := p.over.RangeParsers[tt]; ok {
+			return f(p, this)
+		}
+	}
+
 	switch tt {
 	case tokens.AT_GT:
 		return p.binaryRange(exp.ArrayContainsAll, this, false)
@@ -455,7 +461,7 @@ func (p *Parser) binaryRange(kind exp.Kind, this *exp.Expression, reverseArgs bo
 }
 
 // _negate_range
-func (p *Parser) negateRange(this *exp.Expression) *exp.Expression {
+func (p *Parser) negateRangeBase(this *exp.Expression) *exp.Expression {
 	if this == nil {
 		return this
 	}
@@ -805,7 +811,7 @@ func (p *Parser) parseUnary() *exp.Expression {
 }
 
 // _parse_type(parse_interval=True, fallback_to_identifier=False)
-func (p *Parser) parseType(parseInterval, fallbackToIdentifier bool) *exp.Expression {
+func (p *Parser) parseTypeBase(parseInterval, fallbackToIdentifier bool) *exp.Expression {
 	if !fallbackToIdentifier {
 		if atom := p.parseAtom(); atom != nil {
 			return atom
@@ -876,6 +882,12 @@ func (p *Parser) parseType(parseInterval, fallbackToIdentifier bool) *exp.Expres
 
 // TYPE_LITERAL_PARSERS dispatch (table at parser.py:1561).
 func (p *Parser) typeLiteralParser(dtype exp.DType, this *exp.Expression, dataType *exp.Expression) *exp.Expression {
+	if p.over != nil && p.over.TypeLiteralParsers != nil {
+		if f, ok := p.over.TypeLiteralParsers[dtype]; ok {
+			return f(p, this, dataType)
+		}
+	}
+
 	_ = dataType
 	switch dtype {
 	case exp.DTypeJSON:
@@ -887,6 +899,12 @@ func (p *Parser) typeLiteralParser(dtype exp.DType, this *exp.Expression, dataTy
 // TYPE_CONVERTERS dispatch: the base table is empty; dialect-specific
 // converters fail loudly until their dialect parsers are ported.
 func (p *Parser) typeConverter(dtype exp.DType, dataType *exp.Expression) *exp.Expression {
+	if p.over != nil && p.over.TypeConverters != nil {
+		if f, ok := p.over.TypeConverters[dtype]; ok {
+			return f(p, dataType)
+		}
+	}
+
 	_ = dataType
 	return notPorted("typeConverter:" + string(dtype))
 }
@@ -906,7 +924,7 @@ func (p *Parser) parseTypeSize() *exp.Expression {
 }
 
 // _parse_user_defined_type(identifier)
-func (p *Parser) parseUserDefinedType(identifier *exp.Expression) *exp.Expression {
+func (p *Parser) parseUserDefinedTypeBase(identifier *exp.Expression) *exp.Expression {
 	typeName := identifier.Name()
 
 	for p.match(tokens.DOT) {
@@ -926,7 +944,7 @@ var bracketOrParenTokens = map[tokens.TokenType]bool{tokens.L_BRACKET: true, tok
 var rBracketOrRParenTokens = map[tokens.TokenType]bool{tokens.R_BRACKET: true, tokens.R_PAREN: true}
 
 // _parse_types(check_func=False, schema=False, allow_identifiers=True, with_collation=False)
-func (p *Parser) parseTypes(checkFunc, schema, allowIdentifiers, withCollation bool) *exp.Expression {
+func (p *Parser) parseTypesBase(checkFunc, schema, allowIdentifiers, withCollation bool) *exp.Expression {
 	index := p.index
 	var this *exp.Expression
 
@@ -1253,13 +1271,13 @@ func (p *Parser) parseJSONTypeArg() *exp.Expression {
 }
 
 // _parse_vector_expressions
-func (p *Parser) parseVectorExpressions(expressions []*exp.Expression) []*exp.Expression {
+func (p *Parser) parseVectorExpressionsBase(expressions []*exp.Expression) []*exp.Expression {
 	out := []*exp.Expression{p.dataTypeFromStr(expressions[0].Name(), false)}
 	return append(out, expressions[1:]...)
 }
 
 // _parse_struct_types(type_required=False)
-func (p *Parser) parseStructTypes(typeRequired bool) *exp.Expression {
+func (p *Parser) parseStructTypesBase(typeRequired bool) *exp.Expression {
 	index := p.index
 
 	var this *exp.Expression
@@ -1323,7 +1341,7 @@ func (p *Parser) parseAtom() *exp.Expression {
 }
 
 // _parse_column
-func (p *Parser) parseColumn() *exp.Expression {
+func (p *Parser) parseColumnBase() *exp.Expression {
 	column := p.parseColumnPartsFast()
 	if column == nil {
 		this := p.parseColumnReference()
@@ -1541,12 +1559,12 @@ func (p *Parser) parseColonAsVariantExtract(this *exp.Expression) *exp.Expressio
 }
 
 // _parse_dcolon
-func (p *Parser) parseDcolon() *exp.Expression {
+func (p *Parser) parseDcolonBase() *exp.Expression {
 	return p.parseTypes(false, false, true, false)
 }
 
 // _parse_column_ops(this)
-func (p *Parser) parseColumnOps(this *exp.Expression) *exp.Expression {
+func (p *Parser) parseColumnOpsBase(this *exp.Expression) *exp.Expression {
 	for p.settings.Brackets[p.curr.Type] {
 		this = p.parseBracket(this)
 	}
@@ -1629,6 +1647,12 @@ func (p *Parser) parseColumnOps(this *exp.Expression) *exp.Expression {
 // operator token has been consumed. opToken is never DOT here (that entry is
 // None in Python).
 func (p *Parser) columnOperator(opToken tokens.TokenType, this *exp.Expression, field *exp.Expression) *exp.Expression {
+	if p.over != nil && p.over.ColumnOperators != nil {
+		if f, ok := p.over.ColumnOperators[opToken]; ok {
+			return f(p, this, field)
+		}
+	}
+
 	switch opToken {
 	case tokens.DOTCOLON:
 		return p.expr(exp.New(exp.JSONCast, "this", this, "to", field))
@@ -1701,7 +1725,7 @@ func (p *Parser) parseParen() *exp.Expression {
 }
 
 // _parse_primary
-func (p *Parser) parsePrimary() *exp.Expression {
+func (p *Parser) parsePrimaryBase() *exp.Expression {
 	if p.matchSet(p.settings.PrimaryParsersKeys) {
 		tokenType := p.prev.Type
 		token := p.prev
@@ -1795,7 +1819,7 @@ func (p *Parser) parseAliasExplicit(this *exp.Expression) *exp.Expression {
 }
 
 // _parse_alias(this, explicit=...)
-func (p *Parser) parseAliasInternal(this *exp.Expression, explicit bool) *exp.Expression {
+func (p *Parser) parseAliasInternalBase(this *exp.Expression, explicit bool) *exp.Expression {
 	// In some dialects, LIMIT and OFFSET can act as both identifiers and keywords (clauses)
 	// so this section tries to parse the clause version and if it fails, it treats the token
 	// as an identifier (alias)

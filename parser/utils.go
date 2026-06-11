@@ -11,7 +11,7 @@ import (
 // (string/numeric/primary/placeholder/unary parsers), csv/wrapped helpers,
 // id_var/var/identifier parsing, and the statement spine.
 
-func (p *Parser) parseStatement() *exp.Expression {
+func (p *Parser) parseStatementBase() *exp.Expression {
 	if !p.curr.Valid() {
 		return nil
 	}
@@ -47,6 +47,12 @@ func (p *Parser) parseStatement() *exp.Expression {
 
 // statementParser dispatches STATEMENT_PARSERS after the token was matched.
 func (p *Parser) statementParser(tt tokens.TokenType) *exp.Expression {
+	if p.over != nil && p.over.StatementParsers != nil {
+		if f, ok := p.over.StatementParsers[tt]; ok {
+			return f(p)
+		}
+	}
+
 	switch tt {
 	case tokens.ALTER:
 		return p.parseAlter()
@@ -123,6 +129,12 @@ func (p *Parser) parseString() *exp.Expression {
 }
 
 func (p *Parser) stringParser(tt tokens.TokenType, token tokens.Token) *exp.Expression {
+	if p.over != nil && p.over.StringParsers != nil {
+		if f, ok := p.over.StringParsers[tt]; ok {
+			return f(p, token)
+		}
+	}
+
 	switch tt {
 	case tokens.HEREDOC_STRING, tokens.RAW_STRING:
 		return p.expression(exp.New(exp.RawString, "this", token.Text), &token, nil)
@@ -150,6 +162,12 @@ func (p *Parser) parseNumber() *exp.Expression {
 }
 
 func (p *Parser) numericParser(tt tokens.TokenType, token tokens.Token) *exp.Expression {
+	if p.over != nil && p.over.NumericParsers != nil {
+		if f, ok := p.over.NumericParsers[tt]; ok {
+			return f(p, token)
+		}
+	}
+
 	switch tt {
 	case tokens.BIT_STRING:
 		return p.expression(exp.New(exp.BitString, "this", token.Text), &token, nil)
@@ -173,6 +191,12 @@ func (p *Parser) numericParser(tt tokens.TokenType, token tokens.Token) *exp.Exp
 
 // primaryParser dispatches PRIMARY_PARSERS for a matched token.
 func (p *Parser) primaryParser(tt tokens.TokenType, token tokens.Token) *exp.Expression {
+	if p.over != nil && p.over.PrimaryParsers != nil {
+		if f, ok := p.over.PrimaryParsers[tt]; ok {
+			return f(p, token)
+		}
+	}
+
 	switch tt {
 	case tokens.HEREDOC_STRING, tokens.RAW_STRING, tokens.NATIONAL_STRING, tokens.STRING,
 		tokens.UNICODE_STRING:
@@ -197,6 +221,12 @@ func (p *Parser) primaryParser(tt tokens.TokenType, token tokens.Token) *exp.Exp
 
 // unaryParser dispatches UNARY_PARSERS for a matched token.
 func (p *Parser) unaryParser(tt tokens.TokenType) *exp.Expression {
+	if p.over != nil && p.over.UnaryParsers != nil {
+		if f, ok := p.over.UnaryParsers[tt]; ok {
+			return f(p)
+		}
+	}
+
 	switch tt {
 	case tokens.PLUS:
 		return p.parseUnary() // Unary + is handled as a no-op
@@ -227,6 +257,12 @@ func (p *Parser) parsePlaceholder() *exp.Expression {
 }
 
 func (p *Parser) placeholderParser(tt tokens.TokenType) *exp.Expression {
+	if p.over != nil && p.over.PlaceholderParsers != nil {
+		if f, ok := p.over.PlaceholderParsers[tt]; ok {
+			return f(p)
+		}
+	}
+
 	switch tt {
 	case tokens.PLACEHOLDER:
 		return p.expr(exp.New(exp.Placeholder))
@@ -241,7 +277,7 @@ func (p *Parser) placeholderParser(tt tokens.TokenType) *exp.Expression {
 	return nil
 }
 
-func (p *Parser) parseParameter() *exp.Expression {
+func (p *Parser) parseParameterBase() *exp.Expression {
 	this := p.parseIdentifier()
 	if this == nil {
 		this = p.parsePrimaryOrVar()
@@ -272,7 +308,7 @@ func (p *Parser) identifierExpression(token *tokens.Token, quoted *bool) *exp.Ex
 
 // parseIdVar mirrors _parse_id_var(any_token=..., tokens=...). Pass nil for
 // the default ID_VAR_TOKENS.
-func (p *Parser) parseIdVar(anyToken bool, tokenSet map[tokens.TokenType]bool) *exp.Expression {
+func (p *Parser) parseIdVarBase(anyToken bool, tokenSet map[tokens.TokenType]bool) *exp.Expression {
 	expression := p.parseIdentifier()
 	if expression == nil {
 		matched := false
@@ -414,7 +450,7 @@ func (p *Parser) parseCSVSep(parseMethod func(*Parser) *exp.Expression, sep toke
 	return items
 }
 
-func (p *Parser) parseWrappedIdVars(optional bool) []*exp.Expression {
+func (p *Parser) parseWrappedIdVarsBase(optional bool) []*exp.Expression {
 	return p.parseWrappedCSV(func(pp *Parser) *exp.Expression {
 		return pp.parseIdVar(true, nil)
 	}, tokens.COMMA, optional)

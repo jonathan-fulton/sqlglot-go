@@ -261,7 +261,7 @@ func (p *Parser) parseDrop(exists bool) *exp.Expression {
 }
 
 // _parse_create
-func (p *Parser) parseCreate() *exp.Expression {
+func (p *Parser) parseCreateBase() *exp.Expression {
 	// Note: this can't be None because we've matched a statement parser
 	start := p.prev
 
@@ -891,6 +891,12 @@ func (p *Parser) parseProperty() *exp.Expression {
 // propertyParser dispatches PROPERTY_PARSERS[key](self, **kwargs); ok=false
 // mirrors Python's TypeError when the parser doesn't accept the kwargs.
 func (p *Parser) propertyParser(key string, kw []any) (any, bool) {
+	if p.over != nil && p.over.PropertyParsers != nil {
+		if f, ok := p.over.PropertyParsers[key]; ok {
+			return f(p), true
+		}
+	}
+
 	switch key {
 	case "CHARSET", "CHARACTER SET":
 		if !kwOnly(kw, "default") {
@@ -1308,7 +1314,7 @@ func (p *Parser) parseCompositeKeyProperty(kind exp.Kind) *exp.Expression {
 }
 
 // _parse_with_property
-func (p *Parser) parseWithProperty() any {
+func (p *Parser) parseWithPropertyBase() any {
 	if p.matchTextSeq("(", "SYSTEM_VERSIONING") {
 		prop := p.parseSystemVersioningProperty(true)
 		p.matchRParen()
@@ -1377,7 +1383,7 @@ func (p *Parser) parseProcedureOption() *exp.Expression {
 
 // _parse_definer
 // https://dev.mysql.com/doc/refman/8.0/en/create-view.html
-func (p *Parser) parseDefiner() *exp.Expression {
+func (p *Parser) parseDefinerBase() *exp.Expression {
 	p.match(tokens.EQ)
 
 	user := p.parseIdVar(true, nil)
@@ -1437,7 +1443,7 @@ func (p *Parser) parseCluster() *exp.Expression {
 }
 
 // _parse_cluster_property
-func (p *Parser) parseClusterProperty() *exp.Expression {
+func (p *Parser) parseClusterPropertyBase() *exp.Expression {
 	return p.expr(exp.New(exp.ClusterProperty,
 		"expressions", p.parseWrappedCSV((*Parser).parseColumn, tokens.COMMA, false),
 	))
@@ -1669,7 +1675,7 @@ func (p *Parser) parsePartitionedOf() *exp.Expression {
 }
 
 // _parse_partitioned_by
-func (p *Parser) parsePartitionedBy() *exp.Expression {
+func (p *Parser) parsePartitionedByBase() *exp.Expression {
 	p.match(tokens.EQ)
 	this := p.parseSchema(nil)
 	if this == nil {
@@ -1718,7 +1724,7 @@ func (p *Parser) parseNoProperty() *exp.Expression {
 }
 
 // _parse_on_property
-func (p *Parser) parseOnProperty() *exp.Expression {
+func (p *Parser) parseOnPropertyBase() *exp.Expression {
 	if p.matchTextSeq("COMMIT", "PRESERVE", "ROWS") {
 		return exp.New(exp.OnCommitProperty)
 	}
@@ -1787,7 +1793,7 @@ func (p *Parser) parseRemoteWithConnection() *exp.Expression {
 }
 
 // _parse_returns
-func (p *Parser) parseReturns() *exp.Expression {
+func (p *Parser) parseReturnsBase() *exp.Expression {
 	var value any
 	var null any
 	isTable := p.match(tokens.TABLE)
@@ -1817,7 +1823,7 @@ func (p *Parser) parseReturns() *exp.Expression {
 }
 
 // _parse_index_params
-func (p *Parser) parseIndexParams() *exp.Expression {
+func (p *Parser) parseIndexParamsBase() *exp.Expression {
 	var using any
 	if p.match(tokens.USING) {
 		using = anyOrNil(p.parseVar(true, nil, false))
@@ -1925,7 +1931,7 @@ func (p *Parser) parseFieldDef() *exp.Expression {
 }
 
 // _parse_column_def
-func (p *Parser) parseColumnDef(this *exp.Expression, computedColumn bool) *exp.Expression {
+func (p *Parser) parseColumnDefBase(this *exp.Expression, computedColumn bool) *exp.Expression {
 	// column defs are not really columns, they're identifiers
 	if this.Is(exp.Column) {
 		this = this.This()
@@ -2033,7 +2039,7 @@ func (p *Parser) parseAutoIncrement() *exp.Expression {
 }
 
 // _parse_check_constraint
-func (p *Parser) parseCheckConstraint() *exp.Expression {
+func (p *Parser) parseCheckConstraintBase() *exp.Expression {
 	if !p.matchNA(tokens.L_PAREN) {
 		return nil
 	}
@@ -2064,7 +2070,7 @@ func (p *Parser) parseCompress() *exp.Expression {
 }
 
 // _parse_generated_as_identity
-func (p *Parser) parseGeneratedAsIdentity() *exp.Expression {
+func (p *Parser) parseGeneratedAsIdentityBase() *exp.Expression {
 	var this *exp.Expression
 	if p.matchTextSeq("BY", "DEFAULT") {
 		onNull := p.matchPair(tokens.ON, tokens.NULL)
@@ -2171,6 +2177,12 @@ func (p *Parser) parseColumnConstraint() *exp.Expression {
 
 // constraintParser dispatches CONSTRAINT_PARSERS after the key was matched.
 func (p *Parser) constraintParser(key string) *exp.Expression {
+	if p.over != nil && p.over.ConstraintParsers != nil {
+		if f, ok := p.over.ConstraintParsers[key]; ok {
+			return f(p)
+		}
+	}
+
 	switch key {
 	case "AUTOINCREMENT", "AUTO_INCREMENT":
 		return p.parseAutoIncrement()
@@ -2254,7 +2266,7 @@ func (p *Parser) constraintParser(key string) *exp.Expression {
 }
 
 // _parse_constraint
-func (p *Parser) parseConstraint() *exp.Expression {
+func (p *Parser) parseConstraintBase() *exp.Expression {
 	if !p.match(tokens.CONSTRAINT) {
 		return p.parseUnnamedConstraint(p.settings.SchemaUnnamedConstraints)
 	}
@@ -2305,7 +2317,7 @@ func (p *Parser) parseUnnamedConstraint(constraints map[string]bool) *exp.Expres
 }
 
 // _parse_unique_key
-func (p *Parser) parseUniqueKey() *exp.Expression {
+func (p *Parser) parseUniqueKeyBase() *exp.Expression {
 	if p.curr.Valid() &&
 		p.curr.Type != tokens.IDENTIFIER &&
 		p.settings.ConstraintParsersKeys[strings.ToUpper(p.curr.Text)] {
@@ -2315,7 +2327,7 @@ func (p *Parser) parseUniqueKey() *exp.Expression {
 }
 
 // _parse_unique
-func (p *Parser) parseUnique() *exp.Expression {
+func (p *Parser) parseUniqueBase() *exp.Expression {
 	p.matchTexts(map[string]bool{"KEY": true, "INDEX": true})
 	nulls := p.matchTextSeq("NULLS", "NOT", "DISTINCT")
 	this := p.parseSchema(p.parseUniqueKey())
@@ -2391,7 +2403,7 @@ func (p *Parser) parseReferences(match bool) *exp.Expression {
 }
 
 // _parse_foreign_key
-func (p *Parser) parseForeignKey() *exp.Expression {
+func (p *Parser) parseForeignKeyBase() *exp.Expression {
 	var expressions any
 	if !p.matchNA(tokens.REFERENCES) {
 		expressions = exp.ToList(p.parseWrappedIdVars(false))
@@ -2439,7 +2451,7 @@ func (p *Parser) parseForeignKey() *exp.Expression {
 }
 
 // _parse_primary_key_part
-func (p *Parser) parsePrimaryKeyPart() *exp.Expression {
+func (p *Parser) parsePrimaryKeyPartBase() *exp.Expression {
 	return p.parseField(false, nil, false)
 }
 
@@ -2456,7 +2468,7 @@ func (p *Parser) parsePeriodForSystemTime() *exp.Expression {
 }
 
 // _parse_primary_key
-func (p *Parser) parsePrimaryKey(wrappedOptional, inProps, namedPrimaryKey bool) *exp.Expression {
+func (p *Parser) parsePrimaryKeyBase(wrappedOptional, inProps, namedPrimaryKey bool) *exp.Expression {
 	var desc any
 	if p.matchSet(map[tokens.TokenType]bool{tokens.ASC: true, tokens.DESC: true}) {
 		desc = p.prev.Type == tokens.DESC
@@ -2513,7 +2525,7 @@ func (p *Parser) parseAddColumn() *exp.Expression {
 }
 
 // _parse_drop_column
-func (p *Parser) parseDropColumn() *exp.Expression {
+func (p *Parser) parseDropColumnBase() *exp.Expression {
 	var drop *exp.Expression
 	if p.match(tokens.DROP) {
 		drop = p.parseDrop(false)
@@ -2529,7 +2541,7 @@ func (p *Parser) parseDropColumn() *exp.Expression {
 }
 
 // _parse_alter_drop_action
-func (p *Parser) parseAlterDropAction() *exp.Expression {
+func (p *Parser) parseAlterDropActionBase() *exp.Expression {
 	return p.parseDropColumn()
 }
 
@@ -2585,7 +2597,7 @@ func (p *Parser) parseAlterTableAdd() []*exp.Expression {
 }
 
 // _parse_alter_table_alter
-func (p *Parser) parseAlterTableAlter() *exp.Expression {
+func (p *Parser) parseAlterTableAlterBase() *exp.Expression {
 	if p.matchTexts(p.settings.AlterAlterParsersKeys) {
 		return p.alterAlterParser(strings.ToUpper(p.prev.Text))
 	}
@@ -2639,6 +2651,12 @@ func (p *Parser) parseAlterTableAlter() *exp.Expression {
 
 // alterAlterParser dispatches ALTER_ALTER_PARSERS after the key was matched.
 func (p *Parser) alterAlterParser(key string) *exp.Expression {
+	if p.over != nil && p.over.AlterAlterParsers != nil {
+		if f, ok := p.over.AlterAlterParsers[key]; ok {
+			return f(p)
+		}
+	}
+
 	switch key {
 	case "DISTKEY", "DISTSTYLE":
 		return p.parseAlterDiststyle()
@@ -2692,7 +2710,7 @@ func (p *Parser) parseAlterTableDrop() []*exp.Expression {
 }
 
 // _parse_alter_table_rename
-func (p *Parser) parseAlterTableRename() *exp.Expression {
+func (p *Parser) parseAlterTableRenameBase() *exp.Expression {
 	if p.match(tokens.COLUMN) ||
 		(!p.settings.AlterRenameRequiresColumn && !p.matchTextSeqNA("TO")) {
 		exists := p.parseExists(false)
@@ -2712,7 +2730,7 @@ func (p *Parser) parseAlterTableRename() *exp.Expression {
 }
 
 // _parse_alter_table_set
-func (p *Parser) parseAlterTableSet() *exp.Expression {
+func (p *Parser) parseAlterTableSetBase() *exp.Expression {
 	alterSet := p.expr(exp.New(exp.AlterSet))
 
 	if p.matchNA(tokens.L_PAREN) || p.matchTextSeq("TABLE", "PROPERTIES") {
@@ -2823,6 +2841,12 @@ func (p *Parser) parseAlter() *exp.Expression {
 
 // alterParser dispatches ALTER_PARSERS after the key was looked up.
 func (p *Parser) alterParser(key string) any {
+	if p.over != nil && p.over.AlterParsers != nil {
+		if f, ok := p.over.AlterParsers[key]; ok {
+			return f(p)
+		}
+	}
+
 	switch key {
 	case "ADD":
 		return p.parseAlterTableAdd()
@@ -2923,7 +2947,7 @@ func (p *Parser) parseWithOperator() *exp.Expression {
 
 // _parse_function_properties — CREATE FUNCTION/PROCEDURE property loop
 // (parser.py 7063); only called by _parse_create, so it lives here.
-func (p *Parser) parseFunctionProperties() *exp.Expression {
+func (p *Parser) parseFunctionPropertiesBase() *exp.Expression {
 	// Skip the generic `key = value` fallback in _parse_property since this
 	// runs post-AS where a function body like `name = expr` can be misread
 	// as a property.
@@ -2952,7 +2976,7 @@ func (p *Parser) parseFunctionProperties() *exp.Expression {
 }
 
 // _parse_user_defined_function_expression
-func (p *Parser) parseUserDefinedFunctionExpression() *exp.Expression {
+func (p *Parser) parseUserDefinedFunctionExpressionBase() *exp.Expression {
 	return p.parseStatement()
 }
 

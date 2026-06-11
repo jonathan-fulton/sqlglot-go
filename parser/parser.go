@@ -20,6 +20,7 @@ type Parser struct {
 	DialectName string
 	settings    *Settings
 	flags       *dialect.Flags
+	over        *Overrides
 
 	sql    string
 	errors []*ParseError
@@ -50,6 +51,7 @@ func New(dialectName string) (*Parser, error) {
 		DialectName:         dialectName,
 		settings:            settings,
 		flags:               flags,
+		over:                dialectOverrides[dialectName],
 	}, nil
 }
 

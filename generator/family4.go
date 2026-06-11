@@ -914,7 +914,7 @@ func (g *Generator) gapfillSQL(e *exp.Expression) string {
 }
 
 // scope_resolution
-func (g *Generator) scopeResolution(rhs, scopeName string) string {
+func (g *Generator) scopeResolutionBase(rhs, scopeName string) string {
 	var sn any
 	if scopeName != "" {
 		sn = scopeName
@@ -2088,4 +2088,12 @@ func (g *Generator) renameindexSQL(e *exp.Expression) string {
 	this := g.sql(e, "this")
 	to := g.sql(e, "to")
 	return "RENAME INDEX " + this + " TO " + to
+}
+
+// scopeResolution dispatches to a dialect override or the base implementation.
+func (g *Generator) scopeResolution(rhs, scopeName string) string {
+	if f := g.virtual.ScopeResolution; f != nil {
+		return f(g, rhs, scopeName)
+	}
+	return g.scopeResolutionBase(rhs, scopeName)
 }

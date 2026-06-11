@@ -345,6 +345,12 @@ func (p *Parser) buildArrayRemove(args []any) *exp.Expression {
 // customFunctionBuilder dispatches the FUNCTIONS dict entries that don't
 // resolve through Func.from_arg_list (parser.py FUNCTIONS, line 328).
 func (p *Parser) customFunctionBuilder(name string, args []any) *exp.Expression {
+	if p.over != nil && p.over.Functions != nil {
+		if f, ok := p.over.Functions[name]; ok {
+			return f(p, args)
+		}
+	}
+
 	switch name {
 	case "COALESCE", "IFNULL", "NVL":
 		return buildCoalesce(args)
@@ -501,6 +507,12 @@ func (p *Parser) customFunctionBuilder(name string, args []any) *exp.Expression 
 // noParenFunctionParser dispatches NO_PAREN_FUNCTION_PARSERS (parser.py 1469)
 // after membership was checked via p.settings.NoParenFunctionParsersKeys.
 func (p *Parser) noParenFunctionParser(name string) *exp.Expression {
+	if p.over != nil && p.over.NoParenFunctionParsers != nil {
+		if f, ok := p.over.NoParenFunctionParsers[name]; ok {
+			return f(p)
+		}
+	}
+
 	switch name {
 	case "ANY":
 		return p.expr(exp.New(exp.Any, "this", p.parseBitwise()))
@@ -518,6 +530,12 @@ func (p *Parser) noParenFunctionParser(name string) *exp.Expression {
 // functionParser dispatches FUNCTION_PARSERS (parser.py 1487) after
 // membership was checked via p.settings.FunctionParsersKeys.
 func (p *Parser) functionParser(name string) *exp.Expression {
+	if p.over != nil && p.over.FunctionParsers != nil {
+		if f, ok := p.over.FunctionParsers[name]; ok {
+			return f(p)
+		}
+	}
+
 	switch name {
 	case "ARG_MAX", "ARGMAX", "MAX_BY": // exp.ArgMax.sql_names()
 		return p.parseMaxMinBy(exp.ArgMax)
@@ -579,6 +597,12 @@ func (p *Parser) functionParser(name string) *exp.Expression {
 // lambdaParser dispatches LAMBDAS (parser.py 989) after the token was
 // matched via p.settings.LambdasKeys.
 func (p *Parser) lambdaParser(tt tokens.TokenType, expressions []*exp.Expression) *exp.Expression {
+	if p.over != nil && p.over.Lambdas != nil {
+		if f, ok := p.over.Lambdas[tt]; ok {
+			return f(p, expressions)
+		}
+	}
+
 	switch tt {
 	case tokens.ARROW:
 		return p.expr(exp.New(exp.Lambda,
@@ -599,7 +623,7 @@ func (p *Parser) lambdaParser(tt tokens.TokenType, expressions []*exp.Expression
 
 // _parse_function — the frozen signature drops the Python `functions` dict
 // override, which is always None in the base parser.
-func (p *Parser) parseFunction(anonymous, optionalParens, anyToken bool) *exp.Expression {
+func (p *Parser) parseFunctionBase(anonymous, optionalParens, anyToken bool) *exp.Expression {
 	// This allows us to also parse {fn <function>} syntax (Snowflake, MySQL support this)
 	// See: https://community.snowflake.com/s/article/SQL-Escape-Sequences
 	fnSyntax := false
@@ -755,7 +779,7 @@ func (p *Parser) parseFunctionCall(anonymous, optionalParens, anyToken bool) *ex
 }
 
 // _to_prop_eq
-func (p *Parser) toPropEq(expression *exp.Expression, index int) *exp.Expression {
+func (p *Parser) toPropEqBase(expression *exp.Expression, index int) *exp.Expression {
 	_ = index
 	return expression
 }
@@ -794,13 +818,13 @@ func (p *Parser) kvToPropEq(expressions []*exp.Expression, parseMap bool) []*exp
 }
 
 // _parse_function_parameter
-func (p *Parser) parseFunctionParameter() *exp.Expression {
+func (p *Parser) parseFunctionParameterBase() *exp.Expression {
 	return p.parseColumnDef(p.parseIdVar(true, nil), false)
 }
 
 // _parse_user_defined_function — kind 0 mirrors Python's kind=None (the
 // parameter is unused in the base parser).
-func (p *Parser) parseUserDefinedFunction(kind tokens.TokenType) *exp.Expression {
+func (p *Parser) parseUserDefinedFunctionBase(kind tokens.TokenType) *exp.Expression {
 	_ = kind
 	this := p.parseTableParts(true, false, false, false)
 
@@ -818,12 +842,12 @@ func (p *Parser) parseUserDefinedFunction(kind tokens.TokenType) *exp.Expression
 }
 
 // _parse_lambda_arg
-func (p *Parser) parseLambdaArg() *exp.Expression {
+func (p *Parser) parseLambdaArgBase() *exp.Expression {
 	return p.parseIdVar(true, nil)
 }
 
 // _parse_lambda
-func (p *Parser) parseLambda(alias bool) *exp.Expression {
+func (p *Parser) parseLambdaBase(alias bool) *exp.Expression {
 	nextTokenType := p.next.Type
 
 	// Fast path: simple atom (column, literal, null, bool) followed by , or )
@@ -876,7 +900,7 @@ func (p *Parser) parseLambda(alias bool) *exp.Expression {
 
 // _parse_bracket_key_value(is_map=False) — is_map is only used by dialect
 // overrides.
-func (p *Parser) parseBracketKeyValue(isMap bool) *exp.Expression {
+func (p *Parser) parseBracketKeyValueBase(isMap bool) *exp.Expression {
 	_ = isMap
 	return p.parseSlice(p.parseAliasExplicit(p.parseDisjunction()))
 }
@@ -895,7 +919,7 @@ func (p *Parser) parseODBCDatetimeLiteral() *exp.Expression {
 }
 
 // _parse_bracket
-func (p *Parser) parseBracket(this *exp.Expression) *exp.Expression {
+func (p *Parser) parseBracketBase(this *exp.Expression) *exp.Expression {
 	if !p.matchSet(p.settings.Brackets) {
 		return this
 	}
@@ -1013,7 +1037,7 @@ func (p *Parser) parseCase() *exp.Expression {
 }
 
 // _parse_if
-func (p *Parser) parseIf() *exp.Expression {
+func (p *Parser) parseIfBase() *exp.Expression {
 	var this *exp.Expression
 	if p.match(tokens.L_PAREN) {
 		args := p.parseCSV(func(pp *Parser) *exp.Expression {
@@ -1050,7 +1074,7 @@ func (p *Parser) parseIf() *exp.Expression {
 }
 
 // _parse_extract
-func (p *Parser) parseExtract() *exp.Expression {
+func (p *Parser) parseExtractBase() *exp.Expression {
 	this := p.parseFunction(false, true, false)
 	if this == nil {
 		this = p.parseVarOrString(true)
@@ -1096,7 +1120,7 @@ func (p *Parser) parseChar() *exp.Expression {
 // _parse_charset_name parses a charset name after USING or CHARACTER SET.
 // Dialects that need to preserve quoting for specific name shapes override
 // this.
-func (p *Parser) parseCharsetName() *exp.Expression {
+func (p *Parser) parseCharsetNameBase() *exp.Expression {
 	return p.parseVar(false, map[tokens.TokenType]bool{
 		tokens.BINARY:     true,
 		tokens.IDENTIFIER: true,
@@ -1229,7 +1253,7 @@ func (p *Parser) parseStringAgg() *exp.Expression {
 }
 
 // _parse_convert(strict, safe=None)
-func (p *Parser) parseConvert(strict bool, safe any) *exp.Expression {
+func (p *Parser) parseConvertBase(strict bool, safe any) *exp.Expression {
 	this := p.parseBitwise()
 
 	var to *exp.Expression
@@ -1379,7 +1403,7 @@ func (p *Parser) parseOnHandling(on string, values ...string) any {
 }
 
 // _parse_json_object(agg=False)
-func (p *Parser) parseJSONObject(agg bool) *exp.Expression {
+func (p *Parser) parseJSONObjectBase(agg bool) *exp.Expression {
 	star := p.parseStar()
 	var expressions []*exp.Expression
 	if star != nil {
@@ -1552,7 +1576,7 @@ func (p *Parser) parseOpenJSON() *exp.Expression {
 }
 
 // _parse_position(haystack_first=False)
-func (p *Parser) parsePosition(haystackFirst bool) *exp.Expression {
+func (p *Parser) parsePositionBase(haystackFirst bool) *exp.Expression {
 	args := p.parseCSV((*Parser).parseBitwise)
 
 	if p.match(tokens.IN) {
@@ -1578,7 +1602,7 @@ func (p *Parser) parsePosition(haystackFirst bool) *exp.Expression {
 // _parse_substring — Postgres supports the form: substring(string [from int] [for int])
 // (despite being undocumented, the reverse order also works)
 // https://www.postgresql.org/docs/9.1/functions-string.html @ Table 9-6
-func (p *Parser) parseSubstring() *exp.Expression {
+func (p *Parser) parseSubstringBase() *exp.Expression {
 	args := p.parseCSV((*Parser).parseBitwise)
 
 	var start, length *exp.Expression
@@ -1670,7 +1694,7 @@ func (p *Parser) parseHavingMax(this *exp.Expression) *exp.Expression {
 }
 
 // _parse_window(this, alias=False)
-func (p *Parser) parseWindow(this *exp.Expression, alias bool) *exp.Expression {
+func (p *Parser) parseWindowBase(this *exp.Expression, alias bool) *exp.Expression {
 	fn := this
 	var comments []string
 	if fn != nil {
@@ -1802,7 +1826,7 @@ func (p *Parser) parseWindow(this *exp.Expression, alias bool) *exp.Expression {
 }
 
 // _parse_partition_and_order
-func (p *Parser) parsePartitionAndOrder() ([]*exp.Expression, *exp.Expression) {
+func (p *Parser) parsePartitionAndOrderBase() ([]*exp.Expression, *exp.Expression) {
 	return p.parsePartitionBy(), p.parseOrder(nil, false)
 }
 
@@ -1950,7 +1974,7 @@ func (p *Parser) parseMaxMinBy(kind exp.Kind) *exp.Expression {
 }
 
 // build_cast — pairs are the **kwargs in call-site order.
-func (p *Parser) buildCast(strict bool, pairs ...any) *exp.Expression {
+func (p *Parser) buildCastBase(strict bool, pairs ...any) *exp.Expression {
 	kind := exp.Cast
 	if !strict {
 		kind = exp.TryCast
@@ -1970,7 +1994,7 @@ func (p *Parser) buildCast(strict bool, pairs ...any) *exp.Expression {
 }
 
 // _parse_group_concat
-func (p *Parser) parseGroupConcat() *exp.Expression {
+func (p *Parser) parseGroupConcatBase() *exp.Expression {
 	var args []*exp.Expression
 
 	concatExprs := func(node *exp.Expression, exprs []*exp.Expression) *exp.Expression {

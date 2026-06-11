@@ -14,7 +14,7 @@ import (
 )
 
 // _parse_partition
-func (p *Parser) parsePartition() *exp.Expression {
+func (p *Parser) parsePartitionBase() *exp.Expression {
 	if !p.matchTexts(p.settings.PartitionKeywords) {
 		return nil
 	}
@@ -26,7 +26,7 @@ func (p *Parser) parsePartition() *exp.Expression {
 }
 
 // _parse_value
-func (p *Parser) parseValue(values bool) *exp.Expression {
+func (p *Parser) parseValueBase(values bool) *exp.Expression {
 	parseValueExpression := func(pp *Parser) *exp.Expression {
 		if pp.flags.SupportsValuesDefault && pp.match(tokens.DEFAULT) {
 			return exp.NewVar(strings.ToUpper(pp.prev.Text))
@@ -49,13 +49,13 @@ func (p *Parser) parseValue(values bool) *exp.Expression {
 }
 
 // _parse_projections
-func (p *Parser) parseProjections() ([]*exp.Expression, []*exp.Expression) {
+func (p *Parser) parseProjectionsBase() ([]*exp.Expression, []*exp.Expression) {
 	// _parse_expressions
 	return p.parseCSV((*Parser).parseExpression), nil
 }
 
 // _parse_wrapped_select
-func (p *Parser) parseWrappedSelect(table bool) *exp.Expression {
+func (p *Parser) parseWrappedSelectBase(table bool) *exp.Expression {
 	var this *exp.Expression
 	if p.matchSet(map[tokens.TokenType]bool{tokens.PIVOT: true, tokens.UNPIVOT: true}) {
 		this = p.parseSimplifiedPivot(p.prev.Type == tokens.UNPIVOT)
@@ -335,7 +335,7 @@ func (p *Parser) parseWith(skipWithToken bool) *exp.Expression {
 }
 
 // _parse_cte
-func (p *Parser) parseCTE() *exp.Expression {
+func (p *Parser) parseCTEBase() *exp.Expression {
 	index := p.index
 
 	alias := p.parseTableAlias(p.settings.IdVarTokens)
@@ -546,6 +546,12 @@ func (p *Parser) parseQueryModifiers(this *exp.Expression) *exp.Expression {
 
 // QUERY_MODIFIER_PARSERS dispatch
 func (p *Parser) queryModifierParser(tt tokens.TokenType) (string, any) {
+	if p.over != nil && p.over.QueryModifierParsers != nil {
+		if f, ok := p.over.QueryModifierParsers[tt]; ok {
+			return f(p)
+		}
+	}
+
 	switch tt {
 	case tokens.MATCH_RECOGNIZE:
 		return "match", anyOrNil(p.parseMatchRecognize())
@@ -597,7 +603,7 @@ func (p *Parser) parseHintFallbackToString() *exp.Expression {
 }
 
 // _parse_hint_function_call
-func (p *Parser) parseHintFunctionCall() *exp.Expression {
+func (p *Parser) parseHintFunctionCallBase() *exp.Expression {
 	return p.parseFunctionCall(false, true, false)
 }
 
@@ -648,7 +654,7 @@ func (p *Parser) parseHint() *exp.Expression {
 }
 
 // _parse_into
-func (p *Parser) parseInto() *exp.Expression {
+func (p *Parser) parseIntoBase() *exp.Expression {
 	if !p.match(tokens.INTO) {
 		return nil
 	}
@@ -665,7 +671,7 @@ func (p *Parser) parseInto() *exp.Expression {
 }
 
 // _parse_from
-func (p *Parser) parseFrom(joins, skipFromToken, consumePipe bool) *exp.Expression {
+func (p *Parser) parseFromBase(joins, skipFromToken, consumePipe bool) *exp.Expression {
 	if !skipFromToken && !p.match(tokens.FROM) {
 		return nil
 	}
@@ -782,7 +788,7 @@ func (p *Parser) parseMatchRecognize() *exp.Expression {
 }
 
 // _parse_lateral
-func (p *Parser) parseLateral() *exp.Expression {
+func (p *Parser) parseLateralBase() *exp.Expression {
 	var crossApply any
 	if p.matchPair(tokens.CROSS, tokens.APPLY) {
 		crossApply = true
@@ -866,7 +872,7 @@ func (p *Parser) parseStream() *exp.Expression {
 }
 
 // _parse_join_parts
-func (p *Parser) parseJoinParts() (tokens.Token, tokens.Token, tokens.Token) {
+func (p *Parser) parseJoinPartsBase() (tokens.Token, tokens.Token, tokens.Token) {
 	method := tokens.Sentinel
 	side := tokens.Sentinel
 	kind := tokens.Sentinel
@@ -896,7 +902,7 @@ func (p *Parser) parseUsingIdentifiers() []*exp.Expression {
 }
 
 // _parse_join
-func (p *Parser) parseJoin(skipJoinToken, parseBracket bool, aliasTokens map[tokens.TokenType]bool) *exp.Expression {
+func (p *Parser) parseJoinBase(skipJoinToken, parseBracket bool, aliasTokens map[tokens.TokenType]bool) *exp.Expression {
 	if p.match(tokens.COMMA) {
 		table := p.tryParse(func() *exp.Expression {
 			return p.parseTable(false, false, aliasTokens, false, false, false, false)
@@ -1032,7 +1038,7 @@ func (p *Parser) parseOpclass() *exp.Expression {
 }
 
 // _parse_table_hints
-func (p *Parser) parseTableHints() []*exp.Expression {
+func (p *Parser) parseTableHintsBase() []*exp.Expression {
 	var hints []*exp.Expression
 	if p.matchPair(tokens.WITH, tokens.L_PAREN) {
 		// https://learn.microsoft.com/en-us/sql/t-sql/queries/hints-transact-sql-table?view=sql-server-ver16
@@ -1066,7 +1072,7 @@ func (p *Parser) parseTableHints() []*exp.Expression {
 }
 
 // _parse_table_part
-func (p *Parser) parseTablePart(schema bool) *exp.Expression {
+func (p *Parser) parseTablePartBase(schema bool) *exp.Expression {
 	if !schema {
 		if f := p.parseFunction(false, false, false); f != nil {
 			return f
@@ -1152,7 +1158,7 @@ func (p *Parser) parseTablePartsFast() *exp.Expression {
 }
 
 // _parse_table_parts
-func (p *Parser) parseTableParts(schema, isDBReference, wildcard, fast bool) *exp.Expression {
+func (p *Parser) parseTablePartsBase(schema, isDBReference, wildcard, fast bool) *exp.Expression {
 	if fast {
 		return p.parseTablePartsFast()
 	}
@@ -1232,7 +1238,7 @@ func (p *Parser) parseTableParts(schema, isDBReference, wildcard, fast bool) *ex
 }
 
 // _parse_table
-func (p *Parser) parseTable(schema, joins bool, aliasTokens map[tokens.TokenType]bool, parseBracket, isDBReference, parsePartition, consumePipe bool) *exp.Expression {
+func (p *Parser) parseTableBase(schema, joins bool, aliasTokens map[tokens.TokenType]bool, parseBracket, isDBReference, parsePartition, consumePipe bool) *exp.Expression {
 	if !schema && !isDBReference && !consumePipe && !joins {
 		index := p.index
 		table := p.parseTableParts(false, false, false, true)
@@ -1482,7 +1488,7 @@ func (p *Parser) parseChanges() *exp.Expression {
 }
 
 // _parse_unnest
-func (p *Parser) parseUnnest(withAlias bool) *exp.Expression {
+func (p *Parser) parseUnnestBase(withAlias bool) *exp.Expression {
 	if !p.matchPairNA(tokens.UNNEST, tokens.L_PAREN) {
 		return nil
 	}
@@ -1549,7 +1555,7 @@ func (p *Parser) parseDerivedTableValues() *exp.Expression {
 }
 
 // _parse_table_sample
-func (p *Parser) parseTableSample(asModifier bool) *exp.Expression {
+func (p *Parser) parseTableSampleBase(asModifier bool) *exp.Expression {
 	if !p.match(tokens.TABLE_SAMPLE) && !(asModifier && p.matchTextSeq("USING", "SAMPLE")) {
 		return nil
 	}
@@ -1706,7 +1712,7 @@ func (p *Parser) parsePivotIn() *exp.Expression {
 }
 
 // _parse_pivot_aggregation
-func (p *Parser) parsePivotAggregation() *exp.Expression {
+func (p *Parser) parsePivotAggregationBase() *exp.Expression {
 	fn := p.parseFunction(false, true, false)
 	if fn == nil {
 		if p.prev.Type == tokens.COMMA {
@@ -1860,7 +1866,7 @@ func (p *Parser) parsePivot() *exp.Expression {
 }
 
 // _pivot_column_names
-func (p *Parser) pivotColumnNames(aggregations []*exp.Expression) []string {
+func (p *Parser) pivotColumnNamesBase(aggregations []*exp.Expression) []string {
 	var names []string
 	for _, agg := range aggregations {
 		if alias := agg.Alias(); alias != "" {
@@ -2004,7 +2010,7 @@ func (p *Parser) parseQualify() *exp.Expression {
 }
 
 // _parse_connect_with_prior
-func (p *Parser) parseConnectWithPrior() *exp.Expression {
+func (p *Parser) parseConnectWithPriorBase() *exp.Expression {
 	p.settings.NoParenFunctionParsersKeys["PRIOR"] = true
 	connect := p.parseDisjunction()
 	delete(p.settings.NoParenFunctionParsersKeys, "PRIOR")
@@ -2080,7 +2086,7 @@ func (p *Parser) parseSort(kind exp.Kind, token tokens.TokenType) *exp.Expressio
 }
 
 // _parse_ordered
-func (p *Parser) parseOrdered(parseMethod func() *exp.Expression) *exp.Expression {
+func (p *Parser) parseOrderedBase(parseMethod func() *exp.Expression) *exp.Expression {
 	var this *exp.Expression
 	if parseMethod != nil {
 		this = parseMethod()
@@ -2688,6 +2694,12 @@ func (p *Parser) parsePipeSyntaxQuery(query *exp.Expression) *exp.Expression {
 
 // PIPE_SYNTAX_TRANSFORM_PARSERS dispatch
 func (p *Parser) pipeSyntaxTransformParser(name string, query *exp.Expression) *exp.Expression {
+	if p.over != nil && p.over.PipeSyntaxTransformParsers != nil {
+		if f, ok := p.over.PipeSyntaxTransformParsers[name]; ok {
+			return f(p, query)
+		}
+	}
+
 	switch name {
 	case "AGGREGATE":
 		return p.parsePipeSyntaxAggregate(query)

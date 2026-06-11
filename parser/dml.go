@@ -141,7 +141,7 @@ func (p *Parser) parseUnquotedField() *exp.Expression {
 }
 
 // _parse_describe
-func (p *Parser) parseDescribe() *exp.Expression {
+func (p *Parser) parseDescribeBase() *exp.Expression {
 	var kind any
 	if p.matchSet(p.settings.Creatables) {
 		kind = p.prev.Text
@@ -326,7 +326,7 @@ func (p *Parser) parseInsert() *exp.Expression {
 }
 
 // _parse_insert_table
-func (p *Parser) parseInsertTable() *exp.Expression {
+func (p *Parser) parseInsertTableBase() *exp.Expression {
 	this := p.parseTable(true, false, nil, false, false, true, false)
 	if this.Is(exp.Table) && p.matchNA(tokens.ALIAS) {
 		this.Set("alias", p.parseTableAlias(nil))
@@ -566,7 +566,7 @@ func (p *Parser) parseDelete() *exp.Expression {
 }
 
 // _parse_update
-func (p *Parser) parseUpdate() *exp.Expression {
+func (p *Parser) parseUpdateBase() *exp.Expression {
 	hint := p.parseHint()
 	pairs := []any{
 		"hint", hint,
@@ -607,7 +607,7 @@ func (p *Parser) parseUpdate() *exp.Expression {
 }
 
 // _parse_use
-func (p *Parser) parseUse() *exp.Expression {
+func (p *Parser) parseUseBase() *exp.Expression {
 	return p.expr(exp.New(exp.Use,
 		"kind", p.parseVarFromOptions(p.settings.Usables, false),
 		"this", p.parseTable(false, false, nil, false, false, false, false),
@@ -701,7 +701,7 @@ func (p *Parser) parseSimplifiedPivot(isUnpivot bool) *exp.Expression {
 }
 
 // _parse_transaction
-func (p *Parser) parseTransaction() *exp.Expression {
+func (p *Parser) parseTransactionBase() *exp.Expression {
 	var this any
 	if p.matchTexts(p.settings.TransactionKind) {
 		this = p.prev.Text
@@ -728,7 +728,7 @@ func (p *Parser) parseTransaction() *exp.Expression {
 }
 
 // _parse_commit_or_rollback
-func (p *Parser) parseCommitOrRollback() *exp.Expression {
+func (p *Parser) parseCommitOrRollbackBase() *exp.Expression {
 	var chain any
 	var savepoint *exp.Expression
 	isRollback := p.prev.Type == tokens.ROLLBACK
@@ -850,6 +850,12 @@ func (p *Parser) parseAnalyze() *exp.Expression {
 // analyzeExpressionParser dispatches ANALYZE_EXPRESSION_PARSERS after the
 // keyword was matched.
 func (p *Parser) analyzeExpressionParser(name string) *exp.Expression {
+	if p.over != nil && p.over.AnalyzeExpressionParsers != nil {
+		if f, ok := p.over.AnalyzeExpressionParsers[name]; ok {
+			return f(p)
+		}
+	}
+
 	switch name {
 	case "ALL":
 		return p.parseAnalyzeColumns()
@@ -1185,6 +1191,12 @@ func (p *Parser) parseSetItem() *exp.Expression {
 
 // setParser dispatches SET_PARSERS after _find_parser matched a key.
 func (p *Parser) setParser(name string) *exp.Expression {
+	if p.over != nil && p.over.SetParsers != nil {
+		if f, ok := p.over.SetParsers[name]; ok {
+			return f(p)
+		}
+	}
+
 	switch name {
 	case "GLOBAL":
 		return p.parseSetItemAssignment("GLOBAL")
@@ -1200,7 +1212,7 @@ func (p *Parser) setParser(name string) *exp.Expression {
 }
 
 // _parse_set(unset=False, tag=False)
-func (p *Parser) parseSetFull(unset, tag bool) *exp.Expression {
+func (p *Parser) parseSetFullBase(unset, tag bool) *exp.Expression {
 	index := p.index
 	set := p.expr(exp.New(exp.Set,
 		"expressions", exp.ToList(p.parseCSV((*Parser).parseSetItem)),
@@ -1459,7 +1471,7 @@ func (p *Parser) parseCredentials() *exp.Expression {
 }
 
 // _parse_file_location
-func (p *Parser) parseFileLocation() *exp.Expression {
+func (p *Parser) parseFileLocationBase() *exp.Expression {
 	return p.parseField(false, nil, false)
 }
 
