@@ -37,6 +37,9 @@ COPIED = [
     "jsonpath/cts.json",
 ]
 
+# whole fixture directories copied verbatim
+COPIED_DIRS = ["optimizer"]
+
 
 def filter_comments(s: str) -> list[str]:
     return [line for line in s.splitlines() if line and not line.startswith("--")]
@@ -96,6 +99,12 @@ def main() -> None:
         os.makedirs(os.path.dirname(dst), exist_ok=True)
         shutil.copyfile(src, dst)
         print(f"copied fixtures/{rel}")
+
+    for rel in COPIED_DIRS:
+        src = os.path.join(FIXTURES, rel)
+        dst = os.path.join(REPO, "testdata", "fixtures", rel)
+        shutil.copytree(src, dst, dirs_exist_ok=True)
+        print(f"copied fixtures/{rel}/")
 
     with open(os.path.join(FIXTURES, "identity.sql"), encoding="utf-8") as f:
         identity = filter_comments(f.read())
