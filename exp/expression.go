@@ -143,6 +143,7 @@ func New(kind Kind, pairs ...any) *Expression {
 			e.args[key] = value
 			e.setParentFor(key, value, -1)
 		}
+		applyConstructorHooks(e)
 	}
 	return e
 }
@@ -732,7 +733,9 @@ func (e *Expression) Transform(fn func(*Expression) *Expression, copy bool) *Exp
 	var root *Expression
 	var newNode *Expression
 
-	node.DFS(func(n *Expression) bool { return n == newNode }, func(n *Expression) bool {
+	// Python: dfs(prune=lambda n: n is not new_node) — descend only into
+	// nodes the callback returned unchanged.
+	node.DFS(func(n *Expression) bool { return n != newNode }, func(n *Expression) bool {
 		parent, argKey, index := n.parent, n.argKey, n.index
 		newNode = fn(n)
 

@@ -2996,5 +2996,46 @@ func (p *Parser) parseMacroOverloads(this, firstBody *exp.Expression, firstIsTab
 // stub in stubs.go and no implementation yet. These placeholders mirror the
 // Python signatures; the owning families should replace them.
 
-// _parse_heredoc — expressions family.
-func (p *Parser) parseHeredoc() *exp.Expression { return notPorted("parseHeredoc") }
+// _parse_heredoc
+func (p *Parser) parseHeredoc() *exp.Expression {
+	if p.match(tokens.HEREDOC_STRING) {
+		return p.expr(exp.New(exp.Heredoc, "this", p.prev.Text))
+	}
+
+	if !p.matchTextSeq("$") {
+		return nil
+	}
+
+	tags := []string{"$"}
+	var tagText any
+
+	if p.isConnected() {
+		p.advance(1)
+		tags = append(tags, strings.ToUpper(p.prev.Text))
+	} else {
+		p.raiseError("No closing $ found", nil)
+	}
+
+	if tags[len(tags)-1] != "$" {
+		if p.isConnected() && p.matchTextSeq("$") {
+			tagText = tags[len(tags)-1]
+			tags = append(tags, "$")
+		} else {
+			p.raiseError("No closing $ found", nil)
+		}
+	}
+
+	heredocStart := p.curr
+
+	for p.curr.Valid() {
+		if p.matchTextSeqNA(tags...) {
+			this := p.findSQL(heredocStart, p.prev)
+			p.advance(len(tags))
+			return p.expr(exp.New(exp.Heredoc, "this", this, "tag", tagText))
+		}
+		p.advance(1)
+	}
+
+	p.raiseError("No closing "+strings.Join(tags, "")+" found", nil)
+	return nil
+}

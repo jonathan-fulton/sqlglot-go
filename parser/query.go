@@ -406,7 +406,7 @@ func (p *Parser) parseTableAlias(aliasTokens map[tokens.TokenType]bool) *exp.Exp
 	var columns any
 	if p.match(tokens.L_PAREN) {
 		// _parse_function_parameter lives in the functions family (no frozen stub yet).
-		cols := p.parseCSV(func(pp *Parser) *exp.Expression { return notPorted("parseFunctionParameter") })
+		cols := p.parseCSV((*Parser).parseFunctionParameter)
 		if len(cols) > 0 {
 			p.matchRParen()
 		} else {
@@ -572,8 +572,7 @@ func (p *Parser) queryModifierParser(tt tokens.TokenType) (string, any) {
 	case tokens.TABLE_SAMPLE, tokens.USING:
 		return "sample", anyOrNil(p.parseTableSample(true))
 	case tokens.CLUSTER_BY:
-		// _parse_cluster lives in the DDL family (no frozen stub yet).
-		return "cluster", anyOrNil(notPorted("parseCluster"))
+		return "cluster", anyOrNil(p.parseCluster())
 	case tokens.DISTRIBUTE_BY:
 		return "distribute", anyOrNil(p.parseSort(exp.Distribute, tokens.DISTRIBUTE_BY))
 	case tokens.SORT_BY:
@@ -599,8 +598,7 @@ func (p *Parser) parseHintFallbackToString() *exp.Expression {
 
 // _parse_hint_function_call
 func (p *Parser) parseHintFunctionCall() *exp.Expression {
-	// _parse_function_call lives in the functions family (no frozen stub yet).
-	return notPorted("parseFunctionCall")
+	return p.parseFunctionCall(false, true, false)
 }
 
 // _parse_hint_body
@@ -694,9 +692,7 @@ func (p *Parser) parseMatchRecognize() *exp.Expression {
 
 	p.matchLParen()
 
-	// _parse_partition_by lives in the DDL family (no frozen stub yet).
-	notPorted("parsePartitionBy")
-	var partition []*exp.Expression
+	partition := p.parsePartitionBy()
 
 	order := p.parseOrder(nil, false)
 
