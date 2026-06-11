@@ -327,8 +327,11 @@ func buildJSONExtractPath(kind exp.Kind, zeroBasedIndexing, arrowReqJsonType boo
 			}
 		}
 
-		// Python deletes args[2:] to satisfy the expression validator; the
-		// remaining args are consumed positionally below.
+		// This is done to avoid failing in the expression validator due to
+		// the arg count (Python: `del args[2:]`).
+		if len(args) > 2 {
+			p.builderArgsOverride = args[:2]
+		}
 		pairs := []any{
 			"this", seqGetA(args, 0),
 			"expression", exp.New(exp.JSONPath, "expressions", segments),

@@ -167,7 +167,7 @@ func init() {
 			"VALUES": func(p *Parser) *exp.Expression {
 				return p.expr(exp.New(exp.Anonymous,
 					"this", "VALUES",
-					"expressions", []any{anyOrNil(p.parseIdVar(false, nil))},
+					"expressions", []any{anyOrNil(p.parseIdVar(true, nil))},
 				))
 			},
 			"JSON_VALUE": func(p *Parser) *exp.Expression { return p.mysqlParseJSONValue() },
@@ -327,7 +327,7 @@ func init() {
 
 		// _parse_primary_key_part
 		ParsePrimaryKeyPart: func(p *Parser) *exp.Expression {
-			this := p.parseIdVar(false, nil)
+			this := p.parseIdVar(true, nil)
 			if !p.match(tokens.L_PAREN) {
 				return this
 			}
@@ -486,7 +486,7 @@ func (p *Parser) mysqlParseShowMysql(this string, target any, full any, global_ 
 		if s, ok := target.(string); ok {
 			p.matchTextSeq(strings.Split(s, " ")...)
 		}
-		targetID = p.parseIdVar(false, nil)
+		targetID = p.parseIdVar(true, nil)
 	}
 
 	index := p.index
@@ -505,16 +505,16 @@ func (p *Parser) mysqlParseShowMysql(this string, target any, full any, global_ 
 		}
 	} else {
 		if p.match(tokens.FROM) || p.matchTextSeq("IN") {
-			db = p.parseIdVar(false, nil)
+			db = p.parseIdVar(true, nil)
 		} else if p.match(tokens.DOT) {
 			db = targetID
-			targetID = p.parseIdVar(false, nil)
+			targetID = p.parseIdVar(true, nil)
 		}
 	}
 
 	var channel *exp.Expression
 	if p.matchTextSeq("FOR", "CHANNEL") {
-		channel = p.parseIdVar(false, nil)
+		channel = p.parseIdVar(true, nil)
 	}
 
 	var like *exp.Expression
@@ -552,7 +552,7 @@ func (p *Parser) mysqlParseShowMysql(this string, target any, full any, global_ 
 
 	var forTable *exp.Expression
 	if p.matchTextSeq("FOR", "TABLE") {
-		forTable = p.parseIdVar(false, nil)
+		forTable = p.parseIdVar(true, nil)
 	}
 	var forGroup *exp.Expression
 	if p.matchTextSeq("FOR", "GROUP") {
@@ -652,16 +652,15 @@ func (p *Parser) mysqlParseAlterTableAlterIndex() *exp.Expression {
 	return p.expr(exp.New(exp.AlterIndex, "this", anyOrNil(index), "visible", visible))
 }
 
-// _parse_partition_property — Python can also return a list of expressions
-// (the bare Doris/Starrocks form); the Overrides PropertyParsers signature is
-// single-expression, so that path is unsupported here.
-func (p *Parser) mysqlParsePartitionProperty() *exp.Expression {
+// _parse_partition_property — returns an *exp.Expression, nil, or a []any of
+// expressions (the bare Doris/Starrocks form).
+func (p *Parser) mysqlParsePartitionProperty() any {
 	var partitionKind exp.Kind
 	var valueParser func(*Parser) *exp.Expression
 
 	if p.matchTextSeq("RANGE") {
 		partitionKind = exp.PartitionByRangeProperty
-		valueParser = (*Parser).mysqlParsePartitionRangeValue
+		valueParser = (*Parser).mysqlPartitionRangeValue
 	} else if p.matchTextSeq("LIST") {
 		partitionKind = exp.PartitionByListProperty
 		valueParser = (*Parser).mysqlParsePartitionListValue
@@ -675,7 +674,7 @@ func (p *Parser) mysqlParsePartitionProperty() *exp.Expression {
 
 	// For Doris and Starrocks
 	if !p.matchTextSeqNA("(", "PARTITION") {
-		return nil
+		return exp.ToList(partitionExpressions)
 	}
 
 	createExpressions := p.parseWrappedCSV(valueParser, tokens.COMMA, false)
@@ -686,10 +685,19 @@ func (p *Parser) mysqlParsePartitionProperty() *exp.Expression {
 	))
 }
 
+// mysqlPartitionRangeValue dispatches _parse_partition_range_value to a
+// dialect override (Doris) or MySQL's implementation.
+func (p *Parser) mysqlPartitionRangeValue() *exp.Expression {
+	if p.over != nil && p.over.ParsePartitionRangeValue != nil {
+		return p.over.ParsePartitionRangeValue(p)
+	}
+	return p.mysqlParsePartitionRangeValue()
+}
+
 // _parse_partition_range_value
 func (p *Parser) mysqlParsePartitionRangeValue() *exp.Expression {
 	p.matchTextSeq("PARTITION")
-	name := p.parseIdVar(false, nil)
+	name := p.parseIdVar(true, nil)
 
 	if !p.matchTextSeq("VALUES", "LESS", "THAN") {
 		return name
@@ -708,7 +716,7 @@ func (p *Parser) mysqlParsePartitionRangeValue() *exp.Expression {
 // _parse_partition_list_value
 func (p *Parser) mysqlParsePartitionListValue() *exp.Expression {
 	p.matchTextSeq("PARTITION")
-	name := p.parseIdVar(false, nil)
+	name := p.parseIdVar(true, nil)
 	p.matchTextSeq("VALUES", "IN")
 	values := p.parseWrappedCSV((*Parser).parseExpression, tokens.COMMA, false)
 	partList := p.expr(exp.New(exp.PartitionList, "this", anyOrNil(name), "expressions", exp.ToList(values)))

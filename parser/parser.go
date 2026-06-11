@@ -35,6 +35,13 @@ type Parser struct {
 	pipeCteCounter int
 	chunks         [][]tokens.Token
 	chunkIndex     int
+
+	// builderArgsOverride mirrors Python FUNCTIONS builders mutating their
+	// args list in place (e.g. build_json_extract_path's `del args[2:]`,
+	// done to avoid failing in the expression validator due to the arg
+	// count). A builder sets it; parseFunctionCall consumes it before
+	// validating.
+	builderArgsOverride []any
 }
 
 // RenderSQL is wired by the top-level sqlglot package to the generator

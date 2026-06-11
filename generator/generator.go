@@ -70,6 +70,11 @@ type GenVirtual struct {
 	// (Athena routes each expression to a Hive or a Trino generator).
 	Generate func(g *Generator, expression *exp.Expression, copy bool) (string, error)
 
+	// UnicodeSubstituteFunc mirrors per-dialect *callable* UNICODE_SUBSTITUTE
+	// overrides (SingleStore): it maps a unicode escape's hex digits to the
+	// replacement text. Nil = the string-template substitute from settings.
+	UnicodeSubstituteFunc func(hexDigits string) string
+
 	// Dialect-level overrides (Python Dialect subclass methods).
 	CanQuote func(g *Generator, identifier *exp.Expression, identify string) bool
 
