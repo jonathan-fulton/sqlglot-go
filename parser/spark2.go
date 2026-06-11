@@ -7,7 +7,7 @@ package parser
 import (
 	"strings"
 
-	"github.com/jonathanfulton/sqlglot-go/exp"
+	"github.com/jonathan-fulton/sqlglot-go/exp"
 )
 
 // build_as_cast: exp.Cast(this=seq_get(args, 0), to=exp.DataType.from_str(to_type)).

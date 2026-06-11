@@ -3,8 +3,8 @@ package conformance
 import (
 	"testing"
 
-	"github.com/jonathanfulton/sqlglot-go/exp"
-	"github.com/jonathanfulton/sqlglot-go/optimizer"
+	"github.com/jonathan-fulton/sqlglot-go/exp"
+	"github.com/jonathan-fulton/sqlglot-go/optimizer"
 )
 
 // TestOptimizerEliminateCTEs mirrors tests/test_optimizer.py test_eliminate_ctes.

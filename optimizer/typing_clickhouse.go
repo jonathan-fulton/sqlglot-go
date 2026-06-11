@@ -1,7 +1,7 @@
 // Port of Python sqlglot/typing/clickhouse.py.
 package optimizer
 
-import "github.com/jonathanfulton/sqlglot-go/exp"
+import "github.com/jonathan-fulton/sqlglot-go/exp"
 
 // clickhouseExpressionMetadata mirrors sqlglot/typing/clickhouse.py
 // EXPRESSION_METADATA.

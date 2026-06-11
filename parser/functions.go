@@ -11,9 +11,9 @@ import (
 	"strings"
 	"unicode"
 
-	"github.com/jonathanfulton/sqlglot-go/exp"
-	"github.com/jonathanfulton/sqlglot-go/timefmt"
-	"github.com/jonathanfulton/sqlglot-go/tokens"
+	"github.com/jonathan-fulton/sqlglot-go/exp"
+	"github.com/jonathan-fulton/sqlglot-go/timefmt"
+	"github.com/jonathan-fulton/sqlglot-go/tokens"
 )
 
 // sqlglotAnonymous mirrors exp.SQLGLOT_ANONYMOUS.

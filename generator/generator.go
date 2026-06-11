@@ -6,10 +6,10 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/jonathanfulton/sqlglot-go/dialect"
-	"github.com/jonathanfulton/sqlglot-go/exp"
-	"github.com/jonathanfulton/sqlglot-go/tokens"
-	"github.com/jonathanfulton/sqlglot-go/transforms"
+	"github.com/jonathan-fulton/sqlglot-go/dialect"
+	"github.com/jonathan-fulton/sqlglot-go/exp"
+	"github.com/jonathan-fulton/sqlglot-go/tokens"
+	"github.com/jonathan-fulton/sqlglot-go/transforms"
 )
 
 // ErrorLevel mirrors Python sqlglot.errors.ErrorLevel for generation.

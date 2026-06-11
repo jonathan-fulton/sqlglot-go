@@ -5,9 +5,9 @@ import (
 	"strings"
 	"unicode"
 
-	"github.com/jonathanfulton/sqlglot-go/dialect"
-	"github.com/jonathanfulton/sqlglot-go/exp"
-	"github.com/jonathanfulton/sqlglot-go/parser"
+	"github.com/jonathan-fulton/sqlglot-go/dialect"
+	"github.com/jonathan-fulton/sqlglot-go/exp"
+	"github.com/jonathan-fulton/sqlglot-go/parser"
 )
 
 // NormalizeName mirrors schema.normalize_name: identifier is a string or an

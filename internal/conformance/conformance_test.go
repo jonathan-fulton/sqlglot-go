@@ -8,7 +8,7 @@ import (
 	"strings"
 	"testing"
 
-	sqlglot "github.com/jonathanfulton/sqlglot-go"
+	sqlglot "github.com/jonathan-fulton/sqlglot-go"
 )
 
 // canonicalJSON re-marshals raw JSON with sorted object keys and verbatim

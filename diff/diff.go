@@ -5,8 +5,8 @@ package diff
 import (
 	"sort"
 
-	"github.com/jonathanfulton/sqlglot-go/exp"
-	"github.com/jonathanfulton/sqlglot-go/generator"
+	"github.com/jonathan-fulton/sqlglot-go/exp"
+	"github.com/jonathan-fulton/sqlglot-go/generator"
 )
 
 // Edit is one step of the edit script: Insert, Remove, Move, Update or Keep.

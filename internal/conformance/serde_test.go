@@ -7,7 +7,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/jonathanfulton/sqlglot-go/exp"
+	"github.com/jonathan-fulton/sqlglot-go/exp"
 )
 
 // TestConformanceSerde round-trips every Python golden AST dump through

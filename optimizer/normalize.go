@@ -5,8 +5,8 @@ package optimizer
 import (
 	"fmt"
 
-	"github.com/jonathanfulton/sqlglot-go/dialect"
-	"github.com/jonathanfulton/sqlglot-go/exp"
+	"github.com/jonathan-fulton/sqlglot-go/dialect"
+	"github.com/jonathan-fulton/sqlglot-go/exp"
 )
 
 // Normalize mirrors normalize.normalize(expression, dnf, max_distance):

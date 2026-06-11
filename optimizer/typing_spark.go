@@ -1,7 +1,7 @@
 // Port of Python sqlglot/typing/spark.py.
 package optimizer
 
-import "github.com/jonathanfulton/sqlglot-go/exp"
+import "github.com/jonathan-fulton/sqlglot-go/exp"
 
 // sparkExpressionMetadata mirrors sqlglot/typing/spark.py
 // EXPRESSION_METADATA.

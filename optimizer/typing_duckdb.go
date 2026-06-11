@@ -1,7 +1,7 @@
 // Port of Python sqlglot/typing/duckdb.py.
 package optimizer
 
-import "github.com/jonathanfulton/sqlglot-go/exp"
+import "github.com/jonathan-fulton/sqlglot-go/exp"
 
 // duckdbExpressionMetadata mirrors sqlglot/typing/duckdb.py
 // EXPRESSION_METADATA.

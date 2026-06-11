@@ -9,9 +9,9 @@ import (
 	"strconv"
 	"sync"
 
-	"github.com/jonathanfulton/sqlglot-go/dialect"
-	"github.com/jonathanfulton/sqlglot-go/exp"
-	"github.com/jonathanfulton/sqlglot-go/tokens"
+	"github.com/jonathan-fulton/sqlglot-go/dialect"
+	"github.com/jonathan-fulton/sqlglot-go/exp"
+	"github.com/jonathan-fulton/sqlglot-go/tokens"
 )
 
 // ParseError mirrors Python sqlglot.errors.ParseError raised by parse().

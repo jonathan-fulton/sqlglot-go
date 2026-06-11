@@ -4,7 +4,7 @@ import (
 	"strings"
 	"sync"
 
-	"github.com/jonathanfulton/sqlglot-go/tokens"
+	"github.com/jonathan-fulton/sqlglot-go/tokens"
 )
 
 // Athena consumes a combination of HiveQL and Trino SQL: a first pass with

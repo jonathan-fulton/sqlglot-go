@@ -15,9 +15,9 @@ import (
 	"strings"
 	"sync"
 
-	"github.com/jonathanfulton/sqlglot-go/dialect"
-	"github.com/jonathanfulton/sqlglot-go/exp"
-	"github.com/jonathanfulton/sqlglot-go/timefmt"
+	"github.com/jonathan-fulton/sqlglot-go/dialect"
+	"github.com/jonathan-fulton/sqlglot-go/exp"
+	"github.com/jonathan-fulton/sqlglot-go/timefmt"
 )
 
 // ---- local helpers (dlh = dialect helpers) ----

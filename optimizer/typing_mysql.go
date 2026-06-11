@@ -1,7 +1,7 @@
 // Port of Python sqlglot/typing/mysql.py.
 package optimizer
 
-import "github.com/jonathanfulton/sqlglot-go/exp"
+import "github.com/jonathan-fulton/sqlglot-go/exp"
 
 // mysqlExpressionMetadata mirrors sqlglot/typing/mysql.py
 // EXPRESSION_METADATA.

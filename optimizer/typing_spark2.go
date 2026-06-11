@@ -1,7 +1,7 @@
 // Port of Python sqlglot/typing/spark2.py.
 package optimizer
 
-import "github.com/jonathanfulton/sqlglot-go/exp"
+import "github.com/jonathan-fulton/sqlglot-go/exp"
 
 // spark2AnnotateBySimilarArgs mirrors _annotate_by_similar_args: type
 // inference for CONCAT-family expressions (CONCAT, LPAD, RPAD).

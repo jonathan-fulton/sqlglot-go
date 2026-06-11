@@ -8,11 +8,11 @@ import (
 	"strconv"
 	"strings"
 
-	sqlglot "github.com/jonathanfulton/sqlglot-go"
-	"github.com/jonathanfulton/sqlglot-go/exp"
-	"github.com/jonathanfulton/sqlglot-go/generator"
-	"github.com/jonathanfulton/sqlglot-go/optimizer"
-	"github.com/jonathanfulton/sqlglot-go/parser"
+	sqlglot "github.com/jonathan-fulton/sqlglot-go"
+	"github.com/jonathan-fulton/sqlglot-go/exp"
+	"github.com/jonathan-fulton/sqlglot-go/generator"
+	"github.com/jonathan-fulton/sqlglot-go/optimizer"
+	"github.com/jonathan-fulton/sqlglot-go/parser"
 )
 
 // Node mirrors lineage.Node: one step in a column's lineage chain.

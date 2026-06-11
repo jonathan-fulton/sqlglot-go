@@ -15,9 +15,9 @@ import (
 	"strings"
 	"unicode"
 
-	"github.com/jonathanfulton/sqlglot-go/exp"
-	"github.com/jonathanfulton/sqlglot-go/jsonpath"
-	"github.com/jonathanfulton/sqlglot-go/tokens"
+	"github.com/jonathan-fulton/sqlglot-go/exp"
+	"github.com/jonathan-fulton/sqlglot-go/jsonpath"
+	"github.com/jonathan-fulton/sqlglot-go/tokens"
 )
 
 // TIME_ZONE_RE (parser.py)

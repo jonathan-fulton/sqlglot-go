@@ -7,8 +7,8 @@ package generator
 import (
 	"strings"
 
-	"github.com/jonathanfulton/sqlglot-go/exp"
-	"github.com/jonathanfulton/sqlglot-go/transforms"
+	"github.com/jonathan-fulton/sqlglot-go/exp"
+	"github.com/jonathan-fulton/sqlglot-go/transforms"
 )
 
 // _eliminate_between_in_delete — StarRocks doesn't support BETWEEN in DELETE

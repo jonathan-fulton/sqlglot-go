@@ -16,8 +16,8 @@ import (
 	"encoding/json"
 	"testing"
 
-	"github.com/jonathanfulton/sqlglot-go/exp"
-	"github.com/jonathanfulton/sqlglot-go/tokens"
+	"github.com/jonathan-fulton/sqlglot-go/exp"
+	"github.com/jonathan-fulton/sqlglot-go/tokens"
 )
 
 // canonJSON re-marshals JSON with sorted keys and verbatim numbers so Python

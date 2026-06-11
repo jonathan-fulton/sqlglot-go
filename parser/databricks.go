@@ -7,8 +7,8 @@ package parser
 import (
 	"strings"
 
-	"github.com/jonathanfulton/sqlglot-go/exp"
-	"github.com/jonathanfulton/sqlglot-go/tokens"
+	"github.com/jonathan-fulton/sqlglot-go/exp"
+	"github.com/jonathan-fulton/sqlglot-go/tokens"
 )
 
 // _parse_curdate: CURDATE, an alias for CURRENT_DATE, has optional parentheses

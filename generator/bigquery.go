@@ -9,9 +9,9 @@ import (
 	"strings"
 	"unicode"
 
-	"github.com/jonathanfulton/sqlglot-go/exp"
-	"github.com/jonathanfulton/sqlglot-go/timefmt"
-	"github.com/jonathanfulton/sqlglot-go/transforms"
+	"github.com/jonathan-fulton/sqlglot-go/exp"
+	"github.com/jonathan-fulton/sqlglot-go/timefmt"
+	"github.com/jonathan-fulton/sqlglot-go/transforms"
 )
 
 // DQUOTES_ESCAPING_JSON_FUNCTIONS

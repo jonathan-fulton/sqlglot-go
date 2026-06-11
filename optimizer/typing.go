@@ -7,7 +7,7 @@ package optimizer
 import (
 	"sync"
 
-	"github.com/jonathanfulton/sqlglot-go/exp"
+	"github.com/jonathan-fulton/sqlglot-go/exp"
 )
 
 // timestampExpressions mirrors typing.TIMESTAMP_EXPRESSIONS.

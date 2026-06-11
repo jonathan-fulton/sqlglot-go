@@ -1,7 +1,7 @@
 // Port of Python sqlglot/typing/presto.py.
 package optimizer
 
-import "github.com/jonathanfulton/sqlglot-go/exp"
+import "github.com/jonathan-fulton/sqlglot-go/exp"
 
 // prestoExpressionMetadata mirrors sqlglot/typing/presto.py
 // EXPRESSION_METADATA.

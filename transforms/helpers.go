@@ -13,7 +13,7 @@ import (
 	"sync"
 	"unicode"
 
-	"github.com/jonathanfulton/sqlglot-go/exp"
+	"github.com/jonathan-fulton/sqlglot-go/exp"
 )
 
 // UnsupportedError mirrors sqlglot.errors.UnsupportedError. Transforms panic

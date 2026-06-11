@@ -22,8 +22,8 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/jonathanfulton/sqlglot-go/exp"
-	"github.com/jonathanfulton/sqlglot-go/transforms"
+	"github.com/jonathan-fulton/sqlglot-go/exp"
+	"github.com/jonathan-fulton/sqlglot-go/transforms"
 )
 
 // Regex to detect time zones in timestamps of the form [+|-]TT[:tt]

@@ -1,3 +1,3 @@
-module github.com/jonathanfulton/sqlglot-go
+module github.com/jonathan-fulton/sqlglot-go
 
 go 1.25.6

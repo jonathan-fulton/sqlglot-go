@@ -1,7 +1,7 @@
 // Port of Python sqlglot/typing/tsql.py.
 package optimizer
 
-import "github.com/jonathanfulton/sqlglot-go/exp"
+import "github.com/jonathan-fulton/sqlglot-go/exp"
 
 // tsqlExpressionMetadata mirrors sqlglot/typing/tsql.py EXPRESSION_METADATA.
 func tsqlExpressionMetadata() ExprMetadata {

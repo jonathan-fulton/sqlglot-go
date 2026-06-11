@@ -10,8 +10,8 @@ import (
 	"strings"
 	"unicode"
 
-	"github.com/jonathanfulton/sqlglot-go/exp"
-	"github.com/jonathanfulton/sqlglot-go/transforms"
+	"github.com/jonathan-fulton/sqlglot-go/exp"
+	"github.com/jonathan-fulton/sqlglot-go/transforms"
 )
 
 // These constants are duplicated from the Hive dialect class to avoid

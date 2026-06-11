@@ -1,7 +1,7 @@
 // Port of Python sqlglot/typing/hive.py.
 package optimizer
 
-import "github.com/jonathanfulton/sqlglot-go/exp"
+import "github.com/jonathan-fulton/sqlglot-go/exp"
 
 // hiveExpressionMetadata mirrors sqlglot/typing/hive.py EXPRESSION_METADATA.
 func hiveExpressionMetadata() ExprMetadata {

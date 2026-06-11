@@ -401,7 +401,7 @@ def gen_dialect_flags() -> None:
                 strdicts.append(name)
 
     lines = [HEADER, "package dialect\n"]
-    lines.append('import "github.com/jonathanfulton/sqlglot-go/exp"\n')
+    lines.append('import "github.com/jonathan-fulton/sqlglot-go/exp"\n')
     lines.append("// Flags holds per-dialect feature flags, mirroring Python Dialect class attrs.")
     lines.append("type Flags struct {")
     for n in bools:
@@ -526,8 +526,8 @@ def gen_parser_settings() -> None:
 
     lines = [HEADER, "package parser\n"]
     lines.append('import (')
-    lines.append('\t"github.com/jonathanfulton/sqlglot-go/exp"')
-    lines.append('\t"github.com/jonathanfulton/sqlglot-go/tokens"')
+    lines.append('\t"github.com/jonathan-fulton/sqlglot-go/exp"')
+    lines.append('\t"github.com/jonathan-fulton/sqlglot-go/tokens"')
     lines.append(')\n')
     lines.append("// Settings holds the per-dialect parser data tables.")
     lines.append("type Settings struct {")

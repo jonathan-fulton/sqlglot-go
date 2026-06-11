@@ -3,8 +3,8 @@ package parser
 import (
 	"strings"
 
-	"github.com/jonathanfulton/sqlglot-go/exp"
-	"github.com/jonathanfulton/sqlglot-go/tokens"
+	"github.com/jonathan-fulton/sqlglot-go/exp"
+	"github.com/jonathan-fulton/sqlglot-go/tokens"
 )
 
 // This file ports the DDL family of parser.py: CREATE/DROP/ALTER, the

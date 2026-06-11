@@ -4,10 +4,10 @@ import (
 	"strings"
 	"testing"
 
-	sqlglot "github.com/jonathanfulton/sqlglot-go"
-	"github.com/jonathanfulton/sqlglot-go/exp"
-	"github.com/jonathanfulton/sqlglot-go/generator"
-	"github.com/jonathanfulton/sqlglot-go/transforms"
+	sqlglot "github.com/jonathan-fulton/sqlglot-go"
+	"github.com/jonathan-fulton/sqlglot-go/exp"
+	"github.com/jonathan-fulton/sqlglot-go/generator"
+	"github.com/jonathan-fulton/sqlglot-go/transforms"
 )
 
 // parseOne parses sql with the base ("") dialect.

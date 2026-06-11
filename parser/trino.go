@@ -7,8 +7,8 @@ package parser
 import (
 	"strings"
 
-	"github.com/jonathanfulton/sqlglot-go/exp"
-	"github.com/jonathanfulton/sqlglot-go/tokens"
+	"github.com/jonathan-fulton/sqlglot-go/exp"
+	"github.com/jonathan-fulton/sqlglot-go/tokens"
 )
 
 // JSON_QUERY_OPTIONS (not generated: parser OPTIONS_TYPE class attribute is

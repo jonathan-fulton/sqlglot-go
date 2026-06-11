@@ -1,7 +1,7 @@
 // Port of Python sqlglot/typing/bigquery.py.
 package optimizer
 
-import "github.com/jonathanfulton/sqlglot-go/exp"
+import "github.com/jonathan-fulton/sqlglot-go/exp"
 
 // bigqueryAnnotateMathFunctions mirrors _annotate_math_functions: many
 // BigQuery math functions return FLOAT64 for integer inputs and the input

@@ -4,7 +4,7 @@ package optimizer
 import (
 	"fmt"
 
-	"github.com/jonathanfulton/sqlglot-go/exp"
+	"github.com/jonathan-fulton/sqlglot-go/exp"
 )
 
 // snowflakeDateParts mirrors typing.snowflake.DATE_PARTS.

@@ -3,7 +3,7 @@ package schema
 import (
 	"sort"
 
-	"github.com/jonathanfulton/sqlglot-go/tokens"
+	"github.com/jonathan-fulton/sqlglot-go/tokens"
 )
 
 // partsTrie mirrors Python sqlglot/trie.py over sequences of table-path

@@ -11,9 +11,9 @@ import (
 	"strings"
 	"testing"
 
-	sqlglot "github.com/jonathanfulton/sqlglot-go"
-	"github.com/jonathanfulton/sqlglot-go/exp"
-	"github.com/jonathanfulton/sqlglot-go/generator"
+	sqlglot "github.com/jonathan-fulton/sqlglot-go"
+	"github.com/jonathan-fulton/sqlglot-go/exp"
+	"github.com/jonathan-fulton/sqlglot-go/generator"
 )
 
 func parse(t *testing.T, sql string, dialect string) *exp.Expression {

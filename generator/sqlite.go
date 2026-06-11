@@ -7,8 +7,8 @@ package generator
 import (
 	"strings"
 
-	"github.com/jonathanfulton/sqlglot-go/exp"
-	"github.com/jonathanfulton/sqlglot-go/transforms"
+	"github.com/jonathan-fulton/sqlglot-go/exp"
+	"github.com/jonathan-fulton/sqlglot-go/transforms"
 )
 
 // _transform_create: move primary key to a column and enforce auto_increment

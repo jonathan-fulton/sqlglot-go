@@ -7,11 +7,11 @@ package generator
 import (
 	"strings"
 
-	"github.com/jonathanfulton/sqlglot-go/dialect"
-	"github.com/jonathanfulton/sqlglot-go/exp"
-	"github.com/jonathanfulton/sqlglot-go/optimizer"
-	"github.com/jonathanfulton/sqlglot-go/timefmt"
-	"github.com/jonathanfulton/sqlglot-go/transforms"
+	"github.com/jonathan-fulton/sqlglot-go/dialect"
+	"github.com/jonathan-fulton/sqlglot-go/exp"
+	"github.com/jonathan-fulton/sqlglot-go/optimizer"
+	"github.com/jonathan-fulton/sqlglot-go/timefmt"
+	"github.com/jonathan-fulton/sqlglot-go/transforms"
 )
 
 // prestoIntegerTypes mirrors exp.DataType.INTEGER_TYPES.

@@ -4,7 +4,7 @@ package optimizer
 import (
 	"fmt"
 
-	"github.com/jonathanfulton/sqlglot-go/exp"
+	"github.com/jonathan-fulton/sqlglot-go/exp"
 )
 
 // EliminateSubqueries mirrors eliminate_subqueries.eliminate_subqueries:

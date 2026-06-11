@@ -6,7 +6,7 @@ package parser
 // site passes all values explicitly.
 
 import (
-	"github.com/jonathanfulton/sqlglot-go/exp"
+	"github.com/jonathan-fulton/sqlglot-go/exp"
 )
 
 func notPorted(name string) *exp.Expression {

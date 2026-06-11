@@ -8,9 +8,9 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/jonathanfulton/sqlglot-go/generator"
-	"github.com/jonathanfulton/sqlglot-go/jsonpath"
-	"github.com/jonathanfulton/sqlglot-go/tokens"
+	"github.com/jonathan-fulton/sqlglot-go/generator"
+	"github.com/jonathan-fulton/sqlglot-go/jsonpath"
+	"github.com/jonathan-fulton/sqlglot-go/tokens"
 )
 
 // ctsOverrides mirrors tests/test_jsonpath.py test_cts_file's overrides: the

@@ -2,7 +2,7 @@
 package optimizer
 
 import (
-	"github.com/jonathanfulton/sqlglot-go/exp"
+	"github.com/jonathan-fulton/sqlglot-go/exp"
 )
 
 // EliminateCTEs mirrors eliminate_ctes.eliminate_ctes: remove unused CTEs

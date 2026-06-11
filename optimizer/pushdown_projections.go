@@ -4,8 +4,8 @@ package optimizer
 import (
 	"sort"
 
-	"github.com/jonathanfulton/sqlglot-go/exp"
-	"github.com/jonathanfulton/sqlglot-go/schema"
+	"github.com/jonathan-fulton/sqlglot-go/exp"
+	"github.com/jonathan-fulton/sqlglot-go/schema"
 )
 
 // selectAll is the sentinel value meaning an outer query selects ALL columns

@@ -1,7 +1,7 @@
 // Port of Python sqlglot/typing/redshift.py.
 package optimizer
 
-import "github.com/jonathanfulton/sqlglot-go/exp"
+import "github.com/jonathan-fulton/sqlglot-go/exp"
 
 // redshiftExpressionMetadata mirrors sqlglot/typing/redshift.py
 // EXPRESSION_METADATA.

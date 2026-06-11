@@ -8,7 +8,7 @@ import (
 	"sort"
 	"strings"
 
-	"github.com/jonathanfulton/sqlglot-go/exp"
+	"github.com/jonathan-fulton/sqlglot-go/exp"
 )
 
 // columnTableNames mirrors exp.column_table_names: all table names referenced

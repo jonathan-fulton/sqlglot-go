@@ -6,7 +6,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/jonathanfulton/sqlglot-go/tokens"
+	"github.com/jonathan-fulton/sqlglot-go/tokens"
 )
 
 // FormatTime converts a time format string using a mapping, mirroring

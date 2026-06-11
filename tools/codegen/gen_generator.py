@@ -70,8 +70,8 @@ def gen_generator_settings() -> None:
 
     lines = [HEADER, "package generator\n"]
     lines.append("import (")
-    lines.append('\t"github.com/jonathanfulton/sqlglot-go/exp"')
-    lines.append('\t"github.com/jonathanfulton/sqlglot-go/tokens"')
+    lines.append('\t"github.com/jonathan-fulton/sqlglot-go/exp"')
+    lines.append('\t"github.com/jonathan-fulton/sqlglot-go/tokens"')
     lines.append(")\n")
     lines.append("// Settings holds the per-dialect generator data tables.")
     lines.append("type Settings struct {")

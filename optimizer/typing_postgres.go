@@ -1,7 +1,7 @@
 // Port of Python sqlglot/typing/postgres.py.
 package optimizer
 
-import "github.com/jonathanfulton/sqlglot-go/exp"
+import "github.com/jonathan-fulton/sqlglot-go/exp"
 
 // postgresExpressionMetadata mirrors sqlglot/typing/postgres.py
 // EXPRESSION_METADATA.

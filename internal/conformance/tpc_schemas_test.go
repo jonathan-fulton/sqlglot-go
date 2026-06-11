@@ -1,6 +1,6 @@
 package conformance
 
-import "github.com/jonathanfulton/sqlglot-go/schema"
+import "github.com/jonathan-fulton/sqlglot-go/schema"
 
 // tpchSchema ports tests/helpers.py TPCH_SCHEMA, preserving the Python
 // dict insertion order (column order drives star expansion).

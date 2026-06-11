@@ -4,7 +4,7 @@ package optimizer
 import (
 	"sort"
 
-	"github.com/jonathanfulton/sqlglot-go/exp"
+	"github.com/jonathan-fulton/sqlglot-go/exp"
 )
 
 // prestoLike holds dialects that are (subclasses of) Presto or Athena in

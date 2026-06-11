@@ -2,7 +2,7 @@
 
 package dialect
 
-import "github.com/jonathanfulton/sqlglot-go/exp"
+import "github.com/jonathan-fulton/sqlglot-go/exp"
 
 // Flags holds per-dialect feature flags, mirroring Python Dialect class attrs.
 type Flags struct {

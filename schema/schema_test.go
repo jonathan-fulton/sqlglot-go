@@ -9,8 +9,8 @@ import (
 	"reflect"
 	"testing"
 
-	"github.com/jonathanfulton/sqlglot-go/exp"
-	"github.com/jonathanfulton/sqlglot-go/parser"
+	"github.com/jonathan-fulton/sqlglot-go/exp"
+	"github.com/jonathan-fulton/sqlglot-go/parser"
 )
 
 func mustNew(t *testing.T, mapping map[string]any, dialectName string) *MappingSchema {

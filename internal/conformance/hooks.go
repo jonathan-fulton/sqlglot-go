@@ -3,9 +3,9 @@ package conformance
 import (
 	"fmt"
 
-	sqlglot "github.com/jonathanfulton/sqlglot-go"
-	"github.com/jonathanfulton/sqlglot-go/exp"
-	"github.com/jonathanfulton/sqlglot-go/parser"
+	sqlglot "github.com/jonathan-fulton/sqlglot-go"
+	"github.com/jonathan-fulton/sqlglot-go/exp"
+	"github.com/jonathan-fulton/sqlglot-go/parser"
 )
 
 // parseDump parses sql with the given dialect and returns its serde AST dump

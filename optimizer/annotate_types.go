@@ -11,10 +11,10 @@ import (
 	"sync"
 	"time"
 
-	"github.com/jonathanfulton/sqlglot-go/dialect"
-	"github.com/jonathanfulton/sqlglot-go/exp"
-	"github.com/jonathanfulton/sqlglot-go/parser"
-	"github.com/jonathanfulton/sqlglot-go/schema"
+	"github.com/jonathan-fulton/sqlglot-go/dialect"
+	"github.com/jonathan-fulton/sqlglot-go/exp"
+	"github.com/jonathan-fulton/sqlglot-go/parser"
+	"github.com/jonathan-fulton/sqlglot-go/schema"
 )
 
 // bigintExtractDateParts mirrors BIGINT_EXTRACT_DATE_PARTS: EXTRACT/DATE_PART

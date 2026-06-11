@@ -5,10 +5,10 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/jonathanfulton/sqlglot-go/exp"
-	"github.com/jonathanfulton/sqlglot-go/generator"
-	"github.com/jonathanfulton/sqlglot-go/optimizer"
-	"github.com/jonathanfulton/sqlglot-go/parser"
+	"github.com/jonathan-fulton/sqlglot-go/exp"
+	"github.com/jonathan-fulton/sqlglot-go/generator"
+	"github.com/jonathan-fulton/sqlglot-go/optimizer"
+	"github.com/jonathan-fulton/sqlglot-go/parser"
 )
 
 // typeSQL renders a DataType expression in a dialect (Python's
