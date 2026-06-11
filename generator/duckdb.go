@@ -2579,10 +2579,29 @@ func duckdbCountIfSQL(g *Generator, e *exp.Expression) string {
 	return g.functionFallbackSQL(e)
 }
 
-// bracket_sql: the dialect.version < (1, 2) compatibility shim is not
-// reachable without version settings; defer to the base implementation.
+// bracket_sql
 func duckdbBracketSQL(g *Generator, e *exp.Expression) string {
-	return g.bracketSQL(e)
+	if !g.versionLess(1, 2) {
+		return g.bracketSQL(e)
+	}
+
+	// https://duckdb.org/2025/02/05/announcing-duckdb-120.html#breaking-changes
+	this := e.This()
+	if this.Is(exp.Array) {
+		this.Replace(f4Paren(this, true))
+	}
+
+	bracket := g.bracketSQL(e)
+
+	if !truthyValue(e.Get("returns_list_for_maps")) {
+		// Python annotates `this` with optimizer.annotate_types here (not
+		// ported); map-constructor/annotated-type-only behavior below.
+		if this.Is(exp.Map, exp.VarMap, exp.ToMap) || f3IsType(this, exp.DTypeMAP) {
+			bracket = "(" + bracket + ")[1]"
+		}
+	}
+
+	return bracket
 }
 
 // withingroup_sql

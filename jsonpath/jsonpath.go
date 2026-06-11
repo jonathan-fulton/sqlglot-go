@@ -23,18 +23,27 @@ func (e *ParseError) Error() string { return e.Message }
 var baseVarTokens = map[tokens.TokenType]bool{tokens.VAR: true}
 
 // bigqueryVarTokens mirrors BigQuery.JSONPathTokenizer.VAR_TOKENS (adds DASH
-// and NUMBER). Other dialect overrides (hive/spark, snowflake, databricks)
-// are not ported yet.
+// and NUMBER). Other dialect overrides (snowflake) are not ported yet.
 var bigqueryVarTokens = map[tokens.TokenType]bool{
 	tokens.VAR:    true,
 	tokens.DASH:   true,
 	tokens.NUMBER: true,
 }
 
+// hiveVarTokens mirrors Hive.JSONPathTokenizer.VAR_TOKENS (adds DASH);
+// inherited by spark2, spark and databricks.
+var hiveVarTokens = map[tokens.TokenType]bool{
+	tokens.VAR:  true,
+	tokens.DASH: true,
+}
+
 // varTokensFor returns the dialect's JSONPathTokenizer VAR_TOKENS.
 func varTokensFor(dialectName string) map[tokens.TokenType]bool {
-	if dialectName == "bigquery" {
+	switch dialectName {
+	case "bigquery":
 		return bigqueryVarTokens
+	case "hive", "spark2", "spark", "databricks":
+		return hiveVarTokens
 	}
 	return baseVarTokens
 }
@@ -55,6 +64,9 @@ func newSettings(dialectName string) *tokens.Settings {
 	case "snowflake":
 		// Snowflake.JSONPathTokenizer: SINGLE_TOKENS.pop("$")
 		delete(settings.SingleTokens, '$')
+	case "databricks":
+		// Databricks.JSONPathTokenizer: IDENTIFIERS = ["`", '"']
+		settings.Identifiers = map[rune]string{'`': "`", '"': "\""}
 	}
 
 	return settings
