@@ -1,15 +1,3 @@
 # pending: known-failing cases for dialects/tableau (one key per line; shrink only)
-COUNTD((a)) -> hive
-COUNTD((a)) -> presto
-COUNTD((a)) -> tableau
-COUNTD(a) -> hive
-COUNTD(a) -> presto
-COUNTD(a) -> tableau
 IF x = 'a' THEN y ELSE NULL END -> hive
 IF x = 'a' THEN y ELSE NULL END -> presto
-IF x = 'a' THEN y ELSE NULL END -> tableau
-IFNULL(a, 0) -> tableau
-presto -> COUNTD((a))
-presto -> COUNTD(a)
-presto -> IF x = 'a' THEN y ELSE NULL END
-presto -> IFNULL(a, 0)

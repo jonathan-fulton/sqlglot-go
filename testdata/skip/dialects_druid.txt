@@ -1,4 +1,0 @@
-# pending: known-failing cases for dialects/druid (one key per line; shrink only)
-SELECT ARRAY[1, 2, 3]
-SELECT CURRENT_TIMESTAMP
-SELECT MOD(1000, 60)

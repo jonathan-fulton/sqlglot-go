@@ -1,41 +1,8 @@
 # pending: known-failing cases for dialects/dremio (one key per line; shrink only)
- -> CAST(a AS FLOAT)
-DATETYPE(2024,2,2)
-DATETYPE(x,y,z)
 REGEXP_MATCHES(x, y) -> hive
 REGEXP_MATCHES(x, y) -> spark
 SELECT * FROM t LIMIT 1 + 1
-SELECT CURRENT_DATE_UTC
-SELECT CURRENT_DATE_UTC()
-SELECT DATE_ADD(TIMESTAMP '2022-01-01 12:00:00', CAST(-1 AS INTERVAL HOUR))
-SELECT DATE_ADD(col, 1)
-SELECT DATE_ADD(col, CAST(1 AS INTERVAL HOUR))
-SELECT DATE_FORMAT(CAST('2025-08-18 15:30:00' AS TIMESTAMP), 'yyyy-mm-dd')
-SELECT DATE_SUB(TIMESTAMP '2022-01-01 12:00:00', CAST(-1 AS INTERVAL HOUR))
-SELECT DATE_SUB(col, 1)
-SELECT DATE_SUB(col, CAST(1 AS INTERVAL HOUR))
-SELECT TO_CHAR(CAST('2025-06-24 12:34:56' AS TIMESTAMP), 'yy-ddd hh24:mi:ss.fff tzd') -> dremio
-SELECT TO_CHAR(CAST('2025-06-24 12:34:56' AS TIMESTAMP), 'yy-ddd hh24:mi:ss.fff tzd') -> duckdb
 SELECT TO_CHAR(CAST('2025-06-24 12:34:56' AS TIMESTAMP), 'yy-ddd hh24:mi:ss.fff tzd') -> oracle
-SELECT TO_CHAR(CAST('2025-06-24 12:34:56' AS TIMESTAMP), 'yy-ddd hh24:mi:ss.fff tzd') -> postgres
-SELECT TO_CHAR(CAST('2025-06-24 12:34:56' AS TIMESTAMP), 'yyyy-mm-dd hh24:mi:ss') -> dremio
-SELECT TO_CHAR(CAST('2025-06-24 12:34:56' AS TIMESTAMP), 'yyyy-mm-dd hh24:mi:ss') -> duckdb
 SELECT TO_CHAR(CAST('2025-06-24 12:34:56' AS TIMESTAMP), 'yyyy-mm-dd hh24:mi:ss') -> oracle
-SELECT TO_CHAR(CAST('2025-06-24 12:34:56' AS TIMESTAMP), 'yyyy-mm-dd hh24:mi:ss') -> postgres
-TO_CHAR(123, 'abcd')
-TO_CHAR(3.14, '#.#')
-TO_CHAR(3.14, UPPER('abcd'))
-TO_CHAR(3.14, columnname)
-TO_CHAR(5555)
-TO_CHAR(5555, '#')
-TO_CHAR(columnname, '#.##')
-dremio -> ARRAY_GENERATE_RANGE(1, 4)
-dremio -> SELECT TO_CHAR(CAST('2025-06-24 12:34:56' AS TIMESTAMP), 'yy-ddd hh24:mi:ss.fff tzd')
-dremio -> SELECT TO_CHAR(CAST('2025-06-24 12:34:56' AS TIMESTAMP), 'yyyy-mm-dd hh24:mi:ss')
-duckdb -> SELECT TO_CHAR(CAST('2025-06-24 12:34:56' AS TIMESTAMP), 'yy-ddd hh24:mi:ss.fff tzd')
-duckdb -> SELECT TO_CHAR(CAST('2025-06-24 12:34:56' AS TIMESTAMP), 'yyyy-mm-dd hh24:mi:ss')
-hive -> CAST(a AS FLOAT)
 oracle -> SELECT TO_CHAR(CAST('2025-06-24 12:34:56' AS TIMESTAMP), 'yy-ddd hh24:mi:ss.fff tzd')
 oracle -> SELECT TO_CHAR(CAST('2025-06-24 12:34:56' AS TIMESTAMP), 'yyyy-mm-dd hh24:mi:ss')
-postgres -> SELECT TO_CHAR(CAST('2025-06-24 12:34:56' AS TIMESTAMP), 'yy-ddd hh24:mi:ss.fff tzd')
-postgres -> SELECT TO_CHAR(CAST('2025-06-24 12:34:56' AS TIMESTAMP), 'yyyy-mm-dd hh24:mi:ss')
