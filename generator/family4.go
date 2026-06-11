@@ -568,8 +568,14 @@ func (g *Generator) jsonpathkeySQL(e *exp.Expression) string {
 		return ""
 	}
 
-	if s, ok := thisVal.(string); ok && f4SafeJSONPathKey(s) {
-		return "." + s
+	if s, ok := thisVal.(string); ok {
+		safe := f4SafeJSONPathKey(s)
+		if f := g.virtual.SafeJSONPathKey; f != nil {
+			safe = f(s)
+		}
+		if safe {
+			return "." + s
+		}
 	}
 
 	this := g.f4JSONPathPart(thisVal)

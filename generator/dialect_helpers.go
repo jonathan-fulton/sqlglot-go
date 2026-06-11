@@ -22,6 +22,14 @@ import (
 
 // ---- local helpers (dlh = dialect helpers) ----
 
+// dlhAnyOrNil converts a typed-nil expression to an untyped nil any.
+func dlhAnyOrNil(e *exp.Expression) any {
+	if e == nil {
+		return nil
+	}
+	return e
+}
+
 // dlhStr mirrors exp.Literal.string.
 func dlhStr(s string) *exp.Expression {
 	return exp.New(exp.Literal, "this", s, "is_string", true)

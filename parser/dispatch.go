@@ -16,15 +16,17 @@ type Overrides struct {
 	// Function tables (Python class-level dict overrides). Keys must also
 	// appear in the generated per-dialect Settings key sets for membership
 	// checks to pass.
-	Functions              map[string]func(p *Parser, args []any) *exp.Expression
-	FunctionParsers        map[string]func(p *Parser) *exp.Expression
-	StatementParsers       map[tokens.TokenType]func(p *Parser) *exp.Expression
-	RangeParsers           map[tokens.TokenType]func(p *Parser, this *exp.Expression) *exp.Expression
-	ColumnOperators        map[tokens.TokenType]func(p *Parser, this, field *exp.Expression) *exp.Expression
-	PlaceholderParsers     map[tokens.TokenType]func(p *Parser) *exp.Expression
-	PrimaryParsers         map[tokens.TokenType]func(p *Parser, token tokens.Token) *exp.Expression
-	UnaryParsers           map[tokens.TokenType]func(p *Parser) *exp.Expression
-	PropertyParsers        map[string]func(p *Parser) *exp.Expression
+	Functions          map[string]func(p *Parser, args []any) *exp.Expression
+	FunctionParsers    map[string]func(p *Parser) *exp.Expression
+	StatementParsers   map[tokens.TokenType]func(p *Parser) *exp.Expression
+	RangeParsers       map[tokens.TokenType]func(p *Parser, this *exp.Expression) *exp.Expression
+	ColumnOperators    map[tokens.TokenType]func(p *Parser, this, field *exp.Expression) *exp.Expression
+	PlaceholderParsers map[tokens.TokenType]func(p *Parser) *exp.Expression
+	PrimaryParsers     map[tokens.TokenType]func(p *Parser, token tokens.Token) *exp.Expression
+	UnaryParsers       map[tokens.TokenType]func(p *Parser) *exp.Expression
+	// PropertyParsers values may return an *exp.Expression or a []any of
+	// expressions (Python property parsers can return lists).
+	PropertyParsers        map[string]func(p *Parser) any
 	ConstraintParsers      map[string]func(p *Parser) *exp.Expression
 	AlterParsers           map[string]func(p *Parser) any
 	SetParsers             map[string]func(p *Parser) *exp.Expression

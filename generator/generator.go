@@ -48,6 +48,7 @@ func registerHandlers(m map[exp.Kind]handler) {
 // equivalent of dialect generator subclasses overriding plain methods).
 // Nil fields fall through to the base implementation.
 type GenVirtual struct {
+	AfterHavingModifiers func(g *Generator, e *exp.Expression) []string
 	AfterLimitModifiers  func(g *Generator, e *exp.Expression) []string
 	ColumnParts          func(g *Generator, e *exp.Expression) string
 	InUnnestOp           func(g *Generator, unnest *exp.Expression) string
@@ -59,8 +60,38 @@ type GenVirtual struct {
 	TableParts           func(g *Generator, e *exp.Expression) string
 	WithProperties       func(g *Generator, properties *exp.Expression) string
 
+	// SafeJSONPathKey mirrors per-dialect SAFE_JSON_PATH_KEY_RE overrides
+	// (nil = base exp.SAFE_IDENTIFIER_RE behavior).
+	SafeJSONPathKey func(name string) bool
+
 	// Dialect-level overrides (Python Dialect subclass methods).
 	CanQuote func(g *Generator, identifier *exp.Expression, identify string) bool
+}
+
+// windowsModifier renders the WINDOW clause segment of the after-having
+// modifier transforms ("windows" entry of AFTER_HAVING_MODIFIER_TRANSFORMS).
+func (g *Generator) windowsModifier(e *exp.Expression) string {
+	if truthyValue(e.Get("windows")) {
+		return g.seg("WINDOW ", " ") + g.expressions(e, exprsOpts{Key: "windows", Flat: true})
+	}
+	return ""
+}
+
+// afterHavingModifiers mirrors iterating AFTER_HAVING_MODIFIER_TRANSFORMS,
+// dispatching to a dialect override when registered.
+func (g *Generator) afterHavingModifiers(e *exp.Expression) []string {
+	if f := g.virtual.AfterHavingModifiers; f != nil {
+		return f(g, e)
+	}
+	// Class-level order is cluster, distribute, sort, then the module-level
+	// windows and qualify entries.
+	return []string{
+		g.sql(e, "cluster"),
+		g.sql(e, "distribute"),
+		g.sql(e, "sort"),
+		g.windowsModifier(e),
+		g.sql(e, "qualify"),
+	}
 }
 
 // dialectConfig customizes a Generator for one dialect: extra/overriding
