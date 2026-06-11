@@ -1,167 +1,47 @@
 # pending: known-failing cases for dialects/duckdb (one key per line; shrink only)
- -> CASE WHEN [1, 2, 3] IS NULL THEN NULL ELSE LIST_CONCAT([1, 2, 3][1:1], [99], [1, 2, 3][2:]) END
- -> CASE WHEN [1, 2, 3] IS NULL THEN NULL ELSE LIST_CONCAT([1, 2, 3][1:3], [99], [1, 2, 3][4:]) END
- -> CASE WHEN [1, 2, 3] IS NULL THEN NULL ELSE LIST_CONCAT([1, 2, 3][1:LENGTH([1, 2, 3]) + -1], [99], [1, 2, 3][LENGTH([1, 2, 3]) + -1 + 1:]) END
- -> CASE WHEN [1, 2, 3] IS NULL THEN NULL ELSE LIST_CONCAT([99], [1, 2, 3]) END
- -> VAR_POP(x)
- -> XOR(a, b)
 ALTER TABLE "db"."t1" RENAME TO "db"."t2" -> tsql
 ALTER TABLE db.t1 RENAME TO db.t2 -> tsql
-ARG_MIN({'d': "DATE", 'ts': "TIMESTAMP", 'i': "INT", 'b': "BIGINT", 's': "VARCHAR"}, "DOUBLE")
-ARRAY_COMPACT(NULL) -> duckdb
-ARRAY_COMPACT(['a', NULL, 'b', NULL, 'c']) -> duckdb
 ARRAY_COMPACT(['a', NULL, 'b', NULL, 'c']) -> snowflake
-ARRAY_COMPACT([1, NULL, 2, NULL, 3]) -> duckdb
 ARRAY_COMPACT([1, NULL, 2, NULL, 3]) -> snowflake
-ARRAY_COMPACT([[1, 2], NULL, [3, 4]]) -> duckdb
 ARRAY_COMPACT([[1, 2], NULL, [3, 4]]) -> snowflake
-ARRAY_COMPACT([]) -> duckdb
 ARRAY_COMPACT([]) -> snowflake
-ARRAY_CONSTRUCT_COMPACT('a', NULL, 'b', NULL, 'c') -> duckdb
-ARRAY_CONSTRUCT_COMPACT() -> duckdb
-ARRAY_CONSTRUCT_COMPACT(1, 2, 3, 4, 5) -> duckdb
-ARRAY_REVERSE_SORT(x) -> duckdb
-ARRAY_REVERSE_SORT(x) -> hive
 ARRAY_REVERSE_SORT(x) -> presto
-ARRAY_REVERSE_SORT(x) -> spark
 ARRAY_TO_STRING(arr, delim) -> presto
 ARRAY_TO_STRING(arr, delim) -> spark
 ARRAY_TO_STRING(arr, delim) -> tsql
-ATTACH ':memory:' AS db_alias
-ATTACH 'file.db'
-ATTACH 'file.db' (READ_ONLY FALSE, TYPE sqlite)
-ATTACH 'file.db' (TYPE POSTGRES, SCHEMA 'public')
-ATTACH 'file.db' AS db_alias (READ_ONLY)
-ATTACH DATABASE 'file.db'
-ATTACH IF NOT EXISTS 'file.db' AS db_alias
-CAST([STRUCT_PACK(a := 1)] AS STRUCT(a BIGINT)[])
-CAST([[STRUCT_PACK(a := 1)]] AS STRUCT(a BIGINT)[][])
 CAST(start AS TIMESTAMPTZ) AT TIME ZONE 'America/New_York' -> bigquery
 CAST(start AS TIMESTAMPTZ) AT TIME ZONE 'America/New_York' -> snowflake
-CAST(x AS BPCHAR)
-CAST(x AS CHAR)
-CAST(x AS DECIMAL(15, 4))
-CAST(x AS DECIMAL(38, 0)) -> snowflake
-CAST(x AS DECIMAL) -> duckdb
-CAST(x AS DECIMAL) -> postgres
-CAST(x AS NUMERIC(1, 2))
-CAST(x AS NUMERIC) -> duckdb
-CAST(x AS NUMERIC) -> postgres
-CAST(x AS STRING)
-CAST(x AS TEXT)
-CAST(x AS VARCHAR(5)) -> duckdb
-CAST(x AS VARCHAR(5)) -> postgres
-CAST(x AS VARCHAR)
-CAST({'i': 1, 's': 'foo'} AS STRUCT("s" TEXT, "i" INT))
-COL::BIGINT[] -> duckdb
 COL::BIGINT[] -> postgres
-COPY (SELECT * FROM "input.parquet" USING SAMPLE RESERVOIR (5000 ROWS)) TO 'output.parquet' WITH (FORMAT PARQUET, KV_METADATA {'origin': 'Dagster', 'dagster_run_id': '98c85a11-d05c-4935-bfa2-198214c2204'})
 COUNT_IF(x) -> duckdb, version=1.0
 COUNT_IF(x) -> duckdb, version=1.2
 CREATE OR REPLACE FUNCTION func(a INT, b FLOAT) AS TABLE SELECT a -> databricks
-CREATE OR REPLACE FUNCTION func(a INT, b FLOAT) AS TABLE SELECT a -> duckdb
-CREATE TABLE IF NOT EXISTS t (cola INT COMMENT 'cola', colb STRING) USING ICEBERG PARTITIONED BY (colb) -> duckdb
-CREATE TABLE IF NOT EXISTS t (cola INT, colb STRING) USING ICEBERG PARTITIONED BY (colb) -> duckdb
-CREATE TABLE notes (watermark TEXT)
-CREATE TABLE tbl1 (u UNION(num INT, str TEXT))
 DATE_TRUNC('DAY', x) -> clickhouse
-DATE_TRUNC('DAY', x) -> duckdb
-DECODE(x) -> duckdb
 DECODE(x) -> presto
-DECODE(x) -> spark
-DETACH DATABASE IF EXISTS file
-DETACH DATABASE db
-DETACH IF EXISTS file
-DETACH new_database
-ENCODE(x) -> duckdb
 ENCODE(x) -> presto
-ENCODE(x) -> spark
-EPOCH(x) -> duckdb
 EPOCH(x) -> presto
 EPOCH(x) -> spark
 EPOCH_MS(x) -> bigquery
 EPOCH_MS(x) -> clickhouse
-EPOCH_MS(x) -> duckdb
 EPOCH_MS(x) -> mysql
 EPOCH_MS(x) -> postgres
 EPOCH_MS(x) -> presto
 EPOCH_MS(x) -> spark
-FORCE CHECKPOINT db
-FORCE INSTALL httpfs
-FORCE INSTALL httpfs FROM 'https://extensions.duckdb.org'
-FORCE INSTALL httpfs FROM community
-INSTALL httpfs
-INSTALL httpfs FROM 'https://extensions.duckdb.org'
-INSTALL httpfs FROM community
-ISINF(x) -> duckdb
-ISNAN(x) -> duckdb
-JARO_WINKLER_SIMILARITY('hello', 'world')
-JSON_EXTRACT(x, '$.family')
-JSON_EXTRACT_PATH(x, '$.family')
-JSON_EXTRACT_PATH_TEXT(x, '$.family')
-JSON_EXTRACT_STRING(x, '$.family')
-LISTAGG(x, ', ')
 LIST_CONCAT([1, 2], [3, 4]) -> bigquery
-LIST_CONCAT([1, 2], [3, 4]) -> duckdb
 LIST_CONCAT([1, 2], [3, 4]) -> hive
 LIST_CONCAT([1, 2], [3, 4]) -> postgres
 LIST_CONCAT([1, 2], [3, 4]) -> presto
 LIST_CONCAT([1, 2], [3, 4]) -> snowflake
 LIST_CONCAT([1, 2], [3, 4]) -> spark
-LIST_CONTAINS([1, 2, NULL], 1) -> duckdb
 LIST_CONTAINS([1, 2, NULL], 1) -> postgres
-LIST_CONTAINS([1, 2, NULL], NULL) -> duckdb
 LIST_CONTAINS([1, 2, NULL], NULL) -> postgres
-LIST_COSINE_DISTANCE(x, y)
-LIST_DISTANCE(x, y)
-LIST_HAS_ANY([1, 2, 3], [1,2]) -> duckdb
 LIST_HAS_ANY([1, 2, 3], [1,2]) -> postgres
-LIST_REVERSE_SORT(x) -> duckdb
-LIST_REVERSE_SORT(x) -> hive
 LIST_REVERSE_SORT(x) -> presto
-LIST_REVERSE_SORT(x) -> spark
-LIST_SORT(x) -> duckdb
 LIST_SORT(x) -> presto
-MAKE_TIMESTAMP(1667810584123456)
-MAKE_TIMESTAMP(1992, 9, 20, 13, 34, 27.123456)
-MAP {'1': 'a', '2': 'b'}
-MAP {1: 'a', 2: 'b'}
-MAP {[1, 2]: 'a', [3, 4]: 'b'}
 QUANTILE(x, 0.5) -> hive
 QUANTILE(x, 0.5) -> presto
 QUANTILE(x, 0.5) -> spark
-REGEXP_MATCHES(x, y) -> duckdb
 REGEXP_MATCHES(x, y) -> hive
 REGEXP_MATCHES(x, y) -> spark
-REGEXP_REPLACE(this, pattern, replacement)
-REGEXP_REPLACE(this, pattern, replacement, 'g')
-REGEXP_REPLACE(this, pattern, replacement, 'gi')
-REGEXP_REPLACE(this, pattern, replacement, 'ims')
-SELECT "foo" /* bla */: 1
-SELECT "foo": /* bla */ 1
-SELECT "foo": /* bla */ 1 /* foo */
-SELECT "foo": 1
-SELECT "foo": 1 /* bla */
-SELECT #2 AS a, #1 AS b FROM (VALUES (1, 'foo'))
-SELECT #2, #1 FROM (VALUES (1, 'foo'))
-SELECT '{ "family": "anatidae", "species": [ "duck", "goose", "swan", null ] }' ->> ['$.family', '$.species']
-SELECT '{"duck": [1, 2, 3]}' -> '$.duck[#-1]'
-SELECT '{"foo": [1, 2, 3]}' -> 'foo' -> 0
-SELECT '{"x": 1}' -> c FROM t
-SELECT (@-1) + 1
-SELECT (@col) + 1 FROM t
-SELECT (MAP {'x': 1})['x']
-SELECT ([1,2,3])[:-:-1]
-SELECT * FROM (SELECT * FROM t) AS t1 TABLESAMPLE (1 ROWS), (SELECT * FROM t) AS t2 TABLESAMPLE (2 ROWS) -> duckdb
-SELECT * FROM GENERATE_SERIES(2, 13, 4)
-SELECT * FROM RANGE(1, 5, 10)
-SELECT * FROM example TABLESAMPLE RESERVOIR (3 ROWS) REPEATABLE (82) -> duckdb
-SELECT * FROM foo /* bla */: /* baz */ bar /* boo */
-SELECT * FROM foo /* bla */: bar
-SELECT * FROM foo /* bla */: bar /* baz */
-SELECT * FROM foo: bar
-SELECT * FROM foo: c.db.tbl
-SELECT * FROM r: range(10), v: (VALUES (42)), s: (FROM range(10))
 SELECT * FROM t1 ANTI JOIN t2 ON t1.x = t2.x -> bigquery
 SELECT * FROM t1 ANTI JOIN t2 ON t1.x = t2.x -> doris
 SELECT * FROM t1 ANTI JOIN t2 ON t1.x = t2.x -> drill
@@ -186,228 +66,69 @@ SELECT * FROM t1 SEMI JOIN t2 ON t1.x = t2.x -> sqlite
 SELECT * FROM t1 SEMI JOIN t2 ON t1.x = t2.x -> teradata
 SELECT * FROM t1 SEMI JOIN t2 ON t1.x = t2.x -> trino
 SELECT * FROM t1 SEMI JOIN t2 ON t1.x = t2.x -> tsql
-SELECT * FROM tbl TABLESAMPLE RESERVOIR(20%), tbl2 WHERE tbl.i=tbl2.i
-SELECT * FROM tbl USING SAMPLE 10%
-SELECT * FROM tbl USING SAMPLE 5
-SELECT @(-1)
-SELECT @(-1) + 1
-SELECT @col + 1 FROM t
-SELECT @col FROM t
-SELECT ANY_VALUE(sample_column) FROM sample_table -> duckdb
-SELECT ANY_VALUE(sample_column) FROM sample_table -> spark
 SELECT APPROX_QUANTILE(a, 0.5) FROM t -> snowflake
-SELECT ARRAY[1, 2, 3]
-SELECT ARRAY[[[1]]]::INT[1][1][1]
-SELECT ARRAY_LENGTH([0], 1) AS x -> duckdb
 SELECT AVG(x) FILTER (WHERE TRUE) FROM t -> snowflake
-SELECT BIT_AND(CAST(val AS DOUBLE)) FROM t -> duckdb
 SELECT BIT_AND(CAST(val AS DOUBLE)) FROM t -> snowflake
-SELECT BIT_OR(CAST(val AS DECIMAL(10, 2))) FROM t -> duckdb
 SELECT BIT_OR(CAST(val AS DECIMAL(10, 2))) FROM t -> snowflake
-SELECT BIT_OR(CAST(val AS FLOAT)) FROM t -> duckdb
 SELECT BIT_OR(CAST(val AS FLOAT)) FROM t -> snowflake
-SELECT BIT_XOR(CAST(val AS DECIMAL)) FROM t -> duckdb
 SELECT BIT_XOR(CAST(val AS DECIMAL)) FROM t -> snowflake
-SELECT CARDINALITY(CAST({'a': 1, 'b': 2, 'c': 3} AS MAP(TEXT, DECIMAL(38, 0)))) AS map_size -> duckdb
-SELECT CASE WHEN 'hello, snowman' IS NULL THEN NULL ELSE ['hello, snowman'] END AS result -> duckdb
-SELECT CASE WHEN 4.2 IS NULL THEN NULL ELSE [4.2] END AS result -> duckdb
-SELECT CAST('12.3456' AS DECIMAL(10, 0)) -> duckdb
-SELECT CAST('12.3456' AS DECIMAL(10, 2)) -> duckdb
-SELECT CAST('12.3456' AS DECIMAL(38, 0)) -> duckdb
-SELECT CAST(TRIM(CAST(CAST('***apple***' AS BLOB) AS TEXT), CAST(CAST('*' AS BLOB) AS TEXT)) AS BLOB) AS result
-SELECT COALESCE(*COLUMNS(['a', 'b', 'c'])) AS result FROM (SELECT NULL AS a, 42 AS b, TRUE AS c)
-SELECT COALESCE(COLUMNS(['a', 'b', 'c'])) AS result FROM (SELECT NULL AS a, 42 AS b, TRUE AS c)
-SELECT CONCAT(COALESCE(['abc'], []), ['bcg']) -> duckdb
 SELECT CONCAT(COALESCE(['abc'], []), ['bcg']) -> spark
 SELECT COUNT_IF(x) -> bigquery
 SELECT CURRENT_SCHEMAS(TRUE) -> snowflake
-SELECT CURRENT_TIMESTAMP
-SELECT DATEDIFF('day', t1."A", t1."B") FROM "table" AS t1 -> duckdb
 SELECT DATEDIFF('day', t1."A", t1."B") FROM "table" AS t1 -> trino
-SELECT DATE_ADD(CAST('2020-01-01' AS DATE), INTERVAL 1 DAY)
-SELECT DATE_DIFF('day', DATE '2020-01-01', DATE '2020-01-05') -> duckdb
 SELECT DATE_DIFF('day', DATE '2020-01-01', DATE '2020-01-05') -> trino
-SELECT EPOCH_MS(10) AS t
 SELECT FIRST_VALUE(c RESPECT NULLS) OVER (PARTITION BY gb ORDER BY ob) FROM t -> sqlite
-SELECT GET_BIT(CAST('0110010' AS BIT), 2)
-SELECT GET_CURRENT_TIME()
-SELECT INTERVAL '1 hour'::VARCHAR
-SELECT ISNAN(x)
-SELECT JSON('{"fruit": {"foo": "banana"}}') -> 'fruit' -> 'foo' -> duckdb
 SELECT JSON('{"fruit": {"foo": "banana"}}') -> 'fruit' -> 'foo' -> snowflake
-SELECT JSON('{"fruit":"banana"}') -> 'fruit' -> duckdb
 SELECT JSON('{"fruit":"banana"}') -> 'fruit' -> snowflake
-SELECT JSON_ARRAY('a', 'b', 'c') -> duckdb
 SELECT JSON_ARRAY('a', 'b', 'c') -> snowflake
-SELECT JSON_ARRAY('a', 'b', 'c', 'd', 'e') -> duckdb
 SELECT JSON_ARRAY('a', 'b', 'c', 'd', 'e') -> snowflake
-SELECT JSON_ARRAY() -> duckdb
 SELECT JSON_ARRAY() -> snowflake
-SELECT JSON_ARRAY(NULL) -> duckdb
 SELECT JSON_ARRAY(NULL) -> snowflake
-SELECT JSON_ARRAY(NULL, 'a', 1) -> duckdb
 SELECT JSON_ARRAY(NULL, 'a', 1) -> snowflake
-SELECT JSON_EXTRACT('{"duck": [1, 2, 3]}', '/duck/0') ->
-SELECT JSON_EXTRACT('{"duck": [1, 2, 3]}', '/duck/0') -> duckdb
-SELECT JSON_EXTRACT(c, '$.k1') = 'v1'
-SELECT JSON_EXTRACT(c, '$[*].id')[0:2]
-SELECT JSON_EXTRACT_STRING('{ "family": "anatidae", "species": [ "duck", "goose", "swan", null ] }', ['$.family', '$.species'])
-SELECT JSON_EXTRACT_STRING(c, '$.k1') = 'v1'
-SELECT JSON_EXTRACT_STRING(c, '$[*].id')[0:2]
-SELECT LIST_APPLY(RANGE(1, 4), i -> {'f1': LIST_VALUE(1, 2, 3)[i], 'f2': LIST_VALUE(1, 2, 3)[i]})
-SELECT LIST_DISTINCT(col) -> duckdb
 SELECT LIST_DISTINCT(col) -> snowflake
-SELECT LIST_FILTER([4, 5, 6], x -> x > 4) -> duckdb
-SELECT LIST_MAX(values) FROM table1
-SELECT LIST_MIN(values) FROM table1
-SELECT LIST_SORT(x, 'ASC')
-SELECT LIST_SORT(x, 'ASC', 'NULLS FIRST')
-SELECT LIST_SORT(x, 'ASC', 'NULLS LAST')
-SELECT LIST_SORT(x, 'DE' || 'SC')
-SELECT LIST_SORT(x, 'DE' || 'SC', 'NULLS' || ' FIRST')
-SELECT LIST_SORT(x, 'DESC')
-SELECT LIST_SORT(x, 'DESC', 'NULLS FIRST')
-SELECT LIST_SORT(x, 'DESC', 'NULLS LAST')
-SELECT LIST_SORT(x, 'DESC', 'NULLS' || ' FIRST')
-SELECT LIST_TRANSFORM(LIST_FILTER([0, 1, 2, 3, 4, 5], LAMBDA x : x % 2 = 0), LAMBDA y : y * y)
-SELECT LIST_TRANSFORM(STR_SPLIT_REGEX('abc , dfg ', ','), x -> TRIM(x)) -> duckdb
 SELECT LIST_TRANSFORM(STR_SPLIT_REGEX('abc , dfg ', ','), x -> TRIM(x)) -> spark
-SELECT LIST_TRANSFORM([5, NULL, 6], (x, y) -> COALESCE(x, y, 0) + 1)
-SELECT LIST_TRANSFORM([5, NULL, 6], LAMBDA x : COALESCE(x, 0) + 1)
-SELECT LIST_TRANSFORM([5, NULL, 6], LAMBDA x, y : COALESCE(x, y, 0) + 1)
-SELECT LIST_TRANSFORM(nbr, LAMBDA x : x + 1) FROM article AS a
-SELECT LIST_VALUE(1)[i]
 SELECT MAKE_DATE(2016, 12, 25) -> bigquery
-SELECT MAKE_DATE(2016, 12, 25) -> duckdb
-SELECT MAKE_DATE(DATE_PART(['year', 'month', 'day'], CURRENT_DATE))
-SELECT MAKE_TIMESTAMP(10) AS t
-SELECT MAP {'x': 1}
-SELECT MAP(['key1', 'key2', 'key3'], [10, 20, 30])
-SELECT MAP_CONCAT(CAST({'a': 1, 'b': 2} AS MAP(TEXT, DECIMAL(38, 0))), MAP {'c': CAST(3 AS DECIMAL(38, 0))}) -> duckdb
-SELECT MAP_CONCAT(CAST({'a': 1} AS MAP(TEXT, DECIMAL(38, 0))), MAP {'a': CAST(99 AS DECIMAL(38, 0))}) -> duckdb
-SELECT MAP_FROM_ENTRIES(LIST_FILTER(MAP_ENTRIES(CAST({'a': 1, 'b': 2, 'c': 3} AS MAP(TEXT, DECIMAL(38, 0)))), x -> NOT x.key IN ('a', 'b'))) -> duckdb
-SELECT MIN(COLUMNS(* REPLACE (number + id AS number))), COUNT(COLUMNS(* EXCLUDE (number))) FROM numbers
-SELECT PERCENTILE_CONT(0.25) WITHIN GROUP (ORDER BY y DESC) FROM t
-SELECT PERCENTILE_DISC(0.25) WITHIN GROUP (ORDER BY y DESC) FROM t
-SELECT QUANTILE_CONT(x, q) FROM t -> duckdb
 SELECT QUANTILE_CONT(x, q) FROM t -> postgres
 SELECT QUANTILE_CONT(x, q) FROM t -> snowflake
-SELECT QUANTILE_DISC(x, q) FROM t -> duckdb
 SELECT QUANTILE_DISC(x, q) FROM t -> postgres
 SELECT QUANTILE_DISC(x, q) FROM t -> snowflake
-SELECT RANGE(1, 1) -> duckdb
 SELECT RANGE(1, 1) -> spark
-SELECT RANGE(1, 2) -> duckdb
 SELECT RANGE(1, 2) -> spark
-SELECT RANGE(1, 5) -> duckdb
 SELECT RANGE(1, 5) -> snowflake
 SELECT RANGE(1, 5) -> spark
-SELECT RANGE(1, 5, 2) -> duckdb
 SELECT RANGE(1, 5, 2) -> spark
-SELECT RANGE(5, 1, -1) -> duckdb
 SELECT RANGE(5, 1, -1) -> snowflake
 SELECT RANGE(5, 1, -1) -> spark
-SELECT RANGE(5, 1, 0) -> duckdb
 SELECT RANGE(5, 1, 0) -> spark
 SELECT REGEXP_EXTRACT(a, 'pattern') FROM t -> bigquery
-SELECT REGEXP_EXTRACT(a, 'pattern') FROM t -> duckdb
 SELECT REGEXP_EXTRACT(a, 'pattern') FROM t -> snowflake
-SELECT REGEXP_EXTRACT(a, 'pattern', 0)
-SELECT REGEXP_EXTRACT(a, 'pattern', 0, 'i')
-SELECT REGEXP_EXTRACT(a, 'pattern', 1, 'i')
-SELECT REGEXP_EXTRACT(a, 'pattern', 2, 'i') FROM t -> duckdb
 SELECT REGEXP_EXTRACT(a, 'pattern', 2, 'i') FROM t -> snowflake
-SELECT REGEXP_EXTRACT_ALL(s, 'pattern', 0)
-SELECT REGEXP_EXTRACT_ALL(s, 'pattern', 0)[2:]
-SELECT REGEXP_EXTRACT_ALL(s, 'pattern', 0, 'i')
-SELECT REGEXP_EXTRACT_ALL(s, 'pattern', 1)
-SELECT REGEXP_EXTRACT_ALL(s, 'pattern', 1, 'im')
-SELECT REPLACE(CAST(CAST('apple pie' AS BLOB) AS TEXT), CAST(CAST('pie' AS BLOB) AS TEXT), CAST(CAST('cobbler' AS BLOB) AS TEXT)) AS result
-SELECT SHA256('abc')
-SELECT STAR(tbl, exclude := [foo])
-SELECT STRFTIME(CAST('2020-01-01' AS TIMESTAMP), CONCAT('%Y', '%m')) -> duckdb
 SELECT STRFTIME(CAST('2020-01-01' AS TIMESTAMP), CONCAT('%Y', '%m')) -> spark
 SELECT STRFTIME(CAST('2020-01-01' AS TIMESTAMP), CONCAT('%Y', '%m')) -> tsql
 SELECT TIMESTAMP 'foo' -> clickhouse
-SELECT TO_TIMESTAMP(10) AS t
-SELECT TO_VARIANT('1') -> duckdb
 SELECT UNNEST(ARRAY[1, 2, 3]), UNNEST(ARRAY[4, 5]), UNNEST(ARRAY[6]) -> bigquery
 SELECT UNNEST(ARRAY[1, 2, 3]), UNNEST(ARRAY[4, 5]), UNNEST(ARRAY[6]) -> presto
 SELECT UNNEST(ARRAY[1, 2, 3]), UNNEST(ARRAY[4, 5]), UNNEST(ARRAY[6]) FROM x -> bigquery
 SELECT UNNEST(ARRAY[1, 2, 3]), UNNEST(ARRAY[4, 5]), UNNEST(ARRAY[6]) FROM x -> presto
-SELECT UNNEST([*COLUMNS('alias_.*')]) AS column_name
-SELECT UNNEST([1, 2, 3]) -> duckdb
 SELECT UNNEST([1, 2, 3]) -> snowflake
-SELECT UNNEST([1, 2])
-SELECT UNNEST(col, recursive := TRUE) FROM t
 SELECT UNNEST(x) + 1 -> bigquery
 SELECT UNNEST(x) + 1 AS y -> bigquery
 SELECT UUID() -> bigquery
-SELECT ['a', 'b'] AS result -> duckdb
-SELECT [1, 2, 3][1 + 1:LENGTH([1, 2, 3]) + -1]
-SELECT [4, 5, 6] AS l, [x FOR x, i IN l IF i = 2] AS filtered
-SELECT a, LOGICAL_OR(b) FROM foo GROUP BY a
-SELECT a.x FROM (SELECT {'x': 1, 'y': 2, 'z': 3} AS a)
-SELECT a['x space'] FROM (SELECT {'x space': 1, 'y': 2, 'z': 3} AS a)
-SELECT col FROM t WHERE JSON_EXTRACT_STRING(col, '$.id') NOT IN ('b')
-SELECT e: 1 + 2, f: len('asdf'), s: (SELECT 42)
-SELECT file[256] FROM GLOB('*')
-SELECT foo: 1
-SELECT foo: 1, bar: 2, baz: 3
-SELECT foo: bar
-SELECT foo: t.col FROM t
-SELECT i FROM GENERATE_SERIES(12) AS _(i) ORDER BY i ASC
-SELECT i FROM RANGE(5) AS _(i) ORDER BY i ASC
-SELECT id, MAP_CONCAT(attrs, MAP {'new_key': 'new_value'}) AS attrs_with_insert FROM demo_maps -> duckdb
-SELECT id, MAP_FROM_ENTRIES(LIST_FILTER(MAP_ENTRIES(attrs), x -> NOT x.key IN (del_key1, del_key2))) AS attrs_after_delete FROM demo_maps -> duckdb
-SELECT id, STRUCT_PACK(*COLUMNS('m\d')) AS measurements FROM many_measurements
-SELECT some_arr[1] AS first FROM blah -> bigquery
-SELECT some_arr[1] AS first FROM blah -> duckdb
-SELECT some_arr[1] AS first FROM blah -> presto
-SELECT str[0:1]
-SELECT x::INT[3][3]
-SELECT {'a': 1} AS x
-SELECT {'a': {'b': {'c': 1}}, 'd': {'e': 2}} AS x
-SELECT {'key1': 'string', 'key2': 1, 'key3': 12.345}
-SELECT {'x': 1, 'y': 2, 'z': 3}
-SELECT {'yes': 'duck', 'maybe': 'goose', 'huh': NULL, 'no': 'heron'}
-SET VARIABLE a = 1 -> bigquery
-SET VARIABLE a = 1 -> duckdb
-SET VARIABLE a = 1 -> snowflake
-SET VARIABLE location_map = (SELECT foo FROM bar)
-SET VARIABLE my_var = 30
-SET VARIABLE my_var TO 30
-SHA1('foo')
-SHA1(x)
-SHA1(x) -> duckdb
-SHA256('foo')
-SHA256(x)
-SHOW ALL TABLES
-SHOW TABLES
-SHOW TABLES FROM my_database
-SHOW TABLES FROM my_database.my_schema
-SHOW TABLES FROM my_schema
 STDDEV(a) -> clickhouse
 STRFTIME(x, '%Y-%m-%d %H:%M:%S') -> bigquery
-STRFTIME(x, '%Y-%m-%d %H:%M:%S') -> duckdb
 STRFTIME(x, '%Y-%m-%d %H:%M:%S') -> hive
 STRFTIME(x, '%Y-%m-%d %H:%M:%S') -> presto
 STRFTIME(x, '%y-%-m-%S') -> bigquery
-STRFTIME(x, '%y-%-m-%S') -> duckdb
 STRFTIME(x, '%y-%-m-%S') -> postgres
 STRFTIME(x, '%y-%-m-%S') -> presto
 STRFTIME(x, '%y-%-m-%S') -> spark
-STRING_AGG(x, ', ')
-STRING_TO_ARRAY(x, 'a') -> duckdb
 STRING_TO_ARRAY(x, 'a') -> hive
 STRING_TO_ARRAY(x, 'a') -> spark
 STRPTIME(x, '%-m/%-d/%y %-I:%M %p') -> bigquery
-STRPTIME(x, '%-m/%-d/%y %-I:%M %p') -> duckdb
 STRPTIME(x, '%-m/%-d/%y %-I:%M %p') -> hive
 STRPTIME(x, '%-m/%-d/%y %-I:%M %p') -> presto
 STRPTIME(x, '%-m/%-d/%y %-I:%M %p') -> spark
 STRPTIME(x, '%y-%-m') -> bigquery
-STRPTIME(x, '%y-%-m') -> duckdb
 STRPTIME(x, '%y-%-m') -> hive
 STRPTIME(x, '%y-%-m') -> presto
 STRPTIME(x, '%y-%-m') -> spark
@@ -419,125 +140,45 @@ STRUCT_EXTRACT(x, 'abc') -> postgres
 STRUCT_EXTRACT(x, 'abc') -> presto
 STRUCT_EXTRACT(x, 'abc') -> redshift
 STRUCT_EXTRACT(x, 'abc') -> spark
-STRUCT_PACK("a b" := 1) -> duckdb
 STRUCT_PACK("a b" := 1) -> snowflake
-STRUCT_PACK(a := 'b')::STRUCT(a TEXT)
-STRUCT_PACK(a := 'b')::json
-STRUCT_PACK(key1 := 'value1', key2 := 42) -> duckdb
-STRUCT_PACK(x := 1, y := '2') -> duckdb
-STR_SPLIT(x, 'a') -> duckdb
 STR_SPLIT(x, 'a') -> hive
 STR_SPLIT(x, 'a') -> spark
-STR_SPLIT_REGEX(x, 'a') -> duckdb
 STR_SPLIT_REGEX(x, 'a') -> hive
 STR_SPLIT_REGEX(x, 'a') -> spark
 TO_TIMESTAMP(x) -> bigquery
-TO_TIMESTAMP(x) -> duckdb
 TO_TIMESTAMP(x) -> hive
 TO_TIMESTAMP(x) -> presto
-UNNEST(x) -> duckdb
 VARIANCE(a) -> clickhouse
-VAR_POP(a)
-VAR_POP(x) -> duckdb
-VERSION()
-WITH _data AS (SELECT [{'a': 1, 'b': 2}, {'a': 2, 'b': 3}] AS col) SELECT t.col['b'] FROM _data, UNNEST(_data.col) AS t(col) WHERE t.col['a'] = 1
 WITH cte(x) AS (SELECT 1 UNION ALL SELECT 2 UNION ALL SELECT 3) SELECT AVG(x) FILTER (WHERE x > 1) FROM cte -> snowflake
-WITH t AS (SELECT 2 AS c) SELECT RANGE(1, c) FROM t -> duckdb
 WITH t AS (SELECT 2 AS c) SELECT RANGE(1, c) FROM t -> spark
-WITH t AS (SELECT 5 AS c) SELECT RANGE(1, c) FROM t -> duckdb
 WITH t AS (SELECT 5 AS c) SELECT RANGE(1, c) FROM t -> spark
-WITH t AS (SELECT i, i * i * i * i * i AS i5 FROM RANGE(1, 5) t(i)) SELECT * FROM t -> duckdb
 WITH t AS (SELECT i, i * i * i * i * i AS i5 FROM RANGE(1, 5) t(i)) SELECT * FROM t -> sqlite
-XOR(a, b) ->
-XOR(a, b) -> bigquery
-XOR(a, b) -> duckdb
 XOR(a, b) -> postgres
 XOR(a, b) -> presto
 [0, 1, 2] -> bigquery
-[0, 1, 2] -> duckdb
 [0, 1, 2] -> presto
-[x.STRING_SPLIT(' ')[i] FOR x IN ['1', '2', 3] IF x.CONTAINS('1')]
-\n            SELECT\n                l_returnflag,\n                l_linestatus,\n                sum_qty:        sum(l_quantity),\n                sum_base_price: sum(l_extendedprice),\n                sum_disc_price: sum(l_extendedprice * (1-l_discount)),\n                sum_charge:     sum(l_extendedprice * (1-l_discount) * (1+l_tax)),\n                avg_qty:        avg(l_quantity),\n                avg_price:      avg(l_extendedprice),\n                avg_disc:       avg(l_discount),\n                count_order:    count(*)\n
-a && b
-a ^@ b
-bigquery -> ISINF(x)
-bigquery -> ISNAN(x)
-bigquery -> LIST_CONCAT([1, 2], [3, 4])
-bigquery -> SELECT * FROM x INNER JOIN UNNEST(y) ON TRUE
-bigquery -> SELECT * FROM x LEFT JOIN UNNEST(y) ON TRUE
-bigquery -> SELECT * FROM x LEFT OUTER JOIN UNNEST(y) ON TRUE
 bigquery -> SELECT CAST('2020-05-06' AS DATE) + INTERVAL '5' DAY
 bigquery -> SELECT CAST('2020-05-06' AS DATE) - INTERVAL '5' DAY
 bigquery -> SELECT CAST(CAST('2016-12-25 23:59:59' AS TIMESTAMP) AS DATE)
 bigquery -> SELECT CAST(CAST('2024-01-15 23:30:00' AS TIMESTAMP) AT TIME ZONE 'UTC' AT TIME ZONE 'Europe/Berlin' AS DATE)
 bigquery -> SELECT CAST(CAST(CAST('2016-12-25' AS TIMESTAMPTZ) AS TIMESTAMP) AT TIME ZONE 'UTC' AT TIME ZONE 'America/Los_Angeles' AS DATE)
 bigquery -> SELECT CAST(CAST(STRPTIME('05/06/2020', '%m/%d/%Y') AS DATE) AS DATE)
-bigquery -> SELECT CAST(CURRENT_TIMESTAMP AT TIME ZONE 'UTC' AS DATE)
 bigquery -> SELECT CAST(STRPTIME('14:30', '%H:%M') AS TIME)
 bigquery -> SELECT CAST(STRPTIME('15:30:00.123456', '%H:%M:%S.%f') AS TIME)
 bigquery -> SELECT MAKE_DATE(2016, 12, 25)
 bigquery -> SELECT REGEXP_EXTRACT(a, 'pattern') FROM t
-bigquery -> SELECT {'bla': column1, 'foo': column2, 'bar': column3} AS data FROM source_table
-bigquery -> XOR(a, b)
-cast([[1]] as int[][]) -> duckdb
-duckdb -> CAST(x AS DECIMAL(38, 0))
-duckdb -> DATE_DIFF('DAY', CAST(b AS DATE), CAST(a AS DATE))
-duckdb -> SELECT * FROM example TABLESAMPLE RESERVOIR (3 ROWS) REPEATABLE (82)
-duckdb -> SELECT BIT_AND(int_value) FROM t
-duckdb -> SELECT BIT_OR(int_value) FROM t
-duckdb -> SELECT BIT_XOR(int_value) FROM t
-duckdb -> SELECT CAST(CURRENT_TIMESTAMP AT TIME ZONE 'UTC' AS DATE)
-duckdb -> SELECT DATE_DIFF('SECOND', CAST('2020-01-01' AS DATE), CAST('2025-10-12 00:56:42.345' AS TIMESTAMP))
-duckdb -> SELECT DATE_DIFF('SECOND', CAST('2020-01-01' AS DATE), CAST('2025-10-12 00:56:42.345+07:00' AS TIMESTAMPTZ))
-duckdb -> SELECT REGEXP_EXTRACT(a, 'pattern') FROM t
-duckdb -> SELECT {'bla': column1, 'foo': column2, 'bar': column3} AS data FROM source_table
 hive -> DATE_DIFF('DAY', CAST(b AS DATE), CAST(a AS DATE))
 hive -> SELECT CAST('2018-01-01 00:00:00' AS DATE) + INTERVAL 3 DAY
 hive -> SELECT CAST(TRY_CAST(x AS DATE) AS DATE) + INTERVAL 1 DAY
-postgres -> LIST_CONCAT([1, 2], [3, 4])
-postgres -> SELECT REGEXP_MATCHES('ThOmAs', 'thomas', 'i')
-postgres -> XOR(a, b)
-presto -> CAST(x AS TIME)
 presto -> DECODE(x)
 presto -> DECODE(x)
 presto -> ENCODE(x)
-presto -> EPOCH(x)
 presto -> SELECT ((DATE_TRUNC('DAY', CAST(CAST(DATE_TRUNC('DAY', CURRENT_TIMESTAMP) AS DATE) AS TIMESTAMP) + INTERVAL (0 - ((ISODOW(CAST(CAST(DATE_TRUNC('DAY', CURRENT_TIMESTAMP) AS DATE) AS TIMESTAMP)) % 7) - 1 + 7) % 7) DAY) + INTERVAL (-5) WEEK)) AS t1
 presto -> XOR(a, b)
 snowflake -> ARRAY_CONTAINS(MAP_KEYS(CAST({'k1': 'v1', 'k2': 'v2', 'k3': 'v3'} AS MAP(TEXT, TEXT))), 'k1')
-snowflake -> ARRAY_REMOVE_AT([1, 2, 3], pos)
-snowflake -> CASE WHEN -100 > 0 THEN ((-100 - 1) // 32768) + 1 ELSE -100 // 32768 END
-snowflake -> CASE WHEN 2500 > 0 THEN ((2500 - 1) // 32768) + 1 ELSE 2500 // 32768 END
-snowflake -> CASE WHEN 32768 > 0 THEN ((32768 - 1) // 32768) + 1 ELSE 32768 // 32768 END
-snowflake -> CASE WHEN 32769 > 0 THEN ((32769 - 1) // 32768) + 1 ELSE 32769 // 32768 END
-snowflake -> CASE WHEN JSON_TYPE(x) = 'NULL' THEN NULL ELSE x END
-snowflake -> CASE WHEN NULL > 0 THEN ((NULL - 1) // 32768) + 1 ELSE NULL // 32768 END
-snowflake -> CASE WHEN NULL IS NULL THEN NULL ELSE LIST_FILTER([1, 2, 3], _u -> _u <> NULL) END
-snowflake -> CASE WHEN [1, 2, 3] IS NULL THEN NULL ELSE LIST_CONCAT([1, 2, 3][1:1], [1, 2, 3][3:]) END
-snowflake -> CASE WHEN [1, 2, 3] IS NULL THEN NULL ELSE LIST_CONCAT([1, 2, 3][1:1], [99], [1, 2, 3][2:]) END
-snowflake -> CASE WHEN [1, 2, 3] IS NULL THEN NULL ELSE LIST_CONCAT([1, 2, 3][1:2], [1, 2, 3][4:]) END
-snowflake -> CASE WHEN [1, 2, 3] IS NULL THEN NULL ELSE LIST_CONCAT([1, 2, 3][1:3], [99], [1, 2, 3][4:]) END
-snowflake -> CASE WHEN [1, 2, 3] IS NULL THEN NULL ELSE LIST_CONCAT([1, 2, 3][1:LENGTH([1, 2, 3]) + -1], [99], [1, 2, 3][LENGTH([1, 2, 3]) + -1 + 1:]) END
-snowflake -> CASE WHEN [1, 2, 3] IS NULL THEN NULL ELSE LIST_CONCAT([1, 2, 3][1:LENGTH([1, 2, 3]) + -2], [1, 2, 3][LENGTH([1, 2, 3]) + -2 + 2:]) END
-snowflake -> CASE WHEN [1, 2, 3] IS NULL THEN NULL ELSE LIST_CONCAT([99], [1, 2, 3]) END
-snowflake -> CASE WHEN [1, 2, 3] IS NULL THEN NULL ELSE [1, 2, 3][1:LENGTH([1, 2, 3]) + -1] END
-snowflake -> CASE WHEN [1, 2, 3] IS NULL THEN NULL ELSE [1, 2, 3][2:] END
-snowflake -> CASE WHEN [99] IS NULL THEN NULL ELSE [99][2:] END
-snowflake -> CASE WHEN arr IS NULL THEN NULL ELSE arr[2:] END
 snowflake -> CASE WHEN foo = '' THEN 0 ELSE UNICODE(foo) END
-snowflake -> CASE WHEN target IS NULL THEN NULL ELSE LIST_FILTER(the_array, _u -> _u <> target) END
 snowflake -> CAST(x AS DECIMAL(38, 0))
-snowflake -> LIST_CONCAT([1, 2], [3, 4])
-snowflake -> LIST_FILTER([1, 2, 3], _u -> _u <> 2)
-snowflake -> SELECT (data -> '$.value') = 1
-snowflake -> SELECT * FROM example TABLESAMPLE RESERVOIR (3 ROWS) REPEATABLE (82)
-snowflake -> SELECT * FROM produce PIVOT(SUM(sales) FOR quarter IN ('Q1' AS "'Q1'", 'Q2' AS "'Q2'"))
-snowflake -> SELECT BIT_AND(int_value) FROM t
-snowflake -> SELECT BIT_OR(int_value) FROM t
-snowflake -> SELECT BIT_XOR(int_value) FROM t
 snowflake -> SELECT CARDINALITY(CAST({'a': 1, 'b': 2, 'c': 3} AS MAP(TEXT, DECIMAL(38, 0)))) AS map_size
-snowflake -> SELECT CASE WHEN 'hello, snowman' IS NULL THEN NULL ELSE ['hello, snowman'] END AS result
-snowflake -> SELECT CASE WHEN 4.2 IS NULL THEN NULL ELSE [4.2] END AS result
 snowflake -> SELECT CASE WHEN JSON_TYPE(JSON('{"a": null}') -> '$.a') = 'NULL' THEN NULL ELSE JSON('{"a": null}') -> '$.a' END
 snowflake -> SELECT CASE WHEN JSON_VALID('{"x: 1}') THEN CAST('{"x: 1}' AS JSON) ELSE NULL END
 snowflake -> SELECT CASE WHEN delim IS NULL THEN NULL ELSE ARRAY_TO_STRING(LIST_TRANSFORM(arr, x -> COALESCE(CAST(x AS TEXT), '')), delim) END
@@ -545,39 +186,21 @@ snowflake -> SELECT CAST('09:05:03' AS TIME) + INTERVAL 2 HOUR
 snowflake -> SELECT CAST('12.3456' AS DECIMAL(10, 0))
 snowflake -> SELECT CAST('12.3456' AS DECIMAL(10, 2))
 snowflake -> SELECT CAST('12.3456' AS DECIMAL(38, 0))
-snowflake -> SELECT CURRENT_SCHEMAS(TRUE)
 snowflake -> SELECT DATE_DIFF('DAY', CAST('2020-01-01' AS DATE), CAST('2025-10-12' AS DATE))
 snowflake -> SELECT DATE_DIFF('SECOND', CAST('2020-01-01' AS DATE), CAST('2025-10-12 00:56:42.345' AS TIMESTAMP))
 snowflake -> SELECT DATE_DIFF('SECOND', CAST('2020-01-01' AS DATE), CAST('2025-10-12 00:56:42.345+07:00' AS TIMESTAMPTZ))
 snowflake -> SELECT MAP_CONCAT(CAST({'a': 1, 'b': 2} AS MAP(TEXT, DECIMAL(38, 0))), MAP {'c': CAST(3 AS DECIMAL(38, 0))})
 snowflake -> SELECT MAP_CONCAT(CAST({'a': 1} AS MAP(TEXT, DECIMAL(38, 0))), MAP {'a': CAST(99 AS DECIMAL(38, 0))})
 snowflake -> SELECT MAP_FROM_ENTRIES(LIST_FILTER(MAP_ENTRIES(CAST({'a': 1, 'b': 2, 'c': 3} AS MAP(TEXT, DECIMAL(38, 0)))), x -> NOT x.key IN ('a', 'b')))
-snowflake -> SELECT NOT (data -> '$.value')
-snowflake -> SELECT NOT (data -> '$.value.nested')
 snowflake -> SELECT REGEXP_EXTRACT(a, 'pattern') FROM t
 snowflake -> SELECT REGEXP_EXTRACT(a, 'pattern', 2, 'i') FROM t
 snowflake -> SELECT ['a', 'b'] AS result
-snowflake -> SELECT id, CARDINALITY(attrs) AS attr_count FROM demo_maps
-snowflake -> SELECT id, MAP_CONCAT(attrs, MAP {'new_key': 'new_value'}) AS attrs_with_insert FROM demo_maps
-snowflake -> SELECT id, MAP_FROM_ENTRIES(LIST_FILTER(MAP_ENTRIES(attrs), x -> NOT x.key IN (del_key1, del_key2))) AS attrs_after_delete FROM demo_maps
 spark -> CASE WHEN [1, 2, 3] IS NULL THEN NULL ELSE LIST_CONCAT([1, 2, 3][1:1], [99], [1, 2, 3][2:]) END
 spark -> CASE WHEN [1, 2, 3] IS NULL THEN NULL ELSE LIST_CONCAT([1, 2, 3][1:3], [99], [1, 2, 3][4:]) END
 spark -> CASE WHEN [1, 2, 3] IS NULL THEN NULL ELSE LIST_CONCAT([1, 2, 3][1:LENGTH([1, 2, 3]) + -1], [99], [1, 2, 3][LENGTH([1, 2, 3]) + -1 + 1:]) END
 spark -> CASE WHEN [1, 2, 3] IS NULL THEN NULL ELSE LIST_CONCAT([99], [1, 2, 3]) END
 spark -> CAST(x AS DATE) + INTERVAL (7 * -1) DAY
 spark -> DATE_DIFF('DAY', CAST(b AS DATE), CAST(a AS DATE))
-spark -> DECODE(x)
-spark -> ENCODE(x)
-spark -> LIST_SUM([1, 2])
-spark -> SELECT LIST(DISTINCT sample_col) FILTER(WHERE NOT sample_col IS NULL) FROM sample_table
-spark -> UNNEST(x)
-spark -> [0, 1, 2]
 spark2 -> DATE_DIFF('DAY', CAST(b AS DATE), CAST(a AS DATE))
 struct_pack(a := 1, b := 2) -> presto
-struct_pack(a := 1, b := x) -> duckdb
-x !~ y
-x -> '$.family'
-x ~ y
-x::int[3]
 {'a': 1, 'b': '2'} -> presto
-{'x': LIST_VALUE(1)[i]}
