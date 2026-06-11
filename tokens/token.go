@@ -28,3 +28,9 @@ func TokenTypeByName(name string) (TokenType, bool) {
 	tt, ok := tokenTypesByName[name]
 	return tt, ok
 }
+
+// Sentinel is the "no token" sentinel, mirroring Python's SENTINEL_NONE.
+var Sentinel = Token{Type: SENTINEL}
+
+// Valid reports whether this is a real token (Python Token.__bool__).
+func (t Token) Valid() bool { return t.Type != SENTINEL && t.Type != 0 }

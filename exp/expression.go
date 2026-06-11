@@ -88,6 +88,42 @@ type Expression struct {
 	meta     map[string]any // nil mirrors Python None
 }
 
+// normalizeArg converts typed-nil *Expression values (and nil-element lists)
+// into untyped nils so they behave like Python None.
+func normalizeArg(v any) any {
+	switch x := v.(type) {
+	case *Expression:
+		if x == nil {
+			return nil
+		}
+	case []*Expression:
+		return ToList(x)
+	}
+	return v
+}
+
+// NewList builds a list arg value from items, normalizing typed nils.
+func NewList(items ...any) []any {
+	out := make([]any, 0, len(items))
+	for _, item := range items {
+		out = append(out, normalizeArg(item))
+	}
+	return out
+}
+
+// ToList converts a slice of expressions to a list arg value.
+func ToList(items []*Expression) []any {
+	out := make([]any, 0, len(items))
+	for _, item := range items {
+		if item == nil {
+			out = append(out, nil)
+		} else {
+			out = append(out, item)
+		}
+	}
+	return out
+}
+
 // New creates an expression of the given kind with ordered key/value pairs:
 // New(Select, "expressions", list, "where", w). Mirrors Expr(**args): nil
 // values are kept (unlike Set, which deletes on nil) and parents are wired.
@@ -100,7 +136,7 @@ func New(kind Kind, pairs ...any) *Expression {
 		e.args = make(map[string]any, len(pairs)/2)
 		for i := 0; i < len(pairs); i += 2 {
 			key := pairs[i].(string)
-			value := pairs[i+1]
+			value := normalizeArg(pairs[i+1])
 			if _, exists := e.args[key]; !exists {
 				e.argKeys = append(e.argKeys, key)
 			}
@@ -394,6 +430,7 @@ func (e *Expression) copyInner() *Expression {
 
 // Append adds value to a list arg, creating the list if needed.
 func (e *Expression) Append(argKey string, value any) {
+	value = normalizeArg(value)
 	list, ok := e.args[argKey].([]any)
 	if !ok {
 		if e.args == nil {
@@ -415,6 +452,7 @@ func (e *Expression) Append(argKey string, value any) {
 // Set sets an arg, mirroring Python Expr.set (with index=None): nil deletes
 // the arg.
 func (e *Expression) Set(argKey string, value any) {
+	value = normalizeArg(value)
 	if value == nil {
 		if e.args != nil {
 			if _, exists := e.args[argKey]; exists {
@@ -442,6 +480,7 @@ func (e *Expression) Set(argKey string, value any) {
 // SetIndex mirrors Python Expr.set(arg_key, value, index): it modifies the
 // list arg in place at the given index (nil removes the element).
 func (e *Expression) SetIndex(argKey string, value any, index int) {
+	value = normalizeArg(value)
 	list, _ := e.args[argKey].([]any)
 	if index < 0 || index >= len(list) || list[index] == nil {
 		return
@@ -839,4 +878,41 @@ func (e *Expression) UpdatePositionsFrom(other *Expression) *Expression {
 		}
 	}
 	return e
+}
+
+// IsPrimitive reports whether the kind is a primitive (skips validation).
+func (k Kind) IsPrimitive() bool { return primitiveKinds[k] }
+
+// IsSubquery reports the class-level is_subquery flag.
+func (k Kind) IsSubquery() bool { return subqueryKinds[k] }
+
+// IsCast reports the class-level is_cast flag.
+func (k Kind) IsCast() bool { return castKinds[k] }
+
+// IsDataType reports the class-level is_data_type flag.
+func (k Kind) IsDataType() bool { return dataTypeKinds[k] }
+
+// ErrorMessages mirrors Python Expr.error_messages: missing required args
+// and, for Funcs given explicit args, an arg-count check.
+func (e *Expression) ErrorMessages(args []any) []string {
+	var errors []string
+	for _, at := range argTypes[e.kind] {
+		if !at.Required {
+			continue
+		}
+		v, ok := e.args[at.Name]
+		missing := !ok || v == nil
+		if list, isList := v.([]any); isList && len(list) == 0 {
+			missing = true
+		}
+		if missing {
+			errors = append(errors, fmt.Sprintf("Required keyword: '%s' missing for %s", at.Name, e.kind))
+		}
+	}
+	if len(args) > 0 && e.Is(Func) && len(args) > len(argTypes[e.kind]) && !varLenArgKinds[e.kind] {
+		errors = append(errors, fmt.Sprintf(
+			"The number of provided arguments (%d) is greater than the maximum number of supported arguments (%d)",
+			len(args), len(argTypes[e.kind])))
+	}
+	return errors
 }

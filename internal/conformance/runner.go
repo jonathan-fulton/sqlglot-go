@@ -58,6 +58,17 @@ type Case struct {
 
 const maxReportedFailures = 25
 
+// runSafely converts panics from not-yet-ported code paths into failures so
+// one bad case doesn't kill the whole category.
+func runSafely(run func() error) (err error) {
+	defer func() {
+		if r := recover(); r != nil {
+			err = fmt.Errorf("panic: %v", r)
+		}
+	}()
+	return run()
+}
+
 // RunCategory executes all cases in a category against its skip list,
 // prints a PASSRATE summary line, and fails t if any non-skipped case fails.
 func RunCategory(t *testing.T, category string, cases []Case) {
@@ -74,7 +85,7 @@ func RunCategory(t *testing.T, category string, cases []Case) {
 			skipped++
 			continue
 		}
-		if err := c.Run(); err != nil {
+		if err := runSafely(c.Run); err != nil {
 			fail++
 			if len(failures) < maxReportedFailures {
 				failures = append(failures, fmt.Sprintf("  %s: %v", c.Key, err))

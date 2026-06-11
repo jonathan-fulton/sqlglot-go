@@ -1030,8 +1030,8 @@ const (
 	YearOfWeekIso
 	ZeroFillColumnConstraint
 	Zipf
-	_ExplodeOuter
-	_TimeUnit
+	X_ExplodeOuter
+	X_TimeUnit
 	numKinds = 1028
 )
 
@@ -2063,8 +2063,8 @@ var kindNames = [numKinds + 1]string{
 	YearOfWeekIso:                       "YearOfWeekIso",
 	ZeroFillColumnConstraint:            "ZeroFillColumnConstraint",
 	Zipf:                                "Zipf",
-	_ExplodeOuter:                       "_ExplodeOuter",
-	_TimeUnit:                           "_TimeUnit",
+	X_ExplodeOuter:                      "_ExplodeOuter",
+	X_TimeUnit:                          "_TimeUnit",
 }
 
 // kindKeys maps Kind to Python cls.key (lowercased class name).
@@ -3095,8 +3095,8 @@ var kindKeys = [numKinds + 1]string{
 	YearOfWeekIso:                       "yearofweekiso",
 	ZeroFillColumnConstraint:            "zerofillcolumnconstraint",
 	Zipf:                                "zipf",
-	_ExplodeOuter:                       "_explodeouter",
-	_TimeUnit:                           "_timeunit",
+	X_ExplodeOuter:                      "_explodeouter",
+	X_TimeUnit:                          "_timeunit",
 }
 
 // serdeClasses maps Kind to the qualified class name used by serde.
@@ -4127,8 +4127,8 @@ var serdeClasses = [numKinds + 1]string{
 	YearOfWeekIso:                       "sqlglot.expressions.temporal.YearOfWeekIso",
 	ZeroFillColumnConstraint:            "sqlglot.expressions.constraints.ZeroFillColumnConstraint",
 	Zipf:                                "sqlglot.expressions.functions.Zipf",
-	_ExplodeOuter:                       "sqlglot.expressions.array._ExplodeOuter",
-	_TimeUnit:                           "sqlglot.expressions.core._TimeUnit",
+	X_ExplodeOuter:                      "sqlglot.expressions.array._ExplodeOuter",
+	X_TimeUnit:                          "sqlglot.expressions.core._TimeUnit",
 }
 
 // kindBySerdeClass resolves serde class names back to kinds.
@@ -5159,8 +5159,8 @@ var kindBySerdeClass = map[string]Kind{
 	"sqlglot.expressions.temporal.YearOfWeekIso":                          YearOfWeekIso,
 	"sqlglot.expressions.constraints.ZeroFillColumnConstraint":            ZeroFillColumnConstraint,
 	"sqlglot.expressions.functions.Zipf":                                  Zipf,
-	"sqlglot.expressions.array._ExplodeOuter":                             _ExplodeOuter,
-	"sqlglot.expressions.core._TimeUnit":                                  _TimeUnit,
+	"sqlglot.expressions.array._ExplodeOuter":                             X_ExplodeOuter,
+	"sqlglot.expressions.core._TimeUnit":                                  X_TimeUnit,
 }
 
 // KindByName resolves a Python class qualname to its Kind (0 if unknown).
@@ -6191,8 +6191,8 @@ var kindByName = map[string]Kind{
 	"YearOfWeekIso":                       YearOfWeekIso,
 	"ZeroFillColumnConstraint":            ZeroFillColumnConstraint,
 	"Zipf":                                Zipf,
-	"_ExplodeOuter":                       _ExplodeOuter,
-	"_TimeUnit":                           _TimeUnit,
+	"_ExplodeOuter":                       X_ExplodeOuter,
+	"_TimeUnit":                           X_TimeUnit,
 }
 
 // argTypes holds each kind's declared args, in declaration order.
@@ -7223,8 +7223,8 @@ var argTypes = [numKinds + 1][]ArgType{
 	YearOfWeekIso:                       {{Name: "this", Required: true}},
 	ZeroFillColumnConstraint:            {},
 	Zipf:                                {{Name: "this", Required: true}, {Name: "elementcount", Required: true}, {Name: "gen", Required: true}},
-	_ExplodeOuter:                       {{Name: "this", Required: true}, {Name: "expressions", Required: false}},
-	_TimeUnit:                           {{Name: "unit", Required: false}},
+	X_ExplodeOuter:                      {{Name: "this", Required: true}, {Name: "expressions", Required: false}},
+	X_TimeUnit:                          {{Name: "unit", Required: false}},
 }
 
 // kindAncestors lists each kind's Expr-subclass ancestors (MRO order).
@@ -7681,7 +7681,7 @@ var kindAncestors = [numKinds + 1][]Kind{
 	Int64:                               {Expression_, Func, Condition},
 	IntDiv:                              {Expression_, Binary, Condition},
 	Intersect:                           {SetOperation, Expression_, Query, Selectable},
-	Interval:                            {_TimeUnit, Expression_, TimeUnit},
+	Interval:                            {X_TimeUnit, Expression_, TimeUnit},
 	IntervalOp:                          {TimeUnit},
 	IntervalSpan:                        {DataType, Expression_},
 	Into:                                {Expression_},
@@ -8255,8 +8255,8 @@ var kindAncestors = [numKinds + 1][]Kind{
 	YearOfWeekIso:                       {Expression_, Func, Condition},
 	ZeroFillColumnConstraint:            {ColumnConstraint, Expression_},
 	Zipf:                                {Expression_, Func, Condition},
-	_ExplodeOuter:                       {Explode, Expression_, Func, Condition, UDTF, DerivedTable, Selectable, ExplodeOuter},
-	_TimeUnit:                           {Expression_, TimeUnit},
+	X_ExplodeOuter:                      {Explode, Expression_, Func, Condition, UDTF, DerivedTable, Selectable, ExplodeOuter},
+	X_TimeUnit:                          {Expression_, TimeUnit},
 }
 
 // funcSQLNames maps Func kinds to their SQL names.
@@ -8813,7 +8813,7 @@ var funcSQLNames = map[Kind][]string{
 	YearOfWeek:                 {"YEAR_OF_WEEK", "YEAROFWEEK"},
 	YearOfWeekIso:              {"YEAR_OF_WEEK_ISO", "YEAROFWEEKISO"},
 	Zipf:                       {"ZIPF"},
-	_ExplodeOuter:              {"EXPLODE_OUTER"},
+	X_ExplodeOuter:             {"EXPLODE_OUTER"},
 }
 
 // varLenArgKinds marks Func kinds whose last arg is variadic.
@@ -8872,7 +8872,7 @@ var varLenArgKinds = map[Kind]bool{
 	ReadParquet:           true,
 	Struct:                true,
 	VarMap:                true,
-	_ExplodeOuter:         true,
+	X_ExplodeOuter:        true,
 }
 
 var subqueryKinds = map[Kind]bool{
