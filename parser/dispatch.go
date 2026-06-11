@@ -4,6 +4,8 @@
 package parser
 
 import (
+	"reflect"
+
 	"github.com/jonathanfulton/sqlglot-go/exp"
 	"github.com/jonathanfulton/sqlglot-go/tokens"
 )
@@ -867,4 +869,42 @@ func (p *Parser) buildCast(strict bool, pairs ...any) *exp.Expression {
 		return p.over.BuildCast(p, strict, pairs...)
 	}
 	return p.buildCastBase(strict, pairs...)
+}
+
+// ExtendOverrides composes a child dialect's overrides over a parent's,
+// mirroring Python dialect class inheritance (TrinoParser(PrestoParser)):
+// function-table maps are unioned with the child winning; scalar function
+// fields fall back to the parent's. A child override's "super()" must invoke
+// the parent dialect's function directly (not <name>Base, which is the root
+// implementation).
+func ExtendOverrides(parent, child *Overrides) *Overrides {
+	if parent == nil {
+		return child
+	}
+	out := *parent
+	if child == nil {
+		return &out
+	}
+
+	ov := reflect.ValueOf(&out).Elem()
+	cv := reflect.ValueOf(child).Elem()
+	for i := 0; i < ov.NumField(); i++ {
+		pf, cf := ov.Field(i), cv.Field(i)
+		if cf.IsZero() {
+			continue
+		}
+		if pf.Kind() == reflect.Map && !pf.IsZero() {
+			merged := reflect.MakeMap(pf.Type())
+			for _, src := range []reflect.Value{pf, cf} {
+				iter := src.MapRange()
+				for iter.Next() {
+					merged.SetMapIndex(iter.Key(), iter.Value())
+				}
+			}
+			pf.Set(merged)
+			continue
+		}
+		pf.Set(cf)
+	}
+	return &out
 }

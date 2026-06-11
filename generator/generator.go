@@ -2,6 +2,7 @@ package generator
 
 import (
 	"fmt"
+	"reflect"
 	"strconv"
 	"strings"
 
@@ -746,4 +747,27 @@ func (g *Generator) callHandler(kind exp.Kind, e *exp.Expression) string {
 	}
 	g.unsupported("not ported: handler for " + kind.String())
 	return ""
+}
+
+// ExtendDialect composes a child dialect's generator config over a parent's,
+// mirroring Python generator class inheritance: handler maps are unioned
+// (child wins); virtual fields fall back to the parent's.
+func ExtendDialect(parentHandlers, childHandlers map[exp.Kind]handler, parentVirtual, childVirtual GenVirtual) (map[exp.Kind]handler, GenVirtual) {
+	merged := make(map[exp.Kind]handler, len(parentHandlers)+len(childHandlers))
+	for k, h := range parentHandlers {
+		merged[k] = h
+	}
+	for k, h := range childHandlers {
+		merged[k] = h
+	}
+
+	v := parentVirtual
+	cv := reflect.ValueOf(childVirtual)
+	pv := reflect.ValueOf(&v).Elem()
+	for i := 0; i < cv.NumField(); i++ {
+		if !cv.Field(i).IsZero() {
+			pv.Field(i).Set(cv.Field(i))
+		}
+	}
+	return merged, v
 }
