@@ -1,1 +1,29 @@
-*
+# pending: known-failing cases for dialects/prql (one key per line; shrink only)
+from a aggregate { average x } ->
+from a aggregate { average x, min y, ct = sum z } ->
+from a aggregate { average x, min y, sum z } ->
+from a aggregate { min y, b = stddev x, max z } ->
+from x append y ->
+from x derive a + 1 ->
+from x derive x = a + 1 ->
+from x derive {a + 1} ->
+from x derive {x = a + 1, b} ->
+from x derive {x = a + 1, b} filter age > 25 ->
+from x derive {x = a + 1, b} select {y = x, 2} ->
+from x filter (a > 1 || null != b || c != null) ->
+from x filter (age > 25 && age < 27) ->
+from x filter (age > 25 || age < 22) filter age > 26 filter age < 27 ->
+from x filter (age > 25 || age < 27) ->
+from x filter a == null filter null != b ->
+from x filter age > 25 ->
+from x filter age > 25 filter age < 27 ->
+from x filter dept != 'IT' ->
+from x filter p == 'product' select { a, b } ->
+from x intersect y ->
+from x remove y ->
+from x sort age ->
+from x sort {-age, +name} ->
+from x sort {-age} ->
+from x sort {age, name} ->
+from x take 10 ->
+from x take 10 take 5 ->

@@ -1,1 +1,679 @@
-*
+# pending: known-failing cases for dialects/sqlglot (one key per line; shrink only)
+ARRAY(0, 1, 2) -> bigquery
+ARRAY(0, 1, 2) -> duckdb
+ARRAY(0, 1, 2) -> presto
+ARRAY_ANY(arr, x -> pred) -> bigquery
+ARRAY_ANY(arr, x -> pred) -> clickhouse
+ARRAY_ANY(arr, x -> pred) -> duckdb
+ARRAY_ANY(arr, x -> pred) -> postgres
+ARRAY_ANY(arr, x -> pred) -> presto
+ARRAY_ANY(arr, x -> pred) -> trino
+ARRAY_APPEND(arr, x) -> duckdb
+ARRAY_INTERSECT(x, y) -> snowflake
+ARRAY_MAX(x) -> clickhouse
+ARRAY_MAX(x) -> duckdb
+ARRAY_MIN(x) -> clickhouse
+ARRAY_MIN(x) -> duckdb
+ARRAY_PREPEND(arr, x) -> duckdb
+ARRAY_PREPEND(arr, x) -> postgres
+ARRAY_REMOVE(the_array, target) -> bigquery
+ARRAY_REMOVE(the_array, target) -> clickhouse
+ARRAY_REMOVE(the_array, target) -> duckdb
+ARRAY_REVERSE(x) -> clickhouse
+ARRAY_SLICE(x, 1, 3) -> clickhouse
+ARRAY_SLICE(x, 1, 3) -> databricks
+ARRAY_SLICE(x, 1, 3) -> presto
+ARRAY_SLICE(x, 1, 3) -> spark
+ARRAY_SLICE(x, 1, 3) -> spark2
+ARRAY_SLICE(x, 1, 3) -> trino
+ARRAY_SUM(ARRAY(1, 2)) -> duckdb
+ARRAY_SUM(ARRAY(1, 2)) -> presto
+ARRAY_SUM(ARRAY(1, 2)) -> spark
+ARRAY_SUM(ARRAY(1, 2)) -> trino
+BEGIN IMMEDIATE TRANSACTION -> sqlite
+BEGIN TRANSACTION -> bigquery
+BEGIN TRANSACTION -> presto
+BEGIN TRANSACTION -> sqlite
+BEGIN TRANSACTION -> trino
+BEGIN TRANSACTION -> tsql
+CAST((1, 2, 3, 4) AS STRUCT<a: TINYINT, b: SMALLINT, c: INT, d: BIGINT>) -> clickhouse
+CAST(ARRAY(1, 2) AS ARRAY<TINYINT>) -> clickhouse
+CAST(MAP('a', '1') AS MAP(TEXT, TEXT)) -> clickhouse
+CAST(a AS BINARY(4)) -> bigquery
+CAST(a AS BINARY(4)) -> clickhouse
+CAST(a AS CHARACTER VARYING(3)) -> bigquery
+CAST(a AS CHARACTER VARYING(3)) -> mysql
+CAST(a AS CHARACTER VARYING) -> hive
+CAST(a AS CHARACTER VARYING) -> mysql
+CAST(a AS CHARACTER VARYING) -> spark
+CAST(a AS DOUBLE) -> clickhouse
+CAST(a AS SMALLINT) -> mysql
+CAST(a AS STRING) -> mysql
+CAST(a AS STRING) -> redshift
+CAST(a AS TEXT) -> clickhouse
+CAST(a AS TEXT) -> mysql
+CAST(a AS TEXT) -> redshift
+CAST(a AS TIMESTAMPTZ) -> mysql
+CAST(a AS TIMESTAMPTZ) -> starrocks
+CAST(a AS VARBINARY(4)) -> bigquery
+CAST(a AS VARBINARY(4)) -> clickhouse
+CAST(a AS VARCHAR(3)) -> bigquery
+CAST(a AS VARCHAR(3)) -> mysql
+CAST(a AS VARCHAR) -> hive
+CAST(a AS VARCHAR) -> mysql
+CAST(a AS VARCHAR) -> spark
+CONCAT(a, b, c) -> sqlite
+CREATE TABLE a LIKE b -> clickhouse
+CREATE TABLE a LIKE b -> tsql
+CREATE TABLE t (b1 BINARY, b2 BINARY(1024), c1 TEXT, c2 TEXT(1024)) -> hive
+CREATE TABLE t (b1 BINARY, b2 BINARY(1024), c1 TEXT, c2 TEXT(1024)) -> redshift
+CREATE TABLE t (c CHAR, nc NCHAR, v1 VARCHAR, v2 VARCHAR2, nv NVARCHAR, nv2 NVARCHAR2) -> hive
+CURRENT_SCHEMA() -> mysql
+CURRENT_SCHEMA() -> postgres
+CURRENT_SCHEMA() -> sqlite
+CURRENT_SCHEMA() -> tsql
+DATE_ADD(CAST('2020-01-01' AS DATE), 1) -> dremio
+DATE_ADD(CAST('2020-01-01' AS DATE), 1) -> drill
+DATE_ADD(CAST('2020-01-01' AS DATE), 1) -> duckdb
+DATE_ADD(CAST('2020-01-01' AS DATE), 1) -> hive
+DATE_ADD(CAST('2020-01-01' AS DATE), 1) -> presto
+DATE_ADD(CAST('2020-01-01' AS DATE), 1) -> spark
+DATE_ADD(x, 1) -> bigquery
+DATE_ADD(x, 1) -> doris
+DATE_ADD(x, 1) -> dremio
+DATE_ADD(x, 1) -> drill
+DATE_ADD(x, 1) -> duckdb
+DATE_ADD(x, 1) -> hive
+DATE_ADD(x, 1) -> mysql
+DATE_ADD(x, 1) -> presto
+DATE_ADD(x, 1) -> spark
+DATE_ADD(x, 1) -> starrocks
+DATE_ADD(x, 1, 'DAY') -> bigquery
+DATE_ADD(x, 1, 'DAY') -> doris
+DATE_ADD(x, 1, 'DAY') -> dremio
+DATE_ADD(x, 1, 'DAY') -> drill
+DATE_ADD(x, 1, 'DAY') -> duckdb
+DATE_ADD(x, 1, 'DAY') -> hive
+DATE_ADD(x, 1, 'DAY') -> materialize
+DATE_ADD(x, 1, 'DAY') -> mysql
+DATE_ADD(x, 1, 'DAY') -> postgres
+DATE_ADD(x, 1, 'DAY') -> presto
+DATE_ADD(x, 1, 'DAY') -> snowflake
+DATE_ADD(x, 1, 'DAY') -> spark
+DATE_ADD(x, 1, 'DAY') -> sqlite
+DATE_ADD(x, 1, 'DAY') -> starrocks
+DATE_ADD(x, 1, 'DAY') -> tsql
+DATE_FROM_UNIX_DATE(1) -> bigquery
+DATE_FROM_UNIX_DATE(1) -> databricks
+DATE_FROM_UNIX_DATE(1) -> duckdb
+DATE_FROM_UNIX_DATE(1) -> presto
+DATE_FROM_UNIX_DATE(1) -> redshift
+DATE_FROM_UNIX_DATE(1) -> snowflake
+DATE_FROM_UNIX_DATE(1) -> spark
+DATE_FROM_UNIX_DATE(1) -> trino
+DATE_STR_TO_DATE(x) -> drill
+DATE_STR_TO_DATE(x) -> duckdb
+DATE_STR_TO_DATE(x) -> hive
+DATE_STR_TO_DATE(x) -> presto
+DATE_STR_TO_DATE(x) -> spark
+DATE_STR_TO_DATE(x) -> sqlite
+DATE_STR_TO_DATE(x) -> tsql
+DATE_TO_DI(x) -> drill
+DATE_TO_DI(x) -> duckdb
+DATE_TO_DI(x) -> hive
+DATE_TO_DI(x) -> presto
+DATE_TRUNC('DAY', x) -> bigquery
+DATE_TRUNC('DAY', x) -> doris
+DATE_TRUNC('DAY', x) -> mysql
+DATE_TRUNC('DAY', x) -> spark
+DATE_TRUNC('YEAR', x) -> bigquery
+DATE_TRUNC('YEAR', x) -> doris
+DATE_TRUNC('YEAR', x) -> mysql
+DATE_TRUNC('YEAR', x) -> spark
+DATE_TRUNC('month', x) -> mysql
+DATE_TRUNC('quarter', x) -> mysql
+DATE_TRUNC('week', x) -> mysql
+DATE_TRUNC('year', x) -> mysql
+DAY(TS_OR_DS_TO_DATE(x)) -> doris
+DAY(TS_OR_DS_TO_DATE(x)) -> mysql
+DAY(TS_OR_DS_TO_DATE(x)) -> starrocks
+DI_TO_DATE(x) -> drill
+DI_TO_DATE(x) -> duckdb
+DI_TO_DATE(x) -> hive
+DI_TO_DATE(x) -> presto
+FARM_FINGERPRINT(x) -> clickhouse
+FARM_FINGERPRINT(x) -> redshift
+FILTER(the_array, x -> x > 0) -> starrocks
+FORMAT('str fmt1 fmt2', 1, 'a') -> databricks
+FORMAT('str fmt1 fmt2', 1, 'a') -> spark
+FORMAT('str fmt1 fmt2', 1, 'a') -> spark2
+FROM x|> EXCEPT DISTINCT (SELECT y1 FROM y), (SELECT z1 FROM z) -> bigquery
+FROM x|> INTERSECT DISTINCT (SELECT y1 FROM y), (SELECT z1 FROM z) -> bigquery
+FROM x|> SELECT x1, x2 |> FULL OUTER EXCEPT DISTINCT BY NAME (SELECT y1, y2 FROM y), (SELECT z1, z2 FROM z) -> bigquery
+FROM x|> SELECT x1, x2 |> FULL OUTER INTERSECT DISTINCT BY NAME (SELECT y1, y2 FROM y), (SELECT z1, z2 FROM z) -> bigquery
+FROM x|> SELECT x1, x2 |> FULL OUTER UNION DISTINCT BY NAME (SELECT y1, y2 FROM y), (SELECT z1, z2 FROM z) -> bigquery
+FROM x|> SELECT x1, x2 |> LEFT OUTER EXCEPT DISTINCT BY NAME (SELECT y1, y2 FROM y), (SELECT z1, z2 FROM z) -> bigquery
+FROM x|> SELECT x1, x2 |> LEFT OUTER INTERSECT DISTINCT BY NAME (SELECT y1, y2 FROM y), (SELECT z1, z2 FROM z) -> bigquery
+FROM x|> SELECT x1, x2 |> LEFT OUTER UNION DISTINCT BY NAME (SELECT y1, y2 FROM y), (SELECT z1, z2 FROM z) -> bigquery
+FROM x|> UNION DISTINCT (SELECT y1 FROM y), (SELECT z1 FROM z) -> bigquery
+IF(x > 1, 1, 0) -> drill
+IF(x > 1, 1, 0) -> hive
+IF(x > 1, 1, 0) -> presto
+IF(x > 1, 1, 0) -> spark
+IF(x > 1, 1, 0) -> tableau
+JSON_EXTRACT(x, '$.y') -> clickhouse
+JSON_EXTRACT(x, '$.y') -> duckdb
+JSON_EXTRACT(x, '$.y') -> postgres
+JSON_EXTRACT(x, '$.y') -> snowflake
+JSON_EXTRACT(x, '$.y') -> spark
+JSON_EXTRACT(x, '$.y') -> sqlite
+JSON_EXTRACT(x, '$.y') -> starrocks
+JSON_EXTRACT(x, '$.y') -> tsql
+JSON_EXTRACT(x, '$.y.*') -> duckdb
+JSON_EXTRACT(x, '$.y[*]') -> bigquery
+JSON_EXTRACT(x, '$.y[*]') -> clickhouse
+JSON_EXTRACT(x, '$.y[*]') -> duckdb
+JSON_EXTRACT(x, '$.y[*]') -> postgres
+JSON_EXTRACT(x, '$.y[*]') -> redshift
+JSON_EXTRACT(x, '$.y[*]') -> snowflake
+JSON_EXTRACT(x, '$.y[*]') -> spark
+JSON_EXTRACT(x, '$.y[*]') -> sqlite
+JSON_EXTRACT(x, '$.y[*]') -> tsql
+JSON_EXTRACT(x, '$.y[0].z') -> clickhouse
+JSON_EXTRACT(x, '$.y[0].z') -> duckdb
+JSON_EXTRACT(x, '$.y[0].z') -> postgres
+JSON_EXTRACT(x, '$.y[0].z') -> redshift
+JSON_EXTRACT(x, '$.y[0].z') -> snowflake
+JSON_EXTRACT(x, '$.y[0].z') -> spark
+JSON_EXTRACT(x, '$.y[0].z') -> sqlite
+JSON_EXTRACT(x, '$.y[0].z') -> starrocks
+JSON_EXTRACT(x, '$.y[0].z') -> tsql
+JSON_EXTRACT(x, '$["a b"]') -> clickhouse
+JSON_EXTRACT(x, '$["a b"]') -> duckdb
+JSON_EXTRACT(x, '$["a b"]') -> postgres
+JSON_EXTRACT(x, '$["a b"]') -> redshift
+JSON_EXTRACT(x, '$["a b"]') -> snowflake
+JSON_EXTRACT(x, '$["a b"]') -> spark
+JSON_EXTRACT(x, '$["a b"]') -> sqlite
+JSON_EXTRACT(x, '$["a b"]') -> tsql
+JSON_EXTRACT_SCALAR(x, '$.y') -> clickhouse
+JSON_EXTRACT_SCALAR(x, '$.y') -> duckdb
+JSON_EXTRACT_SCALAR(x, '$.y') -> postgres
+JSON_EXTRACT_SCALAR(x, '$.y') -> redshift
+JSON_EXTRACT_SCALAR(x, '$.y') -> snowflake
+JSON_EXTRACT_SCALAR(x, '$.y') -> spark
+JSON_EXTRACT_SCALAR(x, '$.y') -> sqlite
+JSON_EXTRACT_SCALAR(x, '$.y') -> tsql
+JSON_EXTRACT_SCALAR(x, '$.y[0].z') -> clickhouse
+JSON_EXTRACT_SCALAR(x, '$.y[0].z') -> duckdb
+JSON_EXTRACT_SCALAR(x, '$.y[0].z') -> postgres
+JSON_EXTRACT_SCALAR(x, '$.y[0].z') -> redshift
+JSON_EXTRACT_SCALAR(x, '$.y[0].z') -> snowflake
+JSON_EXTRACT_SCALAR(x, '$.y[0].z') -> spark
+JSON_EXTRACT_SCALAR(x, '$.y[0].z') -> sqlite
+JSON_EXTRACT_SCALAR(x, '$.y[0].z') -> tsql
+JSON_KEYS(foo) -> databricks
+JSON_KEYS(foo) -> snowflake
+JSON_KEYS(foo) -> spark
+JSON_STRIP_NULLS(PARSE_JSON('[{"f1":1,"f2":null},2,null,3]')) -> postgres
+LEVENSHTEIN(coalesce(col1, col2), coalesce(col2, col1)) -> bigquery
+LEVENSHTEIN(coalesce(col1, col2), coalesce(col2, col1)) -> drill
+LEVENSHTEIN(coalesce(col1, col2), coalesce(col2, col1)) -> presto
+LEVENSHTEIN(col1, col2) -> bigquery
+LEVENSHTEIN(col1, col2) -> clickhouse
+LEVENSHTEIN(col1, col2) -> drill
+LEVENSHTEIN(col1, col2) -> presto
+LEVENSHTEIN(col1, col2) -> snowflake
+LEVENSHTEIN(col1, col2) -> sqlite
+LEVENSHTEIN(col1, col2) -> trino
+LEVENSHTEIN(col1, col2, 1, 2, 3, 4) -> postgres
+LOG(10, a) -> clickhouse
+LOG(10, a) -> presto
+LOG(2, a) -> clickhouse
+LOG(2, a) -> presto
+LTRIM('Hello World', 'H') -> clickhouse
+LTRIM('Hello World', 'H') -> databricks
+LTRIM('Hello World', 'H') -> hive
+LTRIM('Hello World', 'H') -> spark
+LTRIM('Hello World', 'H') -> spark2
+MEDIAN(x) -> clickhouse
+MEDIAN(x) -> postgres
+MEDIAN(x) OVER () -> clickhouse
+MEDIAN(x) OVER () -> postgres
+MERGE INTO foo AS target USING (SELECT a, b FROM tbl) AS src ON src.a = target.a\n            WHEN MATCHED AND target.a <> src.a THEN UPDATE SET target.b = 'FOO'\n            WHEN NOT MATCHED THEN INSERT (target.a, target.b) VALUES (src.a, src.b) -> postgres
+MERGE INTO foo AS target USING (SELECT a, b FROM tbl) AS src ON src.a = target.a\n            WHEN MATCHED AND target.a <> src.a THEN UPDATE SET target.b = 'FOO'\n            WHEN NOT MATCHED THEN INSERT (target.a, target.b) VALUES (src.a, src.b) -> trino
+MERGE INTO foo AS target USING (SELECT a, b FROM tbl) AS src ON src.a = target.a\n            WHEN MATCHED THEN UPDATE SET target.b = COALESCE(src.b, target.b)\n            WHEN NOT MATCHED THEN INSERT (target.a, target.b) VALUES (src.a, src.b) -> postgres
+MERGE INTO foo AS target USING (SELECT a, b FROM tbl) AS src ON src.a = target.a\n            WHEN MATCHED THEN UPDATE SET target.b = COALESCE(src.b, target.b)\n            WHEN NOT MATCHED THEN INSERT (target.a, target.b) VALUES (src.a, src.b) -> trino
+MOD(8 - 1 + 7, 7) -> bigquery
+MOD(a, b + 1) -> bigquery
+MONTH(TS_OR_DS_TO_DATE(x)) -> doris
+MONTH(TS_OR_DS_TO_DATE(x)) -> mysql
+MONTH(TS_OR_DS_TO_DATE(x)) -> starrocks
+RAND() -> clickhouse
+RAND() -> duckdb
+RAND() -> oracle
+RAND() -> postgres
+RAND() -> sqlite
+REDUCE(x, 0, (acc, x) -> acc + x, acc -> acc) -> spark
+RTRIM('Hello World', 'd') -> clickhouse
+RTRIM('Hello World', 'd') -> databricks
+RTRIM('Hello World', 'd') -> hive
+RTRIM('Hello World', 'd') -> spark
+RTRIM('Hello World', 'd') -> spark2
+SELECT "user id", some_id, 1 as other_id, 2 as "2 nd id" FROM t QUALIFY COUNT(*) OVER () > 1 -> mysql
+SELECT "user id", some_id, 1 as other_id, 2 as "2 nd id" FROM t QUALIFY COUNT(*) OVER () > 1 -> oracle
+SELECT "user id", some_id, 1 as other_id, 2 as "2 nd id" FROM t QUALIFY COUNT(*) OVER () > 1 -> postgres
+SELECT "user id", some_id, 1 as other_id, 2 as "2 nd id" FROM t QUALIFY COUNT(*) OVER () > 1 -> tsql
+SELECT * FROM (SELECT * FROM (WITH t AS (SELECT 1 AS c) SELECT c FROM t) AS subq1) AS subq2 -> hive
+SELECT * FROM (SELECT * FROM (WITH t AS (SELECT 1 AS c) SELECT c FROM t) AS subq1) AS subq2 -> tsql
+SELECT * FROM (SELECT * FROM my_table AS t) AS tbl -> oracle
+SELECT * FROM (WITH t AS (SELECT 1 AS c) SELECT c FROM t) AS subq -> databricks
+SELECT * FROM (WITH t AS (SELECT 1 AS c) SELECT c FROM t) AS subq -> hive
+SELECT * FROM (WITH t AS (SELECT 1 AS c) SELECT c FROM t) AS subq -> spark
+SELECT * FROM (WITH t AS (SELECT 1 AS c) SELECT c FROM t) AS subq -> spark2
+SELECT * FROM (WITH t AS (SELECT 1 AS c) SELECT c FROM t) AS subq -> tsql
+SELECT * FROM UNNEST(GENERATE_DATE_ARRAY(DATE '2020-01-01', DATE '2020-02-01', INTERVAL 1 WEEK)) -> databricks
+SELECT * FROM UNNEST(GENERATE_DATE_ARRAY(DATE '2020-01-01', DATE '2020-02-01', INTERVAL 1 WEEK)) -> duckdb
+SELECT * FROM UNNEST(GENERATE_DATE_ARRAY(DATE '2020-01-01', DATE '2020-02-01', INTERVAL 1 WEEK)) -> mysql
+SELECT * FROM UNNEST(GENERATE_DATE_ARRAY(DATE '2020-01-01', DATE '2020-02-01', INTERVAL 1 WEEK)) -> postgres
+SELECT * FROM UNNEST(GENERATE_DATE_ARRAY(DATE '2020-01-01', DATE '2020-02-01', INTERVAL 1 WEEK)) -> presto
+SELECT * FROM UNNEST(GENERATE_DATE_ARRAY(DATE '2020-01-01', DATE '2020-02-01', INTERVAL 1 WEEK)) -> redshift
+SELECT * FROM UNNEST(GENERATE_DATE_ARRAY(DATE '2020-01-01', DATE '2020-02-01', INTERVAL 1 WEEK)) -> snowflake
+SELECT * FROM UNNEST(GENERATE_DATE_ARRAY(DATE '2020-01-01', DATE '2020-02-01', INTERVAL 1 WEEK)) -> spark
+SELECT * FROM UNNEST(GENERATE_DATE_ARRAY(DATE '2020-01-01', DATE '2020-02-01', INTERVAL 1 WEEK)) -> starrocks
+SELECT * FROM UNNEST(GENERATE_DATE_ARRAY(DATE '2020-01-01', DATE '2020-02-01', INTERVAL 1 WEEK)) -> trino
+SELECT * FROM UNNEST(GENERATE_DATE_ARRAY(DATE '2020-01-01', DATE '2020-02-01', INTERVAL 1 WEEK)) -> tsql
+SELECT * FROM UNNEST(GENERATE_DATE_ARRAY(DATE '2020-01-01', DATE '2020-02-01', INTERVAL 1 WEEK)) AS _q(date_week) -> mysql
+SELECT * FROM UNNEST(GENERATE_DATE_ARRAY(DATE '2020-01-01', DATE '2020-02-01', INTERVAL 1 WEEK)) AS _q(date_week) -> redshift
+SELECT * FROM UNNEST(GENERATE_DATE_ARRAY(DATE '2020-01-01', DATE '2020-02-01', INTERVAL 1 WEEK)) AS _q(date_week) -> snowflake
+SELECT * FROM UNNEST(GENERATE_DATE_ARRAY(DATE '2020-01-01', DATE '2020-02-01', INTERVAL 1 WEEK)) AS _q(date_week) -> tsql
+SELECT * FROM a EXCEPT DISTINCT SELECT * FROM b -> bigquery
+SELECT * FROM a EXCEPT DISTINCT SELECT * FROM b -> clickhouse
+SELECT * FROM a EXCEPT SELECT * FROM b -> bigquery
+SELECT * FROM a EXCEPT SELECT * FROM b -> clickhouse
+SELECT * FROM a INTERSECT ALL SELECT * FROM b -> clickhouse
+SELECT * FROM a INTERSECT DISTINCT SELECT * FROM b -> bigquery
+SELECT * FROM a INTERSECT DISTINCT SELECT * FROM b -> clickhouse
+SELECT * FROM a INTERSECT SELECT * FROM b -> bigquery
+SELECT * FROM a INTERSECT SELECT * FROM b -> clickhouse
+SELECT * FROM a UNION DISTINCT SELECT * FROM b -> bigquery
+SELECT * FROM a UNION SELECT * FROM b -> bigquery
+SELECT * FROM a UNION SELECT * FROM b ORDER BY x LIMIT 1 -> clickhouse
+SELECT * FROM t QUALIFY COUNT(*) OVER () > 1 -> mysql
+SELECT * FROM t QUALIFY COUNT(*) OVER () > 1 -> oracle
+SELECT * FROM t QUALIFY COUNT(*) OVER () > 1 -> postgres
+SELECT * FROM t QUALIFY COUNT(*) OVER () > 1 -> tsql
+SELECT * FROM x CROSS JOIN UNNEST(a) AS j(lista) CROSS JOIN UNNEST(b) AS k(listb) CROSS JOIN UNNEST(c) AS l(listc) -> hive
+SELECT * FROM x CROSS JOIN UNNEST(a) AS j(lista) CROSS JOIN UNNEST(b) AS k(listb) CROSS JOIN UNNEST(c) AS l(listc) -> spark
+SELECT 1 EXCEPT ALL SELECT 1 -> clickhouse
+SELECT ARRAY_DISTINCT(x) -> clickhouse
+SELECT ARRAY_EXCEPT(ARRAY(1, 2, 3), ARRAY(2)) -> athena
+SELECT ARRAY_EXCEPT(ARRAY(1, 2, 3), ARRAY(2)) -> duckdb
+SELECT ARRAY_EXCEPT(ARRAY(1, 2, 3), ARRAY(2)) -> presto
+SELECT ARRAY_EXCEPT(ARRAY(1, 2, 3), ARRAY(2)) -> snowflake
+SELECT ARRAY_EXCEPT(ARRAY(1, 2, 3), ARRAY(2)) -> trino
+SELECT ARRAY_LENGTH(GENERATE_DATE_ARRAY(DATE '2020-01-01', DATE '2020-02-01', INTERVAL 1 WEEK)) -> snowflake
+SELECT ARRAY_POSITION(ARRAY(1, 2, 3), 2) -> athena
+SELECT ARRAY_POSITION(ARRAY(1, 2, 3), 2) -> duckdb
+SELECT ARRAY_POSITION(ARRAY(1, 2, 3), 2) -> presto
+SELECT ARRAY_POSITION(ARRAY(1, 2, 3), 2) -> snowflake
+SELECT ARRAY_POSITION(ARRAY(1, 2, 3), 2) -> trino
+SELECT COUNT_IF(col % 2 = 0) FILTER(WHERE col < 1000) FROM foo -> sqlite
+SELECT COUNT_IF(col % 2 = 0) FROM foo -> postgres
+SELECT COUNT_IF(col % 2 = 0) FROM foo -> redshift
+SELECT COUNT_IF(col % 2 = 0) FROM foo -> sqlite
+SELECT IF(COALESCE(bar, 0) = 1, TRUE, FALSE) as foo FROM baz -> bigquery
+SELECT IF(COALESCE(bar, 0) = 1, TRUE, FALSE) as foo FROM baz -> hive
+SELECT IF(COALESCE(bar, 0) = 1, TRUE, FALSE) as foo FROM baz -> presto
+SELECT IF(COALESCE(bar, 0) = 1, TRUE, FALSE) as foo FROM baz -> spark
+SELECT IS_ASCII(x) -> mysql
+SELECT IS_ASCII(x) -> oracle
+SELECT IS_ASCII(x) -> postgres
+SELECT IS_ASCII(x) -> sqlite
+SELECT IS_ASCII(x) -> tsql
+SELECT NVL2(a, b) -> clickhouse
+SELECT NVL2(a, b, c) -> clickhouse
+SELECT a FROM x CROSS JOIN UNNEST(y) AS t (a) -> spark
+SELECT a FROM x CROSS JOIN UNNEST(y) WITH ORDINALITY AS t (a) -> databricks
+SELECT a FROM x CROSS JOIN UNNEST(y) WITH ORDINALITY AS t (a) -> spark
+SELECT a FROM x CROSS JOIN UNNEST(y) WITH ORDINALITY AS t (a) -> spark2
+SELECT a IS DISTINCT FROM b -> mysql
+SELECT a IS NOT DISTINCT FROM b -> mysql
+SELECT a, b FROM x CROSS JOIN UNNEST(y) AS t (a, b) -> hive
+SELECT a, b FROM x CROSS JOIN UNNEST(y) AS t (a, b) -> spark
+SELECT a, b FROM x CROSS JOIN UNNEST(y, z) AS t (a, b) -> spark
+SELECT numbers, animals, n, a FROM (SELECT ARRAY(2, 5) AS numbers, ARRAY('dog', 'cat', 'bird') AS animals UNION ALL SELECT ARRAY(7, 8, 9), ARRAY('cow', 'pig')) AS x CROSS JOIN UNNEST(numbers, animals) AS t(n, a) -> presto
+SELECT numbers, animals, n, a FROM (SELECT ARRAY(2, 5) AS numbers, ARRAY('dog', 'cat', 'bird') AS animals UNION ALL SELECT ARRAY(7, 8, 9), ARRAY('cow', 'pig')) AS x CROSS JOIN UNNEST(numbers, animals) AS t(n, a) -> spark
+SELECT x FROM y LIMIT 10 OFFSET 5 -> oracle
+SELECT x FROM y OFFSET 10 FETCH FIRST 3 ROWS ONLY -> oracle
+SELECT x FROM y OFFSET 10 ROWS FETCH FIRST 3 ROWS ONLY -> oracle
+SELECT y x FROM my_table t -> oracle
+SORT_ARRAY(x) -> duckdb
+SORT_ARRAY(x) -> presto
+SORT_ARRAY(x) -> snowflake
+STR_POSITION(haystack, needle) -> athena
+STR_POSITION(haystack, needle) -> bigquery
+STR_POSITION(haystack, needle) -> clickhouse
+STR_POSITION(haystack, needle) -> databricks
+STR_POSITION(haystack, needle) -> doris
+STR_POSITION(haystack, needle) -> drill
+STR_POSITION(haystack, needle) -> duckdb
+STR_POSITION(haystack, needle) -> hive
+STR_POSITION(haystack, needle) -> materialize
+STR_POSITION(haystack, needle) -> mysql
+STR_POSITION(haystack, needle) -> oracle
+STR_POSITION(haystack, needle) -> postgres
+STR_POSITION(haystack, needle) -> presto
+STR_POSITION(haystack, needle) -> redshift
+STR_POSITION(haystack, needle) -> risingwave
+STR_POSITION(haystack, needle) -> snowflake
+STR_POSITION(haystack, needle) -> spark
+STR_POSITION(haystack, needle) -> spark2
+STR_POSITION(haystack, needle) -> sqlite
+STR_POSITION(haystack, needle) -> tableau
+STR_POSITION(haystack, needle) -> teradata
+STR_POSITION(haystack, needle) -> trino
+STR_POSITION(haystack, needle) -> tsql
+STR_POSITION(haystack, needle, position) -> athena
+STR_POSITION(haystack, needle, position) -> bigquery
+STR_POSITION(haystack, needle, position) -> clickhouse
+STR_POSITION(haystack, needle, position) -> databricks
+STR_POSITION(haystack, needle, position) -> doris
+STR_POSITION(haystack, needle, position) -> drill
+STR_POSITION(haystack, needle, position) -> duckdb
+STR_POSITION(haystack, needle, position) -> hive
+STR_POSITION(haystack, needle, position) -> materialize
+STR_POSITION(haystack, needle, position) -> mysql
+STR_POSITION(haystack, needle, position) -> oracle
+STR_POSITION(haystack, needle, position) -> postgres
+STR_POSITION(haystack, needle, position) -> presto
+STR_POSITION(haystack, needle, position) -> redshift
+STR_POSITION(haystack, needle, position) -> risingwave
+STR_POSITION(haystack, needle, position) -> snowflake
+STR_POSITION(haystack, needle, position) -> spark
+STR_POSITION(haystack, needle, position) -> spark2
+STR_POSITION(haystack, needle, position) -> sqlite
+STR_POSITION(haystack, needle, position) -> tableau
+STR_POSITION(haystack, needle, position) -> teradata
+STR_POSITION(haystack, needle, position) -> trino
+STR_POSITION(haystack, needle, position) -> tsql
+STR_POSITION(haystack, needle, position, occurrence) -> bigquery
+STR_POSITION(haystack, needle, position, occurrence) -> oracle
+STR_POSITION(haystack, needle, position, occurrence) -> presto
+STR_POSITION(haystack, needle, position, occurrence) -> tableau
+STR_POSITION(haystack, needle, position, occurrence) -> teradata
+STR_POSITION(haystack, needle, position, occurrence) -> trino
+STR_TO_DATE(x, '%Y-%m-%d') -> drill
+STR_TO_DATE(x, '%Y-%m-%d') -> hive
+STR_TO_DATE(x, '%Y-%m-%d') -> presto
+STR_TO_DATE(x, '%Y-%m-%d') -> spark
+STR_TO_DATE(x, '%Y-%m-%dT%H:%M:%S') -> doris
+STR_TO_DATE(x, '%Y-%m-%dT%H:%M:%S') -> drill
+STR_TO_DATE(x, '%Y-%m-%dT%H:%M:%S') -> hive
+STR_TO_DATE(x, '%Y-%m-%dT%H:%M:%S') -> mysql
+STR_TO_DATE(x, '%Y-%m-%dT%H:%M:%S') -> presto
+STR_TO_DATE(x, '%Y-%m-%dT%H:%M:%S') -> spark
+STR_TO_DATE(x, '%Y-%m-%dT%H:%M:%S') -> starrocks
+STR_TO_TIME('2020-01-01', '%Y-%m-%d') -> drill
+STR_TO_TIME('2020-01-01', '%Y-%m-%d') -> duckdb
+STR_TO_TIME('2020-01-01', '%Y-%m-%d') -> hive
+STR_TO_TIME('2020-01-01', '%Y-%m-%d') -> oracle
+STR_TO_TIME('2020-01-01', '%Y-%m-%d') -> postgres
+STR_TO_TIME('2020-01-01', '%Y-%m-%d') -> presto
+STR_TO_TIME('2020-01-01', '%Y-%m-%d') -> redshift
+STR_TO_TIME('2020-01-01', '%Y-%m-%d') -> spark
+STR_TO_TIME(x, '%Y-%m-%dT%H:%M:%S') -> drill
+STR_TO_TIME(x, '%Y-%m-%dT%H:%M:%S') -> duckdb
+STR_TO_TIME(x, '%Y-%m-%dT%H:%M:%S') -> hive
+STR_TO_TIME(x, '%Y-%m-%dT%H:%M:%S') -> mysql
+STR_TO_TIME(x, '%Y-%m-%dT%H:%M:%S') -> presto
+STR_TO_TIME(x, '%Y-%m-%dT%H:%M:%S') -> redshift
+STR_TO_TIME(x, '%Y-%m-%dT%H:%M:%S') -> spark
+STR_TO_TIME(x, '%y') -> drill
+STR_TO_TIME(x, '%y') -> duckdb
+STR_TO_TIME(x, '%y') -> hive
+STR_TO_TIME(x, '%y') -> materialize
+STR_TO_TIME(x, '%y') -> oracle
+STR_TO_TIME(x, '%y') -> postgres
+STR_TO_TIME(x, '%y') -> presto
+STR_TO_TIME(x, '%y') -> redshift
+STR_TO_TIME(x, '%y') -> spark
+STR_TO_UNIX('2020-01-01', '%Y-%m-%d') -> doris
+STR_TO_UNIX('2020-01-01', '%Y-%m-%d') -> duckdb
+STR_TO_UNIX('2020-01-01', '%Y-%m-%d') -> hive
+STR_TO_UNIX('2020-01-01', '%Y-%m-%d') -> presto
+STR_TO_UNIX('2020-01-01', '%Y-%m-%d') -> starrocks
+SUBSTR('123456', 2, 3) -> oracle
+SUBSTR('123456', 2, 3) -> postgres
+SUBSTRING('123456', 2, 3) -> oracle
+SUBSTRING('123456', 2, 3) -> postgres
+TIMESTAMP_TRUNC(x, DAY, 'UTC') -> clickhouse
+TIMESTAMP_TRUNC(x, DAY, 'UTC') -> databricks
+TIMESTAMP_TRUNC(x, DAY, 'UTC') -> duckdb
+TIMESTAMP_TRUNC(x, DAY, 'UTC') -> materialize
+TIMESTAMP_TRUNC(x, DAY, 'UTC') -> postgres
+TIMESTAMP_TRUNC(x, DAY, 'UTC') -> presto
+TIMESTAMP_TRUNC(x, DAY, 'UTC') -> snowflake
+TIMESTAMP_TRUNC(x, YEAR) -> doris
+TIMESTAMP_TRUNC(x, YEAR) -> spark
+TIME_STR_TO_DATE('2020-01-01') -> doris
+TIME_STR_TO_DATE('2020-01-01') -> drill
+TIME_STR_TO_DATE('2020-01-01') -> duckdb
+TIME_STR_TO_DATE('2020-01-01') -> hive
+TIME_STR_TO_DATE('2020-01-01') -> presto
+TIME_STR_TO_DATE('2020-01-01') -> starrocks
+TIME_STR_TO_TIME('2020-01-01 12:13:14-08:00', 'America/Los_Angeles') -> bigquery
+TIME_STR_TO_TIME('2020-01-01 12:13:14-08:00', 'America/Los_Angeles') -> clickhouse
+TIME_STR_TO_TIME('2020-01-01 12:13:14-08:00', 'America/Los_Angeles') -> databricks
+TIME_STR_TO_TIME('2020-01-01 12:13:14-08:00', 'America/Los_Angeles') -> doris
+TIME_STR_TO_TIME('2020-01-01 12:13:14-08:00', 'America/Los_Angeles') -> drill
+TIME_STR_TO_TIME('2020-01-01 12:13:14-08:00', 'America/Los_Angeles') -> duckdb
+TIME_STR_TO_TIME('2020-01-01 12:13:14-08:00', 'America/Los_Angeles') -> hive
+TIME_STR_TO_TIME('2020-01-01 12:13:14-08:00', 'America/Los_Angeles') -> mysql
+TIME_STR_TO_TIME('2020-01-01 12:13:14-08:00', 'America/Los_Angeles') -> postgres
+TIME_STR_TO_TIME('2020-01-01 12:13:14-08:00', 'America/Los_Angeles') -> presto
+TIME_STR_TO_TIME('2020-01-01 12:13:14-08:00', 'America/Los_Angeles') -> redshift
+TIME_STR_TO_TIME('2020-01-01 12:13:14-08:00', 'America/Los_Angeles') -> snowflake
+TIME_STR_TO_TIME('2020-01-01 12:13:14-08:00', 'America/Los_Angeles') -> spark
+TIME_STR_TO_TIME('2020-01-01 12:13:14-08:00', 'America/Los_Angeles') -> sqlite
+TIME_STR_TO_TIME('2020-01-01 12:13:14-08:00', 'America/Los_Angeles') -> trino
+TIME_STR_TO_TIME('2020-01-01 12:13:14-08:00', 'America/Los_Angeles') -> tsql
+TIME_STR_TO_TIME('2020-01-01 12:13:14.123-08:00', 'America/Los_Angeles') -> mysql
+TIME_STR_TO_TIME('2020-01-01 12:13:14.123-08:00', 'America/Los_Angeles') -> presto
+TIME_STR_TO_TIME('2020-01-01 12:13:14.123-08:00', 'America/Los_Angeles') -> trino
+TIME_STR_TO_TIME('2020-01-01 12:13:14.123456+00:00') -> mysql
+TIME_STR_TO_TIME('2020-01-01 12:13:14.123456+00:00') -> presto
+TIME_STR_TO_TIME('2020-01-01 12:13:14.123456+00:00') -> trino
+TIME_STR_TO_TIME('2020-01-01') -> bigquery
+TIME_STR_TO_TIME('2020-01-01') -> clickhouse
+TIME_STR_TO_TIME('2020-01-01') -> databricks
+TIME_STR_TO_TIME('2020-01-01') -> doris
+TIME_STR_TO_TIME('2020-01-01') -> drill
+TIME_STR_TO_TIME('2020-01-01') -> duckdb
+TIME_STR_TO_TIME('2020-01-01') -> hive
+TIME_STR_TO_TIME('2020-01-01') -> mysql
+TIME_STR_TO_TIME('2020-01-01') -> postgres
+TIME_STR_TO_TIME('2020-01-01') -> presto
+TIME_STR_TO_TIME('2020-01-01') -> redshift
+TIME_STR_TO_TIME('2020-01-01') -> snowflake
+TIME_STR_TO_TIME('2020-01-01') -> spark
+TIME_STR_TO_TIME('2020-01-01') -> sqlite
+TIME_STR_TO_TIME('2020-01-01') -> trino
+TIME_STR_TO_TIME('2020-01-01') -> tsql
+TIME_STR_TO_TIME(col, 'America/Los_Angeles') -> bigquery
+TIME_STR_TO_TIME(col, 'America/Los_Angeles') -> clickhouse
+TIME_STR_TO_TIME(col, 'America/Los_Angeles') -> databricks
+TIME_STR_TO_TIME(col, 'America/Los_Angeles') -> doris
+TIME_STR_TO_TIME(col, 'America/Los_Angeles') -> drill
+TIME_STR_TO_TIME(col, 'America/Los_Angeles') -> duckdb
+TIME_STR_TO_TIME(col, 'America/Los_Angeles') -> hive
+TIME_STR_TO_TIME(col, 'America/Los_Angeles') -> mysql
+TIME_STR_TO_TIME(col, 'America/Los_Angeles') -> postgres
+TIME_STR_TO_TIME(col, 'America/Los_Angeles') -> presto
+TIME_STR_TO_TIME(col, 'America/Los_Angeles') -> redshift
+TIME_STR_TO_TIME(col, 'America/Los_Angeles') -> snowflake
+TIME_STR_TO_TIME(col, 'America/Los_Angeles') -> spark
+TIME_STR_TO_TIME(col, 'America/Los_Angeles') -> sqlite
+TIME_STR_TO_TIME(col, 'America/Los_Angeles') -> trino
+TIME_STR_TO_TIME(col, 'America/Los_Angeles') -> tsql
+TIME_STR_TO_UNIX('2020-01-01') -> doris
+TIME_STR_TO_UNIX('2020-01-01') -> duckdb
+TIME_STR_TO_UNIX('2020-01-01') -> hive
+TIME_STR_TO_UNIX('2020-01-01') -> mysql
+TIME_STR_TO_UNIX('2020-01-01') -> presto
+TIME_TO_STR(a, '%Y-%m-%d %H:%M:%S.%f') -> redshift
+TIME_TO_STR(a, '%Y-%m-%d %H:%M:%S.%f') -> tsql
+TIME_TO_STR(x, '%Y-%m-%d') -> bigquery
+TIME_TO_STR(x, '%Y-%m-%d') -> doris
+TIME_TO_STR(x, '%Y-%m-%d') -> drill
+TIME_TO_STR(x, '%Y-%m-%d') -> duckdb
+TIME_TO_STR(x, '%Y-%m-%d') -> hive
+TIME_TO_STR(x, '%Y-%m-%d') -> materialize
+TIME_TO_STR(x, '%Y-%m-%d') -> oracle
+TIME_TO_STR(x, '%Y-%m-%d') -> postgres
+TIME_TO_STR(x, '%Y-%m-%d') -> presto
+TIME_TO_STR(x, '%Y-%m-%d') -> redshift
+TIME_TO_TIME_STR(x) -> redshift
+TIME_TO_UNIX(x) -> doris
+TIME_TO_UNIX(x) -> drill
+TIME_TO_UNIX(x) -> duckdb
+TIME_TO_UNIX(x) -> hive
+TIME_TO_UNIX(x) -> presto
+TRIM('abc', 'a') -> databricks
+TRIM('abc', 'a') -> hive
+TRIM('abc', 'a') -> spark
+TRIM('abc', 'a') -> spark2
+TS_OR_DI_TO_DI(x) -> duckdb
+TS_OR_DI_TO_DI(x) -> hive
+TS_OR_DI_TO_DI(x) -> presto
+TS_OR_DI_TO_DI(x) -> spark
+TS_OR_DS_ADD('2021-02-01', 1, 'DAY') -> drill
+TS_OR_DS_ADD('2021-02-01', 1, 'DAY') -> duckdb
+TS_OR_DS_ADD('2021-02-01', 1, 'DAY') -> hive
+TS_OR_DS_ADD('2021-02-01', 1, 'DAY') -> mysql
+TS_OR_DS_ADD('2021-02-01', 1, 'DAY') -> presto
+TS_OR_DS_ADD('2021-02-01', 1, 'DAY') -> spark
+TS_OR_DS_ADD(CURRENT_DATE, 1, 'DAY') -> hive
+TS_OR_DS_ADD(CURRENT_DATE, 1, 'DAY') -> presto
+TS_OR_DS_ADD(x, 1, 'DAY') -> hive
+TS_OR_DS_ADD(x, 1, 'DAY') -> presto
+TS_OR_DS_TO_DATE(x) -> doris
+TS_OR_DS_TO_DATE(x) -> hive
+TS_OR_DS_TO_DATE(x) -> mysql
+TS_OR_DS_TO_DATE(x) -> presto
+TS_OR_DS_TO_DATE(x) -> snowflake
+TS_OR_DS_TO_DATE(x, '%-d') -> duckdb
+TS_OR_DS_TO_DATE(x, '%-d') -> hive
+TS_OR_DS_TO_DATE(x, '%-d') -> presto
+TS_OR_DS_TO_DATE(x, '%-d') -> spark
+TS_OR_DS_TO_DATE_STR(x) -> presto
+UNIX_TO_STR(x, y) -> doris
+UNIX_TO_STR(x, y) -> duckdb
+UNIX_TO_STR(x, y) -> hive
+UNIX_TO_STR(x, y) -> presto
+UNIX_TO_STR(x, y) -> starrocks
+UNIX_TO_TIME(x) -> doris
+UNIX_TO_TIME(x) -> duckdb
+UNIX_TO_TIME(x) -> exasol
+UNIX_TO_TIME(x) -> hive
+UNIX_TO_TIME(x) -> materialize
+UNIX_TO_TIME(x) -> oracle
+UNIX_TO_TIME(x) -> postgres
+UNIX_TO_TIME(x) -> presto
+UNIX_TO_TIME(x) -> starrocks
+UNIX_TO_TIME_STR(x) -> duckdb
+UNIX_TO_TIME_STR(x) -> hive
+UNIX_TO_TIME_STR(x) -> presto
+UUID() -> bigquery
+UUID() -> postgres
+UUID() -> snowflake
+UUID() -> tsql
+WEEKOFYEAR(CAST('2025-01-01' AS DATE)) -> duckdb
+WEEKOFYEAR(CAST('2025-01-01' AS DATE)) -> exasol
+WEEKOFYEAR(CAST('2025-01-01' AS DATE)) -> hive
+WEEKOFYEAR(CAST('2025-01-01' AS DATE)) -> mysql
+WEEKOFYEAR(CAST('2025-01-01' AS DATE)) -> snowflake
+WEEKOFYEAR(CAST('2025-01-01' AS DATE)) -> spark
+WITH cte1 AS (SELECT a, b FROM table1), cte2 AS (SELECT c, e AS d FROM table2) SELECT b, d AS dd FROM cte1 AS t CROSS JOIN cte2 WHERE cte1.a = cte2.c -> oracle
+WITH dates AS (SELECT * FROM UNNEST(GENERATE_DATE_ARRAY(DATE '2020-01-01', DATE '2020-02-01', INTERVAL 1 WEEK))) SELECT * FROM dates -> mysql
+WITH dates AS (SELECT * FROM UNNEST(GENERATE_DATE_ARRAY(DATE '2020-01-01', DATE '2020-02-01', INTERVAL 1 WEEK))) SELECT * FROM dates -> redshift
+WITH dates AS (SELECT * FROM UNNEST(GENERATE_DATE_ARRAY(DATE '2020-01-01', DATE '2020-02-01', INTERVAL 1 WEEK))) SELECT * FROM dates -> tsql
+WITH dates1 AS (SELECT * FROM UNNEST(GENERATE_DATE_ARRAY(DATE '2020-01-01', DATE '2020-02-01', INTERVAL 1 WEEK))), dates2 AS (SELECT * FROM UNNEST(GENERATE_DATE_ARRAY(DATE '2020-01-01', DATE '2020-03-01', INTERVAL 1 MONTH))) SELECT * FROM dates1 CROSS JOIN dates2 -> mysql
+WITH dates1 AS (SELECT * FROM UNNEST(GENERATE_DATE_ARRAY(DATE '2020-01-01', DATE '2020-02-01', INTERVAL 1 WEEK))), dates2 AS (SELECT * FROM UNNEST(GENERATE_DATE_ARRAY(DATE '2020-01-01', DATE '2020-03-01', INTERVAL 1 MONTH))) SELECT * FROM dates1 CROSS JOIN dates2 -> redshift
+WITH dates1 AS (SELECT * FROM UNNEST(GENERATE_DATE_ARRAY(DATE '2020-01-01', DATE '2020-02-01', INTERVAL 1 WEEK))), dates2 AS (SELECT * FROM UNNEST(GENERATE_DATE_ARRAY(DATE '2020-01-01', DATE '2020-03-01', INTERVAL 1 MONTH))) SELECT * FROM dates1 CROSS JOIN dates2 -> tsql
+WITH t1(x) AS (SELECT 1) SELECT * FROM (WITH t2(y) AS (SELECT 2) SELECT y FROM t2) AS subq -> tsql
+YEAR(TS_OR_DS_TO_DATE(x)) -> doris
+YEAR(TS_OR_DS_TO_DATE(x)) -> mysql
+YEAR(TS_OR_DS_TO_DATE(x)) -> starrocks
+[1, 2] -> bigquery
+[1, 2] -> clickhouse
+\n            MERGE a b USING c d ON b.id = d.id\n            WHEN MATCHED AND EXISTS (\n                SELECT b.name\n                EXCEPT\n                SELECT d.name\n            )\n            THEN UPDATE SET b.name = d.name\n             -> bigquery
+\nWITH c AS (\n  WITH b AS (\n    WITH a1 AS (\n      SELECT 1\n    ), a2 AS (\n      SELECT 2\n    )\n    SELECT * FROM a1, a2\n  )\n  SELECT *\n  FROM b\n)\nSELECT *\nFROM c -> hive
+\nWITH subquery1 AS (\n  WITH tmp AS (\n    SELECT\n      *\n    FROM table0\n  )\n  SELECT\n    *\n  FROM tmp\n), subquery2 AS (\n  WITH tmp2 AS (\n    SELECT\n      *\n    FROM table1\n    WHERE\n      a IN subquery1\n  )\n  SELECT\n    *\n  FROM tmp2\n)\nSELECT\n  *\nFROM subquery2\n -> hive
+bigquery -> DATE_TRUNC('DAY', x)
+bigquery -> DATE_TRUNC('YEAR', x)
+bigquery -> JSON_STRIP_NULLS(PARSE_JSON('[{"f1":1,"f2":null},2,null,3]'))
+bigquery -> LEVENSHTEIN(col1, col2)
+bigquery -> TRANSLATE(x, y, z)
+clickhouse -> JSON_EXTRACT_SCALAR(x, '$.y')
+clickhouse -> JSON_EXTRACT_SCALAR(x, '$.y[0].z')
+clickhouse -> STR_POSITION(haystack, needle)
+clickhouse -> STR_POSITION(haystack, needle, position)
+databricks -> LTRIM('Hello World', 'H')
+databricks -> RTRIM('Hello World', 'd')
+doris -> DAY(CAST(x AS DATE))
+doris -> MONTH(CAST(x AS DATE))
+doris -> TIMESTAMP_TRUNC(x, DAY)
+doris -> YEAR(CAST(x AS DATE))
+dremio -> DATE_ADD(x, 1, 'DAY')
+duckdb -> ARRAY_PREPEND(arr, x)
+duckdb -> STR_TO_TIME(x, '%Y-%m-%dT%H:%M:%S')
+duckdb -> TIMESTAMP_TRUNC(x, DAY)
+materialize -> TIMESTAMP_TRUNC(x, DAY)
+materialize -> TIMESTAMP_TRUNC(x, YEAR)
+mysql -> DAY(CAST(x AS DATE))
+mysql -> MONTH(CAST(x AS DATE))
+mysql -> YEAR(CAST(x AS DATE))
+oracle -> RAND()
+postgres -> ARRAY_PREPEND(arr, x)
+postgres -> TIMESTAMP_TRUNC(CAST(x AS DATE), DAY)
+postgres -> TIMESTAMP_TRUNC(x, DAY)
+postgres -> TIMESTAMP_TRUNC(x, YEAR)
+presto -> DATE_TRUNC('DAY', CAST(x AS DATE))
+presto -> STR_POSITION(haystack, needle)
+presto -> TIMESTAMP_TRUNC(x, DAY)
+snowflake -> ARRAY_SLICE(x, 1, 3)
+snowflake -> DATE_ADD(x, 1, 'DAY')
+snowflake -> DATE_TRUNC('DAY', CAST(x AS DATE))
+snowflake -> JSON_EXTRACT(x, '$.y')
+snowflake -> JSON_EXTRACT(x, '$.y[0].z')
+snowflake -> LEVENSHTEIN(col1, col2)
+snowflake -> TIMESTAMP_TRUNC(x, DAY)
+snowflake -> TIMESTAMP_TRUNC(x, YEAR)
+spark -> DATE_TRUNC('DAY', x)
+spark -> DATE_TRUNC('YEAR', x)
+spark -> JSON_EXTRACT_SCALAR(x, '$.y')
+spark -> JSON_EXTRACT_SCALAR(x, '$.y[0].z')
+spark -> LTRIM('Hello World', 'H')
+spark -> RTRIM('Hello World', 'd')
+spark -> TIMESTAMP_TRUNC(x, DAY)
+spark -> TIMESTAMP_TRUNC(x, YEAR)
+spark2 -> LTRIM('Hello World', 'H')
+spark2 -> RTRIM('Hello World', 'd')
+starrocks -> DAY(CAST(x AS DATE))
+starrocks -> MONTH(CAST(x AS DATE))
+starrocks -> TIMESTAMP_TRUNC(CAST(x AS DATE), DAY)
+starrocks -> TIMESTAMP_TRUNC(x, DAY)
+starrocks -> TIMESTAMP_TRUNC(x, YEAR)
+starrocks -> YEAR(CAST(x AS DATE))
+trino -> STR_POSITION(haystack, needle)
+x ILIKE '%y' -> bigquery
+x ILIKE '%y' -> doris
+x ILIKE '%y' -> drill
+x ILIKE '%y' -> hive
+x ILIKE '%y' -> mysql
+x ILIKE '%y' -> oracle
+x ILIKE '%y' -> presto
+x ILIKE '%y' -> sqlite
+x ILIKE '%y' -> starrocks
+x ILIKE '%y' -> trino

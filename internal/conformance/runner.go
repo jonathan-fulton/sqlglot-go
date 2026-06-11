@@ -4,6 +4,7 @@ import (
 	"bufio"
 	"fmt"
 	"os"
+	"sort"
 	"strings"
 	"testing"
 )
@@ -33,11 +34,12 @@ func LoadSkipList(category string) (*SkipList, error) {
 	scanner.Buffer(make([]byte, 0, 64*1024), 1024*1024)
 	for scanner.Scan() {
 		line := scanner.Text()
-		if key, _, found := strings.Cut(line, " #"); found {
-			line = key
+		// Comments need "# " so SQL keys like "#x" stay representable.
+		if line == "#" || strings.HasPrefix(line, "# ") {
+			continue
 		}
-		line = strings.TrimSpace(line)
-		if line == "" || strings.HasPrefix(line, "#") {
+		line = strings.TrimRight(line, " \t")
+		if line == "" {
 			continue
 		}
 		if line == "*" {
@@ -47,6 +49,12 @@ func LoadSkipList(category string) (*SkipList, error) {
 		s.Keys[line] = true
 	}
 	return s, scanner.Err()
+}
+
+// skipKey escapes a case key for the line-based skip file format (trailing
+// whitespace is not representable and is trimmed on both sides).
+func skipKey(key string) string {
+	return strings.TrimRight(strings.ReplaceAll(key, "\n", "\\n"), " \t")
 }
 
 // Case is a single conformance check. Key must be stable across runs (it is
@@ -78,21 +86,45 @@ func RunCategory(t *testing.T, category string, cases []Case) {
 		t.Fatalf("loading skip list for %s: %v", category, err)
 	}
 
+	updateSkip := os.Getenv("CONFORMANCE_UPDATE_SKIP") != ""
+
 	var pass, fail, skipped int
 	var failures []string
+	var failingKeys []string
 	for _, c := range cases {
-		if skip.All || skip.Keys[c.Key] {
+		if !updateSkip && (skip.All || skip.Keys[skipKey(c.Key)]) {
 			skipped++
 			continue
 		}
 		if err := runSafely(c.Run); err != nil {
 			fail++
+			failingKeys = append(failingKeys, skipKey(c.Key))
 			if len(failures) < maxReportedFailures {
 				failures = append(failures, fmt.Sprintf("  %s: %v", c.Key, err))
 			}
 		} else {
 			pass++
 		}
+	}
+
+	if updateSkip {
+		path := TestdataPath("skip", strings.ReplaceAll(category, "/", "_")+".txt")
+		if fail == 0 {
+			os.Remove(path)
+		} else {
+			sort.Strings(failingKeys)
+			var b strings.Builder
+			b.WriteString("# pending: known-failing cases for " + category + " (one key per line; shrink only)\n")
+			for _, k := range failingKeys {
+				b.WriteString(k)
+				b.WriteString("\n")
+			}
+			if err := os.WriteFile(path, []byte(b.String()), 0o644); err != nil {
+				t.Fatal(err)
+			}
+		}
+		fmt.Printf("PASSRATE %-40s %5d/%-5d (updated skip list: %d entries)\n", category, pass, pass+fail, fail)
+		return
 	}
 
 	total := len(cases)

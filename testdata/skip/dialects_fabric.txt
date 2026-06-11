@@ -1,1 +1,22 @@
-*
+# pending: known-failing cases for dialects/fabric (one key per line; shrink only)
+CAST(x AS DATETIME)
+CAST(x AS DATETIME2(7))
+CAST(x AS DATETIME2(9))
+CAST(x AS DATETIME2)
+CAST(x AS SMALLDATETIME)
+CAST(x AS TIME(7))
+CAST(x AS TIME(9))
+CAST(x AS TIME)
+CAST(x AS TIMESTAMP)
+CAST(x AS TIMESTAMPNTZ)
+CAST(x AS TIMESTAMPTZ(3)) AT TIME ZONE 'Pacific Standard Time'
+CAST(x AS TIMESTAMPTZ(6)) AT TIME ZONE 'Pacific Standard Time'
+CAST(x AS TIMESTAMPTZ(9))
+CAST(x AS TIMESTAMPTZ(9)) AT TIME ZONE 'Pacific Standard Time'
+CAST(x AS TIMESTAMPTZ)
+CAST(x AS TIMESTAMPTZ) AT TIME ZONE 'Pacific Standard Time'
+CREATE TABLE t (col CHAR)
+CREATE TABLE t (col VARCHAR)
+UNIX_TO_TIME(column)
+postgres -> CREATE TABLE t (col CHAR(MAX))
+postgres -> CREATE TABLE t (col VARCHAR(MAX))

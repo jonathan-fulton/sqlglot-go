@@ -1,1 +1,317 @@
-*
+# pending: known-failing cases for dialects/spark (one key per line; shrink only)
+ -> foo.bar
+AGGREGATE(my_arr, 0, (acc, x) -> acc + x, s -> s * 2) -> spark
+ALTER TABLE db.example ALTER COLUMN col_a TYPE BIGINT -> hive
+ALTER TABLE db.example CHANGE COLUMN col_a col_a BIGINT -> hive
+ALTER TABLE db.example CHANGE COLUMN col_a col_a BIGINT -> spark
+ALTER VIEW StudentInfoView SET TBLPROPERTIES ('key1'='val1', 'key2'='val2')
+ARRAY(0, 1, 2) -> bigquery
+ARRAY(0, 1, 2) -> duckdb
+ARRAY(0, 1, 2) -> presto
+ARRAY_SORT(x, (left, right) -> -1) -> duckdb
+ARRAY_SORT(x, (left, right) -> -1) -> hive
+BOOLEAN(x) ->
+BOOLEAN(x) -> spark
+CREATE TABLE blah (col_a INT) COMMENT "Test comment: blah" PARTITIONED BY (date STRING) USING ICEBERG TBLPROPERTIES('x' = '1') -> hive
+CREATE TABLE blah (col_a INT) COMMENT "Test comment: blah" PARTITIONED BY (date STRING) USING ICEBERG TBLPROPERTIES('x' = '1') -> presto
+CREATE TABLE blah (col_a INT) COMMENT "Test comment: blah" PARTITIONED BY (date STRING) USING ICEBERG TBLPROPERTIES('x' = '1') -> spark
+CREATE TABLE db.example_table (col_a array<int>, col_b array<array<int>>) -> duckdb
+CREATE TABLE db.example_table (col_a array<int>, col_b array<array<int>>) -> snowflake
+CREATE TABLE db.example_table (col_a struct<struct_col_a:int, struct_col_b:string>) -> hive
+CREATE TABLE db.example_table (col_a struct<struct_col_a:int, struct_col_b:string>) -> spark
+CREATE TABLE db.example_table (col_a struct<struct_col_a:int, struct_col_b:struct<nested_col_a:string, nested_col_b:string>>) -> hive
+CREATE TABLE db.example_table (col_a struct<struct_col_a:int, struct_col_b:struct<nested_col_a:string, nested_col_b:string>>) -> spark
+CREATE TABLE foo (col STRUCT<struct_col_a: VARCHAR((50))>)
+CREATE TABLE test STORED AS PARQUET AS SELECT 1 -> athena
+CREATE TABLE test STORED AS PARQUET AS SELECT 1 -> hive
+CREATE TABLE test STORED AS PARQUET AS SELECT 1 -> presto
+CREATE TABLE test STORED AS PARQUET AS SELECT 1 -> spark
+CREATE TABLE test STORED AS PARQUET AS SELECT 1 -> trino
+CREATE TABLE x USING ICEBERG PARTITIONED BY (MONTHS(y)) LOCATION 's3://z' -> hive
+CREATE TABLE x USING ICEBERG PARTITIONED BY (MONTHS(y)) LOCATION 's3://z' -> presto
+CREATE TABLE x USING ICEBERG PARTITIONED BY (MONTHS(y)) LOCATION 's3://z' -> spark
+DATE(x) ->
+DATE(x) -> spark
+DAYOFMONTH(TO_DATE(x))
+DAYOFWEEK(TO_DATE(x))
+DAYOFYEAR(TO_DATE(x))
+DECLARE OR REPLACE five = 55
+DECLARE VAR x INT
+DECLARE VARIABLE myvar INT DEFAULT 5
+DECLARE VARIABLE size DEFAULT 6
+DECLARE five = 5
+DECLARE some_var STRING
+DECLARE x INT
+DECLARE x INT = 5
+DECLARE x, y, z INT DEFAULT 1
+DOUBLE(x) ->
+DOUBLE(x) -> spark
+FLOAT(x) ->
+FLOAT(x) -> spark
+IF(cond, foo AS bar, bla AS baz)
+ILIKE(foo, 'pattern') -> databricks
+ILIKE(foo, 'pattern') -> spark
+ILIKE(foo, 'pattern', '!') -> databricks
+ILIKE(foo, 'pattern', '!') -> spark
+INSERT OVERWRITE TABLE table WITH cte AS (SELECT cola FROM other_table) SELECT cola FROM cte -> databricks
+INSERT OVERWRITE TABLE table WITH cte AS (SELECT cola FROM other_table) SELECT cola FROM cte -> hive
+INSERT OVERWRITE TABLE table WITH cte AS (SELECT cola FROM other_table) SELECT cola FROM cte -> spark
+INSERT OVERWRITE TABLE table WITH cte AS (SELECT cola FROM other_table) SELECT cola FROM cte -> spark2
+INT(x) ->
+INT(x) -> spark
+LIKE(foo, 'pattern') -> databricks
+LIKE(foo, 'pattern') -> spark
+LIKE(foo, 'pattern', '!') -> databricks
+LIKE(foo, 'pattern', '!') -> spark
+LISTAGG(x, ', ') -> spark
+LISTAGG(x, ', ') -> spark, version=3.0.0
+LISTAGG(x, ', ') -> spark, version=4.0.0
+MAP() -> trino
+MAP(1, 2, 3, 4) -> spark
+MAP(1, 2, 3, 4) -> trino
+MAP_FROM_ARRAYS(ARRAY(1), c) -> duckdb
+MAP_FROM_ARRAYS(ARRAY(1), c) -> presto
+MAP_FROM_ARRAYS(ARRAY(1), c) -> snowflake
+MAP_FROM_ARRAYS(ARRAY(1), c) -> spark
+MONTH('2021-03-01') -> duckdb
+MONTH('2021-03-01') -> hive
+MONTH('2021-03-01') -> presto
+MONTH('2021-03-01') -> spark
+PERCENTILE_APPROX(DISTINCT col, 0.3)
+PERCENTILE_APPROX(DISTINCT col, 0.3, 200)
+SELECT * FROM POSEXPLODE(ARRAY('a')) -> duckdb
+SELECT * FROM POSEXPLODE(ARRAY('a')) AS (a, b) -> duckdb
+SELECT * FROM foo TIMESTAMP AS OF '2020-01-01 00:00:00' AS bar -> databricks
+SELECT * FROM quarterly_sales PIVOT(SUM(amount) AS amount, 'dummy' AS bar FOR quarter IN ('2023_Q1')) -> databricks
+SELECT * FROM {df} -> databricks
+SELECT * FROM {df} -> spark
+SELECT * FROM {df} WHERE id > :foo -> databricks
+SELECT * FROM {df} WHERE id > :foo -> spark
+SELECT ANY_VALUE(col, true), FIRST(col, true), FIRST_VALUE(col, true) OVER () -> duckdb
+SELECT APPROX_COUNT_DISTINCT(a) FROM foo -> duckdb
+SELECT APPROX_COUNT_DISTINCT(a) FROM foo -> hive
+SELECT APPROX_COUNT_DISTINCT(a) FROM foo -> spark
+SELECT ARRAY_AGG(1) -> spark
+SELECT ARRAY_AGG(DISTINCT STRUCT('a')) -> duckdb
+SELECT ARRAY_AGG(DISTINCT STRUCT('a')) -> spark
+SELECT ARRAY_AGG(x) FILTER (WHERE x = 5) FROM (SELECT 1 UNION ALL SELECT NULL) AS t(x) -> spark
+SELECT ARRAY_INSERT(ARRAY('a', 'b', 'c'), 1, 'z') -> databricks
+SELECT ARRAY_INSERT(ARRAY('a', 'b', 'c'), 1, 'z') -> spark
+SELECT ARRAY_SORT(x) -> hive
+SELECT BIT_COUNT(0) -> databricks
+SELECT BIT_COUNT(0) -> duckdb
+SELECT BIT_COUNT(0) -> spark
+SELECT CAST('2023-01-01' AS TIMESTAMP) + INTERVAL '23' HOUR + '59' MINUTE + '59' SECONDS
+SELECT CAST('2023-01-01' AS TIMESTAMP) + INTERVAL 23 HOUR + 59 MINUTE + 59 SECONDS
+SELECT CAST('a' AS CHAR(10) COLLATE UTF8_BINARY)
+SELECT CAST('a' AS VARCHAR(10) COLLATE UTF8_BINARY)
+SELECT CAST(123456 AS VARCHAR(3)) ->
+SELECT CAST(123456 AS VARCHAR(3)) -> databricks
+SELECT CAST(123456 AS VARCHAR(3)) -> spark
+SELECT CAST(123456 AS VARCHAR(3)) -> spark2
+SELECT CAST(STRUCT('fooo') AS STRUCT<a: VARCHAR(2)>) -> spark
+SELECT CAST(col AS TIMESTAMP) -> spark
+SELECT CAST(col AS TIMESTAMP) -> spark2
+SELECT DATEDIFF(MONTH, '2020-01-01', '2020-03-05') -> databricks
+SELECT DATEDIFF(MONTH, '2020-01-01', '2020-03-05') -> hive
+SELECT DATEDIFF(MONTH, '2020-01-01', '2020-03-05') -> presto
+SELECT DATEDIFF(MONTH, '2020-01-01', '2020-03-05') -> spark
+SELECT DATEDIFF(MONTH, '2020-01-01', '2020-03-05') -> spark2
+SELECT DATEDIFF(MONTH, '2020-01-01', '2020-03-05') -> trino
+SELECT DATEDIFF(MONTH, CAST('1996-10-30' AS TIMESTAMP), CAST('1997-02-28 10:30:00' AS TIMESTAMP)) -> spark
+SELECT DATEDIFF(MONTH, CAST('1996-10-30' AS TIMESTAMP), CAST('1997-02-28 10:30:00' AS TIMESTAMP)) -> spark2
+SELECT DATEDIFF(week, '2020-01-01', '2020-12-31') -> bigquery
+SELECT DATEDIFF(week, '2020-01-01', '2020-12-31') -> duckdb
+SELECT DATEDIFF(week, '2020-01-01', '2020-12-31') -> hive
+SELECT DATEDIFF(week, '2020-01-01', '2020-12-31') -> postgres
+SELECT DATEDIFF(week, '2020-01-01', '2020-12-31') -> redshift
+SELECT DATEDIFF(week, '2020-01-01', '2020-12-31') -> snowflake
+SELECT DATEDIFF(week, '2020-01-01', '2020-12-31') -> spark
+SELECT DATE_ADD(MONTH, 20, col) -> databricks
+SELECT DATE_ADD(MONTH, 20, col) -> presto
+SELECT DATE_ADD(MONTH, 20, col) -> spark
+SELECT DATE_ADD(MONTH, 20, col) -> trino
+SELECT DATE_ADD(my_date_column, 1) -> bigquery
+SELECT DATE_ADD(my_date_column, 1) -> spark
+SELECT DATE_ADD(my_date_column, 1) -> spark2
+SELECT DATE_FORMAT(DATE '2020-01-01', 'EEEE') AS weekday -> presto
+SELECT DATE_FORMAT(DATE '2020-01-01', 'EEEE') AS weekday -> spark
+SELECT ELEMENT_AT(ARRAY(1, 2, 3), 1) -> databricks
+SELECT ELEMENT_AT(ARRAY(1, 2, 3), 1) -> spark2
+SELECT EXPLODE(ARRAY(1, 2)) -> bigquery
+SELECT EXPLODE(ARRAY(1, 2)) -> presto
+SELECT EXPLODE(col) AS exploded FROM schema.tbl -> presto
+SELECT EXPLODE(col) FROM _u -> bigquery
+SELECT EXPLODE(col) FROM _u -> presto
+SELECT EXPLODE(x) FROM tbl -> bigquery
+SELECT EXPLODE(x) FROM tbl -> presto
+SELECT FROM_UTC_TIMESTAMP('2016-08-31', 'Asia/Seoul') -> presto
+SELECT FROM_UTC_TIMESTAMP('2016-08-31', 'Asia/Seoul') -> spark
+SELECT LEFT(x, 2), RIGHT(x, 2) -> hive
+SELECT LEFT(x, 2), RIGHT(x, 2) -> presto
+SELECT MAKE_TIMESTAMP(2014, 12, 28, 6, 30, 45.887)
+SELECT MONTHS_BETWEEN('1997-02-28 10:30:00', '1996-10-30') -> duckdb
+SELECT MONTHS_BETWEEN('1997-02-28 10:30:00', '1996-10-30', FALSE) -> duckdb
+SELECT MONTHS_BETWEEN('1997-02-28 10:30:00', '1996-10-30', FALSE) -> hive
+SELECT POSEXPLODE(ARRAY('a')) -> duckdb
+SELECT POSEXPLODE(ARRAY(2, 3)) AS x -> bigquery
+SELECT POSEXPLODE(ARRAY(2, 3)) AS x -> presto
+SELECT POSEXPLODE(ARRAY(2, 3)), EXPLODE(ARRAY(4, 5, 6)) FROM tbl -> bigquery
+SELECT POSEXPLODE(ARRAY(2, 3)), EXPLODE(ARRAY(4, 5, 6)) FROM tbl -> presto
+SELECT POSEXPLODE(x) AS (a, b) -> duckdb
+SELECT POSEXPLODE(x) AS (a, b) -> presto
+SELECT RLIKE('John Doe', 'John.*') -> bigquery
+SELECT RLIKE('John Doe', 'John.*') -> hive
+SELECT RLIKE('John Doe', 'John.*') -> postgres
+SELECT RLIKE('John Doe', 'John.*') -> spark
+SELECT SPLIT('123|789', '\\|') -> duckdb
+SELECT SPLIT('123|789', '\\|') -> spark
+SELECT STRUCT(1, 2) -> duckdb
+SELECT STRUCT(1, 2) -> presto
+SELECT STRUCT(1, 2) -> spark
+SELECT STRUCT(x, 1, y AS col3, STRUCT(5)) FROM t -> duckdb
+SELECT STRUCT(x, 1, y AS col3, STRUCT(5)) FROM t -> spark
+SELECT STR_TO_MAP('a:1,b:2,c:3')
+SELECT STR_TO_MAP('a:1,b:2,c:3', ',', ':') -> presto
+SELECT STR_TO_MAP('a:1,b:2,c:3', ',', ':') -> spark
+SELECT SUBSTR('Spark SQL', 5)
+SELECT SUBSTR('Spark' FROM 5 FOR 1)
+SELECT SUBSTR(ENCODE('Spark SQL', 'utf-8'), 5)
+SELECT TIMESTAMPDIFF(MONTH, foo, bar) -> databricks
+SELECT TIMESTAMPDIFF(MONTH, foo, bar) -> spark
+SELECT TO_JSON(STRUCT('blah' AS x)) AS y -> presto
+SELECT TO_JSON(STRUCT('blah' AS x)) AS y -> spark
+SELECT TO_JSON(STRUCT('blah' AS x)) AS y -> trino
+SELECT TO_TIMESTAMP('2016-12-31 00:12:00') ->
+SELECT TO_TIMESTAMP('2016-12-31 00:12:00') -> duckdb
+SELECT TO_TIMESTAMP('2016-12-31 00:12:00') -> spark
+SELECT TO_TIMESTAMP('2016-12-31', 'yyyy-MM-dd') ->
+SELECT TO_TIMESTAMP('2016-12-31', 'yyyy-MM-dd') -> duckdb
+SELECT TO_TIMESTAMP('2016-12-31', 'yyyy-MM-dd') -> spark
+SELECT TO_TIMESTAMP(x, 'zZ') ->
+SELECT TO_TIMESTAMP(x, 'zZ') -> duckdb
+SELECT TO_UTC_TIMESTAMP('2016-08-31', 'Asia/Seoul') -> bigquery
+SELECT TO_UTC_TIMESTAMP('2016-08-31', 'Asia/Seoul') -> duckdb
+SELECT TO_UTC_TIMESTAMP('2016-08-31', 'Asia/Seoul') -> postgres
+SELECT TO_UTC_TIMESTAMP('2016-08-31', 'Asia/Seoul') -> presto
+SELECT TO_UTC_TIMESTAMP('2016-08-31', 'Asia/Seoul') -> redshift
+SELECT TO_UTC_TIMESTAMP('2016-08-31', 'Asia/Seoul') -> snowflake
+SELECT TO_UTC_TIMESTAMP('2016-08-31', 'Asia/Seoul') -> spark
+SELECT TRANSFORM(ARRAY(1, 2, 3), (x, i) -> x + i)
+SELECT TRANSFORM(ARRAY(1, 2, 3), x -> x + 1)
+SELECT TRANSFORM(name, age) ROW FORMAT DELIMITED FIELDS TERMINATED BY ',' LINES TERMINATED BY '\n' NULL DEFINED AS 'NULL' USING 'cat' AS (name_age STRING) ROW FORMAT DELIMITED FIELDS TERMINATED BY '@' LINES TERMINATED BY '\n' NULL DEFINED AS 'NULL' FROM person
+SELECT TRANSFORM(x) USING 'x' AS (x INT) FROM t
+SELECT TRANSFORM(zip_code, name, age) ROW FORMAT SERDE 'org.apache.hadoop.hive.serde2.lazy.LazySimpleSerDe' WITH SERDEPROPERTIES ('field.delim'='\t') USING 'cat' AS (a STRING, b STRING, c STRING) ROW FORMAT SERDE 'org.apache.hadoop.hive.serde2.lazy.LazySimpleSerDe' WITH SERDEPROPERTIES ('field.delim'='\t') FROM person WHERE zip_code > 94511
+SELECT TRANSFORM(zip_code, name, age) USING 'cat' AS (a STRING, b STRING, c STRING) FROM person WHERE zip_code > 94511
+SELECT TRANSFORM(zip_code, name, age) USING 'cat' AS (a, b, c) FROM person WHERE zip_code > 94511
+SELECT TRANSFORM(zip_code, name, age) USING 'cat' FROM person WHERE zip_code > 94500
+SELECT TRY_CAST('a' AS INT) -> spark2
+SELECT TRY_DIVIDE(a, b) -> databricks
+SELECT TRY_DIVIDE(a, b) -> snowflake
+SELECT TRY_DIVIDE(a, b) -> spark
+SELECT TRY_ELEMENT_AT(ARRAY(1, 2, 3), 2) -> databricks
+SELECT TRY_ELEMENT_AT(ARRAY(1, 2, 3), 2) -> duckdb
+SELECT TRY_ELEMENT_AT(ARRAY(1, 2, 3), 2) -> duckdb, version=1.1.0
+SELECT TRY_ELEMENT_AT(ARRAY(1, 2, 3), 2) -> presto
+SELECT TRY_ELEMENT_AT(ARRAY(1, 2, 3), 2) -> spark
+SELECT TRY_ELEMENT_AT(MAP(1, 'a', 2, 'b'), 2) -> databricks
+SELECT TRY_ELEMENT_AT(MAP(1, 'a', 2, 'b'), 2) -> duckdb
+SELECT TRY_ELEMENT_AT(MAP(1, 'a', 2, 'b'), 2) -> duckdb, version=1.1.0
+SELECT TRY_ELEMENT_AT(MAP(1, 'a', 2, 'b'), 2) -> spark
+SELECT UNIX_TIMESTAMP()
+SELECT a, LOGICAL_OR(b) FROM table GROUP BY a -> spark
+SELECT col, pos, POSEXPLODE(ARRAY(2, 3)) FROM _u -> presto
+SELECT h.id, amount FROM hourlycostagg h LATERAL VIEW inline(h.adjustments) as type, val, curr -> duckdb
+SELECT h.id, amount FROM hourlycostagg h LATERAL VIEW inline(h.costs) c -> duckdb
+SELECT id_column, name, age FROM test_table LATERAL VIEW INLINE(struc_column) explode_view AS name, age -> duckdb
+SELECT id_column, name, age FROM test_table LATERAL VIEW INLINE(struc_column) explode_view AS name, age -> presto
+SELECT named_struct('a', 1, 'b', 'x') -> databricks
+SELECT named_struct('a', 1, 'b', 'x') -> spark
+SET VAR v = 5 -> databricks
+SET VAR v = 5 -> spark
+SET VARIABLE (v1, v2) = (SELECT 1, 2) -> databricks
+SET VARIABLE (v1, v2) = (SELECT 1, 2) -> spark
+SET VARIABLE v = (SELECT MAX(c1) FROM VALUES (1), (2) AS T(c1)) -> databricks
+SET VARIABLE v = (SELECT MAX(c1) FROM VALUES (1), (2) AS T(c1)) -> spark
+SET VARIABLE v = 5 -> databricks
+SET VARIABLE v = 5 -> spark
+SET VARIABLE v = DEFAULT -> databricks
+SET VARIABLE v = DEFAULT -> spark
+SET VARIABLE v1 = 1, v2 = '2' -> databricks
+SET VARIABLE v1 = 1, v2 = '2' -> spark
+SPLIT(str, pattern, lim)
+STRING(x) ->
+STRING(x) -> spark
+STRING_AGG(x, ', ') -> spark
+STRING_AGG(x, ', ') -> spark, version=3.0.0
+STRING_AGG(x, ', ') -> spark, version=4.0.0
+TIMESTAMP(x) ->
+TIMESTAMP(x) -> spark
+TIMESTAMP_LTZ(x) ->
+TIMESTAMP_LTZ(x) -> spark
+TIMESTAMP_NTZ(x) ->
+TIMESTAMP_NTZ(x) -> spark
+TO_DATE(x, 'yyyy') -> databricks
+TO_DATE(x, 'yyyy') -> duckdb
+TO_DATE(x, 'yyyy') -> hive
+TO_DATE(x, 'yyyy') -> presto
+TO_DATE(x, 'yyyy') -> snowflake
+TO_DATE(x, 'yyyy') -> spark
+TO_DATE(x, 'yyyy-MM-dd') -> databricks
+TO_DATE(x, 'yyyy-MM-dd') -> duckdb
+TO_DATE(x, 'yyyy-MM-dd') -> hive
+TO_DATE(x, 'yyyy-MM-dd') -> presto
+TO_DATE(x, 'yyyy-MM-dd') -> snowflake
+TO_DATE(x, 'yyyy-MM-dd') -> spark
+TRIM('SL', 'SSparkSQLS') -> spark
+TRIM(BOTH 'SL' FROM 'SSparkSQLS')
+TRIM(LEADING 'SL' FROM 'SSparkSQLS')
+TRIM(TRAILING 'SL' FROM 'SSparkSQLS')
+TRUNC(date_col, 'MM')
+UNHEX(MD5(x)) -> bigquery
+WEEKOFYEAR(TO_DATE(x))
+YEAR('2021-03-01') -> duckdb
+YEAR('2021-03-01') -> hive
+YEAR('2021-03-01') -> presto
+YEAR('2021-03-01') -> spark
+\n            WITH hourlycostagg AS (\n                SELECT\n                    101 AS id,\n                    ARRAY(\n                        STRUCT(10.0 AS amount, 'USD' AS currency),\n                        STRUCT(20.0 AS amount, 'EUR' AS currency)\n                    ) AS costs,\n                    ARRAY(\n                        STRUCT('tax' AS type, 0.15 AS val, 'EUR' AS currency),\n                        STRUCT('fee' AS type, 5.00 AS val, 'EUR' AS currency)\n                    ) AS adjustments,\n                    ARRAY(\n                        STRUCT(\n                            12.0 AS length,\n                            STRUCT('A' AS tag, 98.5 AS score) AS details\n                        ),\n                        STRUCT(\n                            23.0 AS length,\n                            STRUCT('B' AS tag, 99.5 AS score) AS details\n                        )\n                    ) AS info\n            )\n            SELECT\n                h.id,\n                amount,\n                currency,\n                type,\n                val,\n                leng\n            FROM hourlycostagg h\n            LATERAL VIEW inline(h.costs) c\n            LATERAL VIEW inline(h.adjustments) as type, val, curr\n            LATERAL VIEW inline(h.info) exploded as leng, det\n             -> duckdb
+any_value(col, true)
+bigquery -> SELECT * FROM produce AS p PIVOT(SUM(p.sales) AS sales FOR quarter IN ('Q1' AS Q1, 'Q2' AS Q1))
+databricks -> PERCENTILE_APPROX(DISTINCT col, 0.3)
+databricks -> PERCENTILE_APPROX(DISTINCT col, 0.3, 200)
+databricks -> SELECT * FROM foo TIMESTAMP AS OF '2020-01-01 00:00:00' AS bar
+databricks -> SELECT * FROM quarterly_sales PIVOT(SUM(amount) AS amount, 'dummy' AS bar FOR quarter IN ('2023_Q1'))
+databricks -> SELECT * FROM {df}
+databricks -> SELECT * FROM {df} WHERE id > :foo
+databricks -> SELECT ARRAY_INSERT(ARRAY('a', 'b', 'c'), 1, 'z')
+databricks -> SELECT ELEMENT_AT(ARRAY(1, 2, 3), 1)
+databricks -> SELECT TIMESTAMPDIFF(MONTH, foo, bar)
+databricks -> SELECT TRY_DIVIDE(a, b)
+databricks -> SELECT TRY_ELEMENT_AT(ARRAY(1, 2, 3), 2)
+databricks -> SELECT TRY_ELEMENT_AT(MAP(1, 'a', 2, 'b'), 2)
+duckdb -> SELECT * FROM parquet.`name.parquet`
+duckdb -> SELECT DATEDIFF(MONTH, CAST('1996-10-30' AS TIMESTAMP), CAST('1997-02-28 10:30:00' AS TIMESTAMP))
+duckdb -> SELECT SPLIT('123|789', '\\|')
+duckdb -> SELECT TO_TIMESTAMP('2016-12-31', 'yyyy-MM-dd')
+first(col, true)
+first_value(col, true)
+last(col, true)
+last_value(col, true)
+postgres -> CAST(3.14159 AS BIGINT)
+postgres -> SELECT CAST('a' AS STRING COLLATE foo)
+presto -> SELECT SPLIT('123|789', '\\|')
+presto -> SELECT TRY_ELEMENT_AT(ARRAY(1, 2, 3), 2)
+snowflake -> SELECT * FROM produce PIVOT(SUM(produce.sales) FOR quarter IN ('Q1' AS `'Q1'`, 'Q2' AS `'Q2'`))
+snowflake -> SELECT piv.Q1 FROM (SELECT * FROM (SELECT * FROM produce) PIVOT(SUM(sales) FOR quarter IN ('Q1' AS `'Q1'`, 'Q2' AS `'Q2'`))) AS piv
+snowflake -> SELECT piv.Q1 FROM (SELECT * FROM produce PIVOT(SUM(sales) FOR quarter IN ('Q1' AS `'Q1'`, 'Q2' AS `'Q2'`))) AS piv
+spark -> MAP()
+spark -> PERCENTILE_APPROX(DISTINCT col, 0.3)
+spark -> PERCENTILE_APPROX(DISTINCT col, 0.3, 200)
+spark -> SELECT * FROM foo TIMESTAMP AS OF '2020-01-01 00:00:00' AS bar
+spark -> SELECT * FROM quarterly_sales PIVOT(SUM(amount) AS amount, 'dummy' AS bar FOR quarter IN ('2023_Q1'))
+spark -> SELECT DATE_ADD(MONTH, 20, col)
+spark -> SELECT ELEMENT_AT(ARRAY(1, 2, 3), 1)
+spark -> SELECT STR_TO_MAP('a:1,b:2,c:3', ',', ':')
+spark -> SELECT TRY_DIVIDE(a, b)
+spark2 -> SELECT ELEMENT_AT(ARRAY(1, 2, 3), 1)
+trino -> CAST(x AS TIMESTAMP)

@@ -381,6 +381,7 @@ var dialectSettings = map[string]*Settings{
 		StringEscapes: map[rune]bool{
 			'\'': true,
 		},
+		StringEscapesList: []string{"'"},
 		ByteStringEscapes: map[rune]bool{
 			'\'': true,
 		},
@@ -812,6 +813,7 @@ var dialectSettings = map[string]*Settings{
 			'\'': true,
 			'\\': true,
 		},
+		StringEscapesList: []string{"'", "\\"},
 		ByteStringEscapes: map[rune]bool{
 			'\'': true,
 			'\\': true,
@@ -1276,6 +1278,7 @@ var dialectSettings = map[string]*Settings{
 		StringEscapes: map[rune]bool{
 			'\\': true,
 		},
+		StringEscapesList: []string{"\\"},
 		ByteStringEscapes: map[rune]bool{
 			'\\': true,
 		},
@@ -1732,6 +1735,7 @@ var dialectSettings = map[string]*Settings{
 			'\'': true,
 			'\\': true,
 		},
+		StringEscapesList: []string{"'", "\\"},
 		ByteStringEscapes: map[rune]bool{
 			'\'': true,
 			'\\': true,
@@ -2178,6 +2182,7 @@ var dialectSettings = map[string]*Settings{
 		StringEscapes: map[rune]bool{
 			'\\': true,
 		},
+		StringEscapesList: []string{"\\"},
 		ByteStringEscapes: map[rune]bool{
 			'\\': true,
 		},
@@ -2672,6 +2677,7 @@ var dialectSettings = map[string]*Settings{
 			'\'': true,
 			'\\': true,
 		},
+		StringEscapesList: []string{"'", "\"", "\\"},
 		ByteStringEscapes: map[rune]bool{
 			'"':  true,
 			'\'': true,
@@ -3099,6 +3105,7 @@ var dialectSettings = map[string]*Settings{
 		StringEscapes: map[rune]bool{
 			'\'': true,
 		},
+		StringEscapesList: []string{"'"},
 		ByteStringEscapes: map[rune]bool{
 			'\'': true,
 		},
@@ -3499,6 +3506,7 @@ var dialectSettings = map[string]*Settings{
 		StringEscapes: map[rune]bool{
 			'\\': true,
 		},
+		StringEscapesList: []string{"\\"},
 		ByteStringEscapes: map[rune]bool{
 			'\\': true,
 		},
@@ -3911,6 +3919,7 @@ var dialectSettings = map[string]*Settings{
 		StringEscapes: map[rune]bool{
 			'\'': true,
 		},
+		StringEscapesList: []string{"'"},
 		ByteStringEscapes: map[rune]bool{
 			'\'': true,
 		},
@@ -4341,6 +4350,7 @@ var dialectSettings = map[string]*Settings{
 		StringEscapes: map[rune]bool{
 			'\'': true,
 		},
+		StringEscapesList: []string{"'"},
 		ByteStringEscapes: map[rune]bool{
 			'\'': true,
 			'\\': true,
@@ -4770,6 +4780,7 @@ var dialectSettings = map[string]*Settings{
 		StringEscapes: map[rune]bool{
 			'\'': true,
 		},
+		StringEscapesList: []string{"'"},
 		ByteStringEscapes: map[rune]bool{
 			'\'': true,
 		},
@@ -5179,6 +5190,7 @@ var dialectSettings = map[string]*Settings{
 		StringEscapes: map[rune]bool{
 			'\'': true,
 		},
+		StringEscapesList: []string{"'"},
 		ByteStringEscapes: map[rune]bool{
 			'\'': true,
 		},
@@ -5610,6 +5622,7 @@ var dialectSettings = map[string]*Settings{
 		StringEscapes: map[rune]bool{
 			'\'': true,
 		},
+		StringEscapesList: []string{"'"},
 		ByteStringEscapes: map[rune]bool{
 			'\'': true,
 		},
@@ -6034,6 +6047,7 @@ var dialectSettings = map[string]*Settings{
 		StringEscapes: map[rune]bool{
 			'\\': true,
 		},
+		StringEscapesList: []string{"\\"},
 		ByteStringEscapes: map[rune]bool{
 			'\\': true,
 		},
@@ -6500,6 +6514,7 @@ var dialectSettings = map[string]*Settings{
 		StringEscapes: map[rune]bool{
 			'\'': true,
 		},
+		StringEscapesList: []string{"'"},
 		ByteStringEscapes: map[rune]bool{
 			'\'': true,
 		},
@@ -6991,6 +7006,7 @@ var dialectSettings = map[string]*Settings{
 			'\'': true,
 			'\\': true,
 		},
+		StringEscapesList: []string{"'", "\"", "\\"},
 		ByteStringEscapes: map[rune]bool{
 			'"':  true,
 			'\'': true,
@@ -7432,6 +7448,7 @@ var dialectSettings = map[string]*Settings{
 		StringEscapes: map[rune]bool{
 			'\'': true,
 		},
+		StringEscapesList: []string{"'"},
 		ByteStringEscapes: map[rune]bool{
 			'\'': true,
 		},
@@ -7883,6 +7900,7 @@ var dialectSettings = map[string]*Settings{
 		StringEscapes: map[rune]bool{
 			'\'': true,
 		},
+		StringEscapesList: []string{"'"},
 		ByteStringEscapes: map[rune]bool{
 			'\'': true,
 			'\\': true,
@@ -8313,6 +8331,7 @@ var dialectSettings = map[string]*Settings{
 		StringEscapes: map[rune]bool{
 			'\'': true,
 		},
+		StringEscapesList: []string{"'"},
 		ByteStringEscapes: map[rune]bool{
 			'\'': true,
 		},
@@ -8718,6 +8737,7 @@ var dialectSettings = map[string]*Settings{
 		StringEscapes: map[rune]bool{
 			'\'': true,
 		},
+		StringEscapesList: []string{"'"},
 		ByteStringEscapes: map[rune]bool{
 			'\'': true,
 		},
@@ -9170,6 +9190,7 @@ var dialectSettings = map[string]*Settings{
 			'\'': true,
 			'\\': true,
 		},
+		StringEscapesList: []string{"\\", "'"},
 		ByteStringEscapes: map[rune]bool{
 			'\'': true,
 			'\\': true,
@@ -9634,6 +9655,7 @@ var dialectSettings = map[string]*Settings{
 		StringEscapes: map[rune]bool{
 			'\'': true,
 		},
+		StringEscapesList: []string{"'"},
 		ByteStringEscapes: map[rune]bool{
 			'\'': true,
 		},
@@ -10138,6 +10160,7 @@ var dialectSettings = map[string]*Settings{
 			'\'': true,
 			'\\': true,
 		},
+		StringEscapesList: []string{"'", "\"", "\\"},
 		ByteStringEscapes: map[rune]bool{
 			'"':  true,
 			'\'': true,
@@ -10597,6 +10620,7 @@ var dialectSettings = map[string]*Settings{
 			'\'': true,
 			'\\': true,
 		},
+		StringEscapesList: []string{"\\", "'"},
 		ByteStringEscapes: map[rune]bool{
 			'\'': true,
 			'\\': true,
@@ -11012,6 +11036,7 @@ var dialectSettings = map[string]*Settings{
 		StringEscapes: map[rune]bool{
 			'\'': true,
 		},
+		StringEscapesList: []string{"'"},
 		ByteStringEscapes: map[rune]bool{
 			'\'': true,
 		},
@@ -11437,6 +11462,7 @@ var dialectSettings = map[string]*Settings{
 		StringEscapes: map[rune]bool{
 			'\\': true,
 		},
+		StringEscapesList: []string{"\\"},
 		ByteStringEscapes: map[rune]bool{
 			'\\': true,
 		},
@@ -11876,6 +11902,7 @@ var dialectSettings = map[string]*Settings{
 		StringEscapes: map[rune]bool{
 			'\\': true,
 		},
+		StringEscapesList: []string{"\\"},
 		ByteStringEscapes: map[rune]bool{
 			'\\': true,
 		},
@@ -12306,6 +12333,7 @@ var dialectSettings = map[string]*Settings{
 		StringEscapes: map[rune]bool{
 			'\'': true,
 		},
+		StringEscapesList: []string{"'"},
 		ByteStringEscapes: map[rune]bool{
 			'\'': true,
 		},
@@ -12783,6 +12811,7 @@ var dialectSettings = map[string]*Settings{
 			'\'': true,
 			'\\': true,
 		},
+		StringEscapesList: []string{"'", "\"", "\\"},
 		ByteStringEscapes: map[rune]bool{
 			'"':  true,
 			'\'': true,
@@ -13212,6 +13241,7 @@ var dialectSettings = map[string]*Settings{
 		StringEscapes: map[rune]bool{
 			'\'': true,
 		},
+		StringEscapesList: []string{"'"},
 		ByteStringEscapes: map[rune]bool{
 			'\'': true,
 		},
@@ -13636,6 +13666,7 @@ var dialectSettings = map[string]*Settings{
 		StringEscapes: map[rune]bool{
 			'\'': true,
 		},
+		StringEscapesList: []string{"'"},
 		ByteStringEscapes: map[rune]bool{
 			'\'': true,
 		},
@@ -14051,6 +14082,7 @@ var dialectSettings = map[string]*Settings{
 		StringEscapes: map[rune]bool{
 			'\'': true,
 		},
+		StringEscapesList: []string{"'"},
 		ByteStringEscapes: map[rune]bool{
 			'\'': true,
 		},
@@ -14481,6 +14513,7 @@ var dialectSettings = map[string]*Settings{
 		StringEscapes: map[rune]bool{
 			'\'': true,
 		},
+		StringEscapesList: []string{"'"},
 		ByteStringEscapes: map[rune]bool{
 			'\'': true,
 		},

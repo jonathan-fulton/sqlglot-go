@@ -120,11 +120,10 @@ func New(dialectName string, opts Options) (*Generator, error) {
 		quoteJSONPathKeyUsingBrackets: true,
 	}
 
-	// _escaped_quote_end / _escaped_identifier_end
+	// _escaped_quote_end / _escaped_identifier_end (Python STRING_ESCAPES[0])
 	stringEscape := "'"
-	for r := range tokSettings.StringEscapes {
-		stringEscape = string(r)
-		break // Python takes STRING_ESCAPES[0]; sets have one element in practice
+	if len(tokSettings.StringEscapesList) > 0 {
+		stringEscape = tokSettings.StringEscapesList[0]
 	}
 	g.escapedQuoteEnd = stringEscape + flags.QuoteEnd
 	if flags.ByteEnd != nil {

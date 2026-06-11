@@ -20,6 +20,7 @@ type Settings struct {
 	Identifiers                      map[rune]string
 	Comments                         map[string]string // "" end = single-line comment
 	StringEscapes                    map[rune]bool
+	StringEscapesList                []string // Python STRING_ESCAPES list order
 	ByteStringEscapes                map[rune]bool
 	IdentifierEscapes                map[rune]bool
 	EscapeFollowChars                map[rune]bool

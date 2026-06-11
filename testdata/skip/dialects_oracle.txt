@@ -1,1 +1,229 @@
-*
+# pending: known-failing cases for dialects/oracle (one key per line; shrink only)
+ALTER TABLE Payments ADD (Stock NUMBER NOT NULL, dropid VARCHAR2(500) NOT NULL)
+CREATE OR REPLACE FORCE VIEW foo1.foo2
+CREATE PRIVATE TEMPORARY TABLE t AS SELECT * FROM orders
+CURRENT_TIMESTAMP BETWEEN TO_DATE(f.C_SDATE, 'YYYY/MM/DD') AND TO_DATE(f.C_EDATE, 'YYYY/MM/DD') -> oracle
+CURRENT_TIMESTAMP BETWEEN TO_DATE(f.C_SDATE, 'YYYY/MM/DD') AND TO_DATE(f.C_EDATE, 'YYYY/MM/DD') -> postgres
+DATE '2022-01-01' ->
+DATE '2022-01-01' -> mysql
+DATE '2022-01-01' -> oracle
+DATE '2022-01-01' -> postgres
+DBMS_RANDOM.NORMAL
+DBMS_RANDOM.VALUE()
+DBMS_RANDOM.VALUE(low, high)
+INSERT /*+ APPEND(d) */ INTO dest d (i, value) SELECT 1, 'value' FROM dual
+INSERT /*+ APPEND(d) */ INTO dest d VALUES (i, 'Value')
+L2_DISTANCE(x, y)
+MERGE INTO target tgt USING (SELECT id, col1 FROM source_tbl) src ON tgt.id = src.id WHEN MATCHED THEN UPDATE SET tgt.col1 = src.col1 WHERE tgt.some_column IS NULL WHEN NOT MATCHED THEN INSERT (id, col1) VALUES (src.id, src.col1) WHERE NOT src.col1 IS NULL -> oracle
+NVL(NULL, 1) -> oracle
+SELECT (SYSTIMESTAMP - order_date) DAY(9) TO SECOND FROM orders
+SELECT (SYSTIMESTAMP - order_date) DAY(9) TO SECOND(3) FROM orders
+SELECT (TIMESTAMP '2025-12-30 20:00:00' - TIMESTAMP '2025-12-29 14:30:00') DAY TO SECOND
+SELECT * FROM JSON_TABLE(my_doc, '$.data[*]' COLUMNS(NAME VARCHAR2(200) PATH '$.name', DATA CLOB FORMAT JSON PATH '$.data')) j
+SELECT * FROM T ORDER BY I OFFSET NVL(:variable1, 10) ROWS FETCH NEXT NVL(:variable2, 10) ROWS ONLY
+SELECT * FROM t FETCH FIRST 10 ROWS ONLY -> tsql
+SELECT * FROM t START WITH col CONNECT BY NOCYCLE PRIOR col1 = col2
+SELECT * FROM t WHERE JSON_EXISTS(name FORMAT JSON, '$[1].middle' DEFAULT 1 ON ERROR TRUE ON EMPTY)
+SELECT * FROM t WHERE JSON_EXISTS(name FORMAT JSON, '$[1].middle' NULL ON EMPTY)
+SELECT * FROM t WHERE JSON_EXISTS(name FORMAT JSON, '$[1].middle' PASSING 'name1' AS "var1", 'name2' AS "var2" DEFAULT 1 ON ERROR TRUE ON EMPTY)
+SELECT * FROM t WHERE JSON_EXISTS(name FORMAT JSON, '$[1].middle' PASSING 'name1' AS "var1", 'name2' AS "var2" NULL ON EMPTY)
+SELECT * FROM t WHERE JSON_EXISTS(name FORMAT JSON, '$[1].middle' PASSING 'name1' AS "var1", 'name2' AS "var2" TRUE ON ERROR)
+SELECT * FROM t WHERE JSON_EXISTS(name FORMAT JSON, '$[1].middle' PASSING 'name1' AS "var1", 'name2' AS "var2")
+SELECT * FROM t WHERE JSON_EXISTS(name FORMAT JSON, '$[1].middle' TRUE ON ERROR)
+SELECT * FROM t WHERE JSON_EXISTS(name FORMAT JSON, '$[1].middle')
+SELECT * FROM t WHERE JSON_EXISTS(name, '$[1].middle' DEFAULT 1 ON ERROR TRUE ON EMPTY)
+SELECT * FROM t WHERE JSON_EXISTS(name, '$[1].middle' NULL ON EMPTY)
+SELECT * FROM t WHERE JSON_EXISTS(name, '$[1].middle' PASSING 'name1' AS "var1", 'name2' AS "var2" DEFAULT 1 ON ERROR TRUE ON EMPTY)
+SELECT * FROM t WHERE JSON_EXISTS(name, '$[1].middle' PASSING 'name1' AS "var1", 'name2' AS "var2" NULL ON EMPTY)
+SELECT * FROM t WHERE JSON_EXISTS(name, '$[1].middle' PASSING 'name1' AS "var1", 'name2' AS "var2" TRUE ON ERROR)
+SELECT * FROM t WHERE JSON_EXISTS(name, '$[1].middle' PASSING 'name1' AS "var1", 'name2' AS "var2")
+SELECT * FROM t WHERE JSON_EXISTS(name, '$[1].middle' TRUE ON ERROR)
+SELECT * FROM t WHERE JSON_EXISTS(name, '$[1].middle')
+SELECT * FROM table_name SAMPLE (25) s
+SELECT * FROM tbl WITH CHECK OPTION
+SELECT * FROM tbl WITH CHECK OPTION CONSTRAINT name
+SELECT * FROM tbl WITH READ ONLY
+SELECT * FROM tbl WITH READ ONLY CONSTRAINT name
+SELECT * FROM test WHERE MOD(col1, 4) = 3 -> oracle
+SELECT /*+ LEADING(departments employees) USE_NL(employees) */ * FROM employees JOIN departments ON employees.department_id = departments.department_id
+SELECT /*+ LEADING(e j) */ * FROM employees e, departments d, job_history j WHERE e.department_id = d.department_id AND e.hire_date = j.start_date
+SELECT /*+ NO_INDEX_FFS(items item_order_ix) */ order_id FROM order_items items
+SELECT /*+ USE_NL(A B C) */ A.COL_TEST FROM TABLE_A A, TABLE_B B, TABLE_C C
+SELECT /*+ USE_NL(A B) */ A.COL_TEST FROM TABLE_A A, TABLE_B B
+SELECT /*+ USE_NL(bbbbbbbbbbbbbbbbbbbbbbbb) LEADING(aaaaaaaaaaaaaaaaaaaaaaaa bbbbbbbbbbbbbbbbbbbbbbbb cccccccccccccccccccccccc dddddddddddddddddddddddd) INDEX(cccccccccccccccccccccccc) */ * FROM aaaaaaaaaaaaaaaaaaaaaaaa JOIN bbbbbbbbbbbbbbbbbbbbbbbb ON aaaaaaaaaaaaaaaaaaaaaaaa.id = bbbbbbbbbbbbbbbbbbbbbbbb.a_id JOIN cccccccccccccccccccccccc ON bbbbbbbbbbbbbbbbbbbbbbbb.id = cccccccccccccccccccccccc.b_id JOIN dddddddddddddddddddddddd ON cccccccccccccccccccccccc.id = dddddddddddddddddddddddd.c_id
+SELECT CAST('January 15, 1989, 11:00 A.M.' AS DATE DEFAULT NULL ON CONVERSION ERROR, 'Month dd, YYYY, HH:MI A.M.') FROM DUAL
+SELECT DBMS_RANDOM.VALUE() -> oracle
+SELECT DBMS_RANDOM.VALUE() -> postgres
+SELECT INSTR(haystack, needle)
+SELECT JSON_ARRAY(FOO() FORMAT JSON, BAR() NULL ON NULL RETURNING CLOB STRICT)
+SELECT JSON_ARRAYAGG(FOO() FORMAT JSON ORDER BY bar NULL ON NULL RETURNING CLOB STRICT)
+SELECT JSON_ARRAYAGG(JSON_OBJECT('RNK': RNK, 'RATING_CODE': RATING_CODE, 'DATE_VALUE': DATE_VALUE, 'AGENT_ID': AGENT_ID RETURNING CLOB) RETURNING CLOB) AS JSON_DATA FROM tablename
+SELECT LISTAGG(last_name, '; ' ON OVERFLOW ERROR) WITHIN GROUP (ORDER BY hire_date) FROM employees
+SELECT LISTAGG(last_name, '; ' ON OVERFLOW TRUNCATE '...' WITH COUNT) WITHIN GROUP (ORDER BY hire_date) FROM employees
+SELECT SYSTIMESTAMP AT TIME ZONE 'UTC'
+SELECT TO_CHAR(-100, 'L99', 'NL_CURRENCY = '' AusDollars '' ')
+SELECT TO_DATE('2024-12-12', 'YYYY-MM-DD') -> duckdb
+SELECT TO_DATE('2024-12-12', 'YYYY-MM-DD') -> oracle
+SELECT TO_DATE('January 15, 1989, 11:00 A.M.')
+SELECT TO_TIMESTAMP('05 Dec 2000 10:00 A.M.', 'DD Mon YYYY HH12:MI A.M.')
+SELECT TO_TIMESTAMP('05 Dec 2000 10:00 AM', 'DD Mon YYYY HH12:MI AM')
+SELECT TO_TIMESTAMP('05 Dec 2000 10:00 P.M.', 'DD Mon YYYY HH12:MI P.M.')
+SELECT TO_TIMESTAMP('05 Dec 2000 10:00 PM', 'DD Mon YYYY HH12:MI PM')
+SELECT TO_TIMESTAMP('2024-12-12 12:12:12.000000', 'YYYY-MM-DD HH24:MI:SS.FF6') -> duckdb
+SELECT TO_TIMESTAMP('2024-12-12 12:12:12.000000', 'YYYY-MM-DD HH24:MI:SS.FF6') -> oracle
+SELECT TRIM('|' FROM '||Hello ||| world||') -> clickhouse
+SELECT TRIM('|' FROM '||Hello ||| world||') -> oracle
+SELECT TRUNC(SYSDATE)
+SELECT department_id BULK COLLECT INTO v_department_ids FROM departments
+SELECT department_id, department_name BULK COLLECT INTO v_department_ids, v_department_names FROM departments
+SELECT department_id, department_name INTO v_department_id, v_department_name FROM departments FETCH FIRST 1 ROWS ONLY -> oracle
+SELECT e1.x, e2.x FROM e e1, e e2 WHERE e1.y (+) = e2.y
+SELECT e1.x, e2.x FROM e e1, e e2 WHERE e1.y = e2.y (+) -> oracle
+SELECT id, PRIOR name AS parent_name, name FROM tree CONNECT BY NOCYCLE PRIOR id = parent_id
+SELECT last_name, employee_id, manager_id, LEVEL FROM employees START WITH employee_id = 100 CONNECT BY PRIOR employee_id = manager_id ORDER SIBLINGS BY last_name
+SELECT warehouse_name warehouse,\n   warehouse2."Water", warehouse2."Rail"\n   FROM warehouses,\n   XMLTABLE('/Warehouse'\n      PASSING warehouses.warehouse_spec\n      COLUMNS\n         "Water" varchar2(6) PATH 'WaterAccess',\n         "Rail" varchar2(6) PATH 'RailAccess')\n      warehouse2 -> oracle
+SELECT x.* FROM example t, XMLTABLE(XMLNAMESPACES(DEFAULT 'http://example.com/default', 'http://example.com/ns1' AS "ns1"), '/root/data' PASSING t.xml COLUMNS id NUMBER PATH '@id', value VARCHAR2(100) PATH 'ns1:value/text()') x
+SELECT\n  *\nFROM JSON_TABLE(res, '$.info[*]' COLUMNS(\n  tempid NUMBER PATH '$.tempid',\n  NESTED PATH '$.calid[*]' COLUMNS(last_dt PATH '$.last_dt ')\n)) src
+SELECT\n  CASE WHEN DBMS_LOB.GETLENGTH(info) < 32000 THEN DBMS_LOB.SUBSTR(info) END AS info_txt,\n  info AS info_clob\nFROM schemaname.tablename ar\nINNER JOIN JSON_TABLE(:emps, '$[*]' COLUMNS(empno NUMBER PATH '$')) jt\n  ON ar.empno = jt.empno
+SYSDATE
+SYSTIMESTAMP
+TO_CHAR(x) -> doris
+TO_CHAR(x) -> oracle
+TO_NUMBER('dino' DEFAULT 0 ON CONVERSION ERROR)
+TO_NUMBER('dino' DEFAULT 0 ON CONVERSION ERROR, '9999')
+TO_NUMBER('dino' DEFAULT 0 ON CONVERSION ERROR, '9999', 'NLS_NUMERIC_CHARACTERS = ''.,''')
+TO_NUMBER(expr, fmt, nlsparam) -> oracle
+TO_NUMBER(expr, fmt, nlsparam) -> teradata
+TO_NUMBER(x) -> bigquery
+TO_NUMBER(x) -> doris
+TO_NUMBER(x) -> drill
+TO_NUMBER(x) -> duckdb
+TO_NUMBER(x) -> hive
+TO_NUMBER(x) -> mysql
+TO_NUMBER(x) -> oracle
+TO_NUMBER(x) -> postgres
+TO_NUMBER(x) -> presto
+TO_NUMBER(x) -> redshift
+TO_NUMBER(x) -> snowflake
+TO_NUMBER(x) -> spark
+TO_NUMBER(x) -> spark2
+TO_NUMBER(x) -> starrocks
+TO_NUMBER(x) -> tableau
+TO_NUMBER(x) -> teradata
+TO_NUMBER(x, fmt) -> databricks
+TO_NUMBER(x, fmt) -> drill
+TO_NUMBER(x, fmt) -> oracle
+TO_NUMBER(x, fmt) -> postgres
+TO_NUMBER(x, fmt) -> redshift
+TO_NUMBER(x, fmt) -> snowflake
+TO_NUMBER(x, fmt) -> spark
+TO_NUMBER(x, fmt) -> teradata
+TO_TIMESTAMP('foo')
+TRIM(BOTH 'h' FROM 'Hello World') -> clickhouse
+TRIM(BOTH 'h' FROM 'Hello World') -> oracle
+TRUNC(3.14159)
+TRUNC(3.14159) -> mysql
+TRUNC(3.14159) -> oracle
+TRUNC(3.14159) -> postgres
+TRUNC(3.14159) -> tsql
+TRUNC(3.14159, 2)
+TRUNC(3.14159, 2) -> bigquery
+TRUNC(3.14159, 2) -> clickhouse
+TRUNC(3.14159, 2) -> duckdb
+TRUNC(3.14159, 2) -> mysql
+TRUNC(3.14159, 2) -> oracle
+TRUNC(3.14159, 2) -> postgres
+TRUNC(3.14159, 2) -> presto
+TRUNC(3.14159, 2) -> snowflake
+TRUNC(3.14159, 2) -> spark
+TRUNC(3.14159, 2) -> tsql
+TRUNC(CAST(x AS DATE), 'DAY') -> bigquery
+TRUNC(CAST(x AS DATE), 'DAY') -> duckdb
+TRUNC(CAST(x AS DATE), 'DAY') -> oracle
+TRUNC(CAST(x AS DATE), 'DAY') -> postgres
+TRUNC(CAST(x AS DATE), 'DAY') -> snowflake
+TRUNC(CAST(x AS DATE), 'DAY') -> spark
+TRUNC(CAST(x AS DATE), 'DAY') -> tsql
+TRUNC(CAST(x AS DATE), 'MONTH') -> bigquery
+TRUNC(CAST(x AS DATE), 'MONTH') -> duckdb
+TRUNC(CAST(x AS DATE), 'MONTH') -> oracle
+TRUNC(CAST(x AS DATE), 'MONTH') -> postgres
+TRUNC(CAST(x AS DATE), 'MONTH') -> snowflake
+TRUNC(CAST(x AS DATE), 'MONTH') -> spark
+TRUNC(CAST(x AS DATE), 'MONTH') -> tsql
+TRUNC(CAST(x AS DATE), 'QUARTER') -> bigquery
+TRUNC(CAST(x AS DATE), 'QUARTER') -> duckdb
+TRUNC(CAST(x AS DATE), 'QUARTER') -> oracle
+TRUNC(CAST(x AS DATE), 'QUARTER') -> postgres
+TRUNC(CAST(x AS DATE), 'QUARTER') -> snowflake
+TRUNC(CAST(x AS DATE), 'QUARTER') -> spark
+TRUNC(CAST(x AS DATE), 'QUARTER') -> tsql
+TRUNC(CAST(x AS DATE), 'WEEK') -> bigquery
+TRUNC(CAST(x AS DATE), 'WEEK') -> duckdb
+TRUNC(CAST(x AS DATE), 'WEEK') -> oracle
+TRUNC(CAST(x AS DATE), 'WEEK') -> postgres
+TRUNC(CAST(x AS DATE), 'WEEK') -> snowflake
+TRUNC(CAST(x AS DATE), 'WEEK') -> spark
+TRUNC(CAST(x AS DATE), 'WEEK') -> tsql
+TRUNC(CAST(x AS DATE), 'YEAR') -> bigquery
+TRUNC(CAST(x AS DATE), 'YEAR') -> duckdb
+TRUNC(CAST(x AS DATE), 'YEAR') -> oracle
+TRUNC(CAST(x AS DATE), 'YEAR') -> postgres
+TRUNC(CAST(x AS DATE), 'YEAR') -> snowflake
+TRUNC(CAST(x AS DATE), 'YEAR') -> spark
+TRUNC(CAST(x AS DATE), 'YEAR') -> tsql
+TRUNC(CAST(x AS TIMESTAMP), 'DAY') -> duckdb
+TRUNC(CAST(x AS TIMESTAMP), 'DAY') -> oracle
+TRUNC(CAST(x AS TIMESTAMP), 'DAY') -> postgres
+TRUNC(CAST(x AS TIMESTAMP), 'DAY') -> snowflake
+TRUNC(CAST(x AS TIMESTAMP), 'DAY') -> spark
+TRUNC(CAST(x AS TIMESTAMP), 'DAY') -> tsql
+TRUNC(CAST(x AS TIMESTAMP), 'HOUR') -> duckdb
+TRUNC(CAST(x AS TIMESTAMP), 'HOUR') -> oracle
+TRUNC(CAST(x AS TIMESTAMP), 'HOUR') -> postgres
+TRUNC(CAST(x AS TIMESTAMP), 'HOUR') -> snowflake
+TRUNC(CAST(x AS TIMESTAMP), 'HOUR') -> spark
+TRUNC(CAST(x AS TIMESTAMP), 'HOUR') -> tsql
+TRUNC(CAST(x AS TIMESTAMP), 'MINUTE') -> duckdb
+TRUNC(CAST(x AS TIMESTAMP), 'MINUTE') -> oracle
+TRUNC(CAST(x AS TIMESTAMP), 'MINUTE') -> postgres
+TRUNC(CAST(x AS TIMESTAMP), 'MINUTE') -> snowflake
+TRUNC(CAST(x AS TIMESTAMP), 'MINUTE') -> spark
+TRUNC(CAST(x AS TIMESTAMP), 'MINUTE') -> tsql
+TRUNC(CAST(x AS TIMESTAMP), 'MONTH') -> duckdb
+TRUNC(CAST(x AS TIMESTAMP), 'MONTH') -> oracle
+TRUNC(CAST(x AS TIMESTAMP), 'MONTH') -> postgres
+TRUNC(CAST(x AS TIMESTAMP), 'MONTH') -> snowflake
+TRUNC(CAST(x AS TIMESTAMP), 'MONTH') -> spark
+TRUNC(CAST(x AS TIMESTAMP), 'MONTH') -> tsql
+TRUNC(CAST(x AS TIMESTAMP), 'SECOND') -> duckdb
+TRUNC(CAST(x AS TIMESTAMP), 'SECOND') -> oracle
+TRUNC(CAST(x AS TIMESTAMP), 'SECOND') -> postgres
+TRUNC(CAST(x AS TIMESTAMP), 'SECOND') -> snowflake
+TRUNC(CAST(x AS TIMESTAMP), 'SECOND') -> spark
+TRUNC(CAST(x AS TIMESTAMP), 'SECOND') -> tsql
+TRUNC(CAST(x AS TIMESTAMP), 'YEAR') -> duckdb
+TRUNC(CAST(x AS TIMESTAMP), 'YEAR') -> oracle
+TRUNC(CAST(x AS TIMESTAMP), 'YEAR') -> postgres
+TRUNC(CAST(x AS TIMESTAMP), 'YEAR') -> snowflake
+TRUNC(CAST(x AS TIMESTAMP), 'YEAR') -> spark
+TRUNC(CAST(x AS TIMESTAMP), 'YEAR') -> tsql
+TRUNC(SYSDATE, 'YEAR') -> clickhouse
+TRUNC(SYSDATE, 'YEAR') -> oracle
+TRUNC(foo, bar)
+TRUNC(price, 0)
+TRUNC(x, 'Q')
+TRUNC(x, 'W')
+UTC_TIME()
+UTC_TIME(6)
+UTC_TIMESTAMP()
+UTC_TIMESTAMP(6)
+\n            SELECT last_name "Employee",\n            LEVEL, SYS_CONNECT_BY_PATH(last_name, '/') "Path"\n            FROM employees\n            WHERE level <= 3 AND department_id = 80\n        CONNECT BY PRIOR employee_id = manager_id AND LEVEL <= 4START WITH last_name = 'King'
+\n            SELECT last_name "Employee",\n            LEVEL, SYS_CONNECT_BY_PATH(last_name, '/') "Path"\n            FROM employees\n            WHERE level <= 3 AND department_id = 80\n        START WITH last_name = 'King'CONNECT BY PRIOR employee_id = manager_id AND LEVEL <= 4
+duckdb -> SELECT * FROM test WHERE MOD(col1, 4) = 3
+oracle -> SELECT DBMS_RANDOM.VALUE()
+postgres -> CURRENT_TIMESTAMP BETWEEN TO_DATE(f.C_SDATE, 'YYYY/MM/DD') AND TO_DATE(f.C_EDATE, 'YYYY/MM/DD')
+postgres -> SELECT DBMS_RANDOM.VALUE()
+snowflake -> TO_NUMBER(x, fmt)
+snowflake -> TRUNC(3.14159, 2)
+teradata -> TO_NUMBER(expr, fmt, nlsparam)

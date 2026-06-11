@@ -158,6 +158,10 @@ def gen_tokenizer_settings() -> None:
         comments = {k: (v if v is not None else "") for k, v in core.comments.items()}
         field("Comments", "map[string]string", fmt_string_map_string(comments))
         field("StringEscapes", "map[rune]bool", fmt_rune_set(core.string_escapes))
+        escapes_list = dialect.tokenizer_class.STRING_ESCAPES
+        if escapes_list:
+            rows = "".join(f"{go_string(x)}, " for x in escapes_list)
+            b.append(f"\t\tStringEscapesList: []string{{{rows}}},")
         field("ByteStringEscapes", "map[rune]bool", fmt_rune_set(core.byte_string_escapes))
         field("IdentifierEscapes", "map[rune]bool", fmt_rune_set(core.identifier_escapes))
         field("EscapeFollowChars", "map[rune]bool", fmt_rune_set(core.escape_follow_chars))
