@@ -1,161 +1,18 @@
 # pending: known-failing cases for dialects/bigquery (one key per line; shrink only)
-ARRAY_CONCAT([1, 2], [3, 4], [5, 6]) -> databricks
-ARRAY_CONCAT([1, 2], [3, 4], [5, 6]) -> hive
-ARRAY_CONCAT([1, 2], [3, 4], [5, 6]) -> presto
-ARRAY_CONCAT([1, 2], [3, 4], [5, 6]) -> redshift
-ARRAY_CONCAT([1, 2], [3, 4], [5, 6]) -> spark
-ARRAY_CONCAT([1, 2], [3, 4], [5, 6]) -> spark2
-ARRAY_CONCAT([1, 2], [3, 4], [5, 6]) -> trino
-BIT_AND(x) -> databricks
-BIT_AND(x) -> dremio
-BIT_AND(x) -> spark
-BIT_COUNT(x) -> databricks
-BIT_COUNT(x) -> spark
-BIT_OR(x) -> databricks
-BIT_OR(x) -> dremio
-BIT_OR(x) -> spark
-BIT_XOR(x) -> databricks
-BIT_XOR(x) -> spark
-CREATE TABLE db.example_table (col_a STRUCT<struct_col_a INT64, struct_col_b STRUCT<nested_col_a STRING, nested_col_b STRING>>) -> hive
-CREATE TABLE db.example_table (col_a STRUCT<struct_col_a INT64, struct_col_b STRUCT<nested_col_a STRING, nested_col_b STRING>>) -> spark
-CREATE TABLE db.example_table (col_a struct<struct_col_a:int, struct_col_b:string>) -> hive
-CREATE TABLE db.example_table (col_a struct<struct_col_a:int, struct_col_b:string>) -> spark
-CURRENT_TIMESTAMP -> presto
-CURRENT_TIMESTAMP() -> presto
 CURRENT_TIMESTAMP() -> tsql
-DATE_ADD(CURRENT_DATE(), INTERVAL -1 DAY) -> hive
-DATE_ADD(CURRENT_DATE(), INTERVAL -1 DAY) -> presto
-DATE_ADD(CURRENT_DATE(), INTERVAL -1 DAY) -> spark
-DATE_DIFF(DATE '2010-07-07', DATE '2008-12-25', DAY) -> starrocks
-DATE_DIFF(DATE '2010-07-07', DATE '2008-12-25', MINUTE) -> starrocks
 DECLARE x BIGDECIMAL(76, 38) -> duckdb
 DECLARE x BIGNUMERIC(76, 38) -> duckdb
-DELETE FROM db.example_table AS tb WHERE example_table.x = 1 -> presto
-DELETE FROM db.example_table AS tb WHERE tb.x = 1 -> presto
-DELETE FROM db.example_table tb WHERE tb.x = 1 -> presto
-DELETE FROM db.t1 AS t1 WHERE NOT t1.c IN (SELECT db.t2.c FROM db.t2) -> presto
-DELETE db.example_table AS tb WHERE tb.x = 1 -> presto
-DELETE db.example_table WHERE x = 1 -> presto
-DELETE db.example_table tb WHERE tb.x = 1 -> presto
-MD5(x) -> hive
-MD5(x) -> presto
-MD5(x) -> spark
-MD5(x) -> trino
-REGEXP_CONTAINS('foo', '.*') -> starrocks
-REGEXP_EXTRACT_ALL('a1_a2a3_a4A5a6', '(a)[0-9]') -> databricks
-REGEXP_EXTRACT_ALL('a1_a2a3_a4A5a6', '(a)[0-9]') -> spark
-REGEXP_EXTRACT_ALL('a1_a2a3_a4A5a6', 'a[0-9]') -> presto
-REGEXP_EXTRACT_ALL('a1_a2a3_a4A5a6', 'a[0-9]') -> trino
-SAFE_ADD(x, y) -> databricks
-SAFE_ADD(x, y) -> spark
-SAFE_DIVIDE(x + 1, 2 * y) -> databricks
-SAFE_DIVIDE(x + 1, 2 * y) -> hive
-SAFE_DIVIDE(x + 1, 2 * y) -> presto
-SAFE_DIVIDE(x + 1, 2 * y) -> spark
-SAFE_DIVIDE(x + 1, 2 * y) -> spark2
-SAFE_DIVIDE(x + 1, 2 * y) -> trino
-SAFE_DIVIDE(x, y) -> databricks
-SAFE_DIVIDE(x, y) -> hive
-SAFE_DIVIDE(x, y) -> presto
-SAFE_DIVIDE(x, y) -> spark
-SAFE_DIVIDE(x, y) -> spark2
-SAFE_DIVIDE(x, y) -> trino
-SAFE_MULTIPLY(x, y) -> databricks
-SAFE_MULTIPLY(x, y) -> spark
-SAFE_SUBTRACT(x, y) -> databricks
-SAFE_SUBTRACT(x, y) -> spark
 SELECT * FROM UNNEST(ARRAY<STRUCT<device_id INT64, time DATETIME, signal INT64, state STRING>>[STRUCT(1, DATETIME '2023-11-01 09:34:01', 74, 'INACTIVE'),STRUCT(4, DATETIME '2023-11-01 09:38:01', 80, 'ACTIVE')]) -> duckdb
-SELECT * FROM UNNEST(['7', '14']) AS x -> presto
-SELECT * FROM UNNEST(['7', '14']) AS x -> spark
-SELECT * FROM UNNEST([STRUCT('Alice' AS name, 85 AS score), STRUCT('Bob', 92), STRUCT('Diana', 95)]) -> databricks
-SELECT * FROM UNNEST([STRUCT('Alice' AS name, 85 AS score), STRUCT('Bob', 92), STRUCT('Diana', 95)]) -> hive
-SELECT * FROM UNNEST([STRUCT('Alice' AS name, 85 AS score), STRUCT('Bob', 92), STRUCT('Diana', 95)]) -> presto
-SELECT * FROM UNNEST([STRUCT('Alice' AS name, 85 AS score), STRUCT('Bob', 92), STRUCT('Diana', 95)]) -> spark2
-SELECT * FROM UNNEST([STRUCT('Alice' AS name, 85 AS score), STRUCT('Bob', 92), STRUCT('Diana', 95)]) -> trino
-SELECT * FROM UNNEST([STRUCT('Alice' AS name, STRUCT(85 AS math, 90 AS english) AS scores), STRUCT('Bob' AS name, STRUCT(92 AS math, 88 AS english) AS scores)]) -> databricks
-SELECT * FROM UNNEST([STRUCT('Alice' AS name, STRUCT(85 AS math, 90 AS english) AS scores), STRUCT('Bob' AS name, STRUCT(92 AS math, 88 AS english) AS scores)]) -> hive
 SELECT * FROM UNNEST([STRUCT('Alice' AS name, STRUCT(85 AS math, 90 AS english) AS scores), STRUCT('Bob' AS name, STRUCT(92 AS math, 88 AS english) AS scores)]) -> presto
-SELECT * FROM UNNEST([STRUCT('Alice' AS name, STRUCT(85 AS math, 90 AS english) AS scores), STRUCT('Bob' AS name, STRUCT(92 AS math, 88 AS english) AS scores)]) -> spark2
 SELECT * FROM UNNEST([STRUCT('Alice' AS name, STRUCT(85 AS math, 90 AS english) AS scores), STRUCT('Bob' AS name, STRUCT(92 AS math, 88 AS english) AS scores)]) -> trino
-SELECT * FROM a WHERE b IN UNNEST([1, 2, 3]) -> hive
-SELECT * FROM a WHERE b IN UNNEST([1, 2, 3]) -> presto
-SELECT * FROM a WHERE b IN UNNEST([1, 2, 3]) -> spark
-SELECT * FROM t, UNNEST(`t2`.`t3`) AS `col` -> redshift
-SELECT * FROM t1, UNNEST(`t1`) AS `col` -> redshift
-SELECT * FROM t1, UNNEST(`t1`.`t2`.`t3`.`t4`) AS `col` -> redshift
-SELECT * FROM tbl CROSS JOIN UNNEST(col) AS ref WITH OFFSET  -> databricks
-SELECT * FROM tbl CROSS JOIN UNNEST(col) AS ref WITH OFFSET  -> hive
-SELECT * FROM tbl CROSS JOIN UNNEST(col) AS ref WITH OFFSET  -> spark
-SELECT * FROM tbl CROSS JOIN UNNEST(col) AS ref WITH OFFSET  -> spark2
-SELECT * FROM tbl CROSS JOIN UNNEST(col) AS ref WITH OFFSET AS pos -> databricks
-SELECT * FROM tbl CROSS JOIN UNNEST(col) AS ref WITH OFFSET AS pos -> hive
-SELECT * FROM tbl CROSS JOIN UNNEST(col) AS ref WITH OFFSET AS pos -> spark
-SELECT * FROM tbl CROSS JOIN UNNEST(col) AS ref WITH OFFSET AS pos -> spark2
-SELECT ARRAY_AGG(DISTINCT x IGNORE NULLS ORDER BY a, b DESC LIMIT 1, 10) AS x -> spark
-SELECT ARRAY_AGG(DISTINCT x IGNORE NULLS ORDER BY a, b DESC LIMIT 10) AS x -> spark
 SELECT BIGDECIMAL '1' -> duckdb
 SELECT BIGNUMERIC '1' -> duckdb
 SELECT CAST(1 AS BIGDECIMAL) -> duckdb
 SELECT CAST(1 AS BIGNUMERIC) -> duckdb
-SELECT COUNTIF(x) -> clickhouse
-SELECT DATETIME_ADD('2023-01-01T00:00:00', INTERVAL 1 MILLISECOND) -> databricks
-SELECT DATETIME_ADD('2023-01-01T00:00:00', INTERVAL 1 MILLISECOND) -> spark
-SELECT DATETIME_DIFF('2023-01-01T00:00:00', '2023-01-01T05:00:00', MILLISECOND) -> databricks
-SELECT DATETIME_SUB('2023-01-01T00:00:00', INTERVAL 1 MILLISECOND) -> databricks
-SELECT DATETIME_SUB('2023-01-01T00:00:00', INTERVAL 1 MILLISECOND) -> spark
-SELECT DATETIME_TRUNC('2023-01-01T01:01:01', HOUR) -> databricks
-SELECT DATE_SUB(CURRENT_DATE(), INTERVAL 2 DAY) -> databricks
-SELECT GENERATE_UUID() -> spark
-SELECT GENERATE_UUID() -> spark2
-SELECT LAST_DAY(CAST('2008-11-25' AS DATE), MONTH) -> clickhouse
-SELECT LAST_DAY(CAST('2008-11-25' AS DATE), MONTH) -> presto
 SELECT LAST_DAY(CAST('2008-11-25' AS DATE), MONTH) -> tsql
-SELECT STRUCT(1, 2, 3), STRUCT(), STRUCT('abc'), STRUCT(1, t.str_col), STRUCT(1 as a, 'abc' AS b), STRUCT(str_col AS abc) -> hive
-SELECT STRUCT(1, 2, 3), STRUCT(), STRUCT('abc'), STRUCT(1, t.str_col), STRUCT(1 as a, 'abc' AS b), STRUCT(str_col AS abc) -> trino
 SELECT TIME(15, 30, 00) -> tsql
-SELECT TIMESTAMP_ADD(TIMESTAMP "2008-12-25 15:30:00+00", INTERVAL 10 MINUTE) -> databricks
-SELECT TIMESTAMP_ADD(TIMESTAMP "2008-12-25 15:30:00+00", INTERVAL 10 MINUTE) -> spark
-SELECT TIMESTAMP_DIFF(TIMESTAMP_SECONDS(60), TIMESTAMP_SECONDS(0), minute) -> databricks
-SELECT TIMESTAMP_MICROS(x) -> spark
-SELECT TIMESTAMP_SUB(TIMESTAMP "2008-12-25 15:30:00+00", INTERVAL 10 MINUTE) -> spark
-SELECT TO_HEX(MD5(some_string)) -> clickhouse
-SELECT TO_HEX(MD5(some_string)) -> presto
-SELECT TO_HEX(MD5(some_string)) -> trino
-SELECT purchases, LAST_VALUE(item) OVER item_window AS most_popular FROM Produce WINDOW item_window AS (PARTITION BY purchases ORDER BY purchases ROWS BETWEEN 2 PRECEDING AND 2 FOLLOWING) -> presto
-SELECT purchases, LAST_VALUE(item) OVER item_window AS most_popular FROM Produce WINDOW item_window AS (PARTITION BY purchases ORDER BY purchases ROWS BETWEEN 2 PRECEDING AND 2 FOLLOWING) -> redshift
-SELECT results FROM Coordinates AS c, UNNEST(c.position) AS results -> redshift
-SHA1(x) -> presto
-SHA1(x) -> trino
-SHA256(x) -> clickhouse
-SHA256(x) -> presto
-SHA256(x) -> redshift
-SHA256(x) -> spark2
-SHA256(x) -> trino
-SHA512(x) -> clickhouse
-SHA512(x) -> presto
-SHA512(x) -> trino
 TIMESTAMP(x) -> duckdb
 TIMESTAMP(x) -> presto
 TIMESTAMP(x) -> snowflake
-TIMESTAMP_DIFF(a, b, MONTH) -> databricks
-TO_JSON_STRING(x) -> presto
-TO_JSON_STRING(x) -> spark
-TRIM(item, '*') -> spark
-[1, 2, 3] -> presto
-clickhouse -> SELECT COUNTIF(x)
-clickhouse -> SHA256(x)
-clickhouse -> SHA512(x)
-current_time -> presto
-current_time -> trino
-databricks -> REGEXP_EXTRACT_ALL('a1_a2a3_a4A5a6', 'a[0-9]')
-databricks -> TIMESTAMP_DIFF(a, b, MONTH)
-presto -> REGEXP_EXTRACT_ALL('a1_a2a3_a4A5a6', 'a[0-9]')
-presto -> SHA256(x)
-presto -> SHA512(x)
-spark -> REGEXP_EXTRACT_ALL('a1_a2a3_a4A5a6', 'a[0-9]')
 spark -> SELECT IF(pos = pos_2, col, NULL) AS col FROM UNNEST(GENERATE_ARRAY(0, GREATEST(ARRAY_LENGTH(IF(ARRAY_LENGTH(COALESCE([], [])) = 0, [[][SAFE_ORDINAL(0)]], []))) - 1)) AS pos CROSS JOIN UNNEST(IF(ARRAY_LENGTH(COALESCE([], [])) = 0, [[][SAFE_ORDINAL(0)]], [])) AS col WITH OFFSET AS pos_2 WHERE pos = pos_2 OR (pos > (ARRAY_LENGTH(IF(ARRAY_LENGTH(COALESCE([], [])) = 0, [[][SAFE_ORDINAL(0)]], [])) - 1) AND pos_2 = (ARRAY_LENGTH(IF(ARRAY_LENGTH(COALESCE([], [])) = 0, [[][SAFE_ORDINAL(0)]], [])) - 1))
 spark -> SELECT IF(pos = pos_2, col, NULL) AS col, IF(pos = pos_2, pos_2, NULL) AS pos_2 FROM UNNEST(GENERATE_ARRAY(0, GREATEST(ARRAY_LENGTH(IF(ARRAY_LENGTH(COALESCE([], [])) = 0, [[][SAFE_ORDINAL(0)]], []))) - 1)) AS pos CROSS JOIN UNNEST(IF(ARRAY_LENGTH(COALESCE([], [])) = 0, [[][SAFE_ORDINAL(0)]], [])) AS col WITH OFFSET AS pos_2 WHERE pos = pos_2 OR (pos > (ARRAY_LENGTH(IF(ARRAY_LENGTH(COALESCE([], [])) = 0, [[][SAFE_ORDINAL(0)]], [])) - 1) AND pos_2 = (ARRAY_LENGTH(IF(ARRAY_LENGTH(COALESCE([], [])) = 0, [[][SAFE_ORDINAL(0)]], [])) - 1))
-starrocks -> DATE_DIFF(CAST('2010-07-07' AS DATE), CAST('2008-12-25' AS DATE), DAY)
-trino -> REGEXP_EXTRACT_ALL('a1_a2a3_a4A5a6', 'a[0-9]')
-trino -> SHA256(x)
-trino -> SHA512(x)

@@ -1,8 +1,0 @@
-# pending: known-failing cases for dialects/starrocks (one key per line; shrink only)
-SELECT * FROM UNNEST(array['John','Jane','Jim','Jamie'], array[24,25,26,27]) AS t(name, age) -> spark
-SELECT id, t.col FROM tbl CROSS JOIN LATERAL UNNEST(scores) AS t(col) -> spark
-SELECT id, t.col FROM tbl, UNNEST(scores) AS t(col) -> spark
-SELECT id, t.type, t.scores FROM example_table, unnest(split(type, ";"), scores) AS t(type,scores) -> databricks
-SELECT id, t.type, t.scores FROM example_table, unnest(split(type, ";"), scores) AS t(type,scores) -> spark
-SELECT id, t.type, t.scores FROM example_table_2 CROSS JOIN LATERAL unnest(split(type, ";"), scores) AS t(type,scores) -> spark
-SELECT student, score, unnest FROM tests CROSS JOIN LATERAL UNNEST(scores) -> spark

@@ -1,3 +1,0 @@
-# pending: known-failing cases for dialects/tableau (one key per line; shrink only)
-IF x = 'a' THEN y ELSE NULL END -> hive
-IF x = 'a' THEN y ELSE NULL END -> presto

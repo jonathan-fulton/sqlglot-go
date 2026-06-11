@@ -1,143 +1,34 @@
 # pending: known-failing cases for dialects/snowflake (one key per line; shrink only)
-ARRAY_CONSTRUCT(0, 1, 2) -> presto
-ARRAY_CONSTRUCT_COMPACT(1, null, 2) -> spark
 ARRAY_GENERATE_RANGE(0, 3) -> presto
 CREATE FUNCTION a() RETURNS TABLE (b INT) AS 'SELECT 1' -> bigquery
 CREATE TABLE t (x DECFLOAT) -> duckdb
-DIV0(a - b, c - d) -> hive
-DIV0(a - b, c - d) -> presto
-DIV0(a - b, c - d) -> spark
-DIV0(a - b, c - d) -> sqlite
-DIV0(foo, bar) -> hive
-DIV0(foo, bar) -> presto
-DIV0(foo, bar) -> spark
-DIV0(foo, bar) -> sqlite
-DIV0NULL(a - b, c - d) -> hive
-DIV0NULL(a - b, c - d) -> presto
-DIV0NULL(a - b, c - d) -> spark
-DIV0NULL(a - b, c - d) -> sqlite
-DIV0NULL(foo, bar) -> hive
-DIV0NULL(foo, bar) -> presto
-DIV0NULL(foo, bar) -> spark
-DIV0NULL(foo, bar) -> sqlite
-ENDSWITH('abc', 'c') -> clickhouse
-ENDSWITH('abc', 'c') -> databricks
-ENDSWITH('abc', 'c') -> spark
-JAROWINKLER_SIMILARITY('hello', 'world') -> clickhouse
-NULLIFZERO(foo) -> hive
-NULLIFZERO(foo) -> presto
-NULLIFZERO(foo) -> spark
-NULLIFZERO(foo) -> sqlite
-REGEXP_REPLACE(subject, pattern, replacement, position) -> hive
-REGEXP_REPLACE(subject, pattern, replacement, position, occurrence, 'c') -> hive
-REGEXP_REPLACE(subject, pattern, replacement, position, occurrence, 'c') -> spark
-REGEXP_SUBSTR(subject, pattern, 1, 1, 'c', 1) -> databricks
-REGEXP_SUBSTR(subject, pattern, 1, 1, 'c', 1) -> hive
-REGEXP_SUBSTR(subject, pattern, 1, 1, 'c', 1) -> spark
-REGEXP_SUBSTR(subject, pattern, 1, 1, 'c', 1) -> spark2
-REGEXP_SUBSTR(subject, pattern, pos, occ, params, group) -> hive
-REGEXP_SUBSTR(subject, pattern, pos, occ, params, group) -> presto
-REGEXP_SUBSTR(subject, pattern, pos, occ, params, group) -> spark
-SELECT $1 AS "_1" FROM VALUES ('a'), ('b') -> spark
 SELECT ADD_MONTHS('2016-05-15'::DATE, -2.3) -> duckdb
-SELECT APPROX_PERCENTILE(a, 0.5) FROM t -> presto
-SELECT APPROX_PERCENTILE(a, 0.5) FROM t -> trino
-SELECT ARRAY_AGG(DISTINCT a) -> spark
-SELECT ARRAY_FLATTEN([['a', 'b'], ['c', 'd', 'e']]) -> starrocks
-SELECT ARRAY_INTERSECTION([1, 2], [2, 3]) -> starrocks
-SELECT ARRAY_TO_STRING(x, '') -> spark
 SELECT BITSHIFTLEFT(X'002A'::BINARY, 1) -> duckdb
 SELECT BITSHIFTRIGHT(X'002A'::BINARY, 1) -> duckdb
 SELECT BOOLAND_AGG(c1), BOOLAND_AGG(c2) FROM test -> oracle
-SELECT BOOLAND_AGG(c1), BOOLAND_AGG(c2) FROM test -> spark
-SELECT BOOLAND_AGG(c1), BOOLAND_AGG(c2) FROM test -> sqlite
 SELECT BOOLOR_AGG(c1), BOOLOR_AGG(c2) FROM test -> oracle
-SELECT BOOLOR_AGG(c1), BOOLOR_AGG(c2) FROM test -> spark
-SELECT BOOLOR_AGG(c1), BOOLOR_AGG(c2) FROM test -> sqlite
 SELECT CAST(1.5 AS DECFLOAT) -> duckdb
-SELECT CURRENT_VERSION() -> clickhouse
-SELECT CURRENT_VERSION() -> redshift
-SELECT CURRENT_VERSION() -> singlestore
-SELECT CURRENT_VERSION() -> spark
-SELECT CURRENT_VERSION() -> trino
-SELECT DATE_PART(epoch_milliseconds, foo) as ddate from table_name -> presto
-SELECT DATE_PART(epoch_second, foo) as ddate from table_name -> presto
 SELECT GET([4, 5, 6], 1) -> duckdb
 SELECT GET(v, 'field') -> duckdb
-SELECT IFF(TRUE, 'true', 'false') -> spark
-SELECT LISTAGG(DISTINCT col, '|SEPARATOR|') WITHIN GROUP (ORDER BY col2) FROM t -> trino
-SELECT LISTAGG(col, '|SEPARATOR|') WITHIN GROUP (ORDER BY col2) FROM t -> trino
-SELECT PARSE_JSON('{"fruit":"banana"}'):fruit -> databricks
-SELECT PARSE_JSON('{"fruit":"banana"}'):fruit -> spark
 SELECT PARSE_JSON('{"fruit":"banana"}'):fruit -> tsql
 SELECT RANDOM() -> duckdb
 SELECT RANDOM(123) -> duckdb
 SELECT RANDSTR(10, RANDOM()) -> duckdb
-SELECT RLIKE(a, b) -> hive
-SELECT RLIKE(a, b) -> spark
-SELECT ST_DISTANCE(a, b) -> starrocks
 SELECT TO_ARRAY(['test']) -> spark
 SELECT TO_ARRAY(['test']) -> spark
-SELECT TO_TIMESTAMP('04/05/2013 01:02:03', 'mm/DD/yyyy hh24:mi:ss') -> spark
-SELECT TO_TIMESTAMP('1659981729') -> spark
-SELECT TO_TIMESTAMP(1659981729) -> redshift
-SELECT TO_TIMESTAMP(1659981729) -> spark
-SELECT TO_TIMESTAMP(1659981729000, 3) -> redshift
-SELECT TO_TIMESTAMP(1659981729000, 3) -> spark
-SELECT TO_TIMESTAMP(16599817290000, 4) -> redshift
 SELECT TO_TIMESTAMP(16599817290000, 4) -> spark
-SELECT TO_TIMESTAMP(1659981729000000000, 9) -> presto
-SELECT TO_TIMESTAMP(1659981729000000000, 9) -> redshift
 SELECT TO_TIMESTAMP(1659981729000000000, 9) -> spark
-SELECT TO_TIMESTAMP(col, 'DD-MM-YYYY HH12:MI:SS') FROM t -> spark
 SELECT To_BOOLEAN('T') -> duckdb
-SELECT a NOT RLIKE b -> hive
-SELECT a NOT RLIKE b -> spark
-SELECT a RLIKE b -> hive
-SELECT a RLIKE b -> spark
-SELECT i, p, o FROM qt QUALIFY ROW_NUMBER() OVER (PARTITION BY p ORDER BY o) = 1 -> hive
-SELECT i, p, o FROM qt QUALIFY ROW_NUMBER() OVER (PARTITION BY p ORDER BY o) = 1 -> presto
-SELECT i, p, o FROM qt QUALIFY ROW_NUMBER() OVER (PARTITION BY p ORDER BY o) = 1 -> spark
-SELECT i, p, o FROM qt QUALIFY ROW_NUMBER() OVER (PARTITION BY p ORDER BY o) = 1 -> sqlite
-SELECT i, p, o FROM qt QUALIFY ROW_NUMBER() OVER (PARTITION BY p ORDER BY o) = 1 -> trino
-SQUARE(x) -> drill
 SQUARE(x) -> teradata
-TO_ARRAY(x) -> spark
-TO_CHAR(x, y) -> databricks
-TO_CHAR(x, y) -> drill
 TO_CHAR(x, y) -> oracle
 TO_CHAR(x, y) -> teradata
 TRUNC(3.14159) -> tsql
-TRUNC(3.14159, 2) -> clickhouse
 TRUNC(3.14159, 2) -> duckdb
-TRUNC(3.14159, 2) -> presto
-TRUNC(3.14159, 2) -> spark
 TRUNC(3.14159, 2) -> tsql
 TRUNC(4.603, 2) -> duckdb
 TRY_TO_BOOLEAN('true') -> duckdb
-UNIFORM(1, 10, RANDOM()) -> databricks
-UNIFORM(1, 10, RANDOM(5)) -> databricks
-UUID_STRING('fe971b24-9572-4005-b22f-351e9c09274d', 'foo') -> databricks
-UUID_STRING('fe971b24-9572-4005-b22f-351e9c09274d', 'foo') -> hive
-UUID_STRING('fe971b24-9572-4005-b22f-351e9c09274d', 'foo') -> spark
-UUID_STRING('fe971b24-9572-4005-b22f-351e9c09274d', 'foo') -> spark2
 WITH vartab(v) AS (select parse_json('[{"attr": [{"name": "banana"}]}]')) SELECT GET_PATH(v, '[0].attr[0].name') FROM vartab -> tsql
 WITH vartab(v) AS (select parse_json('{"attr": [{"name": "banana"}]}')) SELECT GET_PATH(v, 'attr[0].name') FROM vartab -> tsql
-ZEROIFNULL(foo) -> hive
-ZEROIFNULL(foo) -> presto
-ZEROIFNULL(foo) -> spark
-ZEROIFNULL(foo) -> sqlite
-databricks -> REGEXP_SUBSTR(subject, pattern, 1, 1, 'c', 1)
-hive -> REGEXP_SUBSTR(subject, pattern, 1, 1, 'c', 1)
-hive -> REGEXP_SUBSTR(subject, pattern, 1, 1, 'c', group)
 oracle -> POWER(x, 2)
 oracle -> TRUNC(price, 2)
-presto -> REGEXP_SUBSTR(subject, pattern, 1, 1, 'c', group)
-presto -> SELECT APPROX_PERCENTILE(a, 0.5) FROM t
-spark -> REGEXP_SUBSTR(subject, pattern, 1, 1, 'c', 1)
-spark -> REGEXP_SUBSTR(subject, pattern, 1, 1, 'c', group)
-spark2 -> REGEXP_SUBSTR(subject, pattern, 1, 1, 'c', 1)
-trino -> SELECT APPROX_PERCENTILE(a, 0.5) FROM t
-trino -> SELECT LISTAGG(DISTINCT col, '|SEPARATOR|') WITHIN GROUP (ORDER BY col2) FROM t
-trino -> SELECT LISTAGG(col, '|SEPARATOR|') WITHIN GROUP (ORDER BY col2) FROM t
 tsql -> POWER(x, 2)

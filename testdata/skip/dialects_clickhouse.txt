@@ -1,24 +1,2 @@
 # pending: known-failing cases for dialects/clickhouse (one key per line; shrink only)
-DATE_ADD(DAY, 1, x) -> presto
-DATE_DIFF(DAY, a, b) -> presto
-has([1], x) -> presto
 oracle -> SELECT CAST(STR_TO_DATE(SUBSTRING(a.eta, 1, 10), '%Y-%m-%d') AS Nullable(DATE))
-presto -> DATE_ADD(DAY, 1, x)
-presto -> DATE_DIFF(DAY, a, b)
-splitByRegexp('\\d+', x) -> hive
-splitByString('s', x) -> hive
-toMonday(x) -> databricks
-toMonday(x) -> presto
-toMonday(x) -> spark
-toStartOfDAY(x) -> databricks
-toStartOfDAY(x) -> presto
-toStartOfDAY(x) -> spark
-toStartOfMONTH(x) -> databricks
-toStartOfMONTH(x) -> presto
-toStartOfMONTH(x) -> spark
-toStartOfSECOND(x) -> databricks
-toStartOfSECOND(x) -> presto
-toStartOfSECOND(x) -> spark
-toStartOfYEAR(x) -> databricks
-toStartOfYEAR(x) -> presto
-toStartOfYEAR(x) -> spark

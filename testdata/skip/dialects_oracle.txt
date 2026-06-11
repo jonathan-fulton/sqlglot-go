@@ -70,7 +70,6 @@ SELECT TO_TIMESTAMP('05 Dec 2000 10:00 P.M.', 'DD Mon YYYY HH12:MI P.M.')
 SELECT TO_TIMESTAMP('05 Dec 2000 10:00 PM', 'DD Mon YYYY HH12:MI PM')
 SELECT TO_TIMESTAMP('2024-12-12 12:12:12.000000', 'YYYY-MM-DD HH24:MI:SS.FF6') -> duckdb
 SELECT TO_TIMESTAMP('2024-12-12 12:12:12.000000', 'YYYY-MM-DD HH24:MI:SS.FF6') -> oracle
-SELECT TRIM('|' FROM '||Hello ||| world||') -> clickhouse
 SELECT TRIM('|' FROM '||Hello ||| world||') -> oracle
 SELECT TRUNC(SYSDATE)
 SELECT department_id BULK COLLECT INTO v_department_ids FROM departments
@@ -118,7 +117,6 @@ TO_NUMBER(x, fmt) -> snowflake
 TO_NUMBER(x, fmt) -> spark
 TO_NUMBER(x, fmt) -> teradata
 TO_TIMESTAMP('foo')
-TRIM(BOTH 'h' FROM 'Hello World') -> clickhouse
 TRIM(BOTH 'h' FROM 'Hello World') -> oracle
 TRUNC(3.14159)
 TRUNC(3.14159) -> mysql

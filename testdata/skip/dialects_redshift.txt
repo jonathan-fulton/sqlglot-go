@@ -1,32 +1,7 @@
 # pending: known-failing cases for dialects/redshift (one key per line; shrink only)
-DATEDIFF('day', a, b) -> hive
-DATEDIFF('day', a, b) -> presto
-LISTAGG(sellerid, ', ') -> databricks
-LISTAGG(sellerid, ', ') -> spark
-LISTAGG(sellerid, ', ') -> spark, version=3.0.0
-LISTAGG(sellerid, ', ') -> spark, version=4.0.0
-SELECT ADD_MONTHS('2008-03-31', 1) -> trino
 SELECT ADD_MONTHS('2008-03-31', 1) -> tsql
-SELECT APPROXIMATE COUNT(DISTINCT y) -> spark
-SELECT DATEADD(month, 18, '2008-02-28') -> databricks
-SELECT DATEADD(month, 18, '2008-02-28') -> hive
-SELECT DATEADD(month, 18, '2008-02-28') -> presto
-SELECT DATEADD(month, 18, '2008-02-28') -> spark
-SELECT DATEADD(month, 18, '2008-02-28') -> spark2
 SELECT DATEADD(month, 18, '2008-02-28') -> tsql
-SELECT DATEDIFF(week, '2009-01-01', '2009-12-31') -> hive
-SELECT DATEDIFF(week, '2009-01-01', '2009-12-31') -> presto
 SELECT DATEDIFF(week, '2009-01-01', '2009-12-31') -> tsql
-SELECT DISTINCT ON (a) a, b FROM x ORDER BY c DESC -> databricks
-SELECT DISTINCT ON (a) a, b FROM x ORDER BY c DESC -> drill
-SELECT DISTINCT ON (a) a, b FROM x ORDER BY c DESC -> hive
 SELECT DISTINCT ON (a) a, b FROM x ORDER BY c DESC -> oracle
-SELECT DISTINCT ON (a) a, b FROM x ORDER BY c DESC -> presto
-SELECT DISTINCT ON (a) a, b FROM x ORDER BY c DESC -> spark
-SELECT DISTINCT ON (a) a, b FROM x ORDER BY c DESC -> starrocks
-SELECT DISTINCT ON (a) a, b FROM x ORDER BY c DESC -> tableau
 SELECT DISTINCT ON (a) a, b FROM x ORDER BY c DESC -> teradata
-SELECT DISTINCT ON (a) a, b FROM x ORDER BY c DESC -> trino
 SELECT DISTINCT ON (a) a, b FROM x ORDER BY c DESC -> tsql
-SELECT JSON_EXTRACT_PATH_TEXT('{ "farm": {"barn": { "color": "red", "feed stocked": true }}}', 'farm', 'barn', 'color') -> databricks
-SELECT JSON_EXTRACT_PATH_TEXT('{ "farm": {"barn": { "color": "red", "feed stocked": true }}}', 'farm', 'barn', 'color') -> spark

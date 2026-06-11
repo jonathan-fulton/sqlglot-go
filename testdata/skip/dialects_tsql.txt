@@ -36,13 +36,9 @@ CAST(x AS int) OR y
 CAST(x as MONEY) -> spark
 CAST(x as SMALLMONEY) -> spark
 CEILING(2)
-CHARINDEX('sub', 'testsubstring') -> spark
 CHARINDEX('sub', 'testsubstring') -> tsql
-CHARINDEX('sub', 'testsubstring', 3) -> spark
 CHARINDEX('sub', 'testsubstring', 3) -> tsql
-CHARINDEX(x, y) -> spark
 CHARINDEX(x, y) -> tsql
-CHARINDEX(x, y, 9) -> spark
 CHARINDEX(x, y, 9) -> tsql
 COMMIT -> tsql
 COMMIT TRAN -> tsql
@@ -121,18 +117,10 @@ CREATE TABLE #mytemptable (a INTEGER) -> spark
 CREATE TABLE #mytemptable (a INTEGER) -> spark2
 CREATE TABLE #mytemptable (a INTEGER) -> tsql
 CREATE TABLE [#temptest] (name INTEGER) -> duckdb
-CREATE TABLE [dbo].[mytable](\n                [email] [varchar](255) NOT NULL,\n                CONSTRAINT [UN_t_mytable] UNIQUE NONCLUSTERED\n                (\n                    [email] ASC\n                )\n                ) -> databricks
-CREATE TABLE [dbo].[mytable](\n                [email] [varchar](255) NOT NULL,\n                CONSTRAINT [UN_t_mytable] UNIQUE NONCLUSTERED\n                (\n                    [email] ASC\n                )\n                ) -> hive
-CREATE TABLE [dbo].[mytable](\n                [email] [varchar](255) NOT NULL,\n                CONSTRAINT [UN_t_mytable] UNIQUE NONCLUSTERED\n                (\n                    [email] ASC\n                )\n                ) -> spark
-CREATE TABLE [dbo].[mytable](\n                [email] [varchar](255) NOT NULL,\n                CONSTRAINT [UN_t_mytable] UNIQUE NONCLUSTERED\n                (\n                    [email] ASC\n                )\n                ) -> spark2
 CREATE TABLE db.t1 (a INTEGER, b INTEGER, CONSTRAINT c PRIMARY KEY (a DESC, b))
 CREATE TABLE db.t1 (a INTEGER, b VARCHAR(50), CONSTRAINT c PRIMARY KEY (a DESC))
 CREATE TABLE schema.table AS SELECT a, id FROM (SELECT a, (SELECT id FROM tb ORDER BY t DESC LIMIT 1) as id FROM tbl) AS _subquery
-CREATE TABLE tbl (id INTEGER NOT NULL IDENTITY(10, 1) PRIMARY KEY) -> databricks
-CREATE TABLE x ( A INTEGER NOT NULL, B INTEGER NULL ) -> hive
-CREATE TABLE x ( A INTEGER NOT NULL, B INTEGER NULL ) -> hive
 CREATE TABLE x (CONSTRAINT "pk_mytable" UNIQUE NONCLUSTERED (a DESC)) ON b (c)
-CREATE TABLE x ([zip_cd] VARCHAR(5) NULL NOT FOR REPLICATION, [zip_cd_mkey] VARCHAR(5) NOT NULL, CONSTRAINT [pk_mytable] PRIMARY KEY CLUSTERED ([zip_cd_mkey] ASC) WITH (PAD_INDEX=ON, STATISTICS_NORECOMPUTE=OFF) ON [INDEX]) ON [SECONDARY] -> spark2
 CREATE TABLE x ([zip_cd] VARCHAR(5) NULL NOT FOR REPLICATION, [zip_cd_mkey] VARCHAR(5) NOT NULL, CONSTRAINT [pk_mytable] PRIMARY KEY CLUSTERED ([zip_cd_mkey] ASC) WITH (PAD_INDEX=ON, STATISTICS_NORECOMPUTE=OFF) ON [INDEX]) ON [SECONDARY] -> tsql
 CREATE view a.b.c
 DATEADD(year, 50, '2006-07-31') -> bigquery
@@ -219,7 +207,6 @@ IF OBJECT_ID('tempdb.dbo.#TempTableName') IS NOT NULL BEGIN DROP TABLE #TempTabl
 IF OBJECT_ID('tempdb.dbo.#TempTableName', 'U') IS NOT NULL BEGIN DROP TABLE #TempTableName; END -> spark
 IF OBJECT_ID('tempdb.dbo.#TempTableName', 'U') IS NOT NULL BEGIN DROP TABLE #TempTableName; END -> tsql
 INSERT INTO Production.UpdatedInventory SELECT ProductID, LocationID, NewQty, PreviousQty FROM (MERGE INTO Production.ProductInventory AS pi USING (SELECT ProductID, SUM(OrderQty) FROM Sales.SalesOrderDetail AS sod INNER JOIN Sales.SalesOrderHeader AS soh ON sod.SalesOrderID = soh.SalesOrderID AND soh.OrderDate BETWEEN '20030701' AND '20030731' GROUP BY ProductID) AS src(ProductID, OrderQty) ON pi.ProductID = src.ProductID WHEN MATCHED AND pi.Quantity - src.OrderQty >= 0 THEN UPDATE SET pi.Quantity = pi.Quantity - src.OrderQty WHEN MATCHED AND pi.Quantity - src.OrderQty <= 0 THEN DELETE OUTPUT $action, Inserted.ProductID, Inserted.LocationID, Inserted.Quantity AS NewQty, Deleted.Quantity AS PreviousQty) AS Changes(Action, ProductID, LocationID, NewQty, PreviousQty) WHERE Action = 'UPDATE'
-INSERT INTO foo.bar WITH cte AS (SELECT 1 AS one) SELECT * FROM cte
 INSERT INTO x (y) OUTPUT x.a, x.b INTO l SELECT * FROM z
 INSERT INTO x (y) OUTPUT x.a, x.b SELECT * FROM z
 ISNULL(x, y)
@@ -252,7 +239,6 @@ ROLLBACK TRAN -> tsql
 ROLLBACK TRANSACTION
 ROLLBACK TRANSACTION @tran_name_variable
 ROLLBACK TRANSACTION transaction_name
-SCHEMA_NAME(id) -> sqlite
 SCHEMA_NAME(id) -> tsql
 SELECT (SELECT TOP 5 a, b FROM t ORDER BY b DESC FOR JSON PATH) AS j FROM x
 SELECT * FROM ##foo
@@ -408,9 +394,6 @@ SELECT * FROM t WHERE NOT c
 SELECT * FROM taxi ORDER BY 1 OFFSET 0 ROWS FETCH NEXT 3 ROWS ONLY
 SELECT 1 FROM a WHERE TRUE -> tsql
 SELECT 1; SELECT 2
-SELECT @x -> databricks
-SELECT @x -> hive
-SELECT @x -> spark
 SELECT ATN2(x, y)
 SELECT CAST(SUBSTRING('ABCD~1234', CHARINDEX('~', 'ABCD~1234') + 1, LEN('ABCD~1234')) AS BIGINT)
 SELECT CONVERT(DATETIME, '2006-04-25T15:50:59.997', 126) -> duckdb
@@ -470,7 +453,6 @@ SELECT DATEDIFF_BIG(quarter, 0, '2021-01-01') -> tsql
 SELECT DATEDIFF_BIG(year, '2020-01-01', '2021-01-01') -> spark
 SELECT DATEDIFF_BIG(year, '2020-01-01', '2021-01-01') -> spark2
 SELECT DATEDIFF_BIG(year, '2020-01-01', '2021-01-01') -> tsql
-SELECT DATEFROMPARTS('2020', 10, 01) -> spark
 SELECT DATEFROMPARTS('2020', 10, 01) -> tsql
 SELECT DATENAME(dw, '1970-01-01') -> spark
 SELECT DATENAME(dw, '1970-01-01') -> tsql
@@ -520,7 +502,6 @@ SELECT FORMAT(date_col, 'm') -> tsql
 SELECT FORMAT(foo, 'dddd', 'de-CH')
 SELECT FORMAT(num_col, 'c') -> spark
 SELECT FORMAT(num_col, 'c') -> tsql
-SELECT N'test' -> spark
 SELECT NEXT VALUE FOR db.schema.sequence_name -> oracle
 SELECT NEXT VALUE FOR db.schema.sequence_name OVER (ORDER BY foo), col
 SELECT PARSENAME('1.2.3', 0) -> databricks
@@ -553,7 +534,6 @@ SELECT a = 1
 SELECT a = 1 UNION ALL SELECT a = b
 SELECT col FROM t OPTION(LABEL = 'foo') -> tsql
 SELECT j FROM (SELECT a AS j FROM t FOR JSON PATH) AS x
-SELECT n'test' -> spark
 SELECT t.x, y.z FROM x CROSS APPLY tvfTest(t.x) y(z) -> tsql
 SELECT t.x, y.z FROM x OUTER APPLY a.b.tvfTest(t.x)y(z) -> tsql
 SELECT t.x, y.z FROM x OUTER APPLY tvfTest(t.x)y(z) -> tsql
@@ -561,15 +541,11 @@ SELECT val FROM (VALUES ((TRUE), (FALSE), (NULL))) AS t(val)
 SELECT x.a, x.b, t.v, t.y FROM x CROSS APPLY (SELECT v, y FROM t) t(v, y) -> tsql
 SELECT x.a, x.b, t.v, t.y FROM x OUTER APPLY (SELECT v, y FROM t) t(v, y) -> tsql
 SELECT x.a, x.b, t.v, t.y, s.v, s.y FROM x OUTER APPLY (SELECT v, y FROM t) t(v, y) OUTER APPLY (SELECT v, y FROM t) s(v, y) LEFT JOIN z ON z.id = s.id -> tsql
-SET @count = (SELECT COUNT(1) FROM x) -> databricks
-SET @count = (SELECT COUNT(1) FROM x) -> spark
 SET KEY VALUE -> tsql
 SET XACT_ABORT ON
 STDEV(x) -> tsql
 STRING_AGG(x, '|') -> tsql
-STRING_AGG(x, '|') WITHIN GROUP (ORDER BY z ASC) -> sqlite
 STRING_AGG(x, '|') WITHIN GROUP (ORDER BY z ASC) -> tsql
-STRING_AGG(x, y) WITHIN GROUP (ORDER BY z DESC) -> sqlite
 STRING_AGG(x, y) WITHIN GROUP (ORDER BY z DESC) -> tsql
 TRY_CONVERT(INT, x) -> spark
 TRY_CONVERT(INT, x) -> tsql
@@ -642,8 +618,6 @@ duckdb -> SELECT * INTO foo.bar.baz FROM (SELECT * FROM a.b.c) AS temp
 duckdb -> SELECT COUNT_BIG(1) FROM x
 duckdb -> SELECT TIMEFROMPARTS(23, 59, 59, 0, 0)
 duckdb -> WITH t(c) AS (SELECT 1) SELECT * INTO foo FROM (SELECT c AS c FROM t) AS temp
-duckdb -> WITH t(c) AS (SELECT 1) SELECT 1 AS c UNION (SELECT c FROM t)
-duckdb -> WITH t(n) AS (SELECT 1 AS n UNION ALL SELECT n + 1 AS n FROM t WHERE n < 4) SELECT * FROM (SELECT SUM(n) AS s4 FROM t) AS subq
 duckdb -> WITH t1(c) AS (SELECT 1), t2 AS (SELECT CAST(c AS INTEGER) AS c FROM t1) SELECT * FROM t2
 mysql -> CREATE TABLE tbl (id INTEGER IDENTITY PRIMARY KEY)
 mysql -> ROUND(3.14159, 2, 1)

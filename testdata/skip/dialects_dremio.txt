@@ -1,6 +1,4 @@
 # pending: known-failing cases for dialects/dremio (one key per line; shrink only)
-REGEXP_MATCHES(x, y) -> hive
-REGEXP_MATCHES(x, y) -> spark
 SELECT * FROM t LIMIT 1 + 1
 SELECT TO_CHAR(CAST('2025-06-24 12:34:56' AS TIMESTAMP), 'yy-ddd hh24:mi:ss.fff tzd') -> oracle
 SELECT TO_CHAR(CAST('2025-06-24 12:34:56' AS TIMESTAMP), 'yyyy-mm-dd hh24:mi:ss') -> oracle

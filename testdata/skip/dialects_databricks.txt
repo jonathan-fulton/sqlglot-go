@@ -2,4 +2,3 @@
 SELECT DATEADD(year, 1, '2020-01-01') -> tsql
 SELECT DATEDIFF(year, 'start', 'end') -> tsql
 SELECT DATE_ADD('2020-01-01', 1) -> tsql
-SELECT TYPEOF(1) -> clickhouse

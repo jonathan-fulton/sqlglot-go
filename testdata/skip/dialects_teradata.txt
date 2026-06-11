@@ -1,6 +1,4 @@
 # pending: known-failing cases for dialects/teradata (one key per line; shrink only)
-CAST('1992-01' AS DATE FORMAT 'YYYY-DD') -> databricks
-CAST('1992-01' AS DATE FORMAT 'YYYY-DD') -> spark
 CAST('1992-01' AS DATE FORMAT 'YYYY-DD') -> teradata
 CAST('1992-01' AS FORMAT 'YYYY-DD')
 CREATE SET GLOBAL TEMPORARY TABLE a, NO BEFORE JOURNAL, NO AFTER JOURNAL, MINIMUM DATABLOCKSIZE, BLOCKCOMPRESSION=NEVER (a INT)
