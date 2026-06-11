@@ -1,0 +1,195 @@
+{
+ "dialect": "druid",
+ "identity": [
+  {
+   "sql": "SELECT MOD(1000, 60)"
+  },
+  {
+   "sql": "SELECT CEIL(__time TO WEEK) FROM t"
+  },
+  {
+   "sql": "SELECT CEIL(col) FROM t"
+  },
+  {
+   "sql": "SELECT CEIL(price, 2) AS rounded_price FROM t"
+  },
+  {
+   "sql": "SELECT FLOOR(__time TO WEEK) FROM t"
+  },
+  {
+   "sql": "SELECT FLOOR(col) FROM t"
+  },
+  {
+   "sql": "SELECT FLOOR(price, 2) AS rounded_price FROM t"
+  },
+  {
+   "sql": "SELECT CURRENT_TIMESTAMP"
+  },
+  {
+   "sql": "SELECT ARRAY[1, 2, 3]"
+  }
+ ],
+ "read": [],
+ "write": [
+  {
+   "sql": "FLOOR(__time TO WEEK)",
+   "output_dialect": "",
+   "output_sql": "FLOOR(__time TO WEEK)"
+  },
+  {
+   "sql": "FLOOR(__time TO WEEK)",
+   "output_dialect": "athena",
+   "output_sql": "FLOOR(__time TO WEEK)"
+  },
+  {
+   "sql": "FLOOR(__time TO WEEK)",
+   "output_dialect": "bigquery",
+   "output_sql": "FLOOR(__time TO WEEK)"
+  },
+  {
+   "sql": "FLOOR(__time TO WEEK)",
+   "output_dialect": "clickhouse",
+   "output_sql": "FLOOR(__time TO WEEK)"
+  },
+  {
+   "sql": "FLOOR(__time TO WEEK)",
+   "output_dialect": "databricks",
+   "output_sql": "FLOOR(__time TO WEEK)"
+  },
+  {
+   "sql": "FLOOR(__time TO WEEK)",
+   "output_dialect": "doris",
+   "output_sql": "FLOOR(__time TO WEEK)"
+  },
+  {
+   "sql": "FLOOR(__time TO WEEK)",
+   "output_dialect": "dremio",
+   "output_sql": "FLOOR(__time TO WEEK)"
+  },
+  {
+   "sql": "FLOOR(__time TO WEEK)",
+   "output_dialect": "drill",
+   "output_sql": "FLOOR(__time TO WEEK)"
+  },
+  {
+   "sql": "FLOOR(__time TO WEEK)",
+   "output_dialect": "druid",
+   "output_sql": "FLOOR(__time TO WEEK)"
+  },
+  {
+   "sql": "FLOOR(__time TO WEEK)",
+   "output_dialect": "duckdb",
+   "output_sql": "FLOOR(__time TO WEEK)"
+  },
+  {
+   "sql": "FLOOR(__time TO WEEK)",
+   "output_dialect": "dune",
+   "output_sql": "FLOOR(__time TO WEEK)"
+  },
+  {
+   "sql": "FLOOR(__time TO WEEK)",
+   "output_dialect": "fabric",
+   "output_sql": "FLOOR(__time TO WEEK)"
+  },
+  {
+   "sql": "FLOOR(__time TO WEEK)",
+   "output_dialect": "hive",
+   "output_sql": "FLOOR(__time TO WEEK)"
+  },
+  {
+   "sql": "FLOOR(__time TO WEEK)",
+   "output_dialect": "materialize",
+   "output_sql": "FLOOR(__time TO WEEK)"
+  },
+  {
+   "sql": "FLOOR(__time TO WEEK)",
+   "output_dialect": "mysql",
+   "output_sql": "FLOOR(__time TO WEEK)"
+  },
+  {
+   "sql": "FLOOR(__time TO WEEK)",
+   "output_dialect": "oracle",
+   "output_sql": "FLOOR(__time TO WEEK)"
+  },
+  {
+   "sql": "FLOOR(__time TO WEEK)",
+   "output_dialect": "postgres",
+   "output_sql": "FLOOR(__time TO WEEK)"
+  },
+  {
+   "sql": "FLOOR(__time TO WEEK)",
+   "output_dialect": "presto",
+   "output_sql": "FLOOR(__time TO WEEK)"
+  },
+  {
+   "sql": "FLOOR(__time TO WEEK)",
+   "output_dialect": "prql",
+   "output_sql": "FLOOR(__time TO WEEK)"
+  },
+  {
+   "sql": "FLOOR(__time TO WEEK)",
+   "output_dialect": "redshift",
+   "output_sql": "FLOOR(__time TO WEEK)"
+  },
+  {
+   "sql": "FLOOR(__time TO WEEK)",
+   "output_dialect": "risingwave",
+   "output_sql": "FLOOR(__time TO WEEK)"
+  },
+  {
+   "sql": "FLOOR(__time TO WEEK)",
+   "output_dialect": "snowflake",
+   "output_sql": "FLOOR(__time TO WEEK)"
+  },
+  {
+   "sql": "FLOOR(__time TO WEEK)",
+   "output_dialect": "solr",
+   "output_sql": "FLOOR(__time TO WEEK)"
+  },
+  {
+   "sql": "FLOOR(__time TO WEEK)",
+   "output_dialect": "spark",
+   "output_sql": "FLOOR(__time TO WEEK)"
+  },
+  {
+   "sql": "FLOOR(__time TO WEEK)",
+   "output_dialect": "spark2",
+   "output_sql": "FLOOR(__time TO WEEK)"
+  },
+  {
+   "sql": "FLOOR(__time TO WEEK)",
+   "output_dialect": "sqlite",
+   "output_sql": "FLOOR(__time TO WEEK)"
+  },
+  {
+   "sql": "FLOOR(__time TO WEEK)",
+   "output_dialect": "starrocks",
+   "output_sql": "FLOOR(__time TO WEEK)"
+  },
+  {
+   "sql": "FLOOR(__time TO WEEK)",
+   "output_dialect": "tableau",
+   "output_sql": "FLOOR(__time TO WEEK)"
+  },
+  {
+   "sql": "FLOOR(__time TO WEEK)",
+   "output_dialect": "teradata",
+   "output_sql": "FLOOR(__time TO WEEK)"
+  },
+  {
+   "sql": "FLOOR(__time TO WEEK)",
+   "output_dialect": "trino",
+   "output_sql": "FLOOR(__time TO WEEK)"
+  },
+  {
+   "sql": "FLOOR(__time TO WEEK)",
+   "output_dialect": "tsql",
+   "output_sql": "FLOOR(__time TO WEEK)"
+  },
+  {
+   "sql": "FLOOR(__time TO WEEK)",
+   "output_dialect": "exasol",
+   "output_sql": "FLOOR(__time TO WEEK)"
+  }
+ ]
+}

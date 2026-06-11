@@ -1,0 +1,3560 @@
+{
+ "dialect": "mysql",
+ "identity": [
+  {
+   "sql": "ANALYZE LOCAL TABLE tbl"
+  },
+  {
+   "sql": "ANALYZE NO_WRITE_TO_BINLOG TABLE tbl"
+  },
+  {
+   "sql": "ANALYZE tbl UPDATE HISTOGRAM ON col1"
+  },
+  {
+   "sql": "ANALYZE tbl UPDATE HISTOGRAM ON col1 USING DATA 'json_data'"
+  },
+  {
+   "sql": "ANALYZE tbl UPDATE HISTOGRAM ON col1 WITH 5 BUCKETS"
+  },
+  {
+   "sql": "ANALYZE tbl UPDATE HISTOGRAM ON col1 WITH 5 BUCKETS AUTO UPDATE"
+  },
+  {
+   "sql": "ANALYZE tbl UPDATE HISTOGRAM ON col1 WITH 5 BUCKETS MANUAL UPDATE"
+  },
+  {
+   "sql": "ANALYZE tbl DROP HISTOGRAM ON col1"
+  },
+  {
+   "sql": "SELECT foo AT TIME ZONE 'UTC'",
+   "write_sql": "SELECT foo"
+  },
+  {
+   "sql": "SELECT LEFT('str', 2)"
+  },
+  {
+   "sql": "SELECT INSTR('str', 'substr')",
+   "write_sql": "SELECT LOCATE('substr', 'str')"
+  },
+  {
+   "sql": "SELECT UCASE('foo')",
+   "write_sql": "SELECT UPPER('foo')"
+  },
+  {
+   "sql": "SELECT LCASE('foo')",
+   "write_sql": "SELECT LOWER('foo')"
+  },
+  {
+   "sql": "SELECT DAY_OF_MONTH('2023-01-01')",
+   "write_sql": "SELECT DAYOFMONTH('2023-01-01')"
+  },
+  {
+   "sql": "SELECT DAY_OF_WEEK('2023-01-01')",
+   "write_sql": "SELECT DAYOFWEEK('2023-01-01')"
+  },
+  {
+   "sql": "SELECT DAY_OF_YEAR('2023-01-01')",
+   "write_sql": "SELECT DAYOFYEAR('2023-01-01')"
+  },
+  {
+   "sql": "SELECT WEEK_OF_YEAR('2023-01-01')",
+   "write_sql": "SELECT WEEKOFYEAR('2023-01-01')"
+  },
+  {
+   "sql": "CREATE TABLE t (foo VARBINARY(5))"
+  },
+  {
+   "sql": "CONVERT('a' USING binary)",
+   "write_sql": "CAST('a' AS CHAR CHARACTER SET binary)"
+  },
+  {
+   "sql": "SELECT CONVERT(`col` USING `utf8mb4`)",
+   "write_sql": "SELECT CAST(`col` AS CHAR CHARACTER SET utf8mb4)"
+  },
+  {
+   "sql": "SELECT CHAR(0xC3A9 USING `utf8mb4`)",
+   "write_sql": "SELECT CHAR(x'C3A9' USING utf8mb4)"
+  },
+  {
+   "sql": "SELECT CHAR(65 USING BINARY)"
+  },
+  {
+   "sql": "SELECT CHAR(65 USING `binary`)",
+   "write_sql": "SELECT CHAR(65 USING binary)"
+  },
+  {
+   "sql": "SELECT CONVERT(x USING `binary`)",
+   "write_sql": "SELECT CAST(x AS CHAR CHARACTER SET binary)"
+  },
+  {
+   "sql": "SELECT CONVERT(x USING `my charset`)",
+   "write_sql": "SELECT CAST(x AS CHAR CHARACTER SET `my charset`)"
+  },
+  {
+   "sql": "SELECT CHAR(65 USING `my charset`)"
+  },
+  {
+   "sql": "CREATE TRIGGER check_age BEFORE INSERT ON users FOR EACH ROW BEGIN SET NEW.created_at = NOW() END",
+   "command_warning": true
+  },
+  {
+   "sql": "CREATE TRIGGER audit_update AFTER UPDATE ON accounts FOR EACH ROW BEGIN INSERT INTO audit_log (user_id, old_balance, new_balance, changed_at) VALUES (OLD.user_id, OLD.balance, NEW.balance, NOW()) END",
+   "command_warning": true
+  },
+  {
+   "sql": "CREATE TRIGGER track_deletes BEFORE DELETE ON orders FOR EACH ROW BEGIN UPDATE statistics SET delete_count = delete_count + 1 WHERE table_name = 'orders' END",
+   "command_warning": true
+  },
+  {
+   "sql": "CREATE TABLE t (id BIGINT UNSIGNED)"
+  },
+  {
+   "sql": "CREATE TABLE t (id BIGINT(10) UNSIGNED)"
+  },
+  {
+   "sql": "CREATE TABLE t (id INT UNSIGNED)"
+  },
+  {
+   "sql": "CREATE TABLE t (id INT(10) UNSIGNED)"
+  },
+  {
+   "sql": "CREATE TABLE t (id MEDIUMINT UNSIGNED)"
+  },
+  {
+   "sql": "CREATE TABLE t (id MEDIUMINT(10) UNSIGNED)"
+  },
+  {
+   "sql": "CREATE TABLE t (id SMALLINT UNSIGNED)"
+  },
+  {
+   "sql": "CREATE TABLE t (id SMALLINT(10) UNSIGNED)"
+  },
+  {
+   "sql": "CREATE TABLE t (id TINYINT UNSIGNED)"
+  },
+  {
+   "sql": "CREATE TABLE t (id TINYINT(10) UNSIGNED)"
+  },
+  {
+   "sql": "CREATE TABLE bar (abacate DOUBLE(10, 2) UNSIGNED)"
+  },
+  {
+   "sql": "CREATE TABLE t (id DECIMAL(20, 4) UNSIGNED)"
+  },
+  {
+   "sql": "CREATE TABLE foo (a BIGINT, UNIQUE (b) USING BTREE)"
+  },
+  {
+   "sql": "CREATE TABLE foo (a VARCHAR(32) NOT NULL UNIQUE COMMENT 'test')"
+  },
+  {
+   "sql": "CREATE TABLE foo (id BIGINT)"
+  },
+  {
+   "sql": "CREATE TABLE 00f (1d BIGINT)"
+  },
+  {
+   "sql": "CREATE TABLE temp (id SERIAL PRIMARY KEY)"
+  },
+  {
+   "sql": "UPDATE items SET items.price = 0 WHERE items.id >= 5 LIMIT 10"
+  },
+  {
+   "sql": "UPDATE /*+ MAX_EXECUTION_TIME(1) */ t SET a = 1"
+  },
+  {
+   "sql": "DELETE FROM t WHERE a <= 10 LIMIT 10"
+  },
+  {
+   "sql": "DELETE /*+ MAX_EXECUTION_TIME(1) */ FROM t WHERE a = 1"
+  },
+  {
+   "sql": "DELETE FROM t FORCE INDEX (idx) WHERE a > 5 ORDER BY id"
+  },
+  {
+   "sql": "CREATE TABLE foo (a BIGINT, INDEX USING BTREE (b))"
+  },
+  {
+   "sql": "CREATE TABLE foo (a BIGINT, FULLTEXT INDEX (b))"
+  },
+  {
+   "sql": "CREATE TABLE foo (a BIGINT, SPATIAL INDEX (b))"
+  },
+  {
+   "sql": "CREATE TABLE foo (a INT UNSIGNED ZEROFILL)"
+  },
+  {
+   "sql": "CREATE TABLE foo (a INT INVISIBLE)"
+  },
+  {
+   "sql": "ALTER TABLE t ADD COLUMN c INT INVISIBLE"
+  },
+  {
+   "sql": "ALTER TABLE t1 ADD COLUMN x INT, ALGORITHM=INPLACE, LOCK=EXCLUSIVE"
+  },
+  {
+   "sql": "ALTER TABLE t ADD INDEX `i` (`c`)"
+  },
+  {
+   "sql": "ALTER TABLE t ADD UNIQUE `i` (`c`)"
+  },
+  {
+   "sql": "ALTER TABLE t DROP PRIMARY KEY"
+  },
+  {
+   "sql": "ALTER TABLE t DROP COLUMN c, DROP PRIMARY KEY, DROP INDEX `i`"
+  },
+  {
+   "sql": "ALTER TABLE test_table MODIFY COLUMN test_column LONGTEXT"
+  },
+  {
+   "sql": "ALTER TABLE t MODIFY COLUMN c INT NOT NULL"
+  },
+  {
+   "sql": "ALTER TABLE t MODIFY COLUMN c INT DEFAULT 5"
+  },
+  {
+   "sql": "ALTER TABLE t MODIFY COLUMN c INT NOT NULL DEFAULT 5"
+  },
+  {
+   "sql": "ALTER TABLE t MODIFY COLUMN c VARCHAR(50) NOT NULL DEFAULT 'foo'"
+  },
+  {
+   "sql": "ALTER TABLE t MODIFY COLUMN c INT COMMENT 'hi'"
+  },
+  {
+   "sql": "ALTER TABLE t MODIFY COLUMN c INT FIRST"
+  },
+  {
+   "sql": "ALTER TABLE t MODIFY COLUMN c INT AFTER d"
+  },
+  {
+   "sql": "ALTER TABLE t MODIFY COLUMN c INT NOT NULL AFTER d"
+  },
+  {
+   "sql": "ALTER TABLE t MODIFY c INT NOT NULL",
+   "write_sql": "ALTER TABLE t MODIFY COLUMN c INT NOT NULL"
+  },
+  {
+   "sql": "ALTER TABLE t CHANGE COLUMN a b BIGINT NOT NULL"
+  },
+  {
+   "sql": "ALTER TABLE t CHANGE COLUMN b b INT NOT NULL"
+  },
+  {
+   "sql": "ALTER TABLE t CHANGE COLUMN c d VARCHAR(50) DEFAULT 'x'"
+  },
+  {
+   "sql": "ALTER TABLE t CHANGE COLUMN c d INT COMMENT 'hi'"
+  },
+  {
+   "sql": "ALTER TABLE t CHANGE COLUMN c d INT FIRST"
+  },
+  {
+   "sql": "ALTER TABLE t CHANGE COLUMN c d INT AFTER e"
+  },
+  {
+   "sql": "ALTER TABLE t CHANGE COLUMN c d INT NOT NULL AFTER e"
+  },
+  {
+   "sql": "ALTER TABLE t CHANGE a b BIGINT NOT NULL",
+   "write_sql": "ALTER TABLE t CHANGE COLUMN a b BIGINT NOT NULL"
+  },
+  {
+   "sql": "ALTER TABLE t AUTO_INCREMENT=3000000000"
+  },
+  {
+   "sql": "ALTER VIEW v AS SELECT a, b, c, d FROM foo"
+  },
+  {
+   "sql": "ALTER VIEW v AS SELECT * FROM foo WHERE c > 100"
+  },
+  {
+   "sql": "ALTER ALGORITHM = MERGE VIEW v AS SELECT * FROM foo",
+   "command_warning": true
+  },
+  {
+   "sql": "ALTER DEFINER = 'admin'@'localhost' VIEW v AS SELECT * FROM foo",
+   "command_warning": true
+  },
+  {
+   "sql": "CREATE SQL SECURITY INVOKER VIEW id_test (id, foo) AS SELECT 0, foo FROM test"
+  },
+  {
+   "sql": "CREATE SQL SECURITY DEFINER VIEW id_test (id, foo) AS SELECT 0, foo FROM test"
+  },
+  {
+   "sql": "ALTER SQL SECURITY = DEFINER VIEW v AS SELECT * FROM foo",
+   "command_warning": true
+  },
+  {
+   "sql": "INSERT INTO things (a, b) VALUES (1, 2) AS new_data ON DUPLICATE KEY UPDATE id = LAST_INSERT_ID(id), a = new_data.a, b = new_data.b"
+  },
+  {
+   "sql": "CREATE TABLE `oauth_consumer` (`key` VARCHAR(32) NOT NULL, UNIQUE `OAUTH_CONSUMER_KEY` (`key`))"
+  },
+  {
+   "sql": "CREATE TABLE `x` (`username` VARCHAR(200), PRIMARY KEY (`username`(16)))"
+  },
+  {
+   "sql": "UPDATE items SET items.price = 0 WHERE items.id >= 5 ORDER BY items.id LIMIT 10"
+  },
+  {
+   "sql": "CREATE TABLE foo (a BIGINT, INDEX b USING HASH (c) COMMENT 'd' VISIBLE ENGINE_ATTRIBUTE = 'e' WITH PARSER foo)"
+  },
+  {
+   "sql": "DELETE t1 FROM t1 LEFT JOIN t2 ON t1.id = t2.id WHERE t2.id IS NULL"
+  },
+  {
+   "sql": "DELETE t1, t2 FROM t1 INNER JOIN t2 INNER JOIN t3 WHERE t1.id = t2.id AND t2.id = t3.id"
+  },
+  {
+   "sql": "DELETE FROM t1, t2 USING t1 INNER JOIN t2 INNER JOIN t3 WHERE t1.id = t2.id AND t2.id = t3.id"
+  },
+  {
+   "sql": "INSERT IGNORE INTO subscribers (email) VALUES ('john.doe@gmail.com'), ('jane.smith@ibm.com')"
+  },
+  {
+   "sql": "INSERT INTO t1 (a, b, c) VALUES (1, 2, 3), (4, 5, 6) ON DUPLICATE KEY UPDATE c = VALUES(a) + VALUES(b)"
+  },
+  {
+   "sql": "INSERT INTO t1 (a, b) SELECT c, d FROM t2 UNION SELECT e, f FROM t3 ON DUPLICATE KEY UPDATE b = b + c"
+  },
+  {
+   "sql": "INSERT INTO t1 (a, b, c) VALUES (1, 2, 3) ON DUPLICATE KEY UPDATE c = c + 1"
+  },
+  {
+   "sql": "INSERT INTO x VALUES (1, 'a', 2.0) ON DUPLICATE KEY UPDATE x.id = 1"
+  },
+  {
+   "sql": "CREATE OR REPLACE VIEW my_view AS SELECT column1 AS `boo`, column2 AS `foo` FROM my_table WHERE column3 = 'some_value' UNION SELECT q.* FROM fruits_table, JSON_TABLE(Fruits, '$[*]' COLUMNS(id VARCHAR(255) PATH '$.$id', value VARCHAR(255) PATH '$.value')) AS q"
+  },
+  {
+   "sql": "CREATE TABLE test_table (id INT AUTO_INCREMENT, PRIMARY KEY (id) USING BTREE)"
+  },
+  {
+   "sql": "CREATE TABLE test_table (id INT AUTO_INCREMENT, PRIMARY KEY (id) USING HASH)"
+  },
+  {
+   "sql": "CREATE TABLE test (id INT, PRIMARY KEY pk_name (id))"
+  },
+  {
+   "sql": "CREATE TABLE test (id INT, PRIMARY KEY `pk_name` (id))"
+  },
+  {
+   "sql": "CREATE TABLE test (id INT, PRIMARY KEY \"pk_name\" (id))",
+   "write_sql": "CREATE TABLE test (id INT, PRIMARY KEY `pk_name` (id))"
+  },
+  {
+   "sql": "CREATE TABLE test (id INT, CONSTRAINT pk_name PRIMARY KEY (id))"
+  },
+  {
+   "sql": "CREATE TABLE test (a INT, b INT GENERATED ALWAYS AS (a + a) STORED)"
+  },
+  {
+   "sql": "CREATE TABLE test (a INT, b INT GENERATED ALWAYS AS (a + a) VIRTUAL)"
+  },
+  {
+   "sql": "CREATE TABLE test (a INT, b INT AS (a + a) STORED)",
+   "write_sql": "CREATE TABLE test (a INT, b INT GENERATED ALWAYS AS (a + a) STORED)"
+  },
+  {
+   "sql": "CREATE TABLE test (a INT, b INT AS (a + a) VIRTUAL)",
+   "write_sql": "CREATE TABLE test (a INT, b INT GENERATED ALWAYS AS (a + a) VIRTUAL)"
+  },
+  {
+   "sql": "/*left*/ EXPLAIN SELECT /*hint*/ col FROM t1 /*right*/",
+   "write_sql": "/* left */ DESCRIBE /* hint */ SELECT col FROM t1 /* right */"
+  },
+  {
+   "sql": "CREATE TABLE t (name VARCHAR)",
+   "write_sql": "CREATE TABLE t (name TEXT)"
+  },
+  {
+   "sql": "ALTER TABLE t ADD KEY `i` (`c`)",
+   "write_sql": "ALTER TABLE t ADD INDEX `i` (`c`)"
+  },
+  {
+   "sql": "CREATE TABLE `foo` (`id` char(36) NOT NULL DEFAULT (uuid()), PRIMARY KEY (`id`), UNIQUE KEY `id` (`id`))",
+   "write_sql": "CREATE TABLE `foo` (`id` CHAR(36) NOT NULL DEFAULT (UUID()), PRIMARY KEY (`id`), UNIQUE `id` (`id`))"
+  },
+  {
+   "sql": "CREATE TABLE IF NOT EXISTS industry_info (a BIGINT(20) NOT NULL AUTO_INCREMENT, b BIGINT(20) NOT NULL, c VARCHAR(1000), PRIMARY KEY (a), UNIQUE KEY d (b), KEY e (b))",
+   "write_sql": "CREATE TABLE IF NOT EXISTS industry_info (a BIGINT(20) NOT NULL AUTO_INCREMENT, b BIGINT(20) NOT NULL, c VARCHAR(1000), PRIMARY KEY (a), UNIQUE d (b), INDEX e (b))"
+  },
+  {
+   "sql": "CREATE TABLE t (a INT, b INT, UNIQUE KEY `Unique` (a, b))",
+   "write_sql": "CREATE TABLE t (a INT, b INT, UNIQUE `Unique` (a, b))"
+  },
+  {
+   "sql": "CREATE TABLE t (a INT, UNIQUE KEY `Index` (a))",
+   "write_sql": "CREATE TABLE t (a INT, UNIQUE `Index` (a))"
+  },
+  {
+   "sql": "CREATE TABLE t (a INT, UNIQUE KEY `Key` (a))",
+   "write_sql": "CREATE TABLE t (a INT, UNIQUE `Key` (a))"
+  },
+  {
+   "sql": "CREATE TABLE test (ts TIMESTAMP, ts_tz TIMESTAMPTZ, ts_ltz TIMESTAMPLTZ)",
+   "write_sql": "CREATE TABLE test (ts TIMESTAMP, ts_tz TIMESTAMP, ts_ltz TIMESTAMP)"
+  },
+  {
+   "sql": "ALTER TABLE test_table ALTER COLUMN test_column SET DATA TYPE LONGTEXT",
+   "write_sql": "ALTER TABLE test_table MODIFY COLUMN test_column LONGTEXT"
+  },
+  {
+   "sql": "CREATE TABLE t (c DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP) DEFAULT CHARSET=utf8 ROW_FORMAT=DYNAMIC",
+   "write_sql": "CREATE TABLE t (c DATETIME DEFAULT CURRENT_TIMESTAMP() ON UPDATE CURRENT_TIMESTAMP()) DEFAULT CHARACTER SET=utf8 ROW_FORMAT=DYNAMIC"
+  },
+  {
+   "sql": "CREATE TABLE `foo` (a VARCHAR(10), KEY idx_a (a DESC))",
+   "write_sql": "CREATE TABLE `foo` (a VARCHAR(10), INDEX idx_a (a DESC))"
+  },
+  {
+   "sql": "CREATE TABLE `foo` (a VARCHAR(10), UNIQUE INDEX idx_a (a))",
+   "write_sql": "CREATE TABLE `foo` (a VARCHAR(10), UNIQUE idx_a (a))"
+  },
+  {
+   "sql": "ALTER TABLE t ALTER INDEX i INVISIBLE"
+  },
+  {
+   "sql": "ALTER TABLE t ALTER INDEX i VISIBLE"
+  },
+  {
+   "sql": "ALTER TABLE t ALTER COLUMN c SET INVISIBLE"
+  },
+  {
+   "sql": "ALTER TABLE t ALTER COLUMN c SET VISIBLE"
+  },
+  {
+   "sql": "ALTER TABLE t RENAME INDEX a TO b"
+  },
+  {
+   "sql": "ALTER TABLE t RENAME KEY a TO b",
+   "write_sql": "ALTER TABLE t RENAME INDEX a TO b"
+  },
+  {
+   "sql": "UPDATE foo JOIN bar ON TRUE SET foo.a = bar.a WHERE foo.id = bar.id"
+  },
+  {
+   "sql": "UPDATE items, month SET items.price = month.price WHERE items.id = month.id"
+  },
+  {
+   "sql": "UPDATE a CROSS JOIN b SET a.x = 1"
+  },
+  {
+   "sql": "UPDATE a, b LEFT JOIN c ON b.id = c.id SET a.x = 1, b.y = 2, c.z = 3"
+  },
+  {
+   "sql": "CREATE TABLE t (id INT, created_at DATE) PARTITION BY RANGE (id) (PARTITION p0 VALUES LESS THAN (10), PARTITION p1 VALUES LESS THAN (20), PARTITION p2 VALUES LESS THAN (MAXVALUE))"
+  },
+  {
+   "sql": "CREATE TABLE t (id INT, name VARCHAR(50)) PARTITION BY RANGE (id) (PARTITION p0 VALUES LESS THAN (100))"
+  },
+  {
+   "sql": "CREATE TABLE orders (id INT, order_date DATE) PARTITION BY RANGE (YEAR(order_date)) (PARTITION p2023 VALUES LESS THAN (2024), PARTITION p2024 VALUES LESS THAN (2025), PARTITION pmax VALUES LESS THAN (MAXVALUE))"
+  },
+  {
+   "sql": "CREATE TABLE sales (id INT, sale_date DATE) PARTITION BY RANGE (MONTH(sale_date)) (PARTITION q1 VALUES LESS THAN (4), PARTITION q2 VALUES LESS THAN (7), PARTITION q3 VALUES LESS THAN (10), PARTITION q4 VALUES LESS THAN (13))"
+  },
+  {
+   "sql": "CREATE TABLE t (id INT, region VARCHAR(10)) PARTITION BY LIST (id) (PARTITION p_east VALUES IN (1, 2, 3), PARTITION p_west VALUES IN (4, 5, 6))"
+  },
+  {
+   "sql": "CREATE TABLE t (id INT) PARTITION BY LIST (id) (PARTITION p0 VALUES IN (1, 2))"
+  },
+  {
+   "sql": "CREATE TABLE employees (id INT, store_id INT) PARTITION BY LIST (store_id) (PARTITION pNorth VALUES IN (3, 5, 6), PARTITION pSouth VALUES IN (1, 2, 10))"
+  },
+  {
+   "sql": "CREATE FUNCTION f () RETURNS VARCHAR LANGUAGE SQL SQL SECURITY INVOKER SELECT 'abc'",
+   "write_sql": "CREATE FUNCTION f() RETURNS TEXT LANGUAGE SQL SQL SECURITY INVOKER AS SELECT 'abc'"
+  },
+  {
+   "sql": "'\"abc\"'"
+  },
+  {
+   "sql": "'\\'a'",
+   "write_sql": "'''a'"
+  },
+  {
+   "sql": "\"'abc'\"",
+   "write_sql": "'''abc'''"
+  },
+  {
+   "sql": "'\\\"'",
+   "write_sql": "'\"'"
+  },
+  {
+   "sql": "'\\\\\"a'"
+  },
+  {
+   "sql": "'\t'",
+   "write_sql": "'\\t'"
+  },
+  {
+   "sql": "'\\j'",
+   "write_sql": "'j'"
+  },
+  {
+   "sql": "EXPLAIN ANALYZE SELECT * FROM t",
+   "write_sql": "DESCRIBE ANALYZE SELECT * FROM t"
+  },
+  {
+   "sql": "DESCRIBE FORMAT=JSON UPDATE test SET test_col = 'abc'"
+  },
+  {
+   "sql": "DESCRIBE FORMAT=TRADITIONAL UPDATE test SET test_col = 'abc'"
+  },
+  {
+   "sql": "DESCRIBE FORMAT=TREE UPDATE test SET test_col = 'abc'"
+  },
+  {
+   "sql": "GRANT 'role1', 'role2' TO 'user1'@'localhost', 'user2'@'localhost'",
+   "command_warning": true
+  },
+  {
+   "sql": "GRANT SELECT ON world.* TO 'role3'",
+   "command_warning": true
+  },
+  {
+   "sql": "GRANT SELECT ON db2.invoice TO 'jeffrey'@'localhost'",
+   "command_warning": true
+  },
+  {
+   "sql": "GRANT INSERT ON `d%`.* TO u",
+   "command_warning": true
+  },
+  {
+   "sql": "GRANT ALL ON test.* TO ''@'localhost'",
+   "command_warning": true
+  },
+  {
+   "sql": "GRANT SELECT (col1), INSERT (col1, col2) ON mydb.mytbl TO 'someuser'@'somehost'",
+   "command_warning": true
+  },
+  {
+   "sql": "GRANT SELECT, INSERT, UPDATE ON *.* TO u2",
+   "command_warning": true
+  },
+  {
+   "sql": "SELECT HIGH_PRIORITY STRAIGHT_JOIN SQL_CALC_FOUND_ROWS * FROM t"
+  },
+  {
+   "sql": "SELECT CAST(COALESCE(`id`, 'NULL') AS CHAR CHARACTER SET binary)"
+  },
+  {
+   "sql": "SELECT e.* FROM e STRAIGHT_JOIN p ON e.x = p.y"
+  },
+  {
+   "sql": "ALTER TABLE test_table ALTER COLUMN test_column SET DEFAULT 1"
+  },
+  {
+   "sql": "SELECT DATE_FORMAT(NOW(), '%Y-%m-%d %H:%i:00.0000')"
+  },
+  {
+   "sql": "SELECT @var1 := 1, @var2"
+  },
+  {
+   "sql": "UNLOCK TABLES"
+  },
+  {
+   "sql": "LOCK TABLES `app_fields` WRITE",
+   "command_warning": true
+  },
+  {
+   "sql": "SELECT 1 XOR 0"
+  },
+  {
+   "sql": "SELECT 1 && 0",
+   "write_sql": "SELECT 1 AND 0"
+  },
+  {
+   "sql": "SELECT /*+ BKA(t1) NO_BKA(t2) */ * FROM t1 INNER JOIN t2"
+  },
+  {
+   "sql": "SELECT /*+ MERGE(dt) */ * FROM (SELECT * FROM t1) AS dt"
+  },
+  {
+   "sql": "SELECT /*+ INDEX(t, i) */ c1 FROM t WHERE c2 = 'value'"
+  },
+  {
+   "sql": "SELECT @a MEMBER OF(@c), @b MEMBER OF(@c)"
+  },
+  {
+   "sql": "SELECT JSON_ARRAY(4, 5) MEMBER OF('[[3,4],[4,5]]')"
+  },
+  {
+   "sql": "SELECT CAST('[4,5]' AS JSON) MEMBER OF('[[3,4],[4,5]]')"
+  },
+  {
+   "sql": "SELECT 'ab' MEMBER OF('[23, \"abc\", 17, \"ab\", 10]')"
+  },
+  {
+   "sql": "SELECT * FROM foo WHERE 'ab' MEMBER OF(content)"
+  },
+  {
+   "sql": "SELECT CURRENT_TIMESTAMP(6)"
+  },
+  {
+   "sql": "SELECT CURRENT_ROLE()"
+  },
+  {
+   "sql": "SELECT CURTIME()",
+   "write_sql": "SELECT CURRENT_TIME()"
+  },
+  {
+   "sql": "x ->> '$.name'"
+  },
+  {
+   "sql": "SELECT CAST(`a`.`b` AS CHAR) FROM foo"
+  },
+  {
+   "sql": "SELECT TRIM(LEADING 'bla' FROM ' XXX ')"
+  },
+  {
+   "sql": "SELECT TRIM(TRAILING 'bla' FROM ' XXX ')"
+  },
+  {
+   "sql": "SELECT TRIM(BOTH 'bla' FROM ' XXX ')"
+  },
+  {
+   "sql": "SELECT TRIM('bla' FROM ' XXX ')"
+  },
+  {
+   "sql": "@@GLOBAL.max_connections"
+  },
+  {
+   "sql": "CREATE TABLE A LIKE B"
+  },
+  {
+   "sql": "SELECT * FROM t1, t2 FOR SHARE OF t1, t2 SKIP LOCKED"
+  },
+  {
+   "sql": "SELECT a || b",
+   "write_sql": "SELECT a OR b"
+  },
+  {
+   "sql": "SELECT * FROM source, JSON_TABLE(source.links, '$.org[*]' COLUMNS(row_id FOR ORDINALITY, link VARCHAR(255) PATH '$.link')) AS links"
+  },
+  {
+   "sql": "SELECT * FROM x ORDER BY BINARY a",
+   "write_sql": "SELECT * FROM x ORDER BY CAST(a AS BINARY)"
+  },
+  {
+   "sql": "SELECT * FROM foo WHERE 3 MEMBER OF(JSON_EXTRACT(info, '$.value'))"
+  },
+  {
+   "sql": "SELECT * FROM t1, t2, t3 FOR SHARE OF t1 NOWAIT FOR UPDATE OF t2, t3 SKIP LOCKED"
+  },
+  {
+   "sql": "REPLACE INTO table SELECT id FROM table2 WHERE cnt > 100",
+   "command_warning": true
+  },
+  {
+   "sql": "CAST(x AS VARCHAR)",
+   "write_sql": "CAST(x AS CHAR)"
+  },
+  {
+   "sql": "SELECT * FROM foo WHERE 3 MEMBER OF(info->'$.value')",
+   "write_sql": "SELECT * FROM foo WHERE 3 MEMBER OF(JSON_EXTRACT(info, '$.value'))"
+  },
+  {
+   "sql": "SELECT 1 AS row",
+   "write_sql": "SELECT 1 AS `row`"
+  },
+  {
+   "sql": "SELECT * FROM table1 USE INDEX (col1_index, col2_index) WHERE col1 = 1 AND col2 = 2 AND col3 = 3"
+  },
+  {
+   "sql": "SELECT * FROM table1 IGNORE INDEX (col3_index) WHERE col1 = 1 AND col2 = 2 AND col3 = 3"
+  },
+  {
+   "sql": "SELECT * FROM t1 USE INDEX (i1) IGNORE INDEX FOR ORDER BY (i2) ORDER BY a"
+  },
+  {
+   "sql": "SELECT * FROM t1 USE INDEX (i1) USE INDEX (i1, i1)"
+  },
+  {
+   "sql": "SELECT * FROM t1 USE INDEX FOR JOIN (i1) FORCE INDEX FOR JOIN (i2)"
+  },
+  {
+   "sql": "SELECT * FROM t1 USE INDEX () IGNORE INDEX (i2) USE INDEX (i1) USE INDEX (i2)"
+  },
+  {
+   "sql": "SET @var_name = expr"
+  },
+  {
+   "sql": "SET @name = 43"
+  },
+  {
+   "sql": "SET @total_tax = (SELECT SUM(tax) FROM taxable_transactions)"
+  },
+  {
+   "sql": "SET GLOBAL max_connections = 1000"
+  },
+  {
+   "sql": "SET @@GLOBAL.max_connections = 1000"
+  },
+  {
+   "sql": "SET SESSION sql_mode = 'TRADITIONAL'"
+  },
+  {
+   "sql": "SET LOCAL sql_mode = 'TRADITIONAL'"
+  },
+  {
+   "sql": "SET @@SESSION.sql_mode = 'TRADITIONAL'"
+  },
+  {
+   "sql": "SET @@LOCAL.sql_mode = 'TRADITIONAL'"
+  },
+  {
+   "sql": "SET @@sql_mode = 'TRADITIONAL'"
+  },
+  {
+   "sql": "SET sql_mode = 'TRADITIONAL'"
+  },
+  {
+   "sql": "SET PERSIST max_connections = 1000"
+  },
+  {
+   "sql": "SET @@PERSIST.max_connections = 1000"
+  },
+  {
+   "sql": "SET PERSIST_ONLY back_log = 100"
+  },
+  {
+   "sql": "SET @@PERSIST_ONLY.back_log = 100"
+  },
+  {
+   "sql": "SET @@SESSION.max_join_size = DEFAULT"
+  },
+  {
+   "sql": "SET @@SESSION.max_join_size = @@GLOBAL.max_join_size"
+  },
+  {
+   "sql": "SET @x = 1, SESSION sql_mode = ''"
+  },
+  {
+   "sql": "SET GLOBAL max_connections = 1000, sort_buffer_size = 1000000"
+  },
+  {
+   "sql": "SET @@GLOBAL.sort_buffer_size = 50000, sort_buffer_size = 1000000"
+  },
+  {
+   "sql": "SET CHARACTER SET 'utf8'"
+  },
+  {
+   "sql": "SET CHARACTER SET utf8"
+  },
+  {
+   "sql": "SET CHARACTER SET DEFAULT"
+  },
+  {
+   "sql": "SET NAMES 'utf8'"
+  },
+  {
+   "sql": "SET NAMES DEFAULT"
+  },
+  {
+   "sql": "SET NAMES 'utf8' COLLATE 'utf8_unicode_ci'"
+  },
+  {
+   "sql": "SET NAMES utf8 COLLATE utf8_unicode_ci"
+  },
+  {
+   "sql": "SET autocommit = ON"
+  },
+  {
+   "sql": "SET GLOBAL TRANSACTION ISOLATION LEVEL SERIALIZABLE"
+  },
+  {
+   "sql": "SET TRANSACTION READ ONLY"
+  },
+  {
+   "sql": "SET GLOBAL TRANSACTION ISOLATION LEVEL REPEATABLE READ, READ WRITE"
+  },
+  {
+   "sql": "DATABASE()",
+   "write_sql": "SCHEMA()"
+  },
+  {
+   "sql": "SET GLOBAL sort_buffer_size = 1000000, SESSION sort_buffer_size = 1000000"
+  },
+  {
+   "sql": "SET @@GLOBAL.sort_buffer_size = 1000000, @@LOCAL.sort_buffer_size = 1000000"
+  },
+  {
+   "sql": "INTERVAL '1' YEAR"
+  },
+  {
+   "sql": "DATE_ADD(x, INTERVAL '1' YEAR)"
+  },
+  {
+   "sql": "CHAR(0)"
+  },
+  {
+   "sql": "CHAR(77, 121, 83, 81, '76')"
+  },
+  {
+   "sql": "CHAR(77, 77.3, '77.3' USING utf8mb4)"
+  },
+  {
+   "sql": "SELECT * FROM t1 PARTITION(p0)"
+  },
+  {
+   "sql": "SELECT @var1 := 1, @var2"
+  },
+  {
+   "sql": "SELECT @var1, @var2 := @var1"
+  },
+  {
+   "sql": "SELECT @var1 := COUNT(*) FROM t1"
+  },
+  {
+   "sql": "SET @var1 := 1",
+   "write_sql": "SET @var1 = 1"
+  },
+  {
+   "sql": "SELECT DISTINCTROW tbl.col FROM tbl",
+   "write_sql": "SELECT DISTINCT tbl.col FROM tbl"
+  },
+  {
+   "sql": "ATAN(y, x)"
+  },
+  {
+   "sql": "SELECT 'foo' SOUNDS LIKE 'bar'",
+   "write_sql": "SELECT SOUNDEX('foo') = SOUNDEX('bar')"
+  },
+  {
+   "sql": "SELECT 'foo' NOT SOUNDS LIKE 'bar'",
+   "write_sql": "SELECT NOT SOUNDEX('foo') = SOUNDEX('bar')"
+  },
+  {
+   "sql": "SELECT SUBSTR(1 FROM 2 FOR 3)",
+   "write_sql": "SELECT SUBSTRING(1, 2, 3)"
+  },
+  {
+   "sql": "SELECT ELT(2, 'foo', 'bar', 'baz') AS Result"
+  },
+  {
+   "sql": "SELECT CHARSET(CHAR(100 USING utf8))"
+  },
+  {
+   "sql": "SELECT VERSION()"
+  },
+  {
+   "sql": "SELECT JSON_OBJECT('id', 87, 'name', 'carrot')"
+  },
+  {
+   "sql": "SELECT JSON_VALUE('{\"item\": \"shoes\", \"price\": \"49.95\"}', '$.price')"
+  },
+  {
+   "sql": "SELECT JSON_VALUE('{\"item\": \"shoes\", \"price\": \"49.95\"}', '$.price' RETURNING DECIMAL(4, 2))"
+  },
+  {
+   "sql": "SELECT JSON_VALUE('{\"item\": \"shoes\", \"price\": \"49.95\"}', '$.price' RETURNING DECIMAL(4, 2) NULL ON EMPTY NULL ON ERROR) AS price"
+  },
+  {
+   "sql": "SELECT JSON_VALUE('{\"item\": \"shoes\", \"price\": \"49.95\"}', '$.price' RETURNING DECIMAL(4, 2) ERROR ON EMPTY ERROR ON ERROR) AS price"
+  },
+  {
+   "sql": "SELECT JSON_VALUE('{\"item\": \"shoes\", \"price\": \"49.95\"}', '$.price' RETURNING DECIMAL(4, 2) DEFAULT 1 ON EMPTY DEFAULT 1 ON ERROR) AS price"
+  },
+  {
+   "sql": "x % y"
+  },
+  {
+   "sql": "x MOD y",
+   "write_sql": "x % y"
+  },
+  {
+   "sql": "MOD(x, y)",
+   "write_sql": "x % y"
+  },
+  {
+   "sql": "SELECT name FROM temp WHERE name = ? FOR UPDATE"
+  },
+  {
+   "sql": "CREATE TABLE z (a INT) ENGINE=InnoDB AUTO_INCREMENT=1 CHARACTER SET=utf8 COLLATE=utf8_bin COMMENT='x'"
+  },
+  {
+   "sql": "CREATE TABLE z (a INT) ENGINE=InnoDB AUTO_INCREMENT=1 DEFAULT CHARACTER SET=utf8 COLLATE=utf8_bin COMMENT='x'"
+  },
+  {
+   "sql": "CREATE TABLE z (a INT DEFAULT NULL, PRIMARY KEY (a)) ENGINE=InnoDB AUTO_INCREMENT=1 DEFAULT CHARACTER SET=utf8 COLLATE=utf8_bin COMMENT='x'"
+  },
+  {
+   "sql": "TIME_STR_TO_UNIX(x)",
+   "write_sql": "UNIX_TIMESTAMP(x)"
+  },
+  {
+   "sql": "SELECT FROM_UNIXTIME(1711366265, '%Y %D %M')"
+  },
+  {
+   "sql": "SELECT TIME_STR_TO_TIME('2023-01-01 13:14:15.123456+00:00')",
+   "write_sql": "SELECT CAST('2023-01-01 13:14:15.123456+00:00' AS DATETIME(6))"
+  },
+  {
+   "sql": "SELECT TIME_STR_TO_TIME('2023-01-01 13:14:15.123+00:00')",
+   "write_sql": "SELECT CAST('2023-01-01 13:14:15.123+00:00' AS DATETIME(3))"
+  },
+  {
+   "sql": "SELECT TIME_STR_TO_TIME('2023-01-01 13:14:15+00:00')",
+   "write_sql": "SELECT CAST('2023-01-01 13:14:15+00:00' AS DATETIME)"
+  },
+  {
+   "sql": "SELECT TIME_STR_TO_TIME('2023-01-01 13:14:15-08:00', 'America/Los_Angeles')",
+   "write_sql": "SELECT TIMESTAMP('2023-01-01 13:14:15-08:00')"
+  },
+  {
+   "sql": "SELECT TIME_STR_TO_TIME('2023-01-01 13:14:15-08:00', 'America/Los_Angeles')",
+   "write_sql": "SELECT TIMESTAMP('2023-01-01 13:14:15-08:00')"
+  },
+  {
+   "sql": "SELECT TIME_STR_TO_TIME('2023-01-01 13:14:15.12345+00:00')",
+   "write_sql": "SELECT CAST('2023-01-01 13:14:15.12345+00:00' AS DATETIME(6))"
+  },
+  {
+   "sql": "SELECT TIME_STR_TO_TIME('2023-01-01 13:14:15.1234+00:00')",
+   "write_sql": "SELECT CAST('2023-01-01 13:14:15.1234+00:00' AS DATETIME(6))"
+  },
+  {
+   "sql": "SELECT TIME_STR_TO_TIME('2023-01-01 13:14:15.12+00:00')",
+   "write_sql": "SELECT CAST('2023-01-01 13:14:15.12+00:00' AS DATETIME(3))"
+  },
+  {
+   "sql": "SELECT TIME_STR_TO_TIME('2023-01-01 13:14:15.1+00:00')",
+   "write_sql": "SELECT CAST('2023-01-01 13:14:15.1+00:00' AS DATETIME(3))"
+  },
+  {
+   "sql": "TRUNCATE(3.14159, 2)"
+  },
+  {
+   "sql": "TRUNCATE(price, 0)"
+  },
+  {
+   "sql": "TRUNC(3.14159, 2)",
+   "write_sql": "TRUNCATE(3.14159, 2)"
+  },
+  {
+   "sql": "REVOKE 'role1', 'role2' FROM 'user1'@'localhost', 'user2'@'localhost'",
+   "command_warning": true
+  },
+  {
+   "sql": "REVOKE SELECT ON world.* FROM 'role3'",
+   "command_warning": true
+  },
+  {
+   "sql": "REVOKE SELECT ON db2.invoice FROM 'jeffrey'@'localhost'",
+   "command_warning": true
+  },
+  {
+   "sql": "REVOKE INSERT ON `d%`.* FROM u",
+   "command_warning": true
+  },
+  {
+   "sql": "REVOKE ALL ON test.* FROM ''@'localhost'",
+   "command_warning": true
+  },
+  {
+   "sql": "REVOKE SELECT (col1), INSERT (col1, col2) ON mydb.mytbl FROM 'someuser'@'somehost'",
+   "command_warning": true
+  },
+  {
+   "sql": "REVOKE SELECT, INSERT, UPDATE ON *.* FROM u2",
+   "command_warning": true
+  },
+  {
+   "sql": "SHOW COLUMNS FROM tbl_name"
+  },
+  {
+   "sql": "SHOW FULL COLUMNS FROM tbl_name FROM db_name LIKE '%foo%'"
+  },
+  {
+   "sql": "SHOW OPEN TABLES"
+  },
+  {
+   "sql": "SHOW OPEN TABLES FROM db_name"
+  },
+  {
+   "sql": "SHOW OPEN TABLES LIKE '%foo%'"
+  },
+  {
+   "sql": "SHOW OPEN TABLES WHERE Column_name LIKE '%foo%'"
+  },
+  {
+   "sql": "SHOW TABLE STATUS"
+  },
+  {
+   "sql": "SHOW TABLE STATUS FROM db_name"
+  },
+  {
+   "sql": "SHOW TABLE STATUS LIKE '%foo%'"
+  },
+  {
+   "sql": "SHOW TABLE STATUS WHERE Column_name LIKE '%foo%'"
+  },
+  {
+   "sql": "SHOW TRIGGERS"
+  },
+  {
+   "sql": "SHOW TRIGGERS FROM db_name"
+  },
+  {
+   "sql": "SHOW TRIGGERS LIKE '%foo%'"
+  },
+  {
+   "sql": "SHOW TRIGGERS WHERE Column_name LIKE '%foo%'"
+  },
+  {
+   "sql": "SHOW ENGINE foo STATUS"
+  },
+  {
+   "sql": "SHOW ENGINE foo MUTEX"
+  },
+  {
+   "sql": "SHOW ERRORS"
+  },
+  {
+   "sql": "SHOW ERRORS LIMIT 2, 3"
+  },
+  {
+   "sql": "SHOW WARNINGS"
+  },
+  {
+   "sql": "SHOW WARNINGS LIMIT 2, 3"
+  },
+  {
+   "sql": "SHOW BINLOG EVENTS"
+  },
+  {
+   "sql": "SHOW BINLOG EVENTS IN 'log' FROM 1 LIMIT 2, 3"
+  },
+  {
+   "sql": "SHOW BINLOG EVENTS LIMIT 1"
+  },
+  {
+   "sql": "SHOW RELAYLOG EVENTS"
+  },
+  {
+   "sql": "SHOW RELAYLOG EVENTS IN 'log' FROM 1 LIMIT 2, 3"
+  },
+  {
+   "sql": "SHOW RELAYLOG EVENTS LIMIT 1"
+  },
+  {
+   "sql": "SHOW GRANTS FOR foo"
+  },
+  {
+   "sql": "SHOW INDEX FROM foo"
+  },
+  {
+   "sql": "SHOW INDEX FROM foo FROM bar"
+  },
+  {
+   "sql": "SHOW CHARSET",
+   "write_sql": "SHOW CHARACTER SET"
+  },
+  {
+   "sql": "SHOW CHARSET LIKE '%foo%'",
+   "write_sql": "SHOW CHARACTER SET LIKE '%foo%'"
+  },
+  {
+   "sql": "SHOW CHARSET WHERE Column_name LIKE '%foo%'",
+   "write_sql": "SHOW CHARACTER SET WHERE Column_name LIKE '%foo%'"
+  },
+  {
+   "sql": "SHOW CHARACTER SET"
+  },
+  {
+   "sql": "SHOW CHARACTER SET LIKE '%foo%'"
+  },
+  {
+   "sql": "SHOW CHARACTER SET WHERE Column_name LIKE '%foo%'"
+  },
+  {
+   "sql": "SHOW COLLATION"
+  },
+  {
+   "sql": "SHOW COLLATION LIKE '%foo%'"
+  },
+  {
+   "sql": "SHOW COLLATION WHERE Column_name LIKE '%foo%'"
+  },
+  {
+   "sql": "SHOW DATABASES"
+  },
+  {
+   "sql": "SHOW DATABASES LIKE '%foo%'"
+  },
+  {
+   "sql": "SHOW DATABASES WHERE Column_name LIKE '%foo%'"
+  },
+  {
+   "sql": "SHOW SCHEMAS",
+   "write_sql": "SHOW DATABASES"
+  },
+  {
+   "sql": "SHOW SCHEMAS LIKE '%foo%'",
+   "write_sql": "SHOW DATABASES LIKE '%foo%'"
+  },
+  {
+   "sql": "SHOW SCHEMAS WHERE Column_name LIKE '%foo%'",
+   "write_sql": "SHOW DATABASES WHERE Column_name LIKE '%foo%'"
+  },
+  {
+   "sql": "SHOW FUNCTION STATUS"
+  },
+  {
+   "sql": "SHOW FUNCTION STATUS LIKE '%foo%'"
+  },
+  {
+   "sql": "SHOW FUNCTION STATUS WHERE Column_name LIKE '%foo%'"
+  },
+  {
+   "sql": "SHOW PROCEDURE STATUS"
+  },
+  {
+   "sql": "SHOW PROCEDURE STATUS LIKE '%foo%'"
+  },
+  {
+   "sql": "SHOW PROCEDURE STATUS WHERE Column_name LIKE '%foo%'"
+  },
+  {
+   "sql": "SHOW GLOBAL STATUS"
+  },
+  {
+   "sql": "SHOW GLOBAL STATUS LIKE '%foo%'"
+  },
+  {
+   "sql": "SHOW GLOBAL STATUS WHERE Column_name LIKE '%foo%'"
+  },
+  {
+   "sql": "SHOW SESSION STATUS",
+   "write_sql": "SHOW STATUS"
+  },
+  {
+   "sql": "SHOW SESSION STATUS LIKE '%foo%'",
+   "write_sql": "SHOW STATUS LIKE '%foo%'"
+  },
+  {
+   "sql": "SHOW SESSION STATUS WHERE Column_name LIKE '%foo%'",
+   "write_sql": "SHOW STATUS WHERE Column_name LIKE '%foo%'"
+  },
+  {
+   "sql": "SHOW STATUS"
+  },
+  {
+   "sql": "SHOW STATUS LIKE '%foo%'"
+  },
+  {
+   "sql": "SHOW STATUS WHERE Column_name LIKE '%foo%'"
+  },
+  {
+   "sql": "SHOW GLOBAL VARIABLES"
+  },
+  {
+   "sql": "SHOW GLOBAL VARIABLES LIKE '%foo%'"
+  },
+  {
+   "sql": "SHOW GLOBAL VARIABLES WHERE Column_name LIKE '%foo%'"
+  },
+  {
+   "sql": "SHOW SESSION VARIABLES",
+   "write_sql": "SHOW VARIABLES"
+  },
+  {
+   "sql": "SHOW SESSION VARIABLES LIKE '%foo%'",
+   "write_sql": "SHOW VARIABLES LIKE '%foo%'"
+  },
+  {
+   "sql": "SHOW SESSION VARIABLES WHERE Column_name LIKE '%foo%'",
+   "write_sql": "SHOW VARIABLES WHERE Column_name LIKE '%foo%'"
+  },
+  {
+   "sql": "SHOW VARIABLES"
+  },
+  {
+   "sql": "SHOW VARIABLES LIKE '%foo%'"
+  },
+  {
+   "sql": "SHOW VARIABLES WHERE Column_name LIKE '%foo%'"
+  },
+  {
+   "sql": "SHOW CREATE DATABASE foo"
+  },
+  {
+   "sql": "SHOW CREATE EVENT foo"
+  },
+  {
+   "sql": "SHOW CREATE FUNCTION foo"
+  },
+  {
+   "sql": "SHOW CREATE PROCEDURE foo"
+  },
+  {
+   "sql": "SHOW CREATE TABLE foo"
+  },
+  {
+   "sql": "SHOW CREATE TRIGGER foo"
+  },
+  {
+   "sql": "SHOW CREATE VIEW foo"
+  },
+  {
+   "sql": "SHOW FUNCTION CODE foo"
+  },
+  {
+   "sql": "SHOW PROCEDURE CODE foo"
+  },
+  {
+   "sql": "SHOW PROCESSLIST"
+  },
+  {
+   "sql": "SHOW FULL PROCESSLIST"
+  },
+  {
+   "sql": "SHOW PROFILE"
+  },
+  {
+   "sql": "SHOW PROFILE BLOCK IO"
+  },
+  {
+   "sql": "SHOW PROFILE BLOCK IO, PAGE FAULTS FOR QUERY 1 OFFSET 2 LIMIT 3"
+  },
+  {
+   "sql": "SHOW REPLICA STATUS"
+  },
+  {
+   "sql": "SHOW SLAVE STATUS",
+   "write_sql": "SHOW REPLICA STATUS"
+  },
+  {
+   "sql": "SHOW REPLICA STATUS FOR CHANNEL channel_name"
+  },
+  {
+   "sql": "SHOW BINARY LOGS"
+  },
+  {
+   "sql": "SHOW MASTER LOGS",
+   "write_sql": "SHOW BINARY LOGS"
+  },
+  {
+   "sql": "SHOW STORAGE ENGINES",
+   "write_sql": "SHOW ENGINES"
+  },
+  {
+   "sql": "SHOW ENGINES"
+  },
+  {
+   "sql": "SHOW EVENTS"
+  },
+  {
+   "sql": "SHOW MASTER STATUS"
+  },
+  {
+   "sql": "SHOW PLUGINS"
+  },
+  {
+   "sql": "SHOW PRIVILEGES"
+  },
+  {
+   "sql": "SHOW PROFILES"
+  },
+  {
+   "sql": "SHOW REPLICAS"
+  },
+  {
+   "sql": "SHOW SLAVE HOSTS",
+   "write_sql": "SHOW REPLICAS"
+  },
+  {
+   "sql": "SHOW TABLES"
+  },
+  {
+   "sql": "SHOW FULL TABLES FROM db_name LIKE '%foo%'"
+  },
+  {
+   "sql": "SHOW TABLES IN test",
+   "write_sql": "SHOW TABLES FROM test"
+  },
+  {
+   "sql": "SHOW FULL TABLES IN test",
+   "write_sql": "SHOW FULL TABLES FROM test"
+  },
+  {
+   "sql": "CAST(x AS LONGTEXT)",
+   "write_sql": "CAST(x AS CHAR)"
+  },
+  {
+   "sql": "CAST(x AS LONGBLOB)",
+   "write_sql": "CAST(x AS CHAR)"
+  },
+  {
+   "sql": "CAST(x AS MEDIUMBLOB)",
+   "write_sql": "CAST(x AS CHAR)"
+  },
+  {
+   "sql": "CAST(x AS MEDIUMTEXT)",
+   "write_sql": "CAST(x AS CHAR)"
+  },
+  {
+   "sql": "CAST(x AS TEXT)",
+   "write_sql": "CAST(x AS CHAR)"
+  },
+  {
+   "sql": "CAST(x AS TINYBLOB)",
+   "write_sql": "CAST(x AS CHAR)"
+  },
+  {
+   "sql": "CAST(x AS TINYTEXT)",
+   "write_sql": "CAST(x AS CHAR)"
+  },
+  {
+   "sql": "CAST(x AS VARCHAR)",
+   "write_sql": "CAST(x AS CHAR)"
+  },
+  {
+   "sql": "CAST(x AS BIGINT)",
+   "write_sql": "CAST(x AS SIGNED)"
+  },
+  {
+   "sql": "CAST(x AS BOOLEAN)",
+   "write_sql": "CAST(x AS SIGNED)"
+  },
+  {
+   "sql": "CAST(x AS INT)",
+   "write_sql": "CAST(x AS SIGNED)"
+  },
+  {
+   "sql": "CAST(x AS SMALLINT)",
+   "write_sql": "CAST(x AS SIGNED)"
+  },
+  {
+   "sql": "CAST(x AS TINYINT)",
+   "write_sql": "CAST(x AS SIGNED)"
+  },
+  {
+   "sql": "CAST(x AS MEDIUMINT)",
+   "write_sql": "CAST(x AS SIGNED)"
+  },
+  {
+   "sql": "CAST(x AS ENUM('a', 'b'))"
+  },
+  {
+   "sql": "CAST(x AS SET('a', 'b'))"
+  },
+  {
+   "sql": "CAST(x AS MEDIUMINT) + CAST(y AS YEAR(4))",
+   "write_sql": "CAST(x AS SIGNED) + CAST(y AS YEAR(4))"
+  },
+  {
+   "sql": "CAST(x AS TIMESTAMP)",
+   "write_sql": "TIMESTAMP(x)"
+  },
+  {
+   "sql": "CAST(x AS TIMESTAMPTZ)",
+   "write_sql": "TIMESTAMP(x)"
+  },
+  {
+   "sql": "CAST(x AS TIMESTAMPLTZ)",
+   "write_sql": "TIMESTAMP(x)"
+  },
+  {
+   "sql": "UTC_TIME()"
+  },
+  {
+   "sql": "UTC_TIME(6)"
+  },
+  {
+   "sql": "UTC_TIMESTAMP()"
+  },
+  {
+   "sql": "UTC_TIMESTAMP(6)"
+  },
+  {
+   "sql": "DATE_ADD(base_date, INTERVAL day_interval SECOND_MICROSECOND)"
+  },
+  {
+   "sql": "DATE_ADD(base_date, INTERVAL day_interval MINUTE_MICROSECOND)"
+  },
+  {
+   "sql": "DATE_ADD(base_date, INTERVAL day_interval MINUTE_SECOND)"
+  },
+  {
+   "sql": "DATE_ADD(base_date, INTERVAL day_interval HOUR_MICROSECOND)"
+  },
+  {
+   "sql": "DATE_ADD(base_date, INTERVAL day_interval HOUR_SECOND)"
+  },
+  {
+   "sql": "DATE_ADD(base_date, INTERVAL day_interval HOUR_MINUTE)"
+  },
+  {
+   "sql": "DATE_ADD(base_date, INTERVAL day_interval DAY_MICROSECOND)"
+  },
+  {
+   "sql": "DATE_ADD(base_date, INTERVAL day_interval DAY_SECOND)"
+  },
+  {
+   "sql": "DATE_ADD(base_date, INTERVAL day_interval DAY_MINUTE)"
+  },
+  {
+   "sql": "DATE_ADD(base_date, INTERVAL day_interval DAY_HOUR)"
+  },
+  {
+   "sql": "DATE_ADD(base_date, INTERVAL day_interval YEAR_MONTH)"
+  }
+ ],
+ "read": [
+  {
+   "sql": "SELECT FIRST_VALUE(col1) OVER (ORDER BY col2 ROWS BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING) FROM table1",
+   "input_dialect": "snowflake",
+   "input_sql": "SELECT FIRST_VALUE(col1) IGNORE NULLS OVER (ORDER BY col2) FROM table1"
+  },
+  {
+   "sql": "SELECT LAST_VALUE(col1) OVER (PARTITION BY col3 ORDER BY col2 ROWS BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING) FROM table1",
+   "input_dialect": "snowflake",
+   "input_sql": "SELECT LAST_VALUE(col1) IGNORE NULLS OVER (PARTITION BY col3 ORDER BY col2) FROM table1"
+  },
+  {
+   "sql": "SELECT LAG(col1) OVER (ORDER BY CASE WHEN col2 IS NULL THEN 1 ELSE 0 END, col2) FROM table1",
+   "input_dialect": "snowflake",
+   "input_sql": "SELECT LAG(col1) IGNORE NULLS OVER (ORDER BY col2) FROM table1"
+  },
+  {
+   "sql": "_utf8mb4 'hola'",
+   "input_dialect": "mysql",
+   "input_sql": "_utf8mb4'hola'"
+  },
+  {
+   "sql": "N'some text'",
+   "input_dialect": "mysql",
+   "input_sql": "n'some text'"
+  },
+  {
+   "sql": "_latin1 x'4D7953514C'",
+   "input_dialect": "mysql",
+   "input_sql": "_latin1 X'4D7953514C'"
+  },
+  {
+   "sql": "MATCH(col1, col2, col3) AGAINST('abc')",
+   "input_dialect": "",
+   "input_sql": "MATCH(col1, col2, col3) AGAINST('abc')"
+  },
+  {
+   "sql": "MATCH(col1, col2, col3) AGAINST('abc')",
+   "input_dialect": "mysql",
+   "input_sql": "MATCH(col1, col2, col3) AGAINST('abc')"
+  },
+  {
+   "sql": "SELECT CONCAT('11', '22')",
+   "input_dialect": "postgres",
+   "input_sql": "SELECT '11' || '22'"
+  },
+  {
+   "sql": "SELECT department, GROUP_CONCAT(name) AS employee_names FROM data GROUP BY department",
+   "input_dialect": "postgres",
+   "input_sql": "SELECT department, array_agg(name) AS employee_names FROM data GROUP BY department"
+  },
+  {
+   "sql": "SELECT UNIX_TIMESTAMP(CAST('2024-04-29 12:00:00' AS DATETIME))",
+   "input_dialect": "mysql",
+   "input_sql": "SELECT UNIX_TIMESTAMP(CAST('2024-04-29 12:00:00' AS DATETIME))"
+  },
+  {
+   "sql": "SELECT UNIX_TIMESTAMP(CAST('2024-04-29 12:00:00' AS DATETIME))",
+   "input_dialect": "postgres",
+   "input_sql": "SELECT EXTRACT(epoch FROM TIMESTAMP '2024-04-29 12:00:00')"
+  },
+  {
+   "sql": "SELECT JSON_EXTRACT('[10, 20, [30, 40]]', '$[1]')",
+   "input_dialect": "sqlite",
+   "input_sql": "SELECT JSON_EXTRACT('[10, 20, [30, 40]]', '$[1]')"
+  },
+  {
+   "sql": "SELECT JSON_EXTRACT('[10, 20, [30, 40]]', '$[1]', '$[0]')",
+   "input_dialect": "sqlite",
+   "input_sql": "SELECT JSON_EXTRACT('[10, 20, [30, 40]]', '$[1]', '$[0]')"
+  },
+  {
+   "sql": "SELECT * FROM x LEFT JOIN y ON x.id = y.id UNION ALL SELECT * FROM x RIGHT JOIN y ON x.id = y.id WHERE NOT EXISTS(SELECT 1 FROM x WHERE x.id = y.id) ORDER BY 1 LIMIT 0",
+   "input_dialect": "postgres",
+   "input_sql": "SELECT * FROM x FULL JOIN y ON x.id = y.id ORDER BY 1 LIMIT 0"
+  },
+  {
+   "sql": "SELECT * FROM t1 LEFT OUTER JOIN t2 ON t1.x = t2.x UNION ALL SELECT * FROM t1 RIGHT OUTER JOIN t2 ON t1.x = t2.x WHERE NOT EXISTS(SELECT 1 FROM t1 WHERE t1.x = t2.x)",
+   "input_dialect": "postgres",
+   "input_sql": "SELECT * FROM t1 FULL OUTER JOIN t2 ON t1.x = t2.x"
+  },
+  {
+   "sql": "SELECT * FROM t1 LEFT OUTER JOIN t2 USING (x) UNION ALL SELECT * FROM t1 RIGHT OUTER JOIN t2 USING (x) WHERE NOT EXISTS(SELECT 1 FROM t1 WHERE t1.x = t2.x)",
+   "input_dialect": "postgres",
+   "input_sql": "SELECT * FROM t1 FULL OUTER JOIN t2 USING (x) "
+  },
+  {
+   "sql": "SELECT * FROM t1 LEFT OUTER JOIN t2 USING (x, y) UNION ALL SELECT * FROM t1 RIGHT OUTER JOIN t2 USING (x, y) WHERE NOT EXISTS(SELECT 1 FROM t1 WHERE t1.x = t2.x AND t1.y = t2.y)",
+   "input_dialect": "postgres",
+   "input_sql": "SELECT * FROM t1 FULL OUTER JOIN t2 USING (x, y) "
+  },
+  {
+   "sql": "a XOR b",
+   "input_dialect": "mysql",
+   "input_sql": "a XOR b"
+  },
+  {
+   "sql": "a XOR b",
+   "input_dialect": "snowflake",
+   "input_sql": "BOOLXOR(a, b)"
+  },
+  {
+   "sql": "SELECT DATEDIFF(x, y)",
+   "input_dialect": "exasol",
+   "input_sql": "SELECT DAYS_BETWEEN(x, y)"
+  },
+  {
+   "sql": "SELECT DATEDIFF(x, y)",
+   "input_dialect": "presto",
+   "input_sql": "SELECT DATE_DIFF('DAY', y, x)"
+  },
+  {
+   "sql": "SELECT DATEDIFF(x, y)",
+   "input_dialect": "redshift",
+   "input_sql": "SELECT DATEDIFF(DAY, y, x)"
+  },
+  {
+   "sql": "DATE(x)",
+   "input_dialect": "",
+   "input_sql": "TS_OR_DS_TO_DATE(x)"
+  },
+  {
+   "sql": "STR_TO_DATE(x, '%M')",
+   "input_dialect": "",
+   "input_sql": "TS_OR_DS_TO_DATE(x, '%B')"
+  },
+  {
+   "sql": "SELECT FROM_UNIXTIME(col)",
+   "input_dialect": "postgres",
+   "input_sql": "SELECT TO_TIMESTAMP(col)"
+  },
+  {
+   "sql": "SELECT e.employee_id FROM employees AS e LEFT JOIN employee_positions AS ep ON e.employee_id = ep.employee_id ORDER BY CASE WHEN e.employee_id IS NULL THEN 1 ELSE 0 END, e.employee_id",
+   "input_dialect": "duckdb",
+   "input_sql": "SELECT e.employee_id FROM employees e LEFT JOIN employee_positions ep ON e.employee_id = ep.employee_id ORDER BY employee_id"
+  },
+  {
+   "sql": "SELECT e.employee_id AS emp FROM employees AS e LEFT JOIN employee_positions AS ep ON TRUE ORDER BY CASE WHEN e.employee_id IS NULL THEN 1 ELSE 0 END, e.employee_id",
+   "input_dialect": "duckdb",
+   "input_sql": "SELECT e.employee_id AS emp FROM employees e LEFT JOIN employee_positions ep ON TRUE ORDER BY emp"
+  },
+  {
+   "sql": "SELECT e.employee_id FROM employees AS e LEFT JOIN employee_positions AS ep ON TRUE ORDER BY CASE WHEN e.employee_id IS NULL THEN 1 ELSE 0 END, e.employee_id",
+   "input_dialect": "duckdb",
+   "input_sql": "SELECT e.employee_id FROM employees e LEFT JOIN employee_positions ep ON TRUE ORDER BY e.employee_id"
+  },
+  {
+   "sql": "SELECT (-1) * col AS col FROM t1 LEFT JOIN t2 USING (id) ORDER BY CASE WHEN (-1) * col IS NULL THEN 1 ELSE 0 END, (-1) * col",
+   "input_dialect": "duckdb",
+   "input_sql": "SELECT (-1) * col AS col FROM t1 LEFT JOIN t2 USING(id) ORDER BY col"
+  },
+  {
+   "sql": "SELECT t1.x + t2.y AS s FROM t1 JOIN t2 ON t1.id = t2.id ORDER BY CASE WHEN t1.x + t2.y IS NULL THEN 1 ELSE 0 END, t1.x + t2.y",
+   "input_dialect": "duckdb",
+   "input_sql": "SELECT t1.x + t2.y AS s FROM t1 JOIN t2 ON t1.id = t2.id ORDER BY s"
+  },
+  {
+   "sql": "DATE_ADD('0000-01-01 00:00:00', INTERVAL (TIMESTAMPDIFF(SECOND, '0000-01-01 00:00:00', CAST('2001-02-16 20:38:40' AS DATETIME))) SECOND)",
+   "input_dialect": "postgres",
+   "input_sql": "DATE_TRUNC(SECOND, TIMESTAMP '2001-02-16 20:38:40')"
+  },
+  {
+   "sql": "DATE_ADD('0000-01-01 00:00:00', INTERVAL (TIMESTAMPDIFF(DAY, '0000-01-01 00:00:00', CAST('2001-02-16 20:38:40' AS DATETIME))) DAY)",
+   "input_dialect": "postgres",
+   "input_sql": "DATE_TRUNC(DAY, TIMESTAMP '2001-02-16 20:38:40')"
+  },
+  {
+   "sql": "DATE_ADD('0000-01-01 00:00:00', INTERVAL (TIMESTAMPDIFF(MONTH, '0000-01-01 00:00:00', CAST('2001-02-16 20:38:40' AS DATETIME))) MONTH)",
+   "input_dialect": "postgres",
+   "input_sql": "DATE_TRUNC(MONTH, TIMESTAMP '2001-02-16 20:38:40')"
+  },
+  {
+   "sql": "DATE_ADD('0000-01-01 00:00:00', INTERVAL (TIMESTAMPDIFF(YEAR, '0000-01-01 00:00:00', CAST('2001-02-16 20:38:40' AS DATETIME))) YEAR)",
+   "input_dialect": "postgres",
+   "input_sql": "DATE_TRUNC(YEAR, TIMESTAMP '2001-02-16 20:38:40')"
+  },
+  {
+   "sql": "DATE_ADD('0000-01-01 00:00:00', INTERVAL (TIMESTAMPDIFF(SECOND, '0000-01-01 00:00:00', CAST('2001-02-16 20:38:40' AS DATETIME))) SECOND)",
+   "input_dialect": "snowflake",
+   "input_sql": "DATE_TRUNC(SECOND, TIMESTAMP '2001-02-16 20:38:40')"
+  },
+  {
+   "sql": "DATE_ADD('0000-01-01 00:00:00', INTERVAL (TIMESTAMPDIFF(DAY, '0000-01-01 00:00:00', CAST('2001-02-16 20:38:40' AS DATETIME))) DAY)",
+   "input_dialect": "snowflake",
+   "input_sql": "DATE_TRUNC(DAY, TIMESTAMP '2001-02-16 20:38:40')"
+  },
+  {
+   "sql": "DATE_ADD('0000-01-01 00:00:00', INTERVAL (TIMESTAMPDIFF(MONTH, '0000-01-01 00:00:00', CAST('2001-02-16 20:38:40' AS DATETIME))) MONTH)",
+   "input_dialect": "snowflake",
+   "input_sql": "DATE_TRUNC(MONTH, TIMESTAMP '2001-02-16 20:38:40')"
+  },
+  {
+   "sql": "DATE_ADD('0000-01-01 00:00:00', INTERVAL (TIMESTAMPDIFF(YEAR, '0000-01-01 00:00:00', CAST('2001-02-16 20:38:40' AS DATETIME))) YEAR)",
+   "input_dialect": "snowflake",
+   "input_sql": "DATE_TRUNC(YEAR, TIMESTAMP '2001-02-16 20:38:40')"
+  },
+  {
+   "sql": "DATE_ADD('0000-01-01 00:00:00', INTERVAL (TIMESTAMPDIFF(SECOND, '0000-01-01 00:00:00', TIMESTAMP('2001-02-16 20:38:40'))) SECOND)",
+   "input_dialect": "spark",
+   "input_sql": "DATE_TRUNC(SECOND, TIMESTAMP '2001-02-16 20:38:40')"
+  },
+  {
+   "sql": "DATE_ADD('0000-01-01 00:00:00', INTERVAL (TIMESTAMPDIFF(DAY, '0000-01-01 00:00:00', TIMESTAMP('2001-02-16 20:38:40'))) DAY)",
+   "input_dialect": "spark",
+   "input_sql": "DATE_TRUNC(DAY, TIMESTAMP '2001-02-16 20:38:40')"
+  },
+  {
+   "sql": "DATE_ADD('0000-01-01 00:00:00', INTERVAL (TIMESTAMPDIFF(MONTH, '0000-01-01 00:00:00', TIMESTAMP('2001-02-16 20:38:40'))) MONTH)",
+   "input_dialect": "spark",
+   "input_sql": "DATE_TRUNC(MONTH, TIMESTAMP '2001-02-16 20:38:40')"
+  },
+  {
+   "sql": "DATE_ADD('0000-01-01 00:00:00', INTERVAL (TIMESTAMPDIFF(YEAR, '0000-01-01 00:00:00', TIMESTAMP('2001-02-16 20:38:40'))) YEAR)",
+   "input_dialect": "spark",
+   "input_sql": "DATE_TRUNC(YEAR, TIMESTAMP '2001-02-16 20:38:40')"
+  },
+  {
+   "sql": "DATE_ADD('0000-01-01 00:00:00', INTERVAL (TIMESTAMPDIFF(SECOND, '0000-01-01 00:00:00', TIMESTAMP('2001-02-16 20:38:40'))) SECOND)",
+   "input_dialect": "databricks",
+   "input_sql": "DATE_TRUNC(SECOND, TIMESTAMP '2001-02-16 20:38:40')"
+  },
+  {
+   "sql": "DATE_ADD('0000-01-01 00:00:00', INTERVAL (TIMESTAMPDIFF(DAY, '0000-01-01 00:00:00', TIMESTAMP('2001-02-16 20:38:40'))) DAY)",
+   "input_dialect": "databricks",
+   "input_sql": "DATE_TRUNC(DAY, TIMESTAMP '2001-02-16 20:38:40')"
+  },
+  {
+   "sql": "DATE_ADD('0000-01-01 00:00:00', INTERVAL (TIMESTAMPDIFF(MONTH, '0000-01-01 00:00:00', TIMESTAMP('2001-02-16 20:38:40'))) MONTH)",
+   "input_dialect": "databricks",
+   "input_sql": "DATE_TRUNC(MONTH, TIMESTAMP '2001-02-16 20:38:40')"
+  },
+  {
+   "sql": "DATE_ADD('0000-01-01 00:00:00', INTERVAL (TIMESTAMPDIFF(YEAR, '0000-01-01 00:00:00', TIMESTAMP('2001-02-16 20:38:40'))) YEAR)",
+   "input_dialect": "databricks",
+   "input_sql": "DATE_TRUNC(YEAR, TIMESTAMP '2001-02-16 20:38:40')"
+  }
+ ],
+ "write": [
+  {
+   "sql": "SELECT 0b1011",
+   "output_dialect": "bigquery",
+   "output_sql": "SELECT 11"
+  },
+  {
+   "sql": "SELECT 0b1011",
+   "output_dialect": "clickhouse",
+   "output_sql": "SELECT 0b1011"
+  },
+  {
+   "sql": "SELECT 0b1011",
+   "output_dialect": "databricks",
+   "output_sql": "SELECT 11"
+  },
+  {
+   "sql": "SELECT 0b1011",
+   "output_dialect": "drill",
+   "output_sql": "SELECT 11"
+  },
+  {
+   "sql": "SELECT 0b1011",
+   "output_dialect": "hive",
+   "output_sql": "SELECT 11"
+  },
+  {
+   "sql": "SELECT 0b1011",
+   "output_dialect": "mysql",
+   "output_sql": "SELECT b'1011'"
+  },
+  {
+   "sql": "SELECT 0b1011",
+   "output_dialect": "oracle",
+   "output_sql": "SELECT 11"
+  },
+  {
+   "sql": "SELECT 0b1011",
+   "output_dialect": "postgres",
+   "output_sql": "SELECT b'1011'"
+  },
+  {
+   "sql": "SELECT 0b1011",
+   "output_dialect": "presto",
+   "output_sql": "SELECT 11"
+  },
+  {
+   "sql": "SELECT 0b1011",
+   "output_dialect": "redshift",
+   "output_sql": "SELECT 11"
+  },
+  {
+   "sql": "SELECT 0b1011",
+   "output_dialect": "snowflake",
+   "output_sql": "SELECT 11"
+  },
+  {
+   "sql": "SELECT 0b1011",
+   "output_dialect": "spark",
+   "output_sql": "SELECT 11"
+  },
+  {
+   "sql": "SELECT 0b1011",
+   "output_dialect": "sqlite",
+   "output_sql": "SELECT 11"
+  },
+  {
+   "sql": "SELECT 0b1011",
+   "output_dialect": "tableau",
+   "output_sql": "SELECT 11"
+  },
+  {
+   "sql": "SELECT 0b1011",
+   "output_dialect": "teradata",
+   "output_sql": "SELECT 11"
+  },
+  {
+   "sql": "SELECT 0b1011",
+   "output_dialect": "trino",
+   "output_sql": "SELECT 11"
+  },
+  {
+   "sql": "SELECT 0b1011",
+   "output_dialect": "tsql",
+   "output_sql": "SELECT 11"
+  },
+  {
+   "sql": "SELECT b'1011'",
+   "output_dialect": "bigquery",
+   "output_sql": "SELECT 11"
+  },
+  {
+   "sql": "SELECT b'1011'",
+   "output_dialect": "clickhouse",
+   "output_sql": "SELECT 0b1011"
+  },
+  {
+   "sql": "SELECT b'1011'",
+   "output_dialect": "databricks",
+   "output_sql": "SELECT 11"
+  },
+  {
+   "sql": "SELECT b'1011'",
+   "output_dialect": "drill",
+   "output_sql": "SELECT 11"
+  },
+  {
+   "sql": "SELECT b'1011'",
+   "output_dialect": "hive",
+   "output_sql": "SELECT 11"
+  },
+  {
+   "sql": "SELECT b'1011'",
+   "output_dialect": "mysql",
+   "output_sql": "SELECT b'1011'"
+  },
+  {
+   "sql": "SELECT b'1011'",
+   "output_dialect": "oracle",
+   "output_sql": "SELECT 11"
+  },
+  {
+   "sql": "SELECT b'1011'",
+   "output_dialect": "postgres",
+   "output_sql": "SELECT b'1011'"
+  },
+  {
+   "sql": "SELECT b'1011'",
+   "output_dialect": "presto",
+   "output_sql": "SELECT 11"
+  },
+  {
+   "sql": "SELECT b'1011'",
+   "output_dialect": "redshift",
+   "output_sql": "SELECT 11"
+  },
+  {
+   "sql": "SELECT b'1011'",
+   "output_dialect": "snowflake",
+   "output_sql": "SELECT 11"
+  },
+  {
+   "sql": "SELECT b'1011'",
+   "output_dialect": "spark",
+   "output_sql": "SELECT 11"
+  },
+  {
+   "sql": "SELECT b'1011'",
+   "output_dialect": "sqlite",
+   "output_sql": "SELECT 11"
+  },
+  {
+   "sql": "SELECT b'1011'",
+   "output_dialect": "tableau",
+   "output_sql": "SELECT 11"
+  },
+  {
+   "sql": "SELECT b'1011'",
+   "output_dialect": "teradata",
+   "output_sql": "SELECT 11"
+  },
+  {
+   "sql": "SELECT b'1011'",
+   "output_dialect": "trino",
+   "output_sql": "SELECT 11"
+  },
+  {
+   "sql": "SELECT b'1011'",
+   "output_dialect": "tsql",
+   "output_sql": "SELECT 11"
+  },
+  {
+   "sql": "CHAR(10)",
+   "output_dialect": "mysql",
+   "output_sql": "CHAR(10)"
+  },
+  {
+   "sql": "CHAR(10)",
+   "output_dialect": "presto",
+   "output_sql": "CHR(10)"
+  },
+  {
+   "sql": "CHAR(10)",
+   "output_dialect": "sqlite",
+   "output_sql": "CHAR(10)"
+  },
+  {
+   "sql": "CHAR(10)",
+   "output_dialect": "tsql",
+   "output_sql": "CHAR(10)"
+  },
+  {
+   "sql": "CREATE TABLE t (foo BLOB)",
+   "output_dialect": "mysql",
+   "output_sql": "CREATE TABLE t (foo BLOB)"
+  },
+  {
+   "sql": "CREATE TABLE t (foo BLOB)",
+   "output_dialect": "oracle",
+   "output_sql": "CREATE TABLE t (foo BLOB)"
+  },
+  {
+   "sql": "CREATE TABLE t (foo BLOB)",
+   "output_dialect": "postgres",
+   "output_sql": "CREATE TABLE t (foo BYTEA)"
+  },
+  {
+   "sql": "CREATE TABLE t (foo BLOB)",
+   "output_dialect": "tsql",
+   "output_sql": "CREATE TABLE t (foo VARBINARY)"
+  },
+  {
+   "sql": "CREATE TABLE t (foo BLOB)",
+   "output_dialect": "sqlite",
+   "output_sql": "CREATE TABLE t (foo BLOB)"
+  },
+  {
+   "sql": "CREATE TABLE t (foo BLOB)",
+   "output_dialect": "duckdb",
+   "output_sql": "CREATE TABLE t (foo VARBINARY)"
+  },
+  {
+   "sql": "CREATE TABLE t (foo BLOB)",
+   "output_dialect": "hive",
+   "output_sql": "CREATE TABLE t (foo BINARY)"
+  },
+  {
+   "sql": "CREATE TABLE t (foo BLOB)",
+   "output_dialect": "bigquery",
+   "output_sql": "CREATE TABLE t (foo BYTES)"
+  },
+  {
+   "sql": "CREATE TABLE t (foo BLOB)",
+   "output_dialect": "redshift",
+   "output_sql": "CREATE TABLE t (foo VARBYTE)"
+  },
+  {
+   "sql": "CREATE TABLE t (foo BLOB)",
+   "output_dialect": "clickhouse",
+   "output_sql": "CREATE TABLE t (foo Nullable(String))"
+  },
+  {
+   "sql": "CONVERT(x USING latin1)",
+   "output_dialect": "mysql",
+   "output_sql": "CAST(x AS CHAR CHARACTER SET latin1)"
+  },
+  {
+   "sql": "CAST(x AS CHAR CHARACTER SET latin1)",
+   "output_dialect": "mysql",
+   "output_sql": "CAST(x AS CHAR CHARACTER SET latin1)"
+  },
+  {
+   "sql": "SELECT DATE_FORMAT('2017-06-15', '%Y')",
+   "output_dialect": "mysql",
+   "output_sql": "SELECT DATE_FORMAT('2017-06-15', '%Y')"
+  },
+  {
+   "sql": "SELECT DATE_FORMAT('2017-06-15', '%Y')",
+   "output_dialect": "snowflake",
+   "output_sql": "SELECT TO_CHAR(CAST('2017-06-15' AS TIMESTAMP), 'yyyy')"
+  },
+  {
+   "sql": "SELECT DATE_FORMAT('2017-06-15', '%Y')",
+   "output_dialect": "exasol",
+   "output_sql": "SELECT TO_CHAR(CAST('2017-06-15' AS TIMESTAMP), 'YYYY')"
+  },
+  {
+   "sql": "SELECT DATE_FORMAT('2017-06-15', '%m')",
+   "output_dialect": "mysql",
+   "output_sql": "SELECT DATE_FORMAT('2017-06-15', '%m')"
+  },
+  {
+   "sql": "SELECT DATE_FORMAT('2017-06-15', '%m')",
+   "output_dialect": "snowflake",
+   "output_sql": "SELECT TO_CHAR(CAST('2017-06-15' AS TIMESTAMP), 'mm')"
+  },
+  {
+   "sql": "SELECT DATE_FORMAT('2017-06-15', '%d')",
+   "output_dialect": "mysql",
+   "output_sql": "SELECT DATE_FORMAT('2017-06-15', '%d')"
+  },
+  {
+   "sql": "SELECT DATE_FORMAT('2017-06-15', '%d')",
+   "output_dialect": "snowflake",
+   "output_sql": "SELECT TO_CHAR(CAST('2017-06-15' AS TIMESTAMP), 'DD')"
+  },
+  {
+   "sql": "SELECT DATE_FORMAT('2017-06-15', '%Y-%m-%d')",
+   "output_dialect": "mysql",
+   "output_sql": "SELECT DATE_FORMAT('2017-06-15', '%Y-%m-%d')"
+  },
+  {
+   "sql": "SELECT DATE_FORMAT('2017-06-15', '%Y-%m-%d')",
+   "output_dialect": "snowflake",
+   "output_sql": "SELECT TO_CHAR(CAST('2017-06-15' AS TIMESTAMP), 'yyyy-mm-DD')"
+  },
+  {
+   "sql": "SELECT DATE_FORMAT('2017-06-15', '%Y-%m-%d')",
+   "output_dialect": "exasol",
+   "output_sql": "SELECT TO_CHAR(CAST('2017-06-15' AS TIMESTAMP), 'YYYY-MM-DD')"
+  },
+  {
+   "sql": "SELECT DATE_FORMAT('2017-06-15 22:23:34', '%H')",
+   "output_dialect": "mysql",
+   "output_sql": "SELECT DATE_FORMAT('2017-06-15 22:23:34', '%H')"
+  },
+  {
+   "sql": "SELECT DATE_FORMAT('2017-06-15 22:23:34', '%H')",
+   "output_dialect": "snowflake",
+   "output_sql": "SELECT TO_CHAR(CAST('2017-06-15 22:23:34' AS TIMESTAMP), 'hh24')"
+  },
+  {
+   "sql": "SELECT DATE_FORMAT('2017-06-15', '%w')",
+   "output_dialect": "mysql",
+   "output_sql": "SELECT DATE_FORMAT('2017-06-15', '%w')"
+  },
+  {
+   "sql": "SELECT DATE_FORMAT('2017-06-15', '%w')",
+   "output_dialect": "snowflake",
+   "output_sql": "SELECT TO_CHAR(CAST('2017-06-15' AS TIMESTAMP), 'dy')"
+  },
+  {
+   "sql": "SELECT DATE_FORMAT('2024-08-22 14:53:12', '%a')",
+   "output_dialect": "mysql",
+   "output_sql": "SELECT DATE_FORMAT('2024-08-22 14:53:12', '%a')"
+  },
+  {
+   "sql": "SELECT DATE_FORMAT('2024-08-22 14:53:12', '%a')",
+   "output_dialect": "snowflake",
+   "output_sql": "SELECT TO_CHAR(CAST('2024-08-22 14:53:12' AS TIMESTAMP), 'DY')"
+  },
+  {
+   "sql": "SELECT DATE_FORMAT('2009-10-04 22:23:00', '%a %M %Y')",
+   "output_dialect": "mysql",
+   "output_sql": "SELECT DATE_FORMAT('2009-10-04 22:23:00', '%a %M %Y')"
+  },
+  {
+   "sql": "SELECT DATE_FORMAT('2009-10-04 22:23:00', '%a %M %Y')",
+   "output_dialect": "snowflake",
+   "output_sql": "SELECT TO_CHAR(CAST('2009-10-04 22:23:00' AS TIMESTAMP), 'DY mmmm yyyy')"
+  },
+  {
+   "sql": "SELECT DATE_FORMAT('2007-10-04 22:23:00', '%H:%i:%s')",
+   "output_dialect": "mysql",
+   "output_sql": "SELECT DATE_FORMAT('2007-10-04 22:23:00', '%T')"
+  },
+  {
+   "sql": "SELECT DATE_FORMAT('2007-10-04 22:23:00', '%H:%i:%s')",
+   "output_dialect": "snowflake",
+   "output_sql": "SELECT TO_CHAR(CAST('2007-10-04 22:23:00' AS TIMESTAMP), 'hh24:mi:ss')"
+  },
+  {
+   "sql": "SELECT DATE_FORMAT('2007-10-04 22:23:00', '%H:%i:%s')",
+   "output_dialect": "exasol",
+   "output_sql": "SELECT TO_CHAR(CAST('2007-10-04 22:23:00' AS TIMESTAMP), 'HH:MI:SS')"
+  },
+  {
+   "sql": "SELECT DATE_FORMAT('1900-10-04 22:23:00', '%d %y %a %d %m %b')",
+   "output_dialect": "mysql",
+   "output_sql": "SELECT DATE_FORMAT('1900-10-04 22:23:00', '%d %y %a %d %m %b')"
+  },
+  {
+   "sql": "SELECT DATE_FORMAT('1900-10-04 22:23:00', '%d %y %a %d %m %b')",
+   "output_dialect": "snowflake",
+   "output_sql": "SELECT TO_CHAR(CAST('1900-10-04 22:23:00' AS TIMESTAMP), 'DD yy DY DD mm mon')"
+  },
+  {
+   "sql": "insert into t(i) values (default)",
+   "output_dialect": "duckdb",
+   "output_sql": "INSERT INTO t (i) VALUES (DEFAULT)"
+  },
+  {
+   "sql": "insert into t(i) values (default)",
+   "output_dialect": "mysql",
+   "output_sql": "INSERT INTO t (i) VALUES (DEFAULT)"
+  },
+  {
+   "sql": "CREATE TABLE t (id INT UNSIGNED)",
+   "output_dialect": "duckdb",
+   "output_sql": "CREATE TABLE t (id UINTEGER)"
+  },
+  {
+   "sql": "CREATE TABLE t (id INT UNSIGNED)",
+   "output_dialect": "mysql",
+   "output_sql": "CREATE TABLE t (id INT UNSIGNED)"
+  },
+  {
+   "sql": "CREATE TABLE z (a INT) ENGINE=InnoDB AUTO_INCREMENT=1 DEFAULT CHARACTER SET=utf8 COLLATE=utf8_bin COMMENT='x'",
+   "output_dialect": "duckdb",
+   "output_sql": "CREATE TABLE z (a INT)"
+  },
+  {
+   "sql": "CREATE TABLE z (a INT) ENGINE=InnoDB AUTO_INCREMENT=1 DEFAULT CHARACTER SET=utf8 COLLATE=utf8_bin COMMENT='x'",
+   "output_dialect": "mysql",
+   "output_sql": "CREATE TABLE z (a INT) ENGINE=InnoDB AUTO_INCREMENT=1 DEFAULT CHARACTER SET=utf8 COLLATE=utf8_bin COMMENT='x'"
+  },
+  {
+   "sql": "CREATE TABLE z (a INT) ENGINE=InnoDB AUTO_INCREMENT=1 DEFAULT CHARACTER SET=utf8 COLLATE=utf8_bin COMMENT='x'",
+   "output_dialect": "spark",
+   "output_sql": "CREATE TABLE z (a INT) COMMENT 'x'"
+  },
+  {
+   "sql": "CREATE TABLE z (a INT) ENGINE=InnoDB AUTO_INCREMENT=1 DEFAULT CHARACTER SET=utf8 COLLATE=utf8_bin COMMENT='x'",
+   "output_dialect": "sqlite",
+   "output_sql": "CREATE TABLE z (a INTEGER)"
+  },
+  {
+   "sql": "CREATE TABLE x (id int not null auto_increment, primary key (id))",
+   "output_dialect": "mysql",
+   "output_sql": "CREATE TABLE x (id INT NOT NULL AUTO_INCREMENT, PRIMARY KEY (id))"
+  },
+  {
+   "sql": "CREATE TABLE x (id int not null auto_increment, primary key (id))",
+   "output_dialect": "sqlite",
+   "output_sql": "CREATE TABLE x (id INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT)"
+  },
+  {
+   "sql": "'a \\' b '' '",
+   "output_dialect": "mysql",
+   "output_sql": "'a '' b '' '"
+  },
+  {
+   "sql": "'a \\' b '' '",
+   "output_dialect": "spark",
+   "output_sql": "'a \\' b \\' '"
+  },
+  {
+   "sql": "SELECT X'1A'",
+   "output_dialect": "mysql",
+   "output_sql": "SELECT x'1A'"
+  },
+  {
+   "sql": "SELECT 0xz",
+   "output_dialect": "mysql",
+   "output_sql": "SELECT `0xz`"
+  },
+  {
+   "sql": "SELECT 0xCC",
+   "output_dialect": "bigquery",
+   "output_sql": "SELECT FROM_HEX('CC')"
+  },
+  {
+   "sql": "SELECT 0xCC",
+   "output_dialect": "clickhouse",
+   "unsupported": true
+  },
+  {
+   "sql": "SELECT 0xCC",
+   "output_dialect": "databricks",
+   "output_sql": "SELECT X'CC'"
+  },
+  {
+   "sql": "SELECT 0xCC",
+   "output_dialect": "drill",
+   "output_sql": "SELECT 204"
+  },
+  {
+   "sql": "SELECT 0xCC",
+   "output_dialect": "duckdb",
+   "output_sql": "SELECT UNHEX('CC')"
+  },
+  {
+   "sql": "SELECT 0xCC",
+   "output_dialect": "hive",
+   "output_sql": "SELECT 204"
+  },
+  {
+   "sql": "SELECT 0xCC",
+   "output_dialect": "mysql",
+   "output_sql": "SELECT x'CC'"
+  },
+  {
+   "sql": "SELECT 0xCC",
+   "output_dialect": "oracle",
+   "output_sql": "SELECT 204"
+  },
+  {
+   "sql": "SELECT 0xCC",
+   "output_dialect": "postgres",
+   "output_sql": "SELECT x'CC'"
+  },
+  {
+   "sql": "SELECT 0xCC",
+   "output_dialect": "presto",
+   "output_sql": "SELECT x'CC'"
+  },
+  {
+   "sql": "SELECT 0xCC",
+   "output_dialect": "redshift",
+   "output_sql": "SELECT 204"
+  },
+  {
+   "sql": "SELECT 0xCC",
+   "output_dialect": "snowflake",
+   "output_sql": "SELECT x'CC'"
+  },
+  {
+   "sql": "SELECT 0xCC",
+   "output_dialect": "spark",
+   "output_sql": "SELECT X'CC'"
+  },
+  {
+   "sql": "SELECT 0xCC",
+   "output_dialect": "sqlite",
+   "output_sql": "SELECT x'CC'"
+  },
+  {
+   "sql": "SELECT 0xCC",
+   "output_dialect": "starrocks",
+   "output_sql": "SELECT x'CC'"
+  },
+  {
+   "sql": "SELECT 0xCC",
+   "output_dialect": "tableau",
+   "output_sql": "SELECT 204"
+  },
+  {
+   "sql": "SELECT 0xCC",
+   "output_dialect": "teradata",
+   "output_sql": "SELECT X'CC'"
+  },
+  {
+   "sql": "SELECT 0xCC",
+   "output_dialect": "trino",
+   "output_sql": "SELECT x'CC'"
+  },
+  {
+   "sql": "SELECT 0xCC",
+   "output_dialect": "tsql",
+   "output_sql": "SELECT 0xCC"
+  },
+  {
+   "sql": "SELECT 0xCC ",
+   "output_dialect": "bigquery",
+   "output_sql": "SELECT FROM_HEX('CC')"
+  },
+  {
+   "sql": "SELECT 0xCC ",
+   "output_dialect": "clickhouse",
+   "unsupported": true
+  },
+  {
+   "sql": "SELECT 0xCC ",
+   "output_dialect": "databricks",
+   "output_sql": "SELECT X'CC'"
+  },
+  {
+   "sql": "SELECT 0xCC ",
+   "output_dialect": "drill",
+   "output_sql": "SELECT 204"
+  },
+  {
+   "sql": "SELECT 0xCC ",
+   "output_dialect": "duckdb",
+   "output_sql": "SELECT UNHEX('CC')"
+  },
+  {
+   "sql": "SELECT 0xCC ",
+   "output_dialect": "hive",
+   "output_sql": "SELECT 204"
+  },
+  {
+   "sql": "SELECT 0xCC ",
+   "output_dialect": "mysql",
+   "output_sql": "SELECT x'CC'"
+  },
+  {
+   "sql": "SELECT 0xCC ",
+   "output_dialect": "oracle",
+   "output_sql": "SELECT 204"
+  },
+  {
+   "sql": "SELECT 0xCC ",
+   "output_dialect": "postgres",
+   "output_sql": "SELECT x'CC'"
+  },
+  {
+   "sql": "SELECT 0xCC ",
+   "output_dialect": "presto",
+   "output_sql": "SELECT x'CC'"
+  },
+  {
+   "sql": "SELECT 0xCC ",
+   "output_dialect": "redshift",
+   "output_sql": "SELECT 204"
+  },
+  {
+   "sql": "SELECT 0xCC ",
+   "output_dialect": "snowflake",
+   "output_sql": "SELECT x'CC'"
+  },
+  {
+   "sql": "SELECT 0xCC ",
+   "output_dialect": "spark",
+   "output_sql": "SELECT X'CC'"
+  },
+  {
+   "sql": "SELECT 0xCC ",
+   "output_dialect": "sqlite",
+   "output_sql": "SELECT x'CC'"
+  },
+  {
+   "sql": "SELECT 0xCC ",
+   "output_dialect": "starrocks",
+   "output_sql": "SELECT x'CC'"
+  },
+  {
+   "sql": "SELECT 0xCC ",
+   "output_dialect": "tableau",
+   "output_sql": "SELECT 204"
+  },
+  {
+   "sql": "SELECT 0xCC ",
+   "output_dialect": "teradata",
+   "output_sql": "SELECT X'CC'"
+  },
+  {
+   "sql": "SELECT 0xCC ",
+   "output_dialect": "trino",
+   "output_sql": "SELECT x'CC'"
+  },
+  {
+   "sql": "SELECT 0xCC ",
+   "output_dialect": "tsql",
+   "output_sql": "SELECT 0xCC"
+  },
+  {
+   "sql": "SELECT x'CC'",
+   "output_dialect": "bigquery",
+   "output_sql": "SELECT FROM_HEX('CC')"
+  },
+  {
+   "sql": "SELECT x'CC'",
+   "output_dialect": "clickhouse",
+   "unsupported": true
+  },
+  {
+   "sql": "SELECT x'CC'",
+   "output_dialect": "databricks",
+   "output_sql": "SELECT X'CC'"
+  },
+  {
+   "sql": "SELECT x'CC'",
+   "output_dialect": "drill",
+   "output_sql": "SELECT 204"
+  },
+  {
+   "sql": "SELECT x'CC'",
+   "output_dialect": "duckdb",
+   "output_sql": "SELECT UNHEX('CC')"
+  },
+  {
+   "sql": "SELECT x'CC'",
+   "output_dialect": "hive",
+   "output_sql": "SELECT 204"
+  },
+  {
+   "sql": "SELECT x'CC'",
+   "output_dialect": "mysql",
+   "output_sql": "SELECT x'CC'"
+  },
+  {
+   "sql": "SELECT x'CC'",
+   "output_dialect": "oracle",
+   "output_sql": "SELECT 204"
+  },
+  {
+   "sql": "SELECT x'CC'",
+   "output_dialect": "postgres",
+   "output_sql": "SELECT x'CC'"
+  },
+  {
+   "sql": "SELECT x'CC'",
+   "output_dialect": "presto",
+   "output_sql": "SELECT x'CC'"
+  },
+  {
+   "sql": "SELECT x'CC'",
+   "output_dialect": "redshift",
+   "output_sql": "SELECT 204"
+  },
+  {
+   "sql": "SELECT x'CC'",
+   "output_dialect": "snowflake",
+   "output_sql": "SELECT x'CC'"
+  },
+  {
+   "sql": "SELECT x'CC'",
+   "output_dialect": "spark",
+   "output_sql": "SELECT X'CC'"
+  },
+  {
+   "sql": "SELECT x'CC'",
+   "output_dialect": "sqlite",
+   "output_sql": "SELECT x'CC'"
+  },
+  {
+   "sql": "SELECT x'CC'",
+   "output_dialect": "starrocks",
+   "output_sql": "SELECT x'CC'"
+  },
+  {
+   "sql": "SELECT x'CC'",
+   "output_dialect": "tableau",
+   "output_sql": "SELECT 204"
+  },
+  {
+   "sql": "SELECT x'CC'",
+   "output_dialect": "teradata",
+   "output_sql": "SELECT X'CC'"
+  },
+  {
+   "sql": "SELECT x'CC'",
+   "output_dialect": "trino",
+   "output_sql": "SELECT x'CC'"
+  },
+  {
+   "sql": "SELECT x'CC'",
+   "output_dialect": "tsql",
+   "output_sql": "SELECT 0xCC"
+  },
+  {
+   "sql": "SELECT 0x0000CC",
+   "output_dialect": "bigquery",
+   "output_sql": "SELECT FROM_HEX('0000CC')"
+  },
+  {
+   "sql": "SELECT 0x0000CC",
+   "output_dialect": "clickhouse",
+   "unsupported": true
+  },
+  {
+   "sql": "SELECT 0x0000CC",
+   "output_dialect": "databricks",
+   "output_sql": "SELECT X'0000CC'"
+  },
+  {
+   "sql": "SELECT 0x0000CC",
+   "output_dialect": "drill",
+   "output_sql": "SELECT 204"
+  },
+  {
+   "sql": "SELECT 0x0000CC",
+   "output_dialect": "duckdb",
+   "output_sql": "SELECT UNHEX('0000CC')"
+  },
+  {
+   "sql": "SELECT 0x0000CC",
+   "output_dialect": "hive",
+   "output_sql": "SELECT 204"
+  },
+  {
+   "sql": "SELECT 0x0000CC",
+   "output_dialect": "mysql",
+   "output_sql": "SELECT x'0000CC'"
+  },
+  {
+   "sql": "SELECT 0x0000CC",
+   "output_dialect": "oracle",
+   "output_sql": "SELECT 204"
+  },
+  {
+   "sql": "SELECT 0x0000CC",
+   "output_dialect": "postgres",
+   "output_sql": "SELECT x'0000CC'"
+  },
+  {
+   "sql": "SELECT 0x0000CC",
+   "output_dialect": "presto",
+   "output_sql": "SELECT x'0000CC'"
+  },
+  {
+   "sql": "SELECT 0x0000CC",
+   "output_dialect": "redshift",
+   "output_sql": "SELECT 204"
+  },
+  {
+   "sql": "SELECT 0x0000CC",
+   "output_dialect": "snowflake",
+   "output_sql": "SELECT x'0000CC'"
+  },
+  {
+   "sql": "SELECT 0x0000CC",
+   "output_dialect": "spark",
+   "output_sql": "SELECT X'0000CC'"
+  },
+  {
+   "sql": "SELECT 0x0000CC",
+   "output_dialect": "sqlite",
+   "output_sql": "SELECT x'0000CC'"
+  },
+  {
+   "sql": "SELECT 0x0000CC",
+   "output_dialect": "starrocks",
+   "output_sql": "SELECT x'0000CC'"
+  },
+  {
+   "sql": "SELECT 0x0000CC",
+   "output_dialect": "tableau",
+   "output_sql": "SELECT 204"
+  },
+  {
+   "sql": "SELECT 0x0000CC",
+   "output_dialect": "teradata",
+   "output_sql": "SELECT X'0000CC'"
+  },
+  {
+   "sql": "SELECT 0x0000CC",
+   "output_dialect": "trino",
+   "output_sql": "SELECT x'0000CC'"
+  },
+  {
+   "sql": "SELECT 0x0000CC",
+   "output_dialect": "tsql",
+   "output_sql": "SELECT 0x0000CC"
+  },
+  {
+   "sql": "SELECT x'0000CC'",
+   "output_dialect": "bigquery",
+   "output_sql": "SELECT FROM_HEX('0000CC')"
+  },
+  {
+   "sql": "SELECT x'0000CC'",
+   "output_dialect": "clickhouse",
+   "unsupported": true
+  },
+  {
+   "sql": "SELECT x'0000CC'",
+   "output_dialect": "databricks",
+   "output_sql": "SELECT X'0000CC'"
+  },
+  {
+   "sql": "SELECT x'0000CC'",
+   "output_dialect": "drill",
+   "output_sql": "SELECT 204"
+  },
+  {
+   "sql": "SELECT x'0000CC'",
+   "output_dialect": "duckdb",
+   "output_sql": "SELECT UNHEX('0000CC')"
+  },
+  {
+   "sql": "SELECT x'0000CC'",
+   "output_dialect": "hive",
+   "output_sql": "SELECT 204"
+  },
+  {
+   "sql": "SELECT x'0000CC'",
+   "output_dialect": "mysql",
+   "output_sql": "SELECT x'0000CC'"
+  },
+  {
+   "sql": "SELECT x'0000CC'",
+   "output_dialect": "oracle",
+   "output_sql": "SELECT 204"
+  },
+  {
+   "sql": "SELECT x'0000CC'",
+   "output_dialect": "postgres",
+   "output_sql": "SELECT x'0000CC'"
+  },
+  {
+   "sql": "SELECT x'0000CC'",
+   "output_dialect": "presto",
+   "output_sql": "SELECT x'0000CC'"
+  },
+  {
+   "sql": "SELECT x'0000CC'",
+   "output_dialect": "redshift",
+   "output_sql": "SELECT 204"
+  },
+  {
+   "sql": "SELECT x'0000CC'",
+   "output_dialect": "snowflake",
+   "output_sql": "SELECT x'0000CC'"
+  },
+  {
+   "sql": "SELECT x'0000CC'",
+   "output_dialect": "spark",
+   "output_sql": "SELECT X'0000CC'"
+  },
+  {
+   "sql": "SELECT x'0000CC'",
+   "output_dialect": "sqlite",
+   "output_sql": "SELECT x'0000CC'"
+  },
+  {
+   "sql": "SELECT x'0000CC'",
+   "output_dialect": "starrocks",
+   "output_sql": "SELECT x'0000CC'"
+  },
+  {
+   "sql": "SELECT x'0000CC'",
+   "output_dialect": "tableau",
+   "output_sql": "SELECT 204"
+  },
+  {
+   "sql": "SELECT x'0000CC'",
+   "output_dialect": "teradata",
+   "output_sql": "SELECT X'0000CC'"
+  },
+  {
+   "sql": "SELECT x'0000CC'",
+   "output_dialect": "trino",
+   "output_sql": "SELECT x'0000CC'"
+  },
+  {
+   "sql": "SELECT x'0000CC'",
+   "output_dialect": "tsql",
+   "output_sql": "SELECT 0x0000CC"
+  },
+  {
+   "sql": "SELECT FIRST_VALUE(col1) OVER (ORDER BY col2 ROWS BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING) FROM table1",
+   "output_dialect": "mysql",
+   "output_sql": "SELECT FIRST_VALUE(col1) OVER (ORDER BY col2 ROWS BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING) FROM table1"
+  },
+  {
+   "sql": "SELECT FIRST_VALUE(col1) OVER (ORDER BY col2 ROWS BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING) FROM table1",
+   "output_dialect": "oracle",
+   "output_sql": "SELECT FIRST_VALUE(col1) OVER (ORDER BY col2 NULLS FIRST ROWS BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING) FROM table1"
+  },
+  {
+   "sql": "SELECT FIRST_VALUE(col1) OVER (ORDER BY col2 ROWS BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING) FROM table1",
+   "output_dialect": "postgres",
+   "output_sql": "SELECT FIRST_VALUE(col1) OVER (ORDER BY col2 NULLS FIRST ROWS BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING) FROM table1"
+  },
+  {
+   "sql": "SELECT FIRST_VALUE(col1) RESPECT NULLS OVER (ORDER BY col2) FROM table1",
+   "output_dialect": "mysql",
+   "output_sql": "SELECT FIRST_VALUE(col1) RESPECT NULLS OVER (ORDER BY col2) FROM table1"
+  },
+  {
+   "sql": "SELECT FIRST_VALUE(col1) RESPECT NULLS OVER (ORDER BY col2) FROM table1",
+   "output_dialect": "oracle",
+   "output_sql": "SELECT FIRST_VALUE(col1) RESPECT NULLS OVER (ORDER BY col2 NULLS FIRST) FROM table1"
+  },
+  {
+   "sql": "SELECT FIRST_VALUE(col1) RESPECT NULLS OVER (ORDER BY col2) FROM table1",
+   "output_dialect": "postgres",
+   "output_sql": "SELECT FIRST_VALUE(col1) OVER (ORDER BY col2 NULLS FIRST) FROM table1"
+  },
+  {
+   "sql": "SELECT FIRST_VALUE(col1) RESPECT NULLS OVER (ORDER BY col2) FROM table1",
+   "output_dialect": "snowflake",
+   "output_sql": "SELECT FIRST_VALUE(col1) RESPECT NULLS OVER (ORDER BY col2 NULLS FIRST) FROM table1"
+  },
+  {
+   "sql": "SELECT LAST_VALUE(col1) OVER (PARTITION BY col3 ORDER BY col2 ROWS BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING) FROM table1",
+   "output_dialect": "mysql",
+   "output_sql": "SELECT LAST_VALUE(col1) OVER (PARTITION BY col3 ORDER BY col2 ROWS BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING) FROM table1"
+  },
+  {
+   "sql": "SELECT LAST_VALUE(col1) OVER (PARTITION BY col3 ORDER BY col2 ROWS BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING) FROM table1",
+   "output_dialect": "oracle",
+   "output_sql": "SELECT LAST_VALUE(col1) OVER (PARTITION BY col3 ORDER BY col2 NULLS FIRST ROWS BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING) FROM table1"
+  },
+  {
+   "sql": "SELECT LAG(col1) OVER (ORDER BY CASE WHEN col2 IS NULL THEN 1 ELSE 0 END, col2) FROM table1",
+   "output_dialect": "mysql",
+   "output_sql": "SELECT LAG(col1) OVER (ORDER BY CASE WHEN col2 IS NULL THEN 1 ELSE 0 END, col2) FROM table1"
+  },
+  {
+   "sql": "SELECT LAG(col1) OVER (ORDER BY CASE WHEN col2 IS NULL THEN 1 ELSE 0 END, col2) FROM table1",
+   "output_dialect": "oracle",
+   "output_sql": "SELECT LAG(col1) OVER (ORDER BY CASE WHEN col2 IS NULL THEN 1 ELSE 0 END NULLS FIRST, col2 NULLS FIRST) FROM table1"
+  },
+  {
+   "sql": "SELECT LEAD(col1, 1) RESPECT NULLS OVER (ORDER BY col2) FROM table1",
+   "output_dialect": "mysql",
+   "output_sql": "SELECT LEAD(col1, 1) RESPECT NULLS OVER (ORDER BY col2) FROM table1"
+  },
+  {
+   "sql": "SELECT LEAD(col1, 1) RESPECT NULLS OVER (ORDER BY col2) FROM table1",
+   "output_dialect": "oracle",
+   "output_sql": "SELECT LEAD(col1, 1) RESPECT NULLS OVER (ORDER BY col2 NULLS FIRST) FROM table1"
+  },
+  {
+   "sql": "SELECT LEAD(col1, 1) RESPECT NULLS OVER (ORDER BY col2) FROM table1",
+   "output_dialect": "snowflake",
+   "output_sql": "SELECT LEAD(col1, 1) RESPECT NULLS OVER (ORDER BY col2 NULLS FIRST) FROM table1"
+  },
+  {
+   "sql": "_utf8mb4 'hola'",
+   "output_dialect": "mysql",
+   "output_sql": "_utf8mb4 'hola'"
+  },
+  {
+   "sql": "N'some text'",
+   "output_dialect": "mysql",
+   "output_sql": "N'some text'"
+  },
+  {
+   "sql": "_latin1 x'4D7953514C'",
+   "output_dialect": "mysql",
+   "output_sql": "_latin1 x'4D7953514C'"
+  },
+  {
+   "sql": "SELECT ISNULL(x)",
+   "output_dialect": "",
+   "output_sql": "SELECT (x IS NULL)"
+  },
+  {
+   "sql": "SELECT ISNULL(x)",
+   "output_dialect": "mysql",
+   "output_sql": "SELECT (x IS NULL)"
+  },
+  {
+   "sql": "MATCH(col1, col2, col3) AGAINST('abc')",
+   "output_dialect": "",
+   "output_sql": "MATCH(col1, col2, col3) AGAINST('abc')"
+  },
+  {
+   "sql": "MATCH(col1, col2, col3) AGAINST('abc')",
+   "output_dialect": "mysql",
+   "output_sql": "MATCH(col1, col2, col3) AGAINST('abc')"
+  },
+  {
+   "sql": "MATCH(col1, col2, col3) AGAINST('abc')",
+   "output_dialect": "postgres",
+   "output_sql": "(col1 @@ 'abc' OR col2 @@ 'abc' OR col3 @@ 'abc')"
+  },
+  {
+   "sql": "MATCH(col1, col2) AGAINST('abc' IN NATURAL LANGUAGE MODE)",
+   "output_dialect": "mysql",
+   "output_sql": "MATCH(col1, col2) AGAINST('abc' IN NATURAL LANGUAGE MODE)"
+  },
+  {
+   "sql": "MATCH(col1, col2) AGAINST('abc' IN NATURAL LANGUAGE MODE WITH QUERY EXPANSION)",
+   "output_dialect": "mysql",
+   "output_sql": "MATCH(col1, col2) AGAINST('abc' IN NATURAL LANGUAGE MODE WITH QUERY EXPANSION)"
+  },
+  {
+   "sql": "MATCH(col1, col2) AGAINST('abc' IN BOOLEAN MODE)",
+   "output_dialect": "mysql",
+   "output_sql": "MATCH(col1, col2) AGAINST('abc' IN BOOLEAN MODE)"
+  },
+  {
+   "sql": "MATCH(col1, col2) AGAINST('abc' WITH QUERY EXPANSION)",
+   "output_dialect": "mysql",
+   "output_sql": "MATCH(col1, col2) AGAINST('abc' WITH QUERY EXPANSION)"
+  },
+  {
+   "sql": "MATCH(a.b) AGAINST('abc')",
+   "output_dialect": "mysql",
+   "output_sql": "MATCH(a.b) AGAINST('abc')"
+  },
+  {
+   "sql": "MONTHNAME(x)",
+   "output_dialect": "",
+   "output_sql": "TIME_TO_STR(CAST(x AS DATE), '%B')"
+  },
+  {
+   "sql": "MONTHNAME(x)",
+   "output_dialect": "mysql",
+   "output_sql": "DATE_FORMAT(x, '%M')"
+  },
+  {
+   "sql": "SELECT CHAR_LENGTH('foo')",
+   "output_dialect": "duckdb",
+   "output_sql": "SELECT LENGTH('foo')"
+  },
+  {
+   "sql": "SELECT CHAR_LENGTH('foo')",
+   "output_dialect": "mysql",
+   "output_sql": "SELECT CHAR_LENGTH('foo')"
+  },
+  {
+   "sql": "SELECT CHAR_LENGTH('foo')",
+   "output_dialect": "postgres",
+   "output_sql": "SELECT LENGTH('foo')"
+  },
+  {
+   "sql": "SELECT CHARACTER_LENGTH('foo')",
+   "output_dialect": "duckdb",
+   "output_sql": "SELECT LENGTH('foo')"
+  },
+  {
+   "sql": "SELECT CHARACTER_LENGTH('foo')",
+   "output_dialect": "mysql",
+   "output_sql": "SELECT CHAR_LENGTH('foo')"
+  },
+  {
+   "sql": "SELECT CHARACTER_LENGTH('foo')",
+   "output_dialect": "postgres",
+   "output_sql": "SELECT LENGTH('foo')"
+  },
+  {
+   "sql": "WITH t AS (SELECT CAST('2020-01-10' AS DATE) AS col, 5 AS num_days) SELECT DATE_ADD(col, INTERVAL num_days DAY) FROM t",
+   "output_dialect": "mysql",
+   "output_sql": "WITH t AS (SELECT CAST('2020-01-10' AS DATE) AS col, 5 AS num_days) SELECT DATE_ADD(col, INTERVAL num_days DAY) FROM t"
+  },
+  {
+   "sql": "WITH t AS (SELECT CAST('2020-01-10' AS DATE) AS col, 5 AS num_days) SELECT DATE_ADD(col, INTERVAL num_days DAY) FROM t",
+   "output_dialect": "postgres",
+   "output_sql": "WITH t AS (SELECT CAST('2020-01-10' AS DATE) AS col, 5 AS num_days) SELECT col + INTERVAL '1 DAY' * num_days FROM t"
+  },
+  {
+   "sql": "CURDATE()",
+   "output_dialect": "mysql",
+   "output_sql": "CURRENT_DATE"
+  },
+  {
+   "sql": "CURDATE()",
+   "output_dialect": "postgres",
+   "output_sql": "CURRENT_DATE"
+  },
+  {
+   "sql": "SELECT CONCAT('11', '22')",
+   "output_dialect": "mysql",
+   "output_sql": "SELECT CONCAT('11', '22')"
+  },
+  {
+   "sql": "SELECT CONCAT('11', '22')",
+   "output_dialect": "postgres",
+   "output_sql": "SELECT '11' || '22'"
+  },
+  {
+   "sql": "SELECT JSON_EXTRACT('[10, 20, [30, 40]]', '$[1]')",
+   "output_dialect": "mysql",
+   "output_sql": "SELECT JSON_EXTRACT('[10, 20, [30, 40]]', '$[1]')"
+  },
+  {
+   "sql": "SELECT JSON_EXTRACT('[10, 20, [30, 40]]', '$[1]')",
+   "output_dialect": "sqlite",
+   "output_sql": "SELECT '[10, 20, [30, 40]]' -> '$[1]'"
+  },
+  {
+   "sql": "SELECT JSON_EXTRACT('[10, 20, [30, 40]]', '$[1]', '$[0]')",
+   "output_dialect": "mysql",
+   "output_sql": "SELECT JSON_EXTRACT('[10, 20, [30, 40]]', '$[1]', '$[0]')"
+  },
+  {
+   "sql": "SELECT JSON_EXTRACT('[10, 20, [30, 40]]', '$[1]', '$[0]')",
+   "output_dialect": "sqlite",
+   "output_sql": "SELECT JSON_EXTRACT('[10, 20, [30, 40]]', '$[1]', '$[0]')"
+  },
+  {
+   "sql": "a XOR b",
+   "output_dialect": "duckdb",
+   "output_sql": "(a AND (NOT b)) OR ((NOT a) AND b)"
+  },
+  {
+   "sql": "a XOR b",
+   "output_dialect": "mysql",
+   "output_sql": "a XOR b"
+  },
+  {
+   "sql": "a XOR b",
+   "output_dialect": "postgres",
+   "output_sql": "(a AND (NOT b)) OR ((NOT a) AND b)"
+  },
+  {
+   "sql": "a XOR b",
+   "output_dialect": "snowflake",
+   "output_sql": "BOOLXOR(a, b)"
+  },
+  {
+   "sql": "a XOR b",
+   "output_dialect": "trino",
+   "output_sql": "(a AND (NOT b)) OR ((NOT a) AND b)"
+  },
+  {
+   "sql": "SELECT * FROM test LIMIT 0 + 1, 0 + 1",
+   "output_dialect": "mysql",
+   "output_sql": "SELECT * FROM test LIMIT 1 OFFSET 1"
+  },
+  {
+   "sql": "SELECT * FROM test LIMIT 0 + 1, 0 + 1",
+   "output_dialect": "postgres",
+   "output_sql": "SELECT * FROM test LIMIT 0 + 1 OFFSET 0 + 1"
+  },
+  {
+   "sql": "SELECT * FROM test LIMIT 0 + 1, 0 + 1",
+   "output_dialect": "presto",
+   "output_sql": "SELECT * FROM test OFFSET 1 LIMIT 1"
+  },
+  {
+   "sql": "SELECT * FROM test LIMIT 0 + 1, 0 + 1",
+   "output_dialect": "snowflake",
+   "output_sql": "SELECT * FROM test LIMIT 1 OFFSET 1"
+  },
+  {
+   "sql": "SELECT * FROM test LIMIT 0 + 1, 0 + 1",
+   "output_dialect": "trino",
+   "output_sql": "SELECT * FROM test OFFSET 1 LIMIT 1"
+  },
+  {
+   "sql": "SELECT * FROM test LIMIT 0 + 1, 0 + 1",
+   "output_dialect": "bigquery",
+   "output_sql": "SELECT * FROM test LIMIT 1 OFFSET 1"
+  },
+  {
+   "sql": "CAST(x AS TEXT)",
+   "output_dialect": "mysql",
+   "output_sql": "CAST(x AS CHAR)"
+  },
+  {
+   "sql": "CAST(x AS TEXT)",
+   "output_dialect": "presto",
+   "output_sql": "CAST(x AS VARCHAR)"
+  },
+  {
+   "sql": "CAST(x AS TEXT)",
+   "output_dialect": "starrocks",
+   "output_sql": "CAST(x AS STRING)"
+  },
+  {
+   "sql": "CAST(x AS SIGNED)",
+   "output_dialect": "mysql",
+   "output_sql": "CAST(x AS SIGNED)"
+  },
+  {
+   "sql": "CAST(x AS SIGNED INTEGER)",
+   "output_dialect": "mysql",
+   "output_sql": "CAST(x AS SIGNED)"
+  },
+  {
+   "sql": "CAST(x AS UNSIGNED)",
+   "output_dialect": "mysql",
+   "output_sql": "CAST(x AS UNSIGNED)"
+  },
+  {
+   "sql": "CAST(x AS UNSIGNED INTEGER)",
+   "output_dialect": "mysql",
+   "output_sql": "CAST(x AS UNSIGNED)"
+  },
+  {
+   "sql": "TIME_STR_TO_TIME(x)",
+   "output_dialect": "mysql",
+   "output_sql": "CAST(x AS DATETIME)"
+  },
+  {
+   "sql": "SELECT 17 MEMBER OF('[23, \"abc\", 17, \"ab\", 10]')",
+   "output_dialect": "",
+   "output_sql": "SELECT JSON_ARRAY_CONTAINS(17, '[23, \"abc\", 17, \"ab\", 10]')"
+  },
+  {
+   "sql": "SELECT 17 MEMBER OF('[23, \"abc\", 17, \"ab\", 10]')",
+   "output_dialect": "mysql",
+   "output_sql": "SELECT 17 MEMBER OF('[23, \"abc\", 17, \"ab\", 10]')"
+  },
+  {
+   "sql": "SELECT DATE_ADD('2023-06-23 12:00:00', INTERVAL 2 * 2 MONTH) FROM foo",
+   "output_dialect": "mysql",
+   "output_sql": "SELECT DATE_ADD('2023-06-23 12:00:00', INTERVAL (2 * 2) MONTH) FROM foo"
+  },
+  {
+   "sql": "SELECT * FROM t LOCK IN SHARE MODE",
+   "output_dialect": "mysql",
+   "output_sql": "SELECT * FROM t FOR SHARE"
+  },
+  {
+   "sql": "SELECT DATE(DATE_SUB(`dt`, INTERVAL DAYOFMONTH(`dt`) - 1 DAY)) AS __timestamp FROM tableT",
+   "output_dialect": "mysql",
+   "output_sql": "SELECT DATE(DATE_SUB(`dt`, INTERVAL (DAYOFMONTH(`dt`) - 1) DAY)) AS __timestamp FROM tableT"
+  },
+  {
+   "sql": "SELECT a FROM tbl FOR UPDATE",
+   "output_dialect": "",
+   "output_sql": "SELECT a FROM tbl"
+  },
+  {
+   "sql": "SELECT a FROM tbl FOR UPDATE",
+   "output_dialect": "mysql",
+   "output_sql": "SELECT a FROM tbl FOR UPDATE"
+  },
+  {
+   "sql": "SELECT a FROM tbl FOR UPDATE",
+   "output_dialect": "oracle",
+   "output_sql": "SELECT a FROM tbl FOR UPDATE"
+  },
+  {
+   "sql": "SELECT a FROM tbl FOR UPDATE",
+   "output_dialect": "postgres",
+   "output_sql": "SELECT a FROM tbl FOR UPDATE"
+  },
+  {
+   "sql": "SELECT a FROM tbl FOR UPDATE",
+   "output_dialect": "redshift",
+   "output_sql": "SELECT a FROM tbl"
+  },
+  {
+   "sql": "SELECT a FROM tbl FOR UPDATE",
+   "output_dialect": "tsql",
+   "output_sql": "SELECT a FROM tbl"
+  },
+  {
+   "sql": "SELECT a FROM tbl FOR SHARE",
+   "output_dialect": "",
+   "output_sql": "SELECT a FROM tbl"
+  },
+  {
+   "sql": "SELECT a FROM tbl FOR SHARE",
+   "output_dialect": "mysql",
+   "output_sql": "SELECT a FROM tbl FOR SHARE"
+  },
+  {
+   "sql": "SELECT a FROM tbl FOR SHARE",
+   "output_dialect": "oracle",
+   "output_sql": "SELECT a FROM tbl FOR SHARE"
+  },
+  {
+   "sql": "SELECT a FROM tbl FOR SHARE",
+   "output_dialect": "postgres",
+   "output_sql": "SELECT a FROM tbl FOR SHARE"
+  },
+  {
+   "sql": "SELECT a FROM tbl FOR SHARE",
+   "output_dialect": "tsql",
+   "output_sql": "SELECT a FROM tbl"
+  },
+  {
+   "sql": "GROUP_CONCAT(DISTINCT x ORDER BY y DESC)",
+   "output_dialect": "mysql",
+   "output_sql": "GROUP_CONCAT(DISTINCT x ORDER BY y DESC SEPARATOR ',')"
+  },
+  {
+   "sql": "GROUP_CONCAT(DISTINCT x ORDER BY y DESC)",
+   "output_dialect": "sqlite",
+   "output_sql": "GROUP_CONCAT(DISTINCT x)"
+  },
+  {
+   "sql": "GROUP_CONCAT(DISTINCT x ORDER BY y DESC)",
+   "output_dialect": "tsql",
+   "output_sql": "STRING_AGG(x, ',') WITHIN GROUP (ORDER BY y DESC)"
+  },
+  {
+   "sql": "GROUP_CONCAT(DISTINCT x ORDER BY y DESC)",
+   "output_dialect": "databricks",
+   "output_sql": "LISTAGG(DISTINCT x, ',') WITHIN GROUP (ORDER BY y DESC)"
+  },
+  {
+   "sql": "GROUP_CONCAT(DISTINCT x ORDER BY y DESC)",
+   "output_dialect": "postgres",
+   "output_sql": "STRING_AGG(DISTINCT x, ',' ORDER BY y DESC NULLS LAST)"
+  },
+  {
+   "sql": "GROUP_CONCAT(x ORDER BY y SEPARATOR z)",
+   "output_dialect": "mysql",
+   "output_sql": "GROUP_CONCAT(x ORDER BY y SEPARATOR z)"
+  },
+  {
+   "sql": "GROUP_CONCAT(x ORDER BY y SEPARATOR z)",
+   "output_dialect": "sqlite",
+   "output_sql": "GROUP_CONCAT(x, z)"
+  },
+  {
+   "sql": "GROUP_CONCAT(x ORDER BY y SEPARATOR z)",
+   "output_dialect": "tsql",
+   "output_sql": "STRING_AGG(x, z) WITHIN GROUP (ORDER BY y)"
+  },
+  {
+   "sql": "GROUP_CONCAT(x ORDER BY y SEPARATOR z)",
+   "output_dialect": "databricks",
+   "output_sql": "LISTAGG(x, z) WITHIN GROUP (ORDER BY y)"
+  },
+  {
+   "sql": "GROUP_CONCAT(x ORDER BY y SEPARATOR z)",
+   "output_dialect": "postgres",
+   "output_sql": "STRING_AGG(x, z ORDER BY y NULLS FIRST)"
+  },
+  {
+   "sql": "GROUP_CONCAT(DISTINCT x ORDER BY y DESC SEPARATOR '')",
+   "output_dialect": "mysql",
+   "output_sql": "GROUP_CONCAT(DISTINCT x ORDER BY y DESC SEPARATOR '')"
+  },
+  {
+   "sql": "GROUP_CONCAT(DISTINCT x ORDER BY y DESC SEPARATOR '')",
+   "output_dialect": "sqlite",
+   "output_sql": "GROUP_CONCAT(DISTINCT x, '')"
+  },
+  {
+   "sql": "GROUP_CONCAT(DISTINCT x ORDER BY y DESC SEPARATOR '')",
+   "output_dialect": "tsql",
+   "output_sql": "STRING_AGG(x, '') WITHIN GROUP (ORDER BY y DESC)"
+  },
+  {
+   "sql": "GROUP_CONCAT(DISTINCT x ORDER BY y DESC SEPARATOR '')",
+   "output_dialect": "databricks",
+   "output_sql": "LISTAGG(DISTINCT x, '') WITHIN GROUP (ORDER BY y DESC)"
+  },
+  {
+   "sql": "GROUP_CONCAT(DISTINCT x ORDER BY y DESC SEPARATOR '')",
+   "output_dialect": "postgres",
+   "output_sql": "STRING_AGG(DISTINCT x, '' ORDER BY y DESC NULLS LAST)"
+  },
+  {
+   "sql": "GROUP_CONCAT(a, b, c SEPARATOR ',')",
+   "output_dialect": "mysql",
+   "output_sql": "GROUP_CONCAT(CONCAT(a, b, c) SEPARATOR ',')"
+  },
+  {
+   "sql": "GROUP_CONCAT(a, b, c SEPARATOR ',')",
+   "output_dialect": "sqlite",
+   "output_sql": "GROUP_CONCAT(a || b || c, ',')"
+  },
+  {
+   "sql": "GROUP_CONCAT(a, b, c SEPARATOR ',')",
+   "output_dialect": "tsql",
+   "output_sql": "STRING_AGG(a + b + c, ',')"
+  },
+  {
+   "sql": "GROUP_CONCAT(a, b, c SEPARATOR ',')",
+   "output_dialect": "postgres",
+   "output_sql": "STRING_AGG(a || b || c, ',')"
+  },
+  {
+   "sql": "GROUP_CONCAT(a, b, c SEPARATOR ',')",
+   "output_dialect": "databricks",
+   "output_sql": "LISTAGG(CONCAT(a, b, c), ',')"
+  },
+  {
+   "sql": "GROUP_CONCAT(a, b, c SEPARATOR ',')",
+   "output_dialect": "presto",
+   "output_sql": "ARRAY_JOIN(ARRAY_AGG(CONCAT(CAST(a AS VARCHAR), CAST(b AS VARCHAR), CAST(c AS VARCHAR))), ',')"
+  },
+  {
+   "sql": "GROUP_CONCAT(a, b, c SEPARATOR '')",
+   "output_dialect": "mysql",
+   "output_sql": "GROUP_CONCAT(CONCAT(a, b, c) SEPARATOR '')"
+  },
+  {
+   "sql": "GROUP_CONCAT(a, b, c SEPARATOR '')",
+   "output_dialect": "sqlite",
+   "output_sql": "GROUP_CONCAT(a || b || c, '')"
+  },
+  {
+   "sql": "GROUP_CONCAT(a, b, c SEPARATOR '')",
+   "output_dialect": "tsql",
+   "output_sql": "STRING_AGG(a + b + c, '')"
+  },
+  {
+   "sql": "GROUP_CONCAT(a, b, c SEPARATOR '')",
+   "output_dialect": "databricks",
+   "output_sql": "LISTAGG(CONCAT(a, b, c), '')"
+  },
+  {
+   "sql": "GROUP_CONCAT(a, b, c SEPARATOR '')",
+   "output_dialect": "postgres",
+   "output_sql": "STRING_AGG(a || b || c, '')"
+  },
+  {
+   "sql": "GROUP_CONCAT(DISTINCT a, b, c SEPARATOR '')",
+   "output_dialect": "mysql",
+   "output_sql": "GROUP_CONCAT(DISTINCT CONCAT(a, b, c) SEPARATOR '')"
+  },
+  {
+   "sql": "GROUP_CONCAT(DISTINCT a, b, c SEPARATOR '')",
+   "output_dialect": "sqlite",
+   "output_sql": "GROUP_CONCAT(DISTINCT a || b || c, '')"
+  },
+  {
+   "sql": "GROUP_CONCAT(DISTINCT a, b, c SEPARATOR '')",
+   "output_dialect": "tsql",
+   "output_sql": "STRING_AGG(a + b + c, '')"
+  },
+  {
+   "sql": "GROUP_CONCAT(DISTINCT a, b, c SEPARATOR '')",
+   "output_dialect": "databricks",
+   "output_sql": "LISTAGG(DISTINCT CONCAT(a, b, c), '')"
+  },
+  {
+   "sql": "GROUP_CONCAT(DISTINCT a, b, c SEPARATOR '')",
+   "output_dialect": "postgres",
+   "output_sql": "STRING_AGG(DISTINCT a || b || c, '')"
+  },
+  {
+   "sql": "GROUP_CONCAT(a, b, c ORDER BY d SEPARATOR '')",
+   "output_dialect": "mysql",
+   "output_sql": "GROUP_CONCAT(CONCAT(a, b, c) ORDER BY d SEPARATOR '')"
+  },
+  {
+   "sql": "GROUP_CONCAT(a, b, c ORDER BY d SEPARATOR '')",
+   "output_dialect": "sqlite",
+   "output_sql": "GROUP_CONCAT(a || b || c, '')"
+  },
+  {
+   "sql": "GROUP_CONCAT(a, b, c ORDER BY d SEPARATOR '')",
+   "output_dialect": "tsql",
+   "output_sql": "STRING_AGG(a + b + c, '') WITHIN GROUP (ORDER BY d)"
+  },
+  {
+   "sql": "GROUP_CONCAT(a, b, c ORDER BY d SEPARATOR '')",
+   "output_dialect": "databricks",
+   "output_sql": "LISTAGG(CONCAT(a, b, c), '') WITHIN GROUP (ORDER BY d)"
+  },
+  {
+   "sql": "GROUP_CONCAT(a, b, c ORDER BY d SEPARATOR '')",
+   "output_dialect": "postgres",
+   "output_sql": "STRING_AGG(a || b || c, '' ORDER BY d NULLS FIRST)"
+  },
+  {
+   "sql": "GROUP_CONCAT(DISTINCT a, b, c ORDER BY d SEPARATOR '')",
+   "output_dialect": "mysql",
+   "output_sql": "GROUP_CONCAT(DISTINCT CONCAT(a, b, c) ORDER BY d SEPARATOR '')"
+  },
+  {
+   "sql": "GROUP_CONCAT(DISTINCT a, b, c ORDER BY d SEPARATOR '')",
+   "output_dialect": "sqlite",
+   "output_sql": "GROUP_CONCAT(DISTINCT a || b || c, '')"
+  },
+  {
+   "sql": "GROUP_CONCAT(DISTINCT a, b, c ORDER BY d SEPARATOR '')",
+   "output_dialect": "tsql",
+   "output_sql": "STRING_AGG(a + b + c, '') WITHIN GROUP (ORDER BY d)"
+  },
+  {
+   "sql": "GROUP_CONCAT(DISTINCT a, b, c ORDER BY d SEPARATOR '')",
+   "output_dialect": "databricks",
+   "output_sql": "LISTAGG(DISTINCT CONCAT(a, b, c), '') WITHIN GROUP (ORDER BY d)"
+  },
+  {
+   "sql": "GROUP_CONCAT(DISTINCT a, b, c ORDER BY d SEPARATOR '')",
+   "output_dialect": "postgres",
+   "output_sql": "STRING_AGG(DISTINCT a || b || c, '' ORDER BY d NULLS FIRST)"
+  },
+  {
+   "sql": "\n            CREATE TABLE `t_customer_account` (\n              `id` int(11) NOT NULL AUTO_INCREMENT,\n              `customer_id` int(11) DEFAULT NULL COMMENT '客户id',\n              `bank` varchar(100) COLLATE utf8_bin DEFAULT NULL COMMENT '行别',\n              `account_no` varchar(100) COLLATE utf8_bin DEFAULT NULL COMMENT '账号',\n              PRIMARY KEY (`id`)\n            ) ENGINE=InnoDB AUTO_INCREMENT=1 DEFAULT CHARACTER SET=utf8 COLLATE=utf8_bin COMMENT='客户账户表'\n            ",
+   "output_dialect": "mysql",
+   "pretty": true,
+   "output_sql": "CREATE TABLE `t_customer_account` (\n  `id` INT(11) NOT NULL AUTO_INCREMENT,\n  `customer_id` INT(11) DEFAULT NULL COMMENT '客户id',\n  `bank` VARCHAR(100) COLLATE utf8_bin DEFAULT NULL COMMENT '行别',\n  `account_no` VARCHAR(100) COLLATE utf8_bin DEFAULT NULL COMMENT '账号',\n  PRIMARY KEY (`id`)\n)\nENGINE=InnoDB\nAUTO_INCREMENT=1\nDEFAULT CHARACTER SET=utf8\nCOLLATE=utf8_bin\nCOMMENT='客户账户表'"
+  },
+  {
+   "sql": "SELECT TO_DAYS(x)",
+   "output_dialect": "mysql",
+   "output_sql": "SELECT (DATEDIFF(x, '0000-01-01') + 1)"
+  },
+  {
+   "sql": "SELECT TO_DAYS(x)",
+   "output_dialect": "presto",
+   "output_sql": "SELECT (DATE_DIFF('DAY', CAST(CAST('0000-01-01' AS TIMESTAMP) AS DATE), CAST(CAST(x AS TIMESTAMP) AS DATE)) + 1)"
+  },
+  {
+   "sql": "SELECT DATEDIFF(x, y)",
+   "output_dialect": "exasol",
+   "output_sql": "SELECT DAYS_BETWEEN(x, y)"
+  },
+  {
+   "sql": "SELECT DATEDIFF(x, y)",
+   "output_dialect": "mysql",
+   "output_sql": "SELECT DATEDIFF(x, y)"
+  },
+  {
+   "sql": "SELECT DATEDIFF(x, y)",
+   "output_dialect": "presto",
+   "output_sql": "SELECT DATE_DIFF('DAY', y, x)"
+  },
+  {
+   "sql": "SELECT DATEDIFF(x, y)",
+   "output_dialect": "redshift",
+   "output_sql": "SELECT DATEDIFF(DAY, y, x)"
+  },
+  {
+   "sql": "DAYOFYEAR(x)",
+   "output_dialect": "mysql",
+   "output_sql": "DAYOFYEAR(x)"
+  },
+  {
+   "sql": "DAYOFYEAR(x)",
+   "output_dialect": "",
+   "output_sql": "DAY_OF_YEAR(CAST(x AS DATE))"
+  },
+  {
+   "sql": "DAYOFMONTH(x)",
+   "output_dialect": "mysql",
+   "output_sql": "DAYOFMONTH(x)"
+  },
+  {
+   "sql": "DAYOFMONTH(x)",
+   "output_dialect": "",
+   "output_sql": "DAY_OF_MONTH(CAST(x AS DATE))"
+  },
+  {
+   "sql": "DAYOFWEEK(x)",
+   "output_dialect": "mysql",
+   "output_sql": "DAYOFWEEK(x)"
+  },
+  {
+   "sql": "DAYOFWEEK(x)",
+   "output_dialect": "",
+   "output_sql": "DAY_OF_WEEK(CAST(x AS DATE))"
+  },
+  {
+   "sql": "WEEKOFYEAR(x)",
+   "output_dialect": "mysql",
+   "output_sql": "WEEKOFYEAR(x)"
+  },
+  {
+   "sql": "WEEKOFYEAR(x)",
+   "output_dialect": "",
+   "output_sql": "WEEK_OF_YEAR(CAST(x AS DATE))"
+  },
+  {
+   "sql": "DAY(x)",
+   "output_dialect": "mysql",
+   "output_sql": "DAY(x)"
+  },
+  {
+   "sql": "DAY(x)",
+   "output_dialect": "",
+   "output_sql": "DAY(CAST(x AS DATE))"
+  },
+  {
+   "sql": "WEEK(x)",
+   "output_dialect": "mysql",
+   "output_sql": "WEEK(x)"
+  },
+  {
+   "sql": "WEEK(x)",
+   "output_dialect": "",
+   "output_sql": "WEEK(CAST(x AS DATE))"
+  },
+  {
+   "sql": "YEAR(x)",
+   "output_dialect": "mysql",
+   "output_sql": "YEAR(x)"
+  },
+  {
+   "sql": "YEAR(x)",
+   "output_dialect": "",
+   "output_sql": "YEAR(CAST(x AS DATE))"
+  },
+  {
+   "sql": "STR_TO_DATE(x, '%Y-%m-%d')",
+   "output_dialect": "presto",
+   "output_sql": "CAST(DATE_PARSE(x, '%Y-%m-%d') AS DATE)"
+  },
+  {
+   "sql": "STR_TO_DATE(x, '%Y-%m-%dT%T')",
+   "output_dialect": "presto",
+   "output_sql": "DATE_PARSE(x, '%Y-%m-%dT%T')"
+  },
+  {
+   "sql": "SELECT FROM_UNIXTIME(col)",
+   "output_dialect": "mysql",
+   "output_sql": "SELECT FROM_UNIXTIME(col)"
+  },
+  {
+   "sql": "SELECT FROM_UNIXTIME(col)",
+   "output_dialect": "postgres",
+   "output_sql": "SELECT TO_TIMESTAMP(col)"
+  },
+  {
+   "sql": "SELECT FROM_UNIXTIME(col)",
+   "output_dialect": "redshift",
+   "output_sql": "SELECT (TIMESTAMP 'epoch' + col * INTERVAL '1 SECOND')"
+  },
+  {
+   "sql": "SELECT FORMAT(12332.123456, 4)",
+   "output_dialect": "duckdb",
+   "output_sql": "SELECT FORMAT('{:,.4f}', 12332.123456)"
+  },
+  {
+   "sql": "SELECT FORMAT(12332.123456, 4)",
+   "output_dialect": "mysql",
+   "output_sql": "SELECT FORMAT(12332.123456, 4)"
+  },
+  {
+   "sql": "SELECT FORMAT(12332.1, 4)",
+   "output_dialect": "duckdb",
+   "output_sql": "SELECT FORMAT('{:,.4f}', 12332.1)"
+  },
+  {
+   "sql": "SELECT FORMAT(12332.1, 4)",
+   "output_dialect": "mysql",
+   "output_sql": "SELECT FORMAT(12332.1, 4)"
+  },
+  {
+   "sql": "SELECT FORMAT(12332.2, 0)",
+   "output_dialect": "duckdb",
+   "output_sql": "SELECT FORMAT('{:,.0f}', 12332.2)"
+  },
+  {
+   "sql": "SELECT FORMAT(12332.2, 0)",
+   "output_dialect": "mysql",
+   "output_sql": "SELECT FORMAT(12332.2, 0)"
+  },
+  {
+   "sql": "SELECT FORMAT(12332.2, 2, 'de_DE')",
+   "output_dialect": "duckdb",
+   "unsupported": true
+  },
+  {
+   "sql": "SELECT FORMAT(12332.2, 2, 'de_DE')",
+   "output_dialect": "mysql",
+   "output_sql": "SELECT FORMAT(12332.2, 2, 'de_DE')"
+  },
+  {
+   "sql": "TRUNCATE(3.14159, 2)",
+   "output_dialect": "mysql",
+   "output_sql": "TRUNCATE(3.14159, 2)"
+  },
+  {
+   "sql": "TRUNCATE(3.14159, 2)",
+   "output_dialect": "oracle",
+   "output_sql": "TRUNC(3.14159, 2)"
+  },
+  {
+   "sql": "TRUNCATE(3.14159, 2)",
+   "output_dialect": "postgres",
+   "output_sql": "TRUNC(3.14159, 2)"
+  },
+  {
+   "sql": "TRUNCATE(3.14159, 2)",
+   "output_dialect": "snowflake",
+   "output_sql": "TRUNC(3.14159, 2)"
+  },
+  {
+   "sql": "TRUNCATE(3.14159, 2)",
+   "output_dialect": "tsql",
+   "output_sql": "ROUND(3.14159, 2, 1)"
+  },
+  {
+   "sql": "a / b",
+   "output_dialect": "bigquery",
+   "output_sql": "a / NULLIF(b, 0)"
+  },
+  {
+   "sql": "a / b",
+   "output_dialect": "clickhouse",
+   "output_sql": "a / b"
+  },
+  {
+   "sql": "a / b",
+   "output_dialect": "databricks",
+   "output_sql": "a / NULLIF(b, 0)"
+  },
+  {
+   "sql": "a / b",
+   "output_dialect": "duckdb",
+   "output_sql": "a / b"
+  },
+  {
+   "sql": "a / b",
+   "output_dialect": "hive",
+   "output_sql": "a / b"
+  },
+  {
+   "sql": "a / b",
+   "output_dialect": "mysql",
+   "output_sql": "a / b"
+  },
+  {
+   "sql": "a / b",
+   "output_dialect": "oracle",
+   "output_sql": "a / NULLIF(b, 0)"
+  },
+  {
+   "sql": "a / b",
+   "output_dialect": "snowflake",
+   "output_sql": "a / NULLIF(b, 0)"
+  },
+  {
+   "sql": "a / b",
+   "output_dialect": "spark",
+   "output_sql": "a / b"
+  },
+  {
+   "sql": "a / b",
+   "output_dialect": "starrocks",
+   "output_sql": "a / b"
+  },
+  {
+   "sql": "a / b",
+   "output_dialect": "drill",
+   "output_sql": "CAST(a AS DOUBLE) / NULLIF(b, 0)"
+  },
+  {
+   "sql": "a / b",
+   "output_dialect": "postgres",
+   "output_sql": "CAST(a AS DOUBLE PRECISION) / NULLIF(b, 0)"
+  },
+  {
+   "sql": "a / b",
+   "output_dialect": "presto",
+   "output_sql": "CAST(a AS DOUBLE) / NULLIF(b, 0)"
+  },
+  {
+   "sql": "a / b",
+   "output_dialect": "redshift",
+   "output_sql": "CAST(a AS DOUBLE PRECISION) / NULLIF(b, 0)"
+  },
+  {
+   "sql": "a / b",
+   "output_dialect": "sqlite",
+   "output_sql": "CAST(a AS REAL) / b"
+  },
+  {
+   "sql": "a / b",
+   "output_dialect": "teradata",
+   "output_sql": "CAST(a AS DOUBLE PRECISION) / NULLIF(b, 0)"
+  },
+  {
+   "sql": "a / b",
+   "output_dialect": "trino",
+   "output_sql": "CAST(a AS DOUBLE) / NULLIF(b, 0)"
+  },
+  {
+   "sql": "a / b",
+   "output_dialect": "tsql",
+   "output_sql": "CAST(a AS FLOAT) / NULLIF(b, 0)"
+  },
+  {
+   "sql": "SHOW INDEX FROM bar.foo",
+   "output_dialect": "mysql",
+   "output_sql": "SHOW INDEX FROM foo FROM bar"
+  },
+  {
+   "sql": "SELECT \"2021-01-01\" + INTERVAL 1 MONTH",
+   "output_dialect": "mysql",
+   "output_sql": "SELECT '2021-01-01' + INTERVAL '1' MONTH"
+  },
+  {
+   "sql": "DATE_ADD('0000-01-01 00:00:00', INTERVAL (TIMESTAMPDIFF(SECOND, '0000-01-01 00:00:00', CAST('2001-02-16 20:38:40' AS DATETIME))) SECOND)",
+   "output_dialect": "mysql",
+   "output_sql": "DATE_ADD('0000-01-01 00:00:00', INTERVAL (TIMESTAMPDIFF(SECOND, '0000-01-01 00:00:00', CAST('2001-02-16 20:38:40' AS DATETIME))) SECOND)"
+  },
+  {
+   "sql": "DATE_ADD('0000-01-01 00:00:00', INTERVAL (TIMESTAMPDIFF(DAY, '0000-01-01 00:00:00', CAST('2001-02-16 20:38:40' AS DATETIME))) DAY)",
+   "output_dialect": "mysql",
+   "output_sql": "DATE_ADD('0000-01-01 00:00:00', INTERVAL (TIMESTAMPDIFF(DAY, '0000-01-01 00:00:00', CAST('2001-02-16 20:38:40' AS DATETIME))) DAY)"
+  },
+  {
+   "sql": "DATE_ADD('0000-01-01 00:00:00', INTERVAL (TIMESTAMPDIFF(MONTH, '0000-01-01 00:00:00', CAST('2001-02-16 20:38:40' AS DATETIME))) MONTH)",
+   "output_dialect": "mysql",
+   "output_sql": "DATE_ADD('0000-01-01 00:00:00', INTERVAL (TIMESTAMPDIFF(MONTH, '0000-01-01 00:00:00', CAST('2001-02-16 20:38:40' AS DATETIME))) MONTH)"
+  },
+  {
+   "sql": "DATE_ADD('0000-01-01 00:00:00', INTERVAL (TIMESTAMPDIFF(YEAR, '0000-01-01 00:00:00', CAST('2001-02-16 20:38:40' AS DATETIME))) YEAR)",
+   "output_dialect": "mysql",
+   "output_sql": "DATE_ADD('0000-01-01 00:00:00', INTERVAL (TIMESTAMPDIFF(YEAR, '0000-01-01 00:00:00', CAST('2001-02-16 20:38:40' AS DATETIME))) YEAR)"
+  },
+  {
+   "sql": "DATE_ADD('0000-01-01 00:00:00', INTERVAL (TIMESTAMPDIFF(SECOND, '0000-01-01 00:00:00', CAST('2001-02-16 20:38:40' AS DATETIME))) SECOND)",
+   "output_dialect": "mysql",
+   "output_sql": "DATE_ADD('0000-01-01 00:00:00', INTERVAL (TIMESTAMPDIFF(SECOND, '0000-01-01 00:00:00', CAST('2001-02-16 20:38:40' AS DATETIME))) SECOND)"
+  },
+  {
+   "sql": "DATE_ADD('0000-01-01 00:00:00', INTERVAL (TIMESTAMPDIFF(DAY, '0000-01-01 00:00:00', CAST('2001-02-16 20:38:40' AS DATETIME))) DAY)",
+   "output_dialect": "mysql",
+   "output_sql": "DATE_ADD('0000-01-01 00:00:00', INTERVAL (TIMESTAMPDIFF(DAY, '0000-01-01 00:00:00', CAST('2001-02-16 20:38:40' AS DATETIME))) DAY)"
+  },
+  {
+   "sql": "DATE_ADD('0000-01-01 00:00:00', INTERVAL (TIMESTAMPDIFF(MONTH, '0000-01-01 00:00:00', CAST('2001-02-16 20:38:40' AS DATETIME))) MONTH)",
+   "output_dialect": "mysql",
+   "output_sql": "DATE_ADD('0000-01-01 00:00:00', INTERVAL (TIMESTAMPDIFF(MONTH, '0000-01-01 00:00:00', CAST('2001-02-16 20:38:40' AS DATETIME))) MONTH)"
+  },
+  {
+   "sql": "DATE_ADD('0000-01-01 00:00:00', INTERVAL (TIMESTAMPDIFF(YEAR, '0000-01-01 00:00:00', CAST('2001-02-16 20:38:40' AS DATETIME))) YEAR)",
+   "output_dialect": "mysql",
+   "output_sql": "DATE_ADD('0000-01-01 00:00:00', INTERVAL (TIMESTAMPDIFF(YEAR, '0000-01-01 00:00:00', CAST('2001-02-16 20:38:40' AS DATETIME))) YEAR)"
+  },
+  {
+   "sql": "DATE_ADD('0000-01-01 00:00:00', INTERVAL (TIMESTAMPDIFF(SECOND, '0000-01-01 00:00:00', TIMESTAMP('2001-02-16 20:38:40'))) SECOND)",
+   "output_dialect": "mysql",
+   "output_sql": "DATE_ADD('0000-01-01 00:00:00', INTERVAL (TIMESTAMPDIFF(SECOND, '0000-01-01 00:00:00', TIMESTAMP('2001-02-16 20:38:40'))) SECOND)"
+  },
+  {
+   "sql": "DATE_ADD('0000-01-01 00:00:00', INTERVAL (TIMESTAMPDIFF(DAY, '0000-01-01 00:00:00', TIMESTAMP('2001-02-16 20:38:40'))) DAY)",
+   "output_dialect": "mysql",
+   "output_sql": "DATE_ADD('0000-01-01 00:00:00', INTERVAL (TIMESTAMPDIFF(DAY, '0000-01-01 00:00:00', TIMESTAMP('2001-02-16 20:38:40'))) DAY)"
+  },
+  {
+   "sql": "DATE_ADD('0000-01-01 00:00:00', INTERVAL (TIMESTAMPDIFF(MONTH, '0000-01-01 00:00:00', TIMESTAMP('2001-02-16 20:38:40'))) MONTH)",
+   "output_dialect": "mysql",
+   "output_sql": "DATE_ADD('0000-01-01 00:00:00', INTERVAL (TIMESTAMPDIFF(MONTH, '0000-01-01 00:00:00', TIMESTAMP('2001-02-16 20:38:40'))) MONTH)"
+  },
+  {
+   "sql": "DATE_ADD('0000-01-01 00:00:00', INTERVAL (TIMESTAMPDIFF(YEAR, '0000-01-01 00:00:00', TIMESTAMP('2001-02-16 20:38:40'))) YEAR)",
+   "output_dialect": "mysql",
+   "output_sql": "DATE_ADD('0000-01-01 00:00:00', INTERVAL (TIMESTAMPDIFF(YEAR, '0000-01-01 00:00:00', TIMESTAMP('2001-02-16 20:38:40'))) YEAR)"
+  },
+  {
+   "sql": "DATE_ADD('0000-01-01 00:00:00', INTERVAL (TIMESTAMPDIFF(SECOND, '0000-01-01 00:00:00', TIMESTAMP('2001-02-16 20:38:40'))) SECOND)",
+   "output_dialect": "mysql",
+   "output_sql": "DATE_ADD('0000-01-01 00:00:00', INTERVAL (TIMESTAMPDIFF(SECOND, '0000-01-01 00:00:00', TIMESTAMP('2001-02-16 20:38:40'))) SECOND)"
+  },
+  {
+   "sql": "DATE_ADD('0000-01-01 00:00:00', INTERVAL (TIMESTAMPDIFF(DAY, '0000-01-01 00:00:00', TIMESTAMP('2001-02-16 20:38:40'))) DAY)",
+   "output_dialect": "mysql",
+   "output_sql": "DATE_ADD('0000-01-01 00:00:00', INTERVAL (TIMESTAMPDIFF(DAY, '0000-01-01 00:00:00', TIMESTAMP('2001-02-16 20:38:40'))) DAY)"
+  },
+  {
+   "sql": "DATE_ADD('0000-01-01 00:00:00', INTERVAL (TIMESTAMPDIFF(MONTH, '0000-01-01 00:00:00', TIMESTAMP('2001-02-16 20:38:40'))) MONTH)",
+   "output_dialect": "mysql",
+   "output_sql": "DATE_ADD('0000-01-01 00:00:00', INTERVAL (TIMESTAMPDIFF(MONTH, '0000-01-01 00:00:00', TIMESTAMP('2001-02-16 20:38:40'))) MONTH)"
+  },
+  {
+   "sql": "DATE_ADD('0000-01-01 00:00:00', INTERVAL (TIMESTAMPDIFF(YEAR, '0000-01-01 00:00:00', TIMESTAMP('2001-02-16 20:38:40'))) YEAR)",
+   "output_dialect": "mysql",
+   "output_sql": "DATE_ADD('0000-01-01 00:00:00', INTERVAL (TIMESTAMPDIFF(YEAR, '0000-01-01 00:00:00', TIMESTAMP('2001-02-16 20:38:40'))) YEAR)"
+  },
+  {
+   "sql": "CAST(x AS MEDIUMTEXT) + CAST(y AS LONGTEXT) + CAST(z AS TINYTEXT)",
+   "output_dialect": "mysql",
+   "output_sql": "CAST(x AS CHAR) + CAST(y AS CHAR) + CAST(z AS CHAR)"
+  },
+  {
+   "sql": "CAST(x AS MEDIUMTEXT) + CAST(y AS LONGTEXT) + CAST(z AS TINYTEXT)",
+   "output_dialect": "spark",
+   "output_sql": "CAST(x AS TEXT) + CAST(y AS TEXT) + CAST(z AS TEXT)"
+  },
+  {
+   "sql": "CAST(x AS MEDIUMBLOB) + CAST(y AS LONGBLOB) + CAST(z AS TINYBLOB)",
+   "output_dialect": "mysql",
+   "output_sql": "CAST(x AS CHAR) + CAST(y AS CHAR) + CAST(z AS CHAR)"
+  },
+  {
+   "sql": "CAST(x AS MEDIUMBLOB) + CAST(y AS LONGBLOB) + CAST(z AS TINYBLOB)",
+   "output_dialect": "spark",
+   "output_sql": "CAST(x AS BLOB) + CAST(y AS BLOB) + CAST(z AS BLOB)"
+  }
+ ]
+}

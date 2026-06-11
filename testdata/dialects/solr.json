@@ -1,0 +1,17 @@
+{
+ "dialect": "solr",
+ "identity": [
+  {
+   "sql": "SELECT `default`.column FROM t"
+  },
+  {
+   "sql": "SELECT column FROM t WHERE column = 'val'"
+  },
+  {
+   "sql": "a || b",
+   "write_sql": "a OR b"
+  }
+ ],
+ "read": [],
+ "write": []
+}

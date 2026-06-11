@@ -1,0 +1,225 @@
+{
+ "dialect": "dune",
+ "identity": [
+  {
+   "sql": "CAST(x AS INT256)"
+  },
+  {
+   "sql": "CAST(x AS UINT256)"
+  }
+ ],
+ "read": [
+  {
+   "sql": "SELECT 0xdeadbeef",
+   "input_dialect": "dune",
+   "input_sql": "SELECT X'deadbeef'"
+  },
+  {
+   "sql": "SELECT 0xdeadbeef",
+   "input_dialect": "postgres",
+   "input_sql": "SELECT x'deadbeef'"
+  },
+  {
+   "sql": "SELECT 0xdeadbeef",
+   "input_dialect": "trino",
+   "input_sql": "SELECT X'deadbeef'"
+  },
+  {
+   "sql": "SELECT 0xdeadbeefdead",
+   "input_dialect": "dune",
+   "input_sql": "SELECT X'deadbeefdead'"
+  },
+  {
+   "sql": "SELECT 0xdeadbeefdead",
+   "input_dialect": "postgres",
+   "input_sql": "SELECT x'deadbeefdead'"
+  },
+  {
+   "sql": "SELECT 0xdeadbeefdead",
+   "input_dialect": "trino",
+   "input_sql": "SELECT X'deadbeefdead'"
+  },
+  {
+   "sql": "SELECT 0xdeadbeefdeadbeef",
+   "input_dialect": "dune",
+   "input_sql": "SELECT X'deadbeefdeadbeef'"
+  },
+  {
+   "sql": "SELECT 0xdeadbeefdeadbeef",
+   "input_dialect": "postgres",
+   "input_sql": "SELECT x'deadbeefdeadbeef'"
+  },
+  {
+   "sql": "SELECT 0xdeadbeefdeadbeef",
+   "input_dialect": "trino",
+   "input_sql": "SELECT X'deadbeefdeadbeef'"
+  },
+  {
+   "sql": "SELECT 0xdeadbeefdeadbeefde",
+   "input_dialect": "dune",
+   "input_sql": "SELECT X'deadbeefdeadbeefde'"
+  },
+  {
+   "sql": "SELECT 0xdeadbeefdeadbeefde",
+   "input_dialect": "postgres",
+   "input_sql": "SELECT x'deadbeefdeadbeefde'"
+  },
+  {
+   "sql": "SELECT 0xdeadbeefdeadbeefde",
+   "input_dialect": "trino",
+   "input_sql": "SELECT X'deadbeefdeadbeefde'"
+  },
+  {
+   "sql": "SELECT 0xdeadbeefdeadbeefdead",
+   "input_dialect": "dune",
+   "input_sql": "SELECT X'deadbeefdeadbeefdead'"
+  },
+  {
+   "sql": "SELECT 0xdeadbeefdeadbeefdead",
+   "input_dialect": "postgres",
+   "input_sql": "SELECT x'deadbeefdeadbeefdead'"
+  },
+  {
+   "sql": "SELECT 0xdeadbeefdeadbeefdead",
+   "input_dialect": "trino",
+   "input_sql": "SELECT X'deadbeefdeadbeefdead'"
+  },
+  {
+   "sql": "SELECT 0xdeadbeefdeadbeefdeadbeef",
+   "input_dialect": "dune",
+   "input_sql": "SELECT X'deadbeefdeadbeefdeadbeef'"
+  },
+  {
+   "sql": "SELECT 0xdeadbeefdeadbeefdeadbeef",
+   "input_dialect": "postgres",
+   "input_sql": "SELECT x'deadbeefdeadbeefdeadbeef'"
+  },
+  {
+   "sql": "SELECT 0xdeadbeefdeadbeefdeadbeef",
+   "input_dialect": "trino",
+   "input_sql": "SELECT X'deadbeefdeadbeefdeadbeef'"
+  },
+  {
+   "sql": "SELECT 0xdeadbeefdeadbeefdeadbeefdeadbeef",
+   "input_dialect": "dune",
+   "input_sql": "SELECT X'deadbeefdeadbeefdeadbeefdeadbeef'"
+  },
+  {
+   "sql": "SELECT 0xdeadbeefdeadbeefdeadbeefdeadbeef",
+   "input_dialect": "postgres",
+   "input_sql": "SELECT x'deadbeefdeadbeefdeadbeefdeadbeef'"
+  },
+  {
+   "sql": "SELECT 0xdeadbeefdeadbeefdeadbeefdeadbeef",
+   "input_dialect": "trino",
+   "input_sql": "SELECT X'deadbeefdeadbeefdeadbeefdeadbeef'"
+  }
+ ],
+ "write": [
+  {
+   "sql": "SELECT 0xdeadbeef",
+   "output_dialect": "dune",
+   "output_sql": "SELECT 0xdeadbeef"
+  },
+  {
+   "sql": "SELECT 0xdeadbeef",
+   "output_dialect": "postgres",
+   "output_sql": "SELECT x'deadbeef'"
+  },
+  {
+   "sql": "SELECT 0xdeadbeef",
+   "output_dialect": "trino",
+   "output_sql": "SELECT x'deadbeef'"
+  },
+  {
+   "sql": "SELECT 0xdeadbeefdead",
+   "output_dialect": "dune",
+   "output_sql": "SELECT 0xdeadbeefdead"
+  },
+  {
+   "sql": "SELECT 0xdeadbeefdead",
+   "output_dialect": "postgres",
+   "output_sql": "SELECT x'deadbeefdead'"
+  },
+  {
+   "sql": "SELECT 0xdeadbeefdead",
+   "output_dialect": "trino",
+   "output_sql": "SELECT x'deadbeefdead'"
+  },
+  {
+   "sql": "SELECT 0xdeadbeefdeadbeef",
+   "output_dialect": "dune",
+   "output_sql": "SELECT 0xdeadbeefdeadbeef"
+  },
+  {
+   "sql": "SELECT 0xdeadbeefdeadbeef",
+   "output_dialect": "postgres",
+   "output_sql": "SELECT x'deadbeefdeadbeef'"
+  },
+  {
+   "sql": "SELECT 0xdeadbeefdeadbeef",
+   "output_dialect": "trino",
+   "output_sql": "SELECT x'deadbeefdeadbeef'"
+  },
+  {
+   "sql": "SELECT 0xdeadbeefdeadbeefde",
+   "output_dialect": "dune",
+   "output_sql": "SELECT 0xdeadbeefdeadbeefde"
+  },
+  {
+   "sql": "SELECT 0xdeadbeefdeadbeefde",
+   "output_dialect": "postgres",
+   "output_sql": "SELECT x'deadbeefdeadbeefde'"
+  },
+  {
+   "sql": "SELECT 0xdeadbeefdeadbeefde",
+   "output_dialect": "trino",
+   "output_sql": "SELECT x'deadbeefdeadbeefde'"
+  },
+  {
+   "sql": "SELECT 0xdeadbeefdeadbeefdead",
+   "output_dialect": "dune",
+   "output_sql": "SELECT 0xdeadbeefdeadbeefdead"
+  },
+  {
+   "sql": "SELECT 0xdeadbeefdeadbeefdead",
+   "output_dialect": "postgres",
+   "output_sql": "SELECT x'deadbeefdeadbeefdead'"
+  },
+  {
+   "sql": "SELECT 0xdeadbeefdeadbeefdead",
+   "output_dialect": "trino",
+   "output_sql": "SELECT x'deadbeefdeadbeefdead'"
+  },
+  {
+   "sql": "SELECT 0xdeadbeefdeadbeefdeadbeef",
+   "output_dialect": "dune",
+   "output_sql": "SELECT 0xdeadbeefdeadbeefdeadbeef"
+  },
+  {
+   "sql": "SELECT 0xdeadbeefdeadbeefdeadbeef",
+   "output_dialect": "postgres",
+   "output_sql": "SELECT x'deadbeefdeadbeefdeadbeef'"
+  },
+  {
+   "sql": "SELECT 0xdeadbeefdeadbeefdeadbeef",
+   "output_dialect": "trino",
+   "output_sql": "SELECT x'deadbeefdeadbeefdeadbeef'"
+  },
+  {
+   "sql": "SELECT 0xdeadbeefdeadbeefdeadbeefdeadbeef",
+   "output_dialect": "dune",
+   "output_sql": "SELECT 0xdeadbeefdeadbeefdeadbeefdeadbeef"
+  },
+  {
+   "sql": "SELECT 0xdeadbeefdeadbeefdeadbeefdeadbeef",
+   "output_dialect": "postgres",
+   "output_sql": "SELECT x'deadbeefdeadbeefdeadbeefdeadbeef'"
+  },
+  {
+   "sql": "SELECT 0xdeadbeefdeadbeefdeadbeefdeadbeef",
+   "output_dialect": "trino",
+   "output_sql": "SELECT x'deadbeefdeadbeefdeadbeefdeadbeef'"
+  }
+ ]
+}

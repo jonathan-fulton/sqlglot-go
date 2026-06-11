@@ -1,0 +1,518 @@
+{
+ "dialect": "starrocks",
+ "identity": [
+  {
+   "sql": "ANALYZE TABLE TBL(c1, c2) PROPERTIES ('prop1'=val1)"
+  },
+  {
+   "sql": "ANALYZE FULL TABLE TBL(c1, c2) PROPERTIES ('prop1'=val1)"
+  },
+  {
+   "sql": "ANALYZE SAMPLE TABLE TBL(c1, c2) PROPERTIES ('prop1'=val1)"
+  },
+  {
+   "sql": "ANALYZE TABLE TBL(c1, c2) WITH SYNC MODE PROPERTIES ('prop1'=val1)"
+  },
+  {
+   "sql": "ANALYZE TABLE TBL(c1, c2) WITH ASYNC MODE PROPERTIES ('prop1'=val1)"
+  },
+  {
+   "sql": "ANALYZE TABLE TBL UPDATE HISTOGRAM ON c1, c2 PROPERTIES ('prop1'=val1)"
+  },
+  {
+   "sql": "ANALYZE TABLE TBL UPDATE HISTOGRAM ON c1, c2 WITH 5 BUCKETS PROPERTIES ('prop1'=val1)"
+  },
+  {
+   "sql": "ANALYZE TABLE TBL UPDATE HISTOGRAM ON c1, c2 WITH SYNC MODE WITH 5 BUCKETS PROPERTIES ('prop1'=val1)"
+  },
+  {
+   "sql": "ANALYZE TABLE TBL UPDATE HISTOGRAM ON c1, c2 WITH ASYNC MODE WITH 5 BUCKETS PROPERTIES ('prop1'=val1)"
+  },
+  {
+   "sql": "SELECT a BETWEEN 1 AND 5 FROM t"
+  },
+  {
+   "sql": "DELETE FROM t WHERE a BETWEEN b AND c",
+   "write_sql": "DELETE FROM t WHERE a >= b AND a <= c"
+  },
+  {
+   "sql": "DELETE FROM t WHERE a BETWEEN 1 AND 10 AND b BETWEEN 20 AND 30 OR c BETWEEN 'x' AND 'z'",
+   "write_sql": "DELETE FROM t WHERE a >= 1 AND a <= 10 AND b >= 20 AND b <= 30 OR c >= 'x' AND c <= 'z'"
+  },
+  {
+   "sql": "SELECT DATE_ADD(x, INTERVAL '3' DAY)"
+  },
+  {
+   "sql": "SELECT DATE_SUB(x, INTERVAL '3' MONTH)"
+  },
+  {
+   "sql": "SELECT DATE_SUB(x, 3)",
+   "write_sql": "SELECT DATE_SUB(x, INTERVAL 3 DAY)"
+  },
+  {
+   "sql": "SELECT DATE_ADD(x, 7)",
+   "write_sql": "SELECT DATE_ADD(x, INTERVAL 7 DAY)"
+  },
+  {
+   "sql": "SELECT ADDDATE(x, 7)",
+   "write_sql": "SELECT DATE_ADD(x, INTERVAL 7 DAY)"
+  },
+  {
+   "sql": "SELECT SUBDATE(x, 7)",
+   "write_sql": "SELECT DATE_SUB(x, INTERVAL 7 DAY)"
+  },
+  {
+   "sql": "INSERT OVERWRITE my_table SELECT * FROM other_table"
+  },
+  {
+   "sql": "CREATE TABLE t (c INT) COMMENT 'c'"
+  },
+  {
+   "sql": "CREATE TABLE foo (col1 BIGINT, col2 BIGINT) PARTITION BY (col1, col2)"
+  },
+  {
+   "sql": "CREATE TABLE foo (col1 BIGINT, col2 BIGINT) ENGINE=OLAP PARTITION BY (col1, col2)"
+  },
+  {
+   "sql": "CREATE TABLE foo (col1 BIGINT, col2 BIGINT) PARTITION BY DATE_TRUNC('DAY', col2), col1"
+  },
+  {
+   "sql": "CREATE TABLE foo (col1 BIGINT, col2 BIGINT) ENGINE=OLAP PARTITION BY DATE_TRUNC('DAY', col2), col1"
+  },
+  {
+   "sql": "CREATE TABLE foo (col1 BIGINT, col2 BIGINT) PARTITION BY FROM_UNIXTIME(col2)"
+  },
+  {
+   "sql": "CREATE TABLE foo (col1 BIGINT, col2 BIGINT) ENGINE=OLAP PARTITION BY FROM_UNIXTIME(col2)"
+  },
+  {
+   "sql": "CREATE TABLE foo (col1 BIGINT, col2 BIGINT) DISTRIBUTED BY HASH (col1) BUCKETS 1"
+  },
+  {
+   "sql": "CREATE TABLE foo (col1 BIGINT, col2 BIGINT) ENGINE=OLAP DISTRIBUTED BY HASH (col1) BUCKETS 1"
+  },
+  {
+   "sql": "CREATE TABLE foo (col1 BIGINT, col2 BIGINT) DISTRIBUTED BY HASH (col1)"
+  },
+  {
+   "sql": "CREATE TABLE foo (col1 BIGINT, col2 BIGINT) ENGINE=OLAP DISTRIBUTED BY HASH (col1)"
+  },
+  {
+   "sql": "CREATE TABLE foo (col1 BIGINT, col2 BIGINT) DISTRIBUTED BY RANDOM BUCKETS 1"
+  },
+  {
+   "sql": "CREATE TABLE foo (col1 BIGINT, col2 BIGINT) ENGINE=OLAP DISTRIBUTED BY RANDOM BUCKETS 1"
+  },
+  {
+   "sql": "CREATE TABLE foo (col1 BIGINT, col2 BIGINT) DISTRIBUTED BY RANDOM"
+  },
+  {
+   "sql": "CREATE TABLE foo (col1 BIGINT, col2 BIGINT) ENGINE=OLAP DISTRIBUTED BY RANDOM"
+  },
+  {
+   "sql": "CREATE TABLE foo (col1 BIGINT, col2 BIGINT) DISTRIBUTED BY HASH (col1) ORDER BY (col1)"
+  },
+  {
+   "sql": "CREATE TABLE foo (col1 BIGINT, col2 BIGINT) ENGINE=OLAP DISTRIBUTED BY HASH (col1) ORDER BY (col1)"
+  },
+  {
+   "sql": "CREATE TABLE foo (col1 BIGINT, col2 BIGINT) DISTRIBUTED BY HASH (col1) PROPERTIES ('replication_num'='1')"
+  },
+  {
+   "sql": "CREATE TABLE foo (col1 BIGINT, col2 BIGINT) ENGINE=OLAP DISTRIBUTED BY HASH (col1) PROPERTIES ('replication_num'='1')"
+  },
+  {
+   "sql": "CREATE TABLE foo (col1 BIGINT, col2 BIGINT) PRIMARY KEY (col1) DISTRIBUTED BY HASH (col1)"
+  },
+  {
+   "sql": "CREATE TABLE foo (col1 BIGINT, col2 BIGINT) ENGINE=OLAP PRIMARY KEY (col1) DISTRIBUTED BY HASH (col1)"
+  },
+  {
+   "sql": "CREATE TABLE foo (col1 BIGINT, col2 BIGINT) DUPLICATE KEY (col1, col2) DISTRIBUTED BY HASH (col1)"
+  },
+  {
+   "sql": "CREATE TABLE foo (col1 BIGINT, col2 BIGINT) ENGINE=OLAP DUPLICATE KEY (col1, col2) DISTRIBUTED BY HASH (col1)"
+  },
+  {
+   "sql": "CREATE TABLE foo (col1 BIGINT, col2 BIGINT) UNIQUE KEY (col1, col2) PARTITION BY RANGE (col1) (START ('2024-01-01') END ('2024-01-31') EVERY (INTERVAL 1 DAY)) DISTRIBUTED BY HASH (col1)"
+  },
+  {
+   "sql": "CREATE TABLE foo (col1 BIGINT, col2 BIGINT) ENGINE=OLAP UNIQUE KEY (col1, col2) PARTITION BY RANGE (col1) (START ('2024-01-01') END ('2024-01-31') EVERY (INTERVAL 1 DAY)) DISTRIBUTED BY HASH (col1)"
+  },
+  {
+   "sql": "CREATE TABLE foo (col1 BIGINT, col2 BIGINT) UNIQUE KEY (col1, col2) PARTITION BY RANGE (col1, col2) (START ('1') END ('10') EVERY (1), START ('10') END ('100') EVERY (10)) DISTRIBUTED BY HASH (col1)"
+  },
+  {
+   "sql": "CREATE TABLE foo (col1 BIGINT, col2 BIGINT) ENGINE=OLAP UNIQUE KEY (col1, col2) PARTITION BY RANGE (col1, col2) (START ('1') END ('10') EVERY (1), START ('10') END ('100') EVERY (10)) DISTRIBUTED BY HASH (col1)"
+  },
+  {
+   "sql": "CREATE TABLE foo (col1 BIGINT, col2 BIGINT) ORDER BY (col1, col2)"
+  },
+  {
+   "sql": "CREATE TABLE foo (col1 BIGINT, col2 BIGINT) ENGINE=OLAP ORDER BY (col1, col2)"
+  },
+  {
+   "sql": "CREATE TABLE foo (col1 BIGINT, col2 BIGINT) DISTRIBUTED BY HASH (col1) ROLLUP (r1(event_day, siteid), r2(event_day, citycode), r3(event_day))"
+  },
+  {
+   "sql": "CREATE TABLE foo (col1 BIGINT, col2 BIGINT) ENGINE=OLAP DISTRIBUTED BY HASH (col1) ROLLUP (r1(event_day, siteid), r2(event_day, citycode), r3(event_day))"
+  },
+  {
+   "sql": "CREATE TABLE foo (col1 BIGINT, col2 BIGINT) DISTRIBUTED BY HASH (col1) ROLLUP (r1(col2))"
+  },
+  {
+   "sql": "CREATE TABLE foo (col1 BIGINT, col2 BIGINT) ENGINE=OLAP DISTRIBUTED BY HASH (col1) ROLLUP (r1(col2))"
+  },
+  {
+   "sql": "CREATE TABLE foo (col1 BIGINT, col2 BIGINT) DISTRIBUTED BY HASH (col1) ROLLUP (`r1`(`col2`))"
+  },
+  {
+   "sql": "CREATE TABLE foo (col1 BIGINT, col2 BIGINT) ENGINE=OLAP DISTRIBUTED BY HASH (col1) ROLLUP (`r1`(`col2`))"
+  },
+  {
+   "sql": "CREATE TABLE foo (col1 BIGINT, col2 BIGINT) DISTRIBUTED BY HASH (col1) ROLLUP (r1(col2) FROM base_index)"
+  },
+  {
+   "sql": "CREATE TABLE foo (col1 BIGINT, col2 BIGINT) ENGINE=OLAP DISTRIBUTED BY HASH (col1) ROLLUP (r1(col2) FROM base_index)"
+  },
+  {
+   "sql": "CREATE TABLE foo (col1 BIGINT, col2 BIGINT) DISTRIBUTED BY HASH (col1) ROLLUP (r1(col2) PROPERTIES ('storage_type'='column'))"
+  },
+  {
+   "sql": "CREATE TABLE foo (col1 BIGINT, col2 BIGINT) ENGINE=OLAP DISTRIBUTED BY HASH (col1) ROLLUP (r1(col2) PROPERTIES ('storage_type'='column'))"
+  },
+  {
+   "sql": "CREATE TABLE foo (col1 BIGINT, col2 BIGINT) DISTRIBUTED BY HASH (col1) ROLLUP (r1(col2) FROM base_index PROPERTIES ('k'='v'))"
+  },
+  {
+   "sql": "CREATE TABLE foo (col1 BIGINT, col2 BIGINT) ENGINE=OLAP DISTRIBUTED BY HASH (col1) ROLLUP (r1(col2) FROM base_index PROPERTIES ('k'='v'))"
+  },
+  {
+   "sql": "CREATE TABLE foo (col1 BIGINT, col2 BIGINT) DISTRIBUTED BY HASH (col1) ROLLUP (r1(col2) PROPERTIES ('k1'='v1', 'k2'='v2'))"
+  },
+  {
+   "sql": "CREATE TABLE foo (col1 BIGINT, col2 BIGINT) ENGINE=OLAP DISTRIBUTED BY HASH (col1) ROLLUP (r1(col2) PROPERTIES ('k1'='v1', 'k2'='v2'))"
+  },
+  {
+   "sql": "CREATE TABLE foo (col0 DECIMAL(9, 1), col1 DECIMAL32(9, 1), col2 DECIMAL64(18, 10), col3 DECIMAL128(38, 10)) DISTRIBUTED BY HASH (col1) BUCKETS 1"
+  },
+  {
+   "sql": "CREATE TABLE foo (col1 LARGEINT) DISTRIBUTED BY HASH (col1) BUCKETS 1"
+  },
+  {
+   "sql": "CREATE VIEW foo (foo_col1) SECURITY NONE AS SELECT bar_col1 FROM bar"
+  },
+  {
+   "sql": "CREATE MATERIALIZED VIEW mv PARTITION BY (DATE_FUNC(ts), region) REFRESH ASYNC AS SELECT 1"
+  },
+  {
+   "sql": "CREATE MATERIALIZED VIEW mv PARTITION BY (DATE_TRUNC('DAY', ts)) REFRESH ASYNC AS SELECT 1"
+  },
+  {
+   "sql": "CREATE MATERIALIZED VIEW mv PARTITION BY (col1, col2) REFRESH ASYNC AS SELECT 1"
+  },
+  {
+   "sql": "CREATE MATERIALIZED VIEW mv REFRESH ASYNC AS SELECT 1"
+  },
+  {
+   "sql": "CREATE MATERIALIZED VIEW mv REFRESH IMMEDIATE AS SELECT 1"
+  },
+  {
+   "sql": "CREATE MATERIALIZED VIEW mv REFRESH DEFERRED AS SELECT 1"
+  },
+  {
+   "sql": "CREATE MATERIALIZED VIEW mv REFRESH DEFERRED ASYNC AS SELECT 1"
+  },
+  {
+   "sql": "CREATE MATERIALIZED VIEW mv REFRESH IMMEDIATE ASYNC AS SELECT 1"
+  },
+  {
+   "sql": "CREATE MATERIALIZED VIEW mv REFRESH DEFERRED MANUAL AS SELECT 1"
+  },
+  {
+   "sql": "CREATE MATERIALIZED VIEW mv REFRESH IMMEDIATE MANUAL AS SELECT 1"
+  },
+  {
+   "sql": "CREATE MATERIALIZED VIEW mv REFRESH IMMEDIATE START ('2025-01-01 00:00:00') EVERY (INTERVAL 5 MINUTE) AS SELECT 1"
+  },
+  {
+   "sql": "CREATE MATERIALIZED VIEW mv REFRESH IMMEDIATE ASYNC EVERY (INTERVAL 5 MINUTE) AS SELECT 1"
+  },
+  {
+   "sql": "CREATE MATERIALIZED VIEW mv REFRESH DEFERRED START ('2025-01-01 00:00:00') EVERY (INTERVAL 5 MINUTE) AS SELECT 1"
+  },
+  {
+   "sql": "CREATE MATERIALIZED VIEW mv REFRESH DEFERRED ASYNC EVERY (INTERVAL 5 MINUTE) AS SELECT 1"
+  },
+  {
+   "sql": "CREATE MATERIALIZED VIEW mv REFRESH ASYNC START ('2025-01-01 00:00:00') EVERY (INTERVAL 5 MINUTE) AS SELECT 1"
+  },
+  {
+   "sql": "CREATE MATERIALIZED VIEW mv REFRESH ASYNC EVERY (INTERVAL 5 MINUTE) AS SELECT 1"
+  },
+  {
+   "sql": "ALTER TABLE t1 RENAME t2"
+  },
+  {
+   "sql": "SELECT DISTINCT ON (a) a, b FROM x ORDER BY c DESC",
+   "write_sql": "SELECT a, b FROM (SELECT a AS a, b AS b, ROW_NUMBER() OVER (PARTITION BY a ORDER BY c DESC) AS _row_number FROM x) AS _t WHERE _row_number = 1"
+  },
+  {
+   "sql": "SELECT * FROM UNNEST(GENERATE_DATE_ARRAY(DATE '2020-01-01', DATE '2020-02-01', INTERVAL 1 WEEK)) AS _q(date_week)",
+   "write_sql": "WITH RECURSIVE _generated_dates(date_week) AS (SELECT CAST('2020-01-01' AS DATE) AS date_week UNION ALL SELECT CAST(DATE_ADD(date_week, INTERVAL 1 WEEK) AS DATE) FROM _generated_dates WHERE CAST(DATE_ADD(date_week, INTERVAL 1 WEEK) AS DATE) <= CAST('2020-02-01' AS DATE)) SELECT * FROM (SELECT date_week FROM _generated_dates) AS _generated_dates"
+  },
+  {
+   "sql": "SELECT CAST(`a`.`b` AS INT) FROM foo"
+  },
+  {
+   "sql": "SELECT APPROX_COUNT_DISTINCT(a) FROM x"
+  },
+  {
+   "sql": "SELECT [1, 2, 3]"
+  },
+  {
+   "sql": "SELECT CAST(PARSE_JSON(fieldvalue) -> '00000000-0000-0000-0000-00000000' AS VARCHAR) AS `code` FROM (SELECT '{\"00000000-0000-0000-0000-00000000\":\"code01\"}') AS t(fieldvalue)"
+  },
+  {
+   "sql": "SELECT text FROM example_table",
+   "write_sql": "SELECT `text` FROM example_table"
+  },
+  {
+   "sql": "CREATE TABLE test_table (col1 INT, col2 DATE) PARTITION BY (col1)"
+  },
+  {
+   "sql": "CREATE TABLE test_table (col1 INT, col2 DATE) PARTITION BY col1",
+   "write_sql": "CREATE TABLE test_table (col1 INT, col2 DATE) PARTITION BY (col1)"
+  },
+  {
+   "sql": "CREATE TABLE test_table (col1 INT, col2 DATE) PARTITION BY (col1, col2)"
+  },
+  {
+   "sql": "CREATE TABLE test_table (col1 INT, col2 DATE) PARTITION BY col1, col2",
+   "write_sql": "CREATE TABLE test_table (col1 INT, col2 DATE) PARTITION BY (col1, col2)"
+  },
+  {
+   "sql": "CREATE TABLE test_table (col2 DATE) PARTITION BY DATE_TRUNC('DAY', col2)"
+  },
+  {
+   "sql": "CREATE TABLE test_table (col2 BIGINT) PARTITION BY FROM_UNIXTIME(col2, '%Y%m%d')"
+  },
+  {
+   "sql": "CREATE TABLE test_table (col1 STRING, col2 BIGINT) PARTITION BY FROM_UNIXTIME(col2, '%Y%m%d'), col1"
+  },
+  {
+   "sql": "CREATE TABLE test_table (col1 BIGINT, col2 DATE) PARTITION BY FROM_UNIXTIME(col2, '%Y%m%d'), DATE_TRUNC('DAY', col1)"
+  },
+  {
+   "sql": "CREATE TABLE test_table (col1 STRING) PARTITION BY LIST (col1) (PARTITION pLos_Angeles VALUES IN ('Los Angeles'), PARTITION pSan_Francisco VALUES IN ('San Francisco'))"
+  },
+  {
+   "sql": "CREATE TABLE test_table (col1 DATE, col2 STRING) PARTITION BY LIST (col1, col2) (PARTITION p1 VALUES IN (('2022-04-01', 'LA'), ('2022-04-01', 'SF')))"
+  },
+  {
+   "sql": "CREATE TABLE test_table (col1 DATE) PARTITION BY RANGE (col1) (PARTITION p1 VALUES LESS THAN ('2020-01-31'), PARTITION p2 VALUES LESS THAN ('2020-02-29'), PARTITION p3 VALUES LESS THAN ('2020-03-31'))"
+  },
+  {
+   "sql": "CREATE TABLE test_table (col1 STRING) PARTITION BY RANGE (STR2DATE(col1, '%Y-%m-%d')) (PARTITION p1 VALUES LESS THAN ('2021-01-01'), PARTITION p2 VALUES LESS THAN ('2021-01-02'), PARTITION p3 VALUES LESS THAN ('2021-01-03'))"
+  },
+  {
+   "sql": "CREATE TABLE test_table (col1 DATE) PARTITION BY RANGE (col1) (PARTITION p1 VALUES LESS THAN ('2020-01-31'), PARTITION p_max VALUES LESS THAN (MAXVALUE))"
+  },
+  {
+   "sql": "CREATE TABLE test_table (col1 BIGINT) PARTITION BY RANGE (col1) (START ('1') END ('10') EVERY (1), START ('10') END ('100') EVERY (10))"
+  },
+  {
+   "sql": "CREATE TABLE test_table (col1 DATE) PARTITION BY RANGE (col1) (START ('2019-01-01') END ('2021-01-01') EVERY (INTERVAL 1 YEAR), START ('2021-01-01') END ('2021-05-01') EVERY (INTERVAL 1 MONTH), START ('2021-05-01') END ('2021-05-04') EVERY (INTERVAL 1 DAY))"
+  },
+  {
+   "sql": "arr[1]"
+  },
+  {
+   "sql": "SELECT ARRAY_JOIN([1, 3, 5, NULL], '_', 'NULL')"
+  },
+  {
+   "sql": "SELECT ARRAY_JOIN([1, 3, 5, NULL], '_')"
+  },
+  {
+   "sql": "ALTER TABLE a SWAP WITH b"
+  },
+  {
+   "sql": "SELECT ARRAY_AGG(a) FROM x"
+  },
+  {
+   "sql": "SELECT ST_POINT(10, 20)"
+  },
+  {
+   "sql": "SELECT ST_DISTANCE_SPHERE(10.1, 20.2, 30.3, 40.4)"
+  },
+  {
+   "sql": "ARRAY_FLATTEN(arr)"
+  },
+  {
+   "sql": "CURRENT_VERSION()"
+  },
+  {
+   "sql": "SELECT t1.id FROM t1 LEFT ANTI JOIN t2 ON t1.id = t2.id"
+  },
+  {
+   "sql": "SELECT t1.id FROM t1 LEFT SEMI JOIN t2 ON t1.id = t2.id"
+  },
+  {
+   "sql": "TIMESTAMP('2022-01-01')"
+  },
+  {
+   "sql": "SELECT DATE_DIFF('SECOND', '2010-11-30 23:59:59', '2010-11-30 20:58:59')"
+  },
+  {
+   "sql": "SELECT DATE_DIFF('MINUTE', '2010-11-30 23:59:59', '2010-11-30 20:58:59')"
+  },
+  {
+   "sql": "SELECT student, score, t.unnest FROM tests CROSS JOIN LATERAL UNNEST(scores) AS t",
+   "write_sql": "SELECT student, score, t.unnest FROM tests CROSS JOIN LATERAL UNNEST(scores) AS t(unnest)"
+  }
+ ],
+ "read": [
+  {
+   "sql": "SELECT REGEXP(abc, '%foo%')",
+   "input_dialect": "mysql",
+   "input_sql": "SELECT REGEXP_LIKE(abc, '%foo%')"
+  },
+  {
+   "sql": "SELECT REGEXP(abc, '%foo%')",
+   "input_dialect": "starrocks",
+   "input_sql": "SELECT REGEXP(abc, '%foo%')"
+  },
+  {
+   "sql": "SELECT * FROM t WHERE cond",
+   "input_dialect": "",
+   "input_sql": "SELECT * FROM t WHERE cond IS TRUE"
+  },
+  {
+   "sql": "SELECT * FROM t WHERE cond",
+   "input_dialect": "starrocks",
+   "input_sql": "SELECT * FROM t WHERE cond"
+  }
+ ],
+ "write": [
+  {
+   "sql": "SELECT * FROM t WHERE a BETWEEN 1 AND 5",
+   "output_dialect": "starrocks",
+   "output_sql": "SELECT * FROM t WHERE a BETWEEN 1 AND 5"
+  },
+  {
+   "sql": "SELECT * FROM t WHERE a BETWEEN 1 AND 5",
+   "output_dialect": "mysql",
+   "output_sql": "SELECT * FROM t WHERE a BETWEEN 1 AND 5"
+  },
+  {
+   "sql": "CREATE TABLE foo (col1 BIGINT, col2 BIGINT) ROLLUP (r1(col1, col2), r2(col1))",
+   "output_dialect": "starrocks",
+   "output_sql": "CREATE TABLE foo (col1 BIGINT, col2 BIGINT) ROLLUP (r1(col1, col2), r2(col1))"
+  },
+  {
+   "sql": "CREATE TABLE foo (col1 BIGINT, col2 BIGINT) ROLLUP (r1(col1, col2), r2(col1))",
+   "output_dialect": "spark",
+   "output_sql": "CREATE TABLE foo (col1 BIGINT, col2 BIGINT)"
+  },
+  {
+   "sql": "CREATE TABLE foo (col1 BIGINT, col2 BIGINT) ROLLUP (r1(col1, col2), r2(col1))",
+   "output_dialect": "duckdb",
+   "output_sql": "CREATE TABLE foo (col1 BIGINT, col2 BIGINT)"
+  },
+  {
+   "sql": "CREATE TABLE foo (col1 BIGINT, col2 BIGINT) ROLLUP (r1(col1, col2), r2(col1))",
+   "output_dialect": "postgres",
+   "output_sql": "CREATE TABLE foo (col1 BIGINT, col2 BIGINT)"
+  },
+  {
+   "sql": "SELECT REGEXP(abc, '%foo%')",
+   "output_dialect": "mysql",
+   "output_sql": "SELECT REGEXP_LIKE(abc, '%foo%')"
+  },
+  {
+   "sql": "SELECT student, score, unnest FROM tests CROSS JOIN LATERAL UNNEST(scores)",
+   "output_dialect": "spark",
+   "output_sql": "SELECT student, score, unnest FROM tests LATERAL VIEW EXPLODE(scores) unnest AS unnest"
+  },
+  {
+   "sql": "SELECT student, score, unnest FROM tests CROSS JOIN LATERAL UNNEST(scores)",
+   "output_dialect": "starrocks",
+   "output_sql": "SELECT student, score, unnest FROM tests CROSS JOIN LATERAL UNNEST(scores) AS unnest(unnest)"
+  },
+  {
+   "sql": "SELECT * FROM UNNEST(array['John','Jane','Jim','Jamie'], array[24,25,26,27]) AS t(name, age)",
+   "output_dialect": "postgres",
+   "output_sql": "SELECT * FROM UNNEST(ARRAY['John', 'Jane', 'Jim', 'Jamie'], ARRAY[24, 25, 26, 27]) AS t(name, age)"
+  },
+  {
+   "sql": "SELECT * FROM UNNEST(array['John','Jane','Jim','Jamie'], array[24,25,26,27]) AS t(name, age)",
+   "output_dialect": "spark",
+   "output_sql": "SELECT * FROM INLINE(ARRAYS_ZIP(ARRAY('John', 'Jane', 'Jim', 'Jamie'), ARRAY(24, 25, 26, 27))) AS t(name, age)"
+  },
+  {
+   "sql": "SELECT * FROM UNNEST(array['John','Jane','Jim','Jamie'], array[24,25,26,27]) AS t(name, age)",
+   "output_dialect": "starrocks",
+   "output_sql": "SELECT * FROM UNNEST(['John', 'Jane', 'Jim', 'Jamie'], [24, 25, 26, 27]) AS t(name, age)"
+  },
+  {
+   "sql": "SELECT id, t.type, t.scores FROM example_table, unnest(split(type, \";\"), scores) AS t(type,scores)",
+   "output_dialect": "postgres",
+   "output_sql": "SELECT id, t.type, t.scores FROM example_table, UNNEST(SPLIT(type, ';'), scores) AS t(type, scores)"
+  },
+  {
+   "sql": "SELECT id, t.type, t.scores FROM example_table, unnest(split(type, \";\"), scores) AS t(type,scores)",
+   "output_dialect": "spark",
+   "output_sql": "SELECT id, t.type, t.scores FROM example_table LATERAL VIEW INLINE(ARRAYS_ZIP(SPLIT(type, CONCAT('\\\\Q', ';', '\\\\E')), scores)) t AS type, scores"
+  },
+  {
+   "sql": "SELECT id, t.type, t.scores FROM example_table, unnest(split(type, \";\"), scores) AS t(type,scores)",
+   "output_dialect": "databricks",
+   "output_sql": "SELECT id, t.type, t.scores FROM example_table LATERAL VIEW INLINE(ARRAYS_ZIP(SPLIT(type, CONCAT('\\\\Q', ';', '\\\\E')), scores)) t AS type, scores"
+  },
+  {
+   "sql": "SELECT id, t.type, t.scores FROM example_table, unnest(split(type, \";\"), scores) AS t(type,scores)",
+   "output_dialect": "starrocks",
+   "output_sql": "SELECT id, t.type, t.scores FROM example_table, UNNEST(SPLIT(type, ';'), scores) AS t(type, scores)"
+  },
+  {
+   "sql": "SELECT id, t.type, t.scores FROM example_table, unnest(split(type, \";\"), scores) AS t(type,scores)",
+   "output_dialect": "hive",
+   "unsupported": true
+  },
+  {
+   "sql": "SELECT id, t.type, t.scores FROM example_table_2 CROSS JOIN LATERAL unnest(split(type, \";\"), scores) AS t(type,scores)",
+   "output_dialect": "spark",
+   "output_sql": "SELECT id, t.type, t.scores FROM example_table_2 LATERAL VIEW INLINE(ARRAYS_ZIP(SPLIT(type, CONCAT('\\\\Q', ';', '\\\\E')), scores)) t AS type, scores"
+  },
+  {
+   "sql": "SELECT id, t.type, t.scores FROM example_table_2 CROSS JOIN LATERAL unnest(split(type, \";\"), scores) AS t(type,scores)",
+   "output_dialect": "starrocks",
+   "output_sql": "SELECT id, t.type, t.scores FROM example_table_2 CROSS JOIN LATERAL UNNEST(SPLIT(type, ';'), scores) AS t(type, scores)"
+  },
+  {
+   "sql": "SELECT id, t.type, t.scores FROM example_table_2 CROSS JOIN LATERAL unnest(split(type, \";\"), scores) AS t(type,scores)",
+   "output_dialect": "hive",
+   "unsupported": true
+  },
+  {
+   "sql": "SELECT id, t.col FROM tbl, UNNEST(scores) AS t(col)",
+   "output_dialect": "starrocks",
+   "output_sql": "SELECT id, t.col FROM tbl, UNNEST(scores) AS t(col)"
+  },
+  {
+   "sql": "SELECT id, t.col FROM tbl, UNNEST(scores) AS t(col)",
+   "output_dialect": "spark",
+   "output_sql": "SELECT id, t.col FROM tbl LATERAL VIEW EXPLODE(scores) t AS col"
+  },
+  {
+   "sql": "SELECT id, t.col FROM tbl CROSS JOIN LATERAL UNNEST(scores) AS t(col)",
+   "output_dialect": "starrocks",
+   "output_sql": "SELECT id, t.col FROM tbl CROSS JOIN LATERAL UNNEST(scores) AS t(col)"
+  },
+  {
+   "sql": "SELECT id, t.col FROM tbl CROSS JOIN LATERAL UNNEST(scores) AS t(col)",
+   "output_dialect": "spark",
+   "output_sql": "SELECT id, t.col FROM tbl LATERAL VIEW EXPLODE(scores) t AS col"
+  }
+ ]
+}

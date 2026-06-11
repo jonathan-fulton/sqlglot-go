@@ -1,0 +1,1436 @@
+{
+ "dialect": "singlestore",
+ "identity": [
+  {
+   "sql": "ALTER TABLE t CHANGE middle_initial middle_name"
+  },
+  {
+   "sql": "ALTER TABLE t MODIFY COLUMN name TEXT COLLATE 'binary'"
+  },
+  {
+   "sql": "SELECT e'text'"
+  },
+  {
+   "sql": "SELECT E'text'",
+   "write_sql": "SELECT e'text'"
+  },
+  {
+   "sql": "SELECT '{\"a\" : 1}' :> JSON"
+  },
+  {
+   "sql": "SELECT NOW() !:> TIMESTAMP(6)"
+  },
+  {
+   "sql": "SELECT x :> GEOGRAPHYPOINT"
+  },
+  {
+   "sql": "SELECT name :> LONGTEXT COLLATE 'utf8mb4_bin' FROM `users`",
+   "write_sql": "SELECT name :> LONGTEXT :> LONGTEXT COLLATE 'utf8mb4_bin' FROM `users`"
+  },
+  {
+   "sql": "SELECT `t0`.`name` FROM `t0`"
+  },
+  {
+   "sql": "CREATE TABLE ComputedColumnConstraint (points INT, score AS (points * 2) PERSISTED BIGINT NOT NULL)"
+  },
+  {
+   "sql": "SELECT DAYNAME('2014-04-18')",
+   "write_sql": "SELECT DATE_FORMAT('2014-04-18', '%W')"
+  },
+  {
+   "sql": "SELECT HOUR('2009-02-13 23:31:30')",
+   "write_sql": "SELECT DATE_FORMAT('2009-02-13 23:31:30' :> TIME(6), '%k') :> INT"
+  },
+  {
+   "sql": "SELECT MICROSECOND('2009-02-13 23:31:30.123456')",
+   "write_sql": "SELECT DATE_FORMAT('2009-02-13 23:31:30.123456' :> TIME(6), '%f') :> INT"
+  },
+  {
+   "sql": "SELECT SECOND('2009-02-13 23:31:30.123456')",
+   "write_sql": "SELECT DATE_FORMAT('2009-02-13 23:31:30.123456' :> TIME(6), '%s') :> INT"
+  },
+  {
+   "sql": "SELECT MONTHNAME('2014-04-18')",
+   "write_sql": "SELECT DATE_FORMAT('2014-04-18', '%M')"
+  },
+  {
+   "sql": "SELECT WEEKDAY('2014-04-18')",
+   "write_sql": "SELECT (DAYOFWEEK('2014-04-18') + 5) % 7"
+  },
+  {
+   "sql": "SELECT MINUTE('2009-02-13 23:31:30.123456')",
+   "write_sql": "SELECT DATE_FORMAT('2009-02-13 23:31:30.123456' :> TIME(6), '%i') :> INT"
+  },
+  {
+   "sql": "SELECT * FROM employee WHERE JSON_MATCH_ANY(payroll::?names)"
+  },
+  {
+   "sql": "SELECT JSON_ARRAY_CONTAINS_STRING('[\"a\", \"b\"]', 'b')"
+  },
+  {
+   "sql": "SELECT JSON_ARRAY_CONTAINS_DOUBLE('[1, 2]', 1)"
+  },
+  {
+   "sql": "SELECT JSON_ARRAY_CONTAINS_JSON('[\"{\"a\": 1}\"]', '{\"a\":   1}')"
+  },
+  {
+   "sql": "SELECT JSON_AGG(name) FROM t"
+  },
+  {
+   "sql": "SELECT JSON_AGG(t.*) FROM t"
+  },
+  {
+   "sql": "JSON_BUILD_ARRAY(id, name)"
+  },
+  {
+   "sql": "JSON_BUILD_OBJECT('name', name)"
+  },
+  {
+   "sql": "SELECT a::b FROM t",
+   "write_sql": "SELECT JSON_EXTRACT_JSON(a, 'b') FROM t"
+  },
+  {
+   "sql": "SELECT a::b FROM t",
+   "write_sql": "SELECT JSON_EXTRACT_JSON(a, 'b') FROM t"
+  },
+  {
+   "sql": "SELECT a::$b FROM t",
+   "write_sql": "SELECT JSON_EXTRACT_STRING(a, 'b') FROM t"
+  },
+  {
+   "sql": "SELECT a::%b FROM t",
+   "write_sql": "SELECT JSON_EXTRACT_DOUBLE(a, 'b') FROM t"
+  },
+  {
+   "sql": "SELECT a::`b`::`2` FROM t",
+   "write_sql": "SELECT JSON_EXTRACT_JSON(JSON_EXTRACT_JSON(a, 'b'), '2') FROM t"
+  },
+  {
+   "sql": "SELECT a::2 FROM t",
+   "write_sql": "SELECT JSON_EXTRACT_JSON(a, '2') FROM t"
+  },
+  {
+   "sql": "SELECT MATCH(name) AGAINST('search term') FROM products"
+  },
+  {
+   "sql": "SELECT MATCH(name, name) AGAINST('book') FROM products"
+  },
+  {
+   "sql": "SELECT MATCH(TABLE products2) AGAINST('search term') FROM products2"
+  },
+  {
+   "sql": "SELECT APPROX_COUNT_DISTINCT(asset_id1, asset_id2) AS approx_distinct_asset_id FROM acd_assets"
+  },
+  {
+   "sql": "SELECT `class`, student_id, test1, APPROX_PERCENTILE(test1, 0.3) OVER (PARTITION BY `class`) AS percentile FROM test_scores"
+  },
+  {
+   "sql": "SELECT `class`, student_id, test1, APPROX_PERCENTILE(test1, 0.3, 0.4) OVER (PARTITION BY `class`) AS percentile FROM test_scores"
+  },
+  {
+   "sql": "SELECT * FROM abs",
+   "write_sql": "SELECT * FROM `abs`"
+  },
+  {
+   "sql": "SELECT * FROM ABS",
+   "write_sql": "SELECT * FROM `ABS`"
+  },
+  {
+   "sql": "SELECT * FROM security_lists_intersect",
+   "write_sql": "SELECT * FROM `security_lists_intersect`"
+  },
+  {
+   "sql": "SELECT * FROM vacuum",
+   "write_sql": "SELECT * FROM `vacuum`"
+  },
+  {
+   "sql": "SHOW AGGREGATES FROM db1"
+  },
+  {
+   "sql": "SHOW AGGREGATES LIKE 'multiply%'"
+  },
+  {
+   "sql": "SHOW CDC EXTRACTOR POOL"
+  },
+  {
+   "sql": "SHOW CREATE AGGREGATE avg_udaf"
+  },
+  {
+   "sql": "SHOW CREATE PIPELINE mypipeline"
+  },
+  {
+   "sql": "SHOW CREATE PROJECTION lineitem_sort_shipdate FOR TABLE lineitem"
+  },
+  {
+   "sql": "SHOW DATABASE STATUS"
+  },
+  {
+   "sql": "SHOW DISTRIBUTED_PLANCACHE STATUS"
+  },
+  {
+   "sql": "SHOW FULLTEXT SERVICE STATUS"
+  },
+  {
+   "sql": "SHOW FULLTEXT SERVICE METRICS LOCAL"
+  },
+  {
+   "sql": "SHOW FULLTEXT SERVICE METRICS FOR NODE 1"
+  },
+  {
+   "sql": "SHOW FUNCTIONS FROM db LIKE 'a'"
+  },
+  {
+   "sql": "SHOW GROUPS"
+  },
+  {
+   "sql": "SHOW GROUPS FOR ROLE 'role_name_0'"
+  },
+  {
+   "sql": "SHOW GROUPS FOR USER 'root'"
+  },
+  {
+   "sql": "SHOW INDEXES FROM mytbl",
+   "write_sql": "SHOW INDEX FROM mytbl"
+  },
+  {
+   "sql": "SHOW KEYS FROM mytbl",
+   "write_sql": "SHOW INDEX FROM mytbl"
+  },
+  {
+   "sql": "SHOW LINKS ON Orderdb"
+  },
+  {
+   "sql": "SHOW LOAD ERRORS"
+  },
+  {
+   "sql": "SHOW LOAD WARNINGS"
+  },
+  {
+   "sql": "SHOW PARTITIONS ON memsql_demo"
+  },
+  {
+   "sql": "SHOW PIPELINES"
+  },
+  {
+   "sql": "SHOW PLAN JSON 25"
+  },
+  {
+   "sql": "SHOW PLAN 25"
+  },
+  {
+   "sql": "SHOW PLANCACHE"
+  },
+  {
+   "sql": "SHOW PROCEDURES FROM dbExample"
+  },
+  {
+   "sql": "SHOW PROCEDURES LIKE '%sp%'"
+  },
+  {
+   "sql": "SHOW PROJECTIONS ON TABLE t"
+  },
+  {
+   "sql": "SHOW PROJECTIONS"
+  },
+  {
+   "sql": "SHOW REPLICATION STATUS"
+  },
+  {
+   "sql": "SHOW REPRODUCTION"
+  },
+  {
+   "sql": "SHOW REPRODUCTION INTO OUTFILE 'a'"
+  },
+  {
+   "sql": "SHOW RESOURCE POOLS"
+  },
+  {
+   "sql": "SHOW ROLES LIKE 'xyz'"
+  },
+  {
+   "sql": "SHOW ROLES FOR GROUP 'group_0'"
+  },
+  {
+   "sql": "SHOW ROLES FOR USER 'root'"
+  },
+  {
+   "sql": "SHOW STATUS"
+  },
+  {
+   "sql": "SHOW USERS"
+  },
+  {
+   "sql": "SHOW USERS FOR GROUP 'group_name'"
+  },
+  {
+   "sql": "SHOW USERS FOR ROLE 'role_name'"
+  },
+  {
+   "sql": "SELECT 1"
+  },
+  {
+   "sql": "SELECT * FROM `users` ORDER BY ALL"
+  },
+  {
+   "sql": "SELECT ELT(2, 'foo', 'bar', 'baz')"
+  },
+  {
+   "sql": "SELECT CHARSET(CHAR(100 USING utf8))"
+  },
+  {
+   "sql": "SELECT TO_JSON(ROW(1, 2) :> RECORD(a INT, b INT))"
+  },
+  {
+   "sql": "JSON_KEYS(json_doc, 'a', 'b', 'c', 2)"
+  },
+  {
+   "sql": "SELECT VERSION()"
+  },
+  {
+   "sql": "SELECT CURTIME()",
+   "write_sql": "SELECT CURRENT_TIME()"
+  },
+  {
+   "sql": "SELECT 'a' REGEXP 'b'",
+   "write_sql": "SELECT 'a' RLIKE 'b'"
+  },
+  {
+   "sql": "SELECT STR_TO_DATE('March 3rd, 2015', '%M %D, %Y')"
+  },
+  {
+   "sql": "SELECT DATE_FORMAT(NOW(), '%Y-%m-%d %h:%i:%s')"
+  },
+  {
+   "sql": "SELECT TO_DATE('03/01/2019', 'MM/DD/YYYY') AS `result`"
+  },
+  {
+   "sql": "SELECT TO_TIMESTAMP('The date and time are 01/01/2018 2:30:15.123456', 'The date and time are MM/DD/YYYY HH12:MI:SS.FF6') AS `result`"
+  },
+  {
+   "sql": "SELECT TO_CHAR('2018-03-01', 'MM/DD')"
+  },
+  {
+   "sql": "SELECT TIME_FORMAT('12:05:47', '%s, %i, %h')",
+   "write_sql": "SELECT DATE_FORMAT('12:05:47' :> TIME(6), '%s, %i, %h')"
+  },
+  {
+   "sql": "SELECT DATE('2019-01-01 05:06')"
+  },
+  {
+   "sql": "SELECT CURRENT_TIME(6)"
+  },
+  {
+   "sql": "SELECT CURRENT_TIMESTAMP(6)"
+  },
+  {
+   "sql": "SELECT UTC_TIMESTAMP(6)"
+  },
+  {
+   "sql": "SELECT UTC_TIME(6)"
+  },
+  {
+   "sql": "CREATE TABLE testTypes (a TIMESTAMP(6))"
+  },
+  {
+   "sql": "SELECT FROM_UNIXTIME(1234567890)"
+  },
+  {
+   "sql": "SELECT FROM_UNIXTIME(1234567890, '%M %D, %Y')"
+  },
+  {
+   "sql": "SELECT UNIX_TIMESTAMP()"
+  },
+  {
+   "sql": "SELECT UNIX_TIMESTAMP('2009-02-13 23:31:30') AS funday"
+  }
+ ],
+ "read": [
+  {
+   "sql": "SELECT 1 :> INT",
+   "input_dialect": "",
+   "input_sql": "SELECT CAST(1 AS INT)"
+  },
+  {
+   "sql": "SELECT 1 !:> INT",
+   "input_dialect": "",
+   "input_sql": "SELECT TRY_CAST(1 AS INT)"
+  },
+  {
+   "sql": "SELECT age :> TEXT FROM `users`",
+   "input_dialect": "",
+   "input_sql": "SELECT CAST(age, 'TEXT') FROM users"
+  },
+  {
+   "sql": "SELECT age :> TEXT FROM `users`",
+   "input_dialect": "singlestore",
+   "input_sql": "SELECT age :> TEXT FROM `users`"
+  },
+  {
+   "sql": "SELECT name :> LONGTEXT COLLATE 'utf8mb4_bin' FROM `users`",
+   "input_dialect": "",
+   "input_sql": "SELECT name COLLATE 'utf8mb4_bin' FROM users"
+  },
+  {
+   "sql": "CREATE TABLE ComputedColumnConstraint (points INT, score AS (points * 2) PERSISTED AUTO NOT NULL)",
+   "input_dialect": "",
+   "input_sql": "CREATE TABLE ComputedColumnConstraint (points INT, score AS (points * 2) PERSISTED NOT NULL)"
+  },
+  {
+   "sql": "CREATE TABLE ComputedColumnConstraint (points INT, score AS (points * 2) PERSISTED AUTO NOT NULL)",
+   "input_dialect": "singlestore",
+   "input_sql": "CREATE TABLE ComputedColumnConstraint (points INT, score AS (points * 2) AUTO NOT NULL)"
+  },
+  {
+   "sql": "SELECT ((DAYOFWEEK('2014-04-18') % 7) + 1)",
+   "input_dialect": "singlestore",
+   "input_sql": "SELECT ((DAYOFWEEK('2014-04-18') % 7) + 1)"
+  },
+  {
+   "sql": "SELECT ((DAYOFWEEK('2014-04-18') % 7) + 1)",
+   "input_dialect": "",
+   "input_sql": "SELECT DAYOFWEEK_ISO('2014-04-18')"
+  },
+  {
+   "sql": "SELECT DAY('2014-04-18')",
+   "input_dialect": "singlestore",
+   "input_sql": "SELECT DAY('2014-04-18')"
+  },
+  {
+   "sql": "SELECT DAY('2014-04-18')",
+   "input_dialect": "",
+   "input_sql": "SELECT DAY_OF_MONTH('2014-04-18')"
+  },
+  {
+   "sql": "SELECT JSON_ARRAY_CONTAINS_JSON('[\"a\"]', TO_JSON('a'))",
+   "input_dialect": "mysql",
+   "input_sql": "SELECT 'a' MEMBER OF ('[\"a\"]')"
+  },
+  {
+   "sql": "SELECT JSON_ARRAY_CONTAINS_JSON('[\"a\"]', TO_JSON('a'))",
+   "input_dialect": "singlestore",
+   "input_sql": "SELECT JSON_ARRAY_CONTAINS_JSON('[\"a\"]', TO_JSON('a'))"
+  },
+  {
+   "sql": "SELECT JSON_PRETTY('[\"G\",\"alpha\",\"20\",10]')",
+   "input_dialect": "singlestore",
+   "input_sql": "SELECT JSON_PRETTY('[\"G\",\"alpha\",\"20\",10]')"
+  },
+  {
+   "sql": "SELECT JSON_PRETTY('[\"G\",\"alpha\",\"20\",10]')",
+   "input_dialect": "",
+   "input_sql": "SELECT JSON_FORMAT('[\"G\",\"alpha\",\"20\",10]')"
+  },
+  {
+   "sql": "SELECT JSON_AGG(name ORDER BY id ASC NULLS LAST, name DESC NULLS FIRST) FROM t",
+   "input_dialect": "singlestore",
+   "input_sql": "SELECT JSON_AGG(name ORDER BY id ASC NULLS LAST, name DESC NULLS FIRST) FROM t"
+  },
+  {
+   "sql": "SELECT JSON_AGG(name ORDER BY id ASC NULLS LAST, name DESC NULLS FIRST) FROM t",
+   "input_dialect": "oracle",
+   "input_sql": "SELECT JSON_ARRAYAGG(name ORDER BY id ASC, name DESC) FROM t"
+  },
+  {
+   "sql": "SELECT JSON_BUILD_ARRAY(id, name) FROM t",
+   "input_dialect": "singlestore",
+   "input_sql": "SELECT JSON_BUILD_ARRAY(id, name) FROM t"
+  },
+  {
+   "sql": "SELECT JSON_BUILD_ARRAY(id, name) FROM t",
+   "input_dialect": "oracle",
+   "input_sql": "SELECT JSON_ARRAY(id, name) FROM t"
+  },
+  {
+   "sql": "SELECT BSON_MATCH_ANY_EXISTS('{\"x\":true}', 'x')",
+   "input_dialect": "singlestore",
+   "input_sql": "SELECT BSON_MATCH_ANY_EXISTS('{\"x\":true}', 'x')"
+  },
+  {
+   "sql": "SELECT BSON_MATCH_ANY_EXISTS('{\"x\":true}', 'x')",
+   "input_dialect": "",
+   "input_sql": "SELECT JSONB_EXISTS('{\"x\":true}', 'x')"
+  },
+  {
+   "sql": "SELECT JSON_MATCH_ANY_EXISTS('{\"a\":1}', 'a')",
+   "input_dialect": "singlestore",
+   "input_sql": "SELECT JSON_MATCH_ANY_EXISTS('{\"a\":1}', 'a')"
+  },
+  {
+   "sql": "SELECT JSON_MATCH_ANY_EXISTS('{\"a\":1}', 'a')",
+   "input_dialect": "oracle",
+   "input_sql": "SELECT JSON_EXISTS('{\"a\":1}', '$.a')"
+  },
+  {
+   "sql": "SELECT JSON_BUILD_OBJECT('name', name) FROM t",
+   "input_dialect": "singlestore",
+   "input_sql": "SELECT JSON_BUILD_OBJECT('name', name) FROM t"
+  },
+  {
+   "sql": "SELECT JSON_BUILD_OBJECT('name', name) FROM t",
+   "input_dialect": "",
+   "input_sql": "SELECT JSON_OBJECT('name', name) FROM t"
+  },
+  {
+   "sql": "SELECT JSON_EXTRACT_JSON(a, 'b') FROM t",
+   "input_dialect": "mysql",
+   "input_sql": "SELECT JSON_EXTRACT(a, '$.b') FROM t"
+  },
+  {
+   "sql": "SELECT JSON_EXTRACT_JSON(a, 'b') FROM t",
+   "input_dialect": "singlestore",
+   "input_sql": "SELECT JSON_EXTRACT_JSON(a, 'b') FROM t"
+  },
+  {
+   "sql": "SELECT JSON_EXTRACT_JSON(a, 'b', '2') FROM t",
+   "input_dialect": "mysql",
+   "input_sql": "SELECT JSON_EXTRACT(a, '$.b[2]') FROM t"
+  },
+  {
+   "sql": "SELECT JSON_EXTRACT_JSON(a, 'b', '2') FROM t",
+   "input_dialect": "singlestore",
+   "input_sql": "SELECT JSON_EXTRACT_JSON(a, 'b', '2') FROM t"
+  },
+  {
+   "sql": "SELECT BSON_EXTRACT_BSON(a, 'b') FROM t",
+   "input_dialect": "mysql",
+   "input_sql": "SELECT JSONB_EXTRACT(a, 'b') FROM t"
+  },
+  {
+   "sql": "SELECT BSON_EXTRACT_BSON(a, 'b') FROM t",
+   "input_dialect": "singlestore",
+   "input_sql": "SELECT BSON_EXTRACT_BSON(a, 'b') FROM t"
+  },
+  {
+   "sql": "SELECT JSON_EXTRACT_STRING('{\"item\": \"shoes\", \"price\": \"49.95\"}', 'price') :> DECIMAL(4, 2)",
+   "input_dialect": "mysql",
+   "input_sql": "SELECT JSON_VALUE('{\"item\": \"shoes\", \"price\": \"49.95\"}', '$.price' RETURNING DECIMAL(4, 2))"
+  },
+  {
+   "sql": "SELECT (TRUE AND (NOT FALSE)) OR ((NOT TRUE) AND FALSE)",
+   "input_dialect": "mysql",
+   "input_sql": "SELECT TRUE XOR FALSE"
+  },
+  {
+   "sql": "SELECT (TRUE AND (NOT FALSE)) OR ((NOT TRUE) AND FALSE)",
+   "input_dialect": "singlestore",
+   "input_sql": "SELECT (TRUE AND (NOT FALSE)) OR ((NOT TRUE) AND FALSE)"
+  },
+  {
+   "sql": "SELECT APPROX_COUNT_DISTINCT(asset_id) AS approx_distinct_asset_id FROM acd_assets",
+   "input_dialect": "singlestore",
+   "input_sql": "SELECT APPROX_COUNT_DISTINCT(asset_id) AS approx_distinct_asset_id FROM acd_assets"
+  },
+  {
+   "sql": "SELECT APPROX_COUNT_DISTINCT(asset_id) AS approx_distinct_asset_id FROM acd_assets",
+   "input_dialect": "",
+   "input_sql": "SELECT HLL(asset_id) AS approx_distinct_asset_id FROM acd_assets"
+  },
+  {
+   "sql": "SELECT APPROX_COUNT_DISTINCT(asset_id) AS approx_distinct_asset_id FROM acd_assets",
+   "input_dialect": "singlestore",
+   "input_sql": "SELECT APPROX_COUNT_DISTINCT(asset_id) AS approx_distinct_asset_id FROM acd_assets"
+  },
+  {
+   "sql": "SELECT APPROX_COUNT_DISTINCT(asset_id) AS approx_distinct_asset_id FROM acd_assets",
+   "input_dialect": "",
+   "input_sql": "SELECT APPROX_DISTINCT(asset_id) AS approx_distinct_asset_id FROM acd_assets"
+  },
+  {
+   "sql": "SELECT SUM(CASE WHEN age > 18 THEN 1 ELSE 0 END) FROM `users`",
+   "input_dialect": "singlestore",
+   "input_sql": "SELECT SUM(CASE WHEN age > 18 THEN 1 ELSE 0 END) FROM `users`"
+  },
+  {
+   "sql": "SELECT SUM(CASE WHEN age > 18 THEN 1 ELSE 0 END) FROM `users`",
+   "input_dialect": "",
+   "input_sql": "SELECT COUNT_IF(age > 18) FROM users"
+  },
+  {
+   "sql": "SELECT MAX(ABS(age > 18)) FROM `users`",
+   "input_dialect": "singlestore",
+   "input_sql": "SELECT MAX(ABS(age > 18)) FROM `users`"
+  },
+  {
+   "sql": "SELECT MAX(ABS(age > 18)) FROM `users`",
+   "input_dialect": "",
+   "input_sql": "SELECT LOGICAL_OR(age > 18) FROM users"
+  },
+  {
+   "sql": "SELECT MIN(ABS(age > 18)) FROM `users`",
+   "input_dialect": "singlestore",
+   "input_sql": "SELECT MIN(ABS(age > 18)) FROM `users`"
+  },
+  {
+   "sql": "SELECT MIN(ABS(age > 18)) FROM `users`",
+   "input_dialect": "",
+   "input_sql": "SELECT LOGICAL_AND(age > 18) FROM users"
+  },
+  {
+   "sql": "SELECT APPROX_PERCENTILE(test1, 0.3) FROM test_scores",
+   "input_dialect": "singlestore",
+   "input_sql": "SELECT APPROX_PERCENTILE(test1, 0.3) FROM test_scores"
+  },
+  {
+   "sql": "SELECT APPROX_PERCENTILE(test1, 0.3) FROM test_scores",
+   "input_dialect": "",
+   "input_sql": "SELECT APPROX_QUANTILE(test1, 0.3, 0.4) FROM test_scores"
+  },
+  {
+   "sql": "SELECT VAR_SAMP(yearly_total) FROM player_scores",
+   "input_dialect": "singlestore",
+   "input_sql": "SELECT VAR_SAMP(yearly_total) FROM player_scores"
+  },
+  {
+   "sql": "SELECT VAR_SAMP(yearly_total) FROM player_scores",
+   "input_dialect": "",
+   "input_sql": "SELECT VARIANCE(yearly_total) FROM player_scores"
+  },
+  {
+   "sql": "SELECT VAR_POP(yearly_total) FROM player_scores",
+   "input_dialect": "singlestore",
+   "input_sql": "SELECT VARIANCE(yearly_total) FROM player_scores"
+  },
+  {
+   "sql": "SELECT VAR_POP(yearly_total) FROM player_scores",
+   "input_dialect": "",
+   "input_sql": "SELECT VARIANCE_POP(yearly_total) FROM player_scores"
+  },
+  {
+   "sql": "SELECT POWER(id, 1 / 3) FROM orders",
+   "input_dialect": "",
+   "input_sql": "SELECT CBRT(id) FROM orders"
+  },
+  {
+   "sql": "SELECT POWER(id, 1 / 3) FROM orders",
+   "input_dialect": "singlestore",
+   "input_sql": "SELECT POWER(id, 1 / 3) FROM orders"
+  },
+  {
+   "sql": "SELECT 'text'",
+   "input_dialect": "",
+   "input_sql": "SELECT N'text'"
+  },
+  {
+   "sql": "SELECT 'text'",
+   "input_dialect": "singlestore",
+   "input_sql": "SELECT 'text'"
+  },
+  {
+   "sql": "SELECT REDUCE(0, JSON_TO_ARRAY('[1,2,3,4]'), REDUCE_ACC() + REDUCE_VALUE()) AS `Result`",
+   "input_dialect": "",
+   "input_sql": "SELECT REDUCE(JSON_TO_ARRAY('[1,2,3,4]'), 0, REDUCE_ACC() + REDUCE_VALUE(), REDUCE_ACC() + REDUCE_VALUE()) AS Result"
+  },
+  {
+   "sql": "SELECT REDUCE(0, JSON_TO_ARRAY('[1,2,3,4]'), REDUCE_ACC() + REDUCE_VALUE()) AS `Result`",
+   "input_dialect": "singlestore",
+   "input_sql": "SELECT REDUCE(0, JSON_TO_ARRAY('[1,2,3,4]'), REDUCE_ACC() + REDUCE_VALUE()) AS `Result`"
+  },
+  {
+   "sql": "SELECT 'a' RLIKE 'b'",
+   "input_dialect": "bigquery",
+   "input_sql": "SELECT REGEXP_CONTAINS('a', 'b')"
+  },
+  {
+   "sql": "SELECT 'a' RLIKE 'b'",
+   "input_dialect": "singlestore",
+   "input_sql": "SELECT 'a' RLIKE 'b'"
+  },
+  {
+   "sql": "SELECT LPAD('', LENGTH('a') * 3, 'a')",
+   "input_dialect": "",
+   "input_sql": "SELECT REPEAT('a', 3)"
+  },
+  {
+   "sql": "SELECT LPAD('', LENGTH('a') * 3, 'a')",
+   "input_dialect": "singlestore",
+   "input_sql": "SELECT LPAD('', LENGTH('a') * 3, 'a')"
+  },
+  {
+   "sql": "SELECT REGEXP_SUBSTR('adog', 'O', 1, 1, 'c')",
+   "input_dialect": "",
+   "input_sql": "SELECT REGEXP_EXTRACT('adog', 'O', 1, 1, 'c', 'gr1')"
+  },
+  {
+   "sql": "SELECT REGEXP_SUBSTR('adog', 'O', 1, 1, 'c')",
+   "input_dialect": "singlestore",
+   "input_sql": "SELECT REGEXP_SUBSTR('adog', 'O', 1, 1, 'c')"
+  },
+  {
+   "sql": "SELECT ('a' RLIKE '^[\u0000-]*$')",
+   "input_dialect": "singlestore",
+   "input_sql": "SELECT ('a' RLIKE '^[\u0000-]*$')"
+  },
+  {
+   "sql": "SELECT ('a' RLIKE '^[\u0000-]*$')",
+   "input_dialect": "",
+   "input_sql": "SELECT IS_ASCII('a')"
+  },
+  {
+   "sql": "SELECT UNHEX(MD5('data'))",
+   "input_dialect": "singlestore",
+   "input_sql": "SELECT UNHEX(MD5('data'))"
+  },
+  {
+   "sql": "SELECT UNHEX(MD5('data'))",
+   "input_dialect": "",
+   "input_sql": "SELECT MD5_DIGEST('data')"
+  },
+  {
+   "sql": "SELECT CHAR(101)",
+   "input_dialect": "",
+   "input_sql": "SELECT CHR(101)"
+  },
+  {
+   "sql": "SELECT CHAR(101)",
+   "input_dialect": "singlestore",
+   "input_sql": "SELECT CHAR(101)"
+  },
+  {
+   "sql": "SELECT INSTR('ohai', 'i')",
+   "input_dialect": "",
+   "input_sql": "SELECT CONTAINS('ohai', 'i')"
+  },
+  {
+   "sql": "SELECT INSTR('ohai', 'i')",
+   "input_dialect": "singlestore",
+   "input_sql": "SELECT INSTR('ohai', 'i')"
+  },
+  {
+   "sql": "SELECT REGEXP_MATCH('adog', 'O', 'c')",
+   "input_dialect": "",
+   "input_sql": "SELECT REGEXP_EXTRACT_ALL('adog', 'O', 1, 'c', 1, 'gr1')"
+  },
+  {
+   "sql": "SELECT REGEXP_MATCH('adog', 'O', 'c')",
+   "input_dialect": "singlestore",
+   "input_sql": "SELECT REGEXP_MATCH('adog', 'O', 'c')"
+  },
+  {
+   "sql": "SELECT REGEXP_SUBSTR('adog', 'O', 1, 1, 'c')",
+   "input_dialect": "",
+   "input_sql": "SELECT REGEXP_EXTRACT('adog', 'O', 1, 1, 'c', 'gr1')"
+  },
+  {
+   "sql": "SELECT REGEXP_SUBSTR('adog', 'O', 1, 1, 'c')",
+   "input_dialect": "singlestore",
+   "input_sql": "SELECT REGEXP_SUBSTR('adog', 'O', 1, 1, 'c')"
+  },
+  {
+   "sql": "SELECT REGEXP_INSTR('abcd', CONCAT('^', 'ab'))",
+   "input_dialect": "",
+   "input_sql": "SELECT STARTS_WITH('abcd', 'ab')"
+  },
+  {
+   "sql": "SELECT REGEXP_INSTR('abcd', CONCAT('^', 'ab'))",
+   "input_dialect": "singlestore",
+   "input_sql": "SELECT REGEXP_INSTR('abcd', CONCAT('^', 'ab'))"
+  },
+  {
+   "sql": "SELECT CONV('f', 16, 10)",
+   "input_dialect": "redshift",
+   "input_sql": "SELECT STRTOL('f',16)"
+  },
+  {
+   "sql": "SELECT CONV('f', 16, 10)",
+   "input_dialect": "singlestore",
+   "input_sql": "SELECT CONV('f', 16, 10)"
+  },
+  {
+   "sql": "SELECT LOWER('ABC') RLIKE LOWER('a.*')",
+   "input_dialect": "postgres",
+   "input_sql": "SELECT 'ABC' ~* 'a.*'"
+  },
+  {
+   "sql": "SELECT LOWER('ABC') RLIKE LOWER('a.*')",
+   "input_dialect": "singlestore",
+   "input_sql": "SELECT LOWER('ABC') RLIKE LOWER('a.*')"
+  },
+  {
+   "sql": "SELECT CONCAT(SUBSTRING('abcdef', 1, 2 - 1), 'xyz', SUBSTRING('abcdef', 2 + 3))",
+   "input_dialect": "singlestore",
+   "input_sql": "SELECT CONCAT(SUBSTRING('abcdef', 1, 2 - 1), 'xyz', SUBSTRING('abcdef', 2 + 3))"
+  },
+  {
+   "sql": "SELECT CONCAT(SUBSTRING('abcdef', 1, 2 - 1), 'xyz', SUBSTRING('abcdef', 2 + 3))",
+   "input_dialect": "",
+   "input_sql": "SELECT STUFF('abcdef', 2, 3, 'xyz')"
+  },
+  {
+   "sql": "SELECT SHA(email) FROM t",
+   "input_dialect": "singlestore",
+   "input_sql": "SELECT SHA(email) FROM t"
+  },
+  {
+   "sql": "SELECT SHA(email) FROM t",
+   "input_dialect": "",
+   "input_sql": "SELECT STANDARD_HASH(email) FROM t"
+  },
+  {
+   "sql": "SELECT SHA(email) FROM t",
+   "input_dialect": "singlestore",
+   "input_sql": "SELECT SHA(email) FROM t"
+  },
+  {
+   "sql": "SELECT SHA(email) FROM t",
+   "input_dialect": "",
+   "input_sql": "SELECT STANDARD_HASH(email, 'sha') FROM t"
+  },
+  {
+   "sql": "SELECT MD5(email) FROM t",
+   "input_dialect": "singlestore",
+   "input_sql": "SELECT MD5(email) FROM t"
+  },
+  {
+   "sql": "SELECT MD5(email) FROM t",
+   "input_dialect": "",
+   "input_sql": "SELECT STANDARD_HASH(email, 'MD5') FROM t"
+  },
+  {
+   "sql": "SELECT DATE('2019-01-01 05:06')",
+   "input_dialect": "",
+   "input_sql": "SELECT TS_OR_DS_TO_DATE('2019-01-01 05:06')"
+  },
+  {
+   "sql": "SELECT DATE('2019-01-01 05:06')",
+   "input_dialect": "singlestore",
+   "input_sql": "SELECT DATE('2019-01-01 05:06')"
+  },
+  {
+   "sql": "SELECT TIME_BUCKET('1d', '2019-03-14 06:04:12', '2019-03-13 03:00:00')",
+   "input_dialect": "",
+   "input_sql": "SELECT DATE_BIN('1d', '2019-03-14 06:04:12', DAY, 'UTC', '2019-03-13 03:00:00')"
+  },
+  {
+   "sql": "SELECT TIME_BUCKET('1d', '2019-03-14 06:04:12', '2019-03-13 03:00:00')",
+   "input_dialect": "singlestore",
+   "input_sql": "SELECT TIME_BUCKET('1d', '2019-03-14 06:04:12', '2019-03-13 03:00:00')"
+  },
+  {
+   "sql": "SELECT '2019-03-14 06:04:12' :> DATE",
+   "input_dialect": "",
+   "input_sql": "SELECT TIME_STR_TO_DATE('2019-03-14 06:04:12')"
+  },
+  {
+   "sql": "SELECT '2019-03-14 06:04:12' :> DATE",
+   "input_dialect": "singlestore",
+   "input_sql": "SELECT '2019-03-14 06:04:12' :> DATE"
+  },
+  {
+   "sql": "SELECT CONVERT_TZ(NOW() :> TIMESTAMP, 'GMT', 'UTC')",
+   "input_dialect": "spark2",
+   "input_sql": "SELECT TO_UTC_TIMESTAMP(NOW(), 'GMT')"
+  },
+  {
+   "sql": "SELECT CONVERT_TZ(NOW() :> TIMESTAMP, 'GMT', 'UTC')",
+   "input_dialect": "singlestore",
+   "input_sql": "SELECT CONVERT_TZ(NOW() :> TIMESTAMP, 'GMT', 'UTC')"
+  },
+  {
+   "sql": "SELECT STR_TO_DATE(20190314, '%Y%m%d')",
+   "input_dialect": "",
+   "input_sql": "SELECT DI_TO_DATE(20190314)"
+  },
+  {
+   "sql": "SELECT STR_TO_DATE(20190314, '%Y%m%d')",
+   "input_dialect": "singlestore",
+   "input_sql": "SELECT STR_TO_DATE(20190314, '%Y%m%d')"
+  },
+  {
+   "sql": "SELECT (DATE_FORMAT('2019-03-14 06:04:12', '%Y%m%d') :> INT)",
+   "input_dialect": "singlestore",
+   "input_sql": "SELECT (DATE_FORMAT('2019-03-14 06:04:12', '%Y%m%d') :> INT)"
+  },
+  {
+   "sql": "SELECT (DATE_FORMAT('2019-03-14 06:04:12', '%Y%m%d') :> INT)",
+   "input_dialect": "",
+   "input_sql": "SELECT DATE_TO_DI('2019-03-14 06:04:12')"
+  },
+  {
+   "sql": "SELECT (DATE_FORMAT('2019-03-14 06:04:12', '%Y%m%d') :> INT)",
+   "input_dialect": "singlestore",
+   "input_sql": "SELECT (DATE_FORMAT('2019-03-14 06:04:12', '%Y%m%d') :> INT)"
+  },
+  {
+   "sql": "SELECT (DATE_FORMAT('2019-03-14 06:04:12', '%Y%m%d') :> INT)",
+   "input_dialect": "",
+   "input_sql": "SELECT TS_OR_DI_TO_DI('2019-03-14 06:04:12')"
+  },
+  {
+   "sql": "SELECT '2019-03-14 06:04:12' :> TIME",
+   "input_dialect": "bigquery",
+   "input_sql": "SELECT TIME('2019-03-14 06:04:12', 'GMT')"
+  },
+  {
+   "sql": "SELECT '2019-03-14 06:04:12' :> TIME",
+   "input_dialect": "singlestore",
+   "input_sql": "SELECT '2019-03-14 06:04:12' :> TIME"
+  },
+  {
+   "sql": "SELECT DATE_ADD(NOW(), INTERVAL '1' MONTH)",
+   "input_dialect": "bigquery",
+   "input_sql": "SELECT DATETIME_ADD(NOW(), INTERVAL 1 MONTH)"
+  },
+  {
+   "sql": "SELECT DATE_ADD(NOW(), INTERVAL '1' MONTH)",
+   "input_dialect": "singlestore",
+   "input_sql": "SELECT DATE_ADD(NOW(), INTERVAL '1' MONTH)"
+  },
+  {
+   "sql": "SELECT DATE_TRUNC('MINUTE', '2016-08-08 12:05:31')",
+   "input_dialect": "bigquery",
+   "input_sql": "SELECT DATETIME_TRUNC('2016-08-08 12:05:31', MINUTE)"
+  },
+  {
+   "sql": "SELECT DATE_TRUNC('MINUTE', '2016-08-08 12:05:31')",
+   "input_dialect": "singlestore",
+   "input_sql": "SELECT DATE_TRUNC('MINUTE', '2016-08-08 12:05:31')"
+  },
+  {
+   "sql": "SELECT DATE_SUB('2010-04-02', INTERVAL '1' WEEK)",
+   "input_dialect": "bigquery",
+   "input_sql": "SELECT DATETIME_SUB('2010-04-02', INTERVAL '1' WEEK)"
+  },
+  {
+   "sql": "SELECT DATE_SUB('2010-04-02', INTERVAL '1' WEEK)",
+   "input_dialect": "singlestore",
+   "input_sql": "SELECT DATE_SUB('2010-04-02', INTERVAL '1' WEEK)"
+  },
+  {
+   "sql": "SELECT TIMESTAMPDIFF(QUARTER, '2009-02-13', '2013-09-01')",
+   "input_dialect": "singlestore",
+   "input_sql": "SELECT TIMESTAMPDIFF(QUARTER, '2009-02-13', '2013-09-01')"
+  },
+  {
+   "sql": "SELECT TIMESTAMPDIFF(QUARTER, '2009-02-13', '2013-09-01')",
+   "input_dialect": "",
+   "input_sql": "SELECT DATETIME_DIFF('2013-09-01', '2009-02-13', QUARTER)"
+  },
+  {
+   "sql": "SELECT TIMESTAMPDIFF(QUARTER, '2009-02-13', '2013-09-01')",
+   "input_dialect": "singlestore",
+   "input_sql": "SELECT TIMESTAMPDIFF(QUARTER, '2009-02-13', '2013-09-01')"
+  },
+  {
+   "sql": "SELECT TIMESTAMPDIFF(QUARTER, '2009-02-13', '2013-09-01')",
+   "input_dialect": "bigquery",
+   "input_sql": "SELECT DATE_DIFF('2013-09-01', '2009-02-13', QUARTER)"
+  },
+  {
+   "sql": "SELECT TIMESTAMPDIFF(QUARTER, '2009-02-13', '2013-09-01')",
+   "input_dialect": "duckdb",
+   "input_sql": "SELECT DATE_DIFF('QUARTER', '2009-02-13', '2013-09-01')"
+  },
+  {
+   "sql": "SELECT DATEDIFF(DATE('2013-09-01'), DATE('2009-02-13'))",
+   "input_dialect": "hive",
+   "input_sql": "SELECT DATEDIFF('2013-09-01', '2009-02-13')"
+  },
+  {
+   "sql": "SELECT DATEDIFF(DATE('2013-09-01'), DATE('2009-02-13'))",
+   "input_dialect": "singlestore",
+   "input_sql": "SELECT DATEDIFF(DATE('2013-09-01'), DATE('2009-02-13'))"
+  },
+  {
+   "sql": "SELECT DATE_TRUNC('MINUTE', '2016-08-08 12:05:31')",
+   "input_dialect": "",
+   "input_sql": "SELECT TIMESTAMP_TRUNC('2016-08-08 12:05:31', MINUTE)"
+  },
+  {
+   "sql": "SELECT DATE_TRUNC('MINUTE', '2016-08-08 12:05:31')",
+   "input_dialect": "singlestore",
+   "input_sql": "SELECT DATE_TRUNC('MINUTE', '2016-08-08 12:05:31')"
+  },
+  {
+   "sql": "SELECT TIMESTAMPDIFF(WEEK, '2009-01-01', '2009-12-31') AS numweeks",
+   "input_dialect": "redshift",
+   "input_sql": "SELECT datediff(week,'2009-01-01','2009-12-31') AS numweeks"
+  },
+  {
+   "sql": "SELECT TIMESTAMPDIFF(WEEK, '2009-01-01', '2009-12-31') AS numweeks",
+   "input_dialect": "singlestore",
+   "input_sql": "SELECT TIMESTAMPDIFF(WEEK, '2009-01-01', '2009-12-31') AS numweeks"
+  },
+  {
+   "sql": "SELECT DATEDIFF('2009-12-31', '2009-01-01') AS numweeks",
+   "input_dialect": "",
+   "input_sql": "SELECT TS_OR_DS_DIFF('2009-12-31', '2009-01-01') AS numweeks"
+  },
+  {
+   "sql": "SELECT DATEDIFF('2009-12-31', '2009-01-01') AS numweeks",
+   "input_dialect": "singlestore",
+   "input_sql": "SELECT DATEDIFF('2009-12-31', '2009-01-01') AS numweeks"
+  },
+  {
+   "sql": "SELECT CURRENT_DATE()",
+   "input_dialect": "",
+   "input_sql": "SELECT CURRENT_DATE()"
+  },
+  {
+   "sql": "SELECT CURRENT_DATE()",
+   "input_dialect": "singlestore",
+   "input_sql": "SELECT CURRENT_DATE"
+  },
+  {
+   "sql": "SELECT UTC_DATE()",
+   "input_dialect": "",
+   "input_sql": "SELECT CURRENT_DATE('UTC')"
+  },
+  {
+   "sql": "SELECT UTC_DATE()",
+   "input_dialect": "singlestore",
+   "input_sql": "SELECT UTC_DATE"
+  },
+  {
+   "sql": "SELECT CURRENT_TIME()",
+   "input_dialect": "",
+   "input_sql": "SELECT CURRENT_TIME()"
+  },
+  {
+   "sql": "SELECT CURRENT_TIME()",
+   "input_dialect": "singlestore",
+   "input_sql": "SELECT CURRENT_TIME"
+  },
+  {
+   "sql": "SELECT UTC_TIME()",
+   "input_dialect": "",
+   "input_sql": "SELECT CURRENT_TIME('UTC')"
+  },
+  {
+   "sql": "SELECT UTC_TIME()",
+   "input_dialect": "singlestore",
+   "input_sql": "SELECT UTC_TIME"
+  },
+  {
+   "sql": "SELECT CURRENT_TIMESTAMP()",
+   "input_dialect": "",
+   "input_sql": "SELECT CURRENT_TIMESTAMP()"
+  },
+  {
+   "sql": "SELECT CURRENT_TIMESTAMP()",
+   "input_dialect": "singlestore",
+   "input_sql": "SELECT CURRENT_TIMESTAMP"
+  },
+  {
+   "sql": "SELECT UTC_TIMESTAMP()",
+   "input_dialect": "",
+   "input_sql": "SELECT CURRENT_TIMESTAMP('UTC')"
+  },
+  {
+   "sql": "SELECT UTC_TIMESTAMP()",
+   "input_dialect": "singlestore",
+   "input_sql": "SELECT UTC_TIMESTAMP"
+  },
+  {
+   "sql": "SELECT CURRENT_TIMESTAMP(6) :> DATETIME(6)",
+   "input_dialect": "bigquery",
+   "input_sql": "SELECT CURRENT_DATETIME()"
+  },
+  {
+   "sql": "SELECT CURRENT_TIMESTAMP(6) :> DATETIME(6)",
+   "input_dialect": "singlestore",
+   "input_sql": "SELECT CURRENT_TIMESTAMP(6) :> DATETIME(6)"
+  },
+  {
+   "sql": "TRUNCATE t1; TRUNCATE t2",
+   "input_dialect": "",
+   "input_sql": "TRUNCATE TABLE t1, t2"
+  },
+  {
+   "sql": "CREATE TABLE testTypes (a DECIMAL(10, 20))",
+   "input_dialect": "singlestore",
+   "input_sql": "CREATE TABLE testTypes (a DECIMAL(10, 20))"
+  },
+  {
+   "sql": "CREATE TABLE testTypes (a DECIMAL(10, 20))",
+   "input_dialect": "bigquery",
+   "input_sql": "CREATE TABLE testTypes (a BIGDECIMAL(10, 20))"
+  },
+  {
+   "sql": "CREATE TABLE testTypes (a BOOLEAN)",
+   "input_dialect": "singlestore",
+   "input_sql": "CREATE TABLE testTypes (a BOOLEAN)"
+  },
+  {
+   "sql": "CREATE TABLE testTypes (a BOOLEAN)",
+   "input_dialect": "tsql",
+   "input_sql": "CREATE TABLE testTypes (a BIT)"
+  },
+  {
+   "sql": "CREATE TABLE testTypes (a DATE)",
+   "input_dialect": "singlestore",
+   "input_sql": "CREATE TABLE testTypes (a DATE)"
+  },
+  {
+   "sql": "CREATE TABLE testTypes (a DATE)",
+   "input_dialect": "clickhouse",
+   "input_sql": "CREATE TABLE testTypes (a DATE32)"
+  },
+  {
+   "sql": "CREATE TABLE testTypes (a DATETIME)",
+   "input_dialect": "singlestore",
+   "input_sql": "CREATE TABLE testTypes (a DATETIME)"
+  },
+  {
+   "sql": "CREATE TABLE testTypes (a DATETIME)",
+   "input_dialect": "clickhouse",
+   "input_sql": "CREATE TABLE testTypes (a DATETIME64)"
+  },
+  {
+   "sql": "CREATE TABLE testTypes (a DECIMAL(9, 3))",
+   "input_dialect": "singlestore",
+   "input_sql": "CREATE TABLE testTypes (a DECIMAL(9, 3))"
+  },
+  {
+   "sql": "CREATE TABLE testTypes (a DECIMAL(9, 3))",
+   "input_dialect": "clickhouse",
+   "input_sql": "CREATE TABLE testTypes (a DECIMAL32(3))"
+  },
+  {
+   "sql": "CREATE TABLE testTypes (a DECIMAL(18, 3))",
+   "input_dialect": "singlestore",
+   "input_sql": "CREATE TABLE testTypes (a DECIMAL(18, 3))"
+  },
+  {
+   "sql": "CREATE TABLE testTypes (a DECIMAL(18, 3))",
+   "input_dialect": "clickhouse",
+   "input_sql": "CREATE TABLE testTypes (a DECIMAL64(3))"
+  },
+  {
+   "sql": "CREATE TABLE testTypes (a DECIMAL(38, 3))",
+   "input_dialect": "singlestore",
+   "input_sql": "CREATE TABLE testTypes (a DECIMAL(38, 3))"
+  },
+  {
+   "sql": "CREATE TABLE testTypes (a DECIMAL(38, 3))",
+   "input_dialect": "clickhouse",
+   "input_sql": "CREATE TABLE testTypes (a DECIMAL128(3))"
+  },
+  {
+   "sql": "CREATE TABLE testTypes (a DECIMAL(65, 3))",
+   "input_dialect": "singlestore",
+   "input_sql": "CREATE TABLE testTypes (a DECIMAL(65, 3))"
+  },
+  {
+   "sql": "CREATE TABLE testTypes (a DECIMAL(65, 3))",
+   "input_dialect": "clickhouse",
+   "input_sql": "CREATE TABLE testTypes (a DECIMAL256(3))"
+  },
+  {
+   "sql": "CREATE TABLE testTypes (a ENUM('a'))",
+   "input_dialect": "singlestore",
+   "input_sql": "CREATE TABLE testTypes (a ENUM('a'))"
+  },
+  {
+   "sql": "CREATE TABLE testTypes (a ENUM('a'))",
+   "input_dialect": "clickhouse",
+   "input_sql": "CREATE TABLE testTypes (a ENUM8('a'))"
+  },
+  {
+   "sql": "CREATE TABLE testTypes (a ENUM('a'))",
+   "input_dialect": "singlestore",
+   "input_sql": "CREATE TABLE testTypes (a ENUM('a'))"
+  },
+  {
+   "sql": "CREATE TABLE testTypes (a ENUM('a'))",
+   "input_dialect": "clickhouse",
+   "input_sql": "CREATE TABLE testTypes (a ENUM16('a'))"
+  },
+  {
+   "sql": "CREATE TABLE testTypes (a TEXT(2))",
+   "input_dialect": "singlestore",
+   "input_sql": "CREATE TABLE testTypes (a TEXT(2))"
+  },
+  {
+   "sql": "CREATE TABLE testTypes (a TEXT(2))",
+   "input_dialect": "clickhouse",
+   "input_sql": "CREATE TABLE testTypes (a FIXEDSTRING(2))"
+  },
+  {
+   "sql": "CREATE TABLE testTypes (a GEOGRAPHY)",
+   "input_dialect": "singlestore",
+   "input_sql": "CREATE TABLE testTypes (a GEOGRAPHY)"
+  },
+  {
+   "sql": "CREATE TABLE testTypes (a GEOGRAPHY)",
+   "input_dialect": "snowflake",
+   "input_sql": "CREATE TABLE testTypes (a GEOMETRY)"
+  },
+  {
+   "sql": "CREATE TABLE testTypes (a GEOGRAPHYPOINT)",
+   "input_dialect": "singlestore",
+   "input_sql": "CREATE TABLE testTypes (a GEOGRAPHYPOINT)"
+  },
+  {
+   "sql": "CREATE TABLE testTypes (a GEOGRAPHYPOINT)",
+   "input_dialect": "clickhouse",
+   "input_sql": "CREATE TABLE testTypes (a POINT)"
+  },
+  {
+   "sql": "CREATE TABLE testTypes (a GEOGRAPHY)",
+   "input_dialect": "singlestore",
+   "input_sql": "CREATE TABLE testTypes (a GEOGRAPHY)"
+  },
+  {
+   "sql": "CREATE TABLE testTypes (a GEOGRAPHY)",
+   "input_dialect": "clickhouse",
+   "input_sql": "CREATE TABLE testTypes (a RING)"
+  },
+  {
+   "sql": "CREATE TABLE testTypes (a GEOGRAPHY)",
+   "input_dialect": "singlestore",
+   "input_sql": "CREATE TABLE testTypes (a GEOGRAPHY)"
+  },
+  {
+   "sql": "CREATE TABLE testTypes (a GEOGRAPHY)",
+   "input_dialect": "clickhouse",
+   "input_sql": "CREATE TABLE testTypes (a LINESTRING)"
+  },
+  {
+   "sql": "CREATE TABLE testTypes (a GEOGRAPHY)",
+   "input_dialect": "singlestore",
+   "input_sql": "CREATE TABLE testTypes (a GEOGRAPHY)"
+  },
+  {
+   "sql": "CREATE TABLE testTypes (a GEOGRAPHY)",
+   "input_dialect": "clickhouse",
+   "input_sql": "CREATE TABLE testTypes (a POLYGON)"
+  },
+  {
+   "sql": "CREATE TABLE testTypes (a GEOGRAPHY)",
+   "input_dialect": "singlestore",
+   "input_sql": "CREATE TABLE testTypes (a GEOGRAPHY)"
+  },
+  {
+   "sql": "CREATE TABLE testTypes (a GEOGRAPHY)",
+   "input_dialect": "clickhouse",
+   "input_sql": "CREATE TABLE testTypes (a MULTIPOLYGON)"
+  },
+  {
+   "sql": "CREATE TABLE testTypes (a BSON)",
+   "input_dialect": "singlestore",
+   "input_sql": "CREATE TABLE testTypes (a BSON)"
+  },
+  {
+   "sql": "CREATE TABLE testTypes (a BSON)",
+   "input_dialect": "postgres",
+   "input_sql": "CREATE TABLE testTypes (a JSONB)"
+  },
+  {
+   "sql": "CREATE TABLE testTypes (a TIMESTAMP)",
+   "input_dialect": "singlestore",
+   "input_sql": "CREATE TABLE testTypes (a TIMESTAMP)"
+  },
+  {
+   "sql": "CREATE TABLE testTypes (a TIMESTAMP)",
+   "input_dialect": "duckdb",
+   "input_sql": "CREATE TABLE testTypes (a TIMESTAMP_S)"
+  },
+  {
+   "sql": "CREATE TABLE testTypes (a TIMESTAMP(6))",
+   "input_dialect": "singlestore",
+   "input_sql": "CREATE TABLE testTypes (a TIMESTAMP(6))"
+  },
+  {
+   "sql": "CREATE TABLE testTypes (a TIMESTAMP(6))",
+   "input_dialect": "duckdb",
+   "input_sql": "CREATE TABLE testTypes (a TIMESTAMP_MS)"
+  },
+  {
+   "sql": "CREATE TABLE testTypes (a BLOB)",
+   "input_dialect": "singlestore",
+   "input_sql": "CREATE TABLE testTypes (a BLOB)"
+  },
+  {
+   "sql": "CREATE TABLE testTypes (a BLOB)",
+   "input_dialect": "",
+   "input_sql": "CREATE TABLE testTypes (a VARBINARY)"
+  },
+  {
+   "sql": "SELECT 'data'",
+   "input_dialect": "presto",
+   "input_sql": "SELECT U&'d\\0061t\\0061'"
+  },
+  {
+   "sql": "SELECT 'data'",
+   "input_dialect": "singlestore",
+   "input_sql": "SELECT 'data'"
+  },
+  {
+   "sql": "SELECT UNIX_TIMESTAMP('2009-02-13 23:31:30')",
+   "input_dialect": "duckdb",
+   "input_sql": "SELECT EPOCH('2009-02-13 23:31:30')"
+  },
+  {
+   "sql": "SELECT UNIX_TIMESTAMP('2009-02-13 23:31:30')",
+   "input_dialect": "duckdb",
+   "input_sql": "SELECT TIME_STR_TO_UNIX('2009-02-13 23:31:30')"
+  },
+  {
+   "sql": "SELECT UNIX_TIMESTAMP('2009-02-13 23:31:30')",
+   "input_dialect": "",
+   "input_sql": "SELECT TIME_STR_TO_UNIX('2009-02-13 23:31:30')"
+  },
+  {
+   "sql": "SELECT UNIX_TIMESTAMP('2009-02-13 23:31:30')",
+   "input_dialect": "",
+   "input_sql": "SELECT UNIX_SECONDS('2009-02-13 23:31:30')"
+  },
+  {
+   "sql": "SELECT FROM_UNIXTIME(1234567890, '%Y-%m-%d %T')",
+   "input_dialect": "hive",
+   "input_sql": "SELECT FROM_UNIXTIME(1234567890)"
+  },
+  {
+   "sql": "SELECT FROM_UNIXTIME(1234567890) :> TEXT",
+   "input_dialect": "",
+   "input_sql": "SELECT UNIX_TO_TIME_STR(1234567890)"
+  },
+  {
+   "sql": "CREATE TABLE t (a VECTOR(10, I32))",
+   "input_dialect": "snowflake",
+   "input_sql": "CREATE TABLE t (a VECTOR(INT, 10))"
+  },
+  {
+   "sql": "CREATE TABLE t (a VECTOR(10, I32))",
+   "input_dialect": "singlestore",
+   "input_sql": "CREATE TABLE t (a VECTOR(10, I32))"
+  },
+  {
+   "sql": "CREATE TABLE t (a VECTOR(10))",
+   "input_dialect": "snowflake",
+   "input_sql": "CREATE TABLE t (a VECTOR(10))"
+  },
+  {
+   "sql": "CREATE TABLE t (a VECTOR(10))",
+   "input_dialect": "singlestore",
+   "input_sql": "CREATE TABLE t (a VECTOR(10))"
+  }
+ ],
+ "write": [
+  {
+   "sql": "SELECT 1 :> INT",
+   "output_dialect": "singlestore",
+   "output_sql": "SELECT 1 :> INT"
+  },
+  {
+   "sql": "SELECT 1 :> INT",
+   "output_dialect": "",
+   "output_sql": "SELECT CAST(1 AS INT)"
+  },
+  {
+   "sql": "SELECT 1 !:> INT",
+   "output_dialect": "singlestore",
+   "output_sql": "SELECT 1 !:> INT"
+  },
+  {
+   "sql": "SELECT 1 !:> INT",
+   "output_dialect": "",
+   "output_sql": "SELECT TRY_CAST(1 AS INT)"
+  },
+  {
+   "sql": "SELECT JSON_EXTRACT_JSON(a, 'b') FROM t",
+   "output_dialect": "mysql",
+   "output_sql": "SELECT JSON_EXTRACT(a, '$.b') FROM t"
+  },
+  {
+   "sql": "SELECT JSON_EXTRACT_STRING(a, 'b') FROM t",
+   "output_dialect": "",
+   "output_sql": "SELECT JSON_EXTRACT_SCALAR(a, '$.b', STRING) FROM t"
+  },
+  {
+   "sql": "SELECT JSON_EXTRACT_DOUBLE(a, 'b') FROM t",
+   "output_dialect": "",
+   "output_sql": "SELECT JSON_EXTRACT_SCALAR(a, '$.b', DOUBLE) FROM t"
+  },
+  {
+   "sql": "SELECT JSON_EXTRACT_BIGINT(a, 'b') FROM t",
+   "output_dialect": "",
+   "output_sql": "SELECT JSON_EXTRACT_SCALAR(a, '$.b', BIGINT) FROM t"
+  },
+  {
+   "sql": "SELECT JSON_EXTRACT_BIGINT(a, 'b') FROM t",
+   "output_dialect": "",
+   "output_sql": "SELECT JSON_EXTRACT_SCALAR(a, '$.b', BIGINT) FROM t"
+  },
+  {
+   "sql": "SELECT JSON_EXTRACT_JSON(a, 'b', '2') FROM t",
+   "output_dialect": "mysql",
+   "output_sql": "SELECT JSON_EXTRACT(a, '$.b[2]') FROM t"
+  },
+  {
+   "sql": "SELECT JSON_EXTRACT_STRING(a, 'b', 2) FROM t",
+   "output_dialect": "",
+   "output_sql": "SELECT JSON_EXTRACT_SCALAR(a, '$.b[2]', STRING) FROM t"
+  },
+  {
+   "sql": "SELECT BSON_EXTRACT_BSON(a, 'b') FROM t",
+   "output_dialect": "mysql",
+   "output_sql": "SELECT JSONB_EXTRACT(a, '$.b') FROM t"
+  },
+  {
+   "sql": "SELECT BSON_EXTRACT_STRING(a, 'b') FROM t",
+   "output_dialect": "",
+   "output_sql": "SELECT JSONB_EXTRACT_SCALAR(a, '$.b', STRING) FROM t"
+  },
+  {
+   "sql": "SELECT BSON_EXTRACT_DOUBLE(a, 'b') FROM t",
+   "output_dialect": "",
+   "output_sql": "SELECT JSONB_EXTRACT_SCALAR(a, '$.b', DOUBLE) FROM t"
+  },
+  {
+   "sql": "SELECT BSON_EXTRACT_BIGINT(a, 'b') FROM t",
+   "output_dialect": "",
+   "output_sql": "SELECT JSONB_EXTRACT_SCALAR(a, '$.b', BIGINT) FROM t"
+  },
+  {
+   "sql": "SELECT BSON_EXTRACT_BIGINT(a, 'b') FROM t",
+   "output_dialect": "",
+   "output_sql": "SELECT JSONB_EXTRACT_SCALAR(a, '$.b', BIGINT) FROM t"
+  },
+  {
+   "sql": "SELECT BSON_EXTRACT_BSON(a, 'b', 2) FROM t",
+   "output_dialect": "",
+   "output_sql": "SELECT JSONB_EXTRACT(a, '$.b[2]') FROM t"
+  },
+  {
+   "sql": "SELECT BSON_EXTRACT_STRING(a, 'b', 2) FROM t",
+   "output_dialect": "",
+   "output_sql": "SELECT JSONB_EXTRACT_SCALAR(a, '$.b[2]', STRING) FROM t"
+  },
+  {
+   "sql": "SELECT VAR_SAMP(yearly_total) FROM player_scores",
+   "output_dialect": "",
+   "output_sql": "SELECT VARIANCE(yearly_total) FROM player_scores"
+  },
+  {
+   "sql": "SELECT VAR_POP(yearly_total) FROM player_scores",
+   "output_dialect": "",
+   "output_sql": "SELECT VARIANCE_POP(yearly_total) FROM player_scores"
+  },
+  {
+   "sql": "SELECT UTC_DATE()",
+   "output_dialect": "",
+   "output_sql": "SELECT CURRENT_DATE('UTC')"
+  },
+  {
+   "sql": "SELECT UTC_TIME()",
+   "output_dialect": "",
+   "output_sql": "SELECT CURRENT_TIME('UTC')"
+  },
+  {
+   "sql": "SELECT UTC_TIMESTAMP()",
+   "output_dialect": "",
+   "output_sql": "SELECT CURRENT_TIMESTAMP('UTC')"
+  },
+  {
+   "sql": "CREATE TABLE t (a VECTOR(10, I32))",
+   "output_dialect": "snowflake",
+   "output_sql": "CREATE TABLE t (a VECTOR(INT, 10))"
+  },
+  {
+   "sql": "CREATE TABLE t (a VECTOR(10))",
+   "output_dialect": "snowflake",
+   "output_sql": "CREATE TABLE t (a VECTOR(10))"
+  }
+ ]
+}

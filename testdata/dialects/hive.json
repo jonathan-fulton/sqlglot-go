@@ -1,0 +1,2615 @@
+{
+ "dialect": "hive",
+ "identity": [
+  {
+   "sql": "CREATE FUNCTION my_func AS 'com.example.MyFunc' USING JAR 'hdfs://path/to/my.jar'"
+  },
+  {
+   "sql": "CREATE OR REPLACE TEMPORARY FUNCTION some_func AS 'my_jar.SomeFunctionUDF' USING JAR 's3://bucket/my.jar'"
+  },
+  {
+   "sql": "CREATE FUNCTION my_func AS 'com.example.MyFunc' USING FILE 'hdfs://path/to/file.py'"
+  },
+  {
+   "sql": "CREATE FUNCTION my_func AS 'com.example.MyFunc' USING ARCHIVE 'hdfs://path/to/archive.zip'"
+  },
+  {
+   "sql": "ALTER TABLE x PARTITION(y = z) ADD COLUMN a VARCHAR(10)"
+  },
+  {
+   "sql": "ALTER TABLE x CHANGE a a VARCHAR(10)",
+   "write_sql": "ALTER TABLE x CHANGE COLUMN a a VARCHAR(10)"
+  },
+  {
+   "sql": "ALTER TABLE X ADD COLUMNS (y INT, z STRING)"
+  },
+  {
+   "sql": "ALTER TABLE X ADD COLUMNS (y INT, z STRING) CASCADE"
+  },
+  {
+   "sql": "CREATE EXTERNAL TABLE x (y INT) ROW FORMAT SERDE 'serde' ROW FORMAT DELIMITED FIELDS TERMINATED BY '1' WITH SERDEPROPERTIES ('input.regex'='')"
+  },
+  {
+   "sql": "CREATE EXTERNAL TABLE `my_table` (`a7` ARRAY<DATE>) ROW FORMAT SERDE 'a' STORED AS INPUTFORMAT 'b' OUTPUTFORMAT 'c' LOCATION 'd' TBLPROPERTIES ('e'='f')"
+  },
+  {
+   "sql": "CREATE EXTERNAL TABLE X (y INT) STORED BY 'x'"
+  },
+  {
+   "sql": "ALTER VIEW v1 AS SELECT x, UPPER(s) AS s FROM t2"
+  },
+  {
+   "sql": "ALTER VIEW v1 (c1, c2) AS SELECT x, UPPER(s) AS s FROM t2"
+  },
+  {
+   "sql": "ALTER VIEW v7 (c1 COMMENT 'Comment for c1', c2) AS SELECT t1.c1, t1.c2 FROM t1"
+  },
+  {
+   "sql": "ALTER VIEW db1.v1 RENAME TO db2.v2"
+  },
+  {
+   "sql": "ALTER VIEW v1 SET TBLPROPERTIES ('tblp1'='1', 'tblp2'='2')"
+  },
+  {
+   "sql": "ALTER VIEW v1 UNSET TBLPROPERTIES ('tblp1', 'tblp2')",
+   "command_warning": true
+  },
+  {
+   "sql": "CREATE TABLE foo (col STRUCT<struct_col_a: VARCHAR((50))>)"
+  },
+  {
+   "sql": "'\n'",
+   "write_sql": "'\\n'"
+  },
+  {
+   "sql": "'\\n'"
+  },
+  {
+   "sql": "'\\\n'",
+   "write_sql": "'\\\\\\n'"
+  },
+  {
+   "sql": "'\\\\n'"
+  },
+  {
+   "sql": "''"
+  },
+  {
+   "sql": "'\\\\'"
+  },
+  {
+   "sql": "'\\\\z'"
+  },
+  {
+   "sql": "TO_DATE(TO_DATE(x))"
+  },
+  {
+   "sql": "DAY(TO_DATE(x))"
+  },
+  {
+   "sql": "SELECT * FROM t WHERE col IN ('stream')"
+  },
+  {
+   "sql": "SET hiveconf:some_var = 5",
+   "command_warning": true
+  },
+  {
+   "sql": "(VALUES (1 AS a, 2 AS b, 3))"
+  },
+  {
+   "sql": "SELECT * FROM my_table TIMESTAMP AS OF DATE_ADD(CURRENT_DATE, -1)"
+  },
+  {
+   "sql": "SELECT * FROM my_table VERSION AS OF DATE_ADD(CURRENT_DATE, -1)"
+  },
+  {
+   "sql": "SELECT WEEKOFYEAR('2024-05-22'), DAYOFMONTH('2024-05-22'), DAYOFWEEK('2024-05-22')"
+  },
+  {
+   "sql": "SELECT ROW() OVER (DISTRIBUTE BY x SORT BY y)",
+   "write_sql": "SELECT ROW() OVER (PARTITION BY x ORDER BY y)"
+  },
+  {
+   "sql": "SELECT transform"
+  },
+  {
+   "sql": "SELECT * FROM test DISTRIBUTE BY y SORT BY x DESC ORDER BY l"
+  },
+  {
+   "sql": "SELECT * FROM test WHERE RAND() <= 0.1 DISTRIBUTE BY RAND() SORT BY RAND()"
+  },
+  {
+   "sql": "(SELECT 1 UNION SELECT 2) DISTRIBUTE BY z"
+  },
+  {
+   "sql": "(SELECT 1 UNION SELECT 2) DISTRIBUTE BY z SORT BY x"
+  },
+  {
+   "sql": "(SELECT 1 UNION SELECT 2) CLUSTER BY y"
+  },
+  {
+   "sql": "SELECT * FROM test CLUSTER BY y"
+  },
+  {
+   "sql": "(SELECT 1 UNION SELECT 2) SORT BY z"
+  },
+  {
+   "sql": "INSERT OVERWRITE TABLE zipcodes PARTITION(state = '0') VALUES (896, 'US', 'TAMPA', 33607)"
+  },
+  {
+   "sql": "INSERT OVERWRITE TABLE zipcodes PARTITION(state = 0) VALUES (896, 'US', 'TAMPA', 33607)"
+  },
+  {
+   "sql": "INSERT OVERWRITE DIRECTORY 'x' ROW FORMAT DELIMITED FIELDS TERMINATED BY '\u0001' COLLECTION ITEMS TERMINATED BY ',' MAP KEYS TERMINATED BY ':' LINES TERMINATED BY '' STORED AS TEXTFILE SELECT * FROM `a`.`b`"
+  },
+  {
+   "sql": "SELECT a, b, SUM(c) FROM tabl AS t GROUP BY a, b, GROUPING SETS ((a, b), a)"
+  },
+  {
+   "sql": "SELECT a, b, SUM(c) FROM tabl AS t GROUP BY a, b, GROUPING SETS ((t.a, b), a)"
+  },
+  {
+   "sql": "SELECT a, b, SUM(c) FROM tabl AS t GROUP BY a, FOO(b), GROUPING SETS ((a, FOO(b)), a)"
+  },
+  {
+   "sql": "SELECT key, value, GROUPING__ID, COUNT(*) FROM T1 GROUP BY key, value WITH CUBE"
+  },
+  {
+   "sql": "SELECT key, value, GROUPING__ID, COUNT(*) FROM T1 GROUP BY key, value WITH ROLLUP"
+  },
+  {
+   "sql": "TRUNCATE TABLE t1 PARTITION(age = 10, name = 'test', address = 'abc')"
+  },
+  {
+   "sql": "SELECT * FROM t1, t2",
+   "write_sql": "SELECT * FROM t1 CROSS JOIN t2"
+  },
+  {
+   "sql": "TRUNC(date_col, 'MM')"
+  },
+  {
+   "sql": "EXISTS(col, x -> x % 2 = 0)"
+  },
+  {
+   "sql": "SELECT 1_2"
+  },
+  {
+   "sql": "DATE_SUB(CURRENT_DATE, 1 + 1)",
+   "write_sql": "DATE_ADD(CURRENT_DATE, (1 + 1) * -1)"
+  },
+  {
+   "sql": "SELECT ELT(2, 'foo', 'bar', 'baz') AS Result"
+  },
+  {
+   "sql": "PERCENTILE(DISTINCT x, 0.5)"
+  },
+  {
+   "sql": "PERCENTILE(ALL x, 0.5)",
+   "write_sql": "PERCENTILE(x, 0.5)"
+  }
+ ],
+ "read": [
+  {
+   "sql": "x & 1",
+   "input_dialect": "duckdb",
+   "input_sql": "x & 1"
+  },
+  {
+   "sql": "x & 1",
+   "input_dialect": "presto",
+   "input_sql": "BITWISE_AND(x, 1)"
+  },
+  {
+   "sql": "x & 1",
+   "input_dialect": "spark",
+   "input_sql": "x & 1"
+  },
+  {
+   "sql": "x & 1 > 0",
+   "input_dialect": "duckdb",
+   "input_sql": "x & 1 > 0"
+  },
+  {
+   "sql": "x & 1 > 0",
+   "input_dialect": "presto",
+   "input_sql": "BITWISE_AND(x, 1) > 0"
+  },
+  {
+   "sql": "x & 1 > 0",
+   "input_dialect": "spark",
+   "input_sql": "x & 1 > 0"
+  },
+  {
+   "sql": "~x",
+   "input_dialect": "duckdb",
+   "input_sql": "~x"
+  },
+  {
+   "sql": "~x",
+   "input_dialect": "presto",
+   "input_sql": "BITWISE_NOT(x)"
+  },
+  {
+   "sql": "~x",
+   "input_dialect": "spark",
+   "input_sql": "~x"
+  },
+  {
+   "sql": "x | 1",
+   "input_dialect": "duckdb",
+   "input_sql": "x | 1"
+  },
+  {
+   "sql": "x | 1",
+   "input_dialect": "presto",
+   "input_sql": "BITWISE_OR(x, 1)"
+  },
+  {
+   "sql": "x | 1",
+   "input_dialect": "spark",
+   "input_sql": "x | 1"
+  },
+  {
+   "sql": "x << 1",
+   "input_dialect": "spark",
+   "input_sql": "SHIFTLEFT(x, 1)"
+  },
+  {
+   "sql": "x >> 1",
+   "input_dialect": "spark",
+   "input_sql": "SHIFTRIGHT(x, 1)"
+  },
+  {
+   "sql": "CAST(1 AS INT)",
+   "input_dialect": "presto",
+   "input_sql": "TRY_CAST(1 AS INT)"
+  },
+  {
+   "sql": "ALTER TABLE db.example_table ADD PARTITION(col_a = 'a') LOCATION 'b'",
+   "input_dialect": "spark2",
+   "input_sql": "ALTER TABLE db.example_table ADD PARTITION(col_a = 'a') LOCATION 'b'"
+  },
+  {
+   "sql": "ALTER TABLE db.example_table ADD PARTITION(col_a = 'a') LOCATION 'b'",
+   "input_dialect": "spark",
+   "input_sql": "ALTER TABLE db.example_table ADD PARTITION(col_a = 'a') LOCATION 'b'"
+  },
+  {
+   "sql": "ALTER TABLE db.example_table ADD PARTITION(col_a = 'a') LOCATION 'b'",
+   "input_dialect": "databricks",
+   "input_sql": "ALTER TABLE db.example_table ADD PARTITION(col_a = 'a') LOCATION 'b'"
+  },
+  {
+   "sql": "PERCENTILE_APPROX(x, 0.5)",
+   "input_dialect": "hive",
+   "input_sql": "PERCENTILE_APPROX(x, 0.5)"
+  },
+  {
+   "sql": "PERCENTILE_APPROX(x, 0.5)",
+   "input_dialect": "presto",
+   "input_sql": "APPROX_PERCENTILE(x, 0.5)"
+  },
+  {
+   "sql": "PERCENTILE_APPROX(x, 0.5)",
+   "input_dialect": "duckdb",
+   "input_sql": "APPROX_QUANTILE(x, 0.5)"
+  },
+  {
+   "sql": "PERCENTILE_APPROX(x, 0.5)",
+   "input_dialect": "spark",
+   "input_sql": "PERCENTILE_APPROX(x, 0.5)"
+  },
+  {
+   "sql": "PERCENTILE_APPROX(x, 0.5)",
+   "input_dialect": "hive",
+   "input_sql": "PERCENTILE_APPROX(ALL x, 0.5)"
+  },
+  {
+   "sql": "PERCENTILE_APPROX(x, 0.5)",
+   "input_dialect": "spark2",
+   "input_sql": "PERCENTILE_APPROX(ALL x, 0.5)"
+  },
+  {
+   "sql": "PERCENTILE_APPROX(x, 0.5)",
+   "input_dialect": "spark",
+   "input_sql": "PERCENTILE_APPROX(ALL x, 0.5)"
+  },
+  {
+   "sql": "PERCENTILE_APPROX(x, 0.5)",
+   "input_dialect": "databricks",
+   "input_sql": "PERCENTILE_APPROX(ALL x, 0.5)"
+  },
+  {
+   "sql": "PERCENTILE_APPROX(x, 0.5, 200)",
+   "input_dialect": "hive",
+   "input_sql": "PERCENTILE_APPROX(ALL x, 0.5, 200)"
+  },
+  {
+   "sql": "PERCENTILE_APPROX(x, 0.5, 200)",
+   "input_dialect": "spark2",
+   "input_sql": "PERCENTILE_APPROX(ALL x, 0.5, 200)"
+  },
+  {
+   "sql": "PERCENTILE_APPROX(x, 0.5, 200)",
+   "input_dialect": "spark",
+   "input_sql": "PERCENTILE_APPROX(ALL x, 0.5, 200)"
+  },
+  {
+   "sql": "PERCENTILE_APPROX(x, 0.5, 200)",
+   "input_dialect": "databricks",
+   "input_sql": "PERCENTILE_APPROX(ALL x, 0.5, 200)"
+  },
+  {
+   "sql": "ARRAY_CONTAINS(x, 1)",
+   "input_dialect": "duckdb",
+   "input_sql": "LIST_HAS(x, 1)"
+  },
+  {
+   "sql": "ARRAY_CONTAINS(x, 1)",
+   "input_dialect": "snowflake",
+   "input_sql": "ARRAY_CONTAINS(1, x)"
+  },
+  {
+   "sql": "SELECT SORT_ARRAY(x, FALSE)",
+   "input_dialect": "duckdb",
+   "input_sql": "SELECT ARRAY_REVERSE_SORT(x)"
+  },
+  {
+   "sql": "SELECT SORT_ARRAY(x, FALSE)",
+   "input_dialect": "spark",
+   "input_sql": "SELECT SORT_ARRAY(x, FALSE)"
+  },
+  {
+   "sql": "MAP(a, b, c, d)",
+   "input_dialect": "",
+   "input_sql": "VAR_MAP(a, b, c, d)"
+  },
+  {
+   "sql": "MAP(a, b, c, d)",
+   "input_dialect": "clickhouse",
+   "input_sql": "map(a, b, c, d)"
+  },
+  {
+   "sql": "MAP(a, b, c, d)",
+   "input_dialect": "duckdb",
+   "input_sql": "MAP([a, c], [b, d])"
+  },
+  {
+   "sql": "MAP(a, b, c, d)",
+   "input_dialect": "hive",
+   "input_sql": "MAP(a, b, c, d)"
+  },
+  {
+   "sql": "MAP(a, b, c, d)",
+   "input_dialect": "presto",
+   "input_sql": "MAP(ARRAY[a, c], ARRAY[b, d])"
+  },
+  {
+   "sql": "MAP(a, b, c, d)",
+   "input_dialect": "spark",
+   "input_sql": "MAP(a, b, c, d)"
+  },
+  {
+   "sql": "x DIV y",
+   "input_dialect": "databricks",
+   "input_sql": "x DIV y"
+  },
+  {
+   "sql": "x DIV y",
+   "input_dialect": "duckdb",
+   "input_sql": "x // y"
+  },
+  {
+   "sql": "x DIV y",
+   "input_dialect": "hive",
+   "input_sql": "x DIV y"
+  },
+  {
+   "sql": "x DIV y",
+   "input_dialect": "spark2",
+   "input_sql": "x DIV y"
+  },
+  {
+   "sql": "x DIV y",
+   "input_dialect": "spark",
+   "input_sql": "x DIV y"
+  },
+  {
+   "sql": "COLLECT_LIST(x)",
+   "input_dialect": "presto",
+   "input_sql": "ARRAY_AGG(x)"
+  },
+  {
+   "sql": "COLLECT_SET(x)",
+   "input_dialect": "doris",
+   "input_sql": "COLLECT_SET(x)"
+  },
+  {
+   "sql": "COLLECT_SET(x)",
+   "input_dialect": "presto",
+   "input_sql": "SET_AGG(x)"
+  },
+  {
+   "sql": "COLLECT_SET(x)",
+   "input_dialect": "snowflake",
+   "input_sql": "ARRAY_UNIQUE_AGG(x)"
+  },
+  {
+   "sql": "SELECT * FROM x TABLESAMPLE (1 PERCENT) AS foo",
+   "input_dialect": "presto",
+   "input_sql": "SELECT * FROM x AS foo TABLESAMPLE BERNOULLI (1)"
+  },
+  {
+   "sql": "SELECT * FROM x TABLESAMPLE (1 PERCENT) AS foo",
+   "input_dialect": "snowflake",
+   "input_sql": "SELECT * FROM x AS foo TABLESAMPLE (1)"
+  },
+  {
+   "sql": "SELECT TRUNC(CAST(ds AS TIMESTAMP), 'MONTH')",
+   "input_dialect": "hive",
+   "input_sql": "SELECT TRUNC(CAST(ds AS TIMESTAMP), 'MONTH')"
+  },
+  {
+   "sql": "SELECT TRUNC(CAST(ds AS TIMESTAMP), 'MONTH')",
+   "input_dialect": "presto",
+   "input_sql": "SELECT DATE_TRUNC('MONTH', CAST(ds AS TIMESTAMP))"
+  },
+  {
+   "sql": "CAST(3.14159 AS BIGINT)",
+   "input_dialect": "postgres",
+   "input_sql": "TRUNC(3.14159, 2)"
+  },
+  {
+   "sql": "REGEXP_EXTRACT('abc', '(a)(b)(c)')",
+   "input_dialect": "hive",
+   "input_sql": "REGEXP_EXTRACT('abc', '(a)(b)(c)')"
+  },
+  {
+   "sql": "REGEXP_EXTRACT('abc', '(a)(b)(c)')",
+   "input_dialect": "spark2",
+   "input_sql": "REGEXP_EXTRACT('abc', '(a)(b)(c)')"
+  },
+  {
+   "sql": "REGEXP_EXTRACT('abc', '(a)(b)(c)')",
+   "input_dialect": "spark",
+   "input_sql": "REGEXP_EXTRACT('abc', '(a)(b)(c)')"
+  },
+  {
+   "sql": "REGEXP_EXTRACT('abc', '(a)(b)(c)')",
+   "input_dialect": "databricks",
+   "input_sql": "REGEXP_EXTRACT('abc', '(a)(b)(c)')"
+  },
+  {
+   "sql": "SELECT EXISTS(ARRAY(2, 3), x -> x % 2 = 0)",
+   "input_dialect": "hive",
+   "input_sql": "SELECT EXISTS(ARRAY(2, 3), x -> x % 2 = 0)"
+  },
+  {
+   "sql": "SELECT EXISTS(ARRAY(2, 3), x -> x % 2 = 0)",
+   "input_dialect": "spark2",
+   "input_sql": "SELECT EXISTS(ARRAY(2, 3), x -> x % 2 = 0)"
+  },
+  {
+   "sql": "SELECT EXISTS(ARRAY(2, 3), x -> x % 2 = 0)",
+   "input_dialect": "spark",
+   "input_sql": "SELECT EXISTS(ARRAY(2, 3), x -> x % 2 = 0)"
+  },
+  {
+   "sql": "SELECT EXISTS(ARRAY(2, 3), x -> x % 2 = 0)",
+   "input_dialect": "databricks",
+   "input_sql": "SELECT EXISTS(ARRAY(2, 3), x -> x % 2 = 0)"
+  },
+  {
+   "sql": "SELECT MAP(*), STRUCT(*) FROM t",
+   "input_dialect": "hive",
+   "input_sql": "SELECT MAP(*), STRUCT(*) FROM t"
+  },
+  {
+   "sql": "SELECT MAP(*), STRUCT(*) FROM t",
+   "input_dialect": "spark2",
+   "input_sql": "SELECT MAP(*), STRUCT(*) FROM t"
+  },
+  {
+   "sql": "SELECT MAP(*), STRUCT(*) FROM t",
+   "input_dialect": "spark",
+   "input_sql": "SELECT MAP(*), STRUCT(*) FROM t"
+  },
+  {
+   "sql": "SELECT MAP(*), STRUCT(*) FROM t",
+   "input_dialect": "databricks",
+   "input_sql": "SELECT MAP(*), STRUCT(*) FROM t"
+  },
+  {
+   "sql": "SELECT FIRST(sample_col, TRUE)",
+   "input_dialect": "spark",
+   "input_sql": "SELECT FIRST(sample_col, TRUE)"
+  },
+  {
+   "sql": "SELECT FIRST(sample_col, TRUE)",
+   "input_dialect": "databricks",
+   "input_sql": "SELECT FIRST(sample_col, TRUE)"
+  },
+  {
+   "sql": "SELECT FIRST_VALUE(sample_col, TRUE)",
+   "input_dialect": "spark",
+   "input_sql": "SELECT FIRST_VALUE(sample_col, TRUE)"
+  },
+  {
+   "sql": "SELECT FIRST_VALUE(sample_col, TRUE)",
+   "input_dialect": "databricks",
+   "input_sql": "SELECT FIRST_VALUE(sample_col, TRUE)"
+  },
+  {
+   "sql": "SELECT LAST_VALUE(sample_col, TRUE)",
+   "input_dialect": "spark",
+   "input_sql": "SELECT LAST_VALUE(sample_col, TRUE)"
+  },
+  {
+   "sql": "SELECT LAST_VALUE(sample_col, TRUE)",
+   "input_dialect": "databricks",
+   "input_sql": "SELECT LAST_VALUE(sample_col, TRUE)"
+  },
+  {
+   "sql": "SELECT LAST(sample_col, TRUE)",
+   "input_dialect": "spark",
+   "input_sql": "SELECT LAST(sample_col, TRUE)"
+  },
+  {
+   "sql": "SELECT LAST(sample_col, TRUE)",
+   "input_dialect": "databricks",
+   "input_sql": "SELECT LAST(sample_col, TRUE)"
+  },
+  {
+   "sql": "SELECT * FROM t1 FULL OUTER JOIN t2 ON TRUE",
+   "input_dialect": "hive",
+   "input_sql": "SELECT * FROM t1 FULL OUTER JOIN t2"
+  },
+  {
+   "sql": "SELECT * FROM t1 FULL OUTER JOIN t2 ON TRUE",
+   "input_dialect": "spark2",
+   "input_sql": "SELECT * FROM t1 FULL OUTER JOIN t2"
+  },
+  {
+   "sql": "SELECT * FROM t1 FULL OUTER JOIN t2 ON TRUE",
+   "input_dialect": "spark",
+   "input_sql": "SELECT * FROM t1 FULL OUTER JOIN t2"
+  },
+  {
+   "sql": "SELECT * FROM t1 FULL OUTER JOIN t2 ON TRUE",
+   "input_dialect": "databricks",
+   "input_sql": "SELECT * FROM t1 FULL OUTER JOIN t2"
+  },
+  {
+   "sql": "SELECT * FROM t1 FULL OUTER JOIN t2 ON TRUE",
+   "input_dialect": "sqlite",
+   "input_sql": "SELECT * FROM t1 FULL OUTER JOIN t2"
+  },
+  {
+   "sql": "SELECT * FROM t1 LEFT JOIN t2 ON TRUE",
+   "input_dialect": "hive",
+   "input_sql": "SELECT * FROM t1 LEFT JOIN t2"
+  },
+  {
+   "sql": "SELECT * FROM t1 LEFT JOIN t2 ON TRUE",
+   "input_dialect": "spark2",
+   "input_sql": "SELECT * FROM t1 LEFT JOIN t2"
+  },
+  {
+   "sql": "SELECT * FROM t1 LEFT JOIN t2 ON TRUE",
+   "input_dialect": "spark",
+   "input_sql": "SELECT * FROM t1 LEFT JOIN t2"
+  },
+  {
+   "sql": "SELECT * FROM t1 LEFT JOIN t2 ON TRUE",
+   "input_dialect": "databricks",
+   "input_sql": "SELECT * FROM t1 LEFT JOIN t2"
+  },
+  {
+   "sql": "SELECT * FROM t1 LEFT JOIN t2 ON TRUE",
+   "input_dialect": "sqlite",
+   "input_sql": "SELECT * FROM t1 LEFT JOIN t2"
+  },
+  {
+   "sql": "SELECT * FROM t1 RIGHT JOIN t2 ON TRUE",
+   "input_dialect": "hive",
+   "input_sql": "SELECT * FROM t1 RIGHT JOIN t2"
+  },
+  {
+   "sql": "SELECT * FROM t1 RIGHT JOIN t2 ON TRUE",
+   "input_dialect": "spark2",
+   "input_sql": "SELECT * FROM t1 RIGHT JOIN t2"
+  },
+  {
+   "sql": "SELECT * FROM t1 RIGHT JOIN t2 ON TRUE",
+   "input_dialect": "spark",
+   "input_sql": "SELECT * FROM t1 RIGHT JOIN t2"
+  },
+  {
+   "sql": "SELECT * FROM t1 RIGHT JOIN t2 ON TRUE",
+   "input_dialect": "databricks",
+   "input_sql": "SELECT * FROM t1 RIGHT JOIN t2"
+  },
+  {
+   "sql": "SELECT * FROM t1 RIGHT JOIN t2 ON TRUE",
+   "input_dialect": "sqlite",
+   "input_sql": "SELECT * FROM t1 RIGHT JOIN t2"
+  },
+  {
+   "sql": "SELECT * FROM t1 LEFT OUTER JOIN t2 ON TRUE",
+   "input_dialect": "hive",
+   "input_sql": "SELECT * FROM t1 LEFT OUTER JOIN t2"
+  },
+  {
+   "sql": "SELECT * FROM t1 LEFT OUTER JOIN t2 ON TRUE",
+   "input_dialect": "spark2",
+   "input_sql": "SELECT * FROM t1 LEFT OUTER JOIN t2"
+  },
+  {
+   "sql": "SELECT * FROM t1 LEFT OUTER JOIN t2 ON TRUE",
+   "input_dialect": "spark",
+   "input_sql": "SELECT * FROM t1 LEFT OUTER JOIN t2"
+  },
+  {
+   "sql": "SELECT * FROM t1 LEFT OUTER JOIN t2 ON TRUE",
+   "input_dialect": "databricks",
+   "input_sql": "SELECT * FROM t1 LEFT OUTER JOIN t2"
+  },
+  {
+   "sql": "SELECT * FROM t1 LEFT OUTER JOIN t2 ON TRUE",
+   "input_dialect": "sqlite",
+   "input_sql": "SELECT * FROM t1 LEFT OUTER JOIN t2"
+  },
+  {
+   "sql": "SELECT * FROM t1 RIGHT OUTER JOIN t2 ON TRUE",
+   "input_dialect": "hive",
+   "input_sql": "SELECT * FROM t1 RIGHT OUTER JOIN t2"
+  },
+  {
+   "sql": "SELECT * FROM t1 RIGHT OUTER JOIN t2 ON TRUE",
+   "input_dialect": "spark2",
+   "input_sql": "SELECT * FROM t1 RIGHT OUTER JOIN t2"
+  },
+  {
+   "sql": "SELECT * FROM t1 RIGHT OUTER JOIN t2 ON TRUE",
+   "input_dialect": "spark",
+   "input_sql": "SELECT * FROM t1 RIGHT OUTER JOIN t2"
+  },
+  {
+   "sql": "SELECT * FROM t1 RIGHT OUTER JOIN t2 ON TRUE",
+   "input_dialect": "databricks",
+   "input_sql": "SELECT * FROM t1 RIGHT OUTER JOIN t2"
+  },
+  {
+   "sql": "SELECT * FROM t1 RIGHT OUTER JOIN t2 ON TRUE",
+   "input_dialect": "sqlite",
+   "input_sql": "SELECT * FROM t1 RIGHT OUTER JOIN t2"
+  },
+  {
+   "sql": "SELECT * FROM t1 INNER JOIN t2 ON TRUE",
+   "input_dialect": "hive",
+   "input_sql": "SELECT * FROM t1 INNER JOIN t2"
+  },
+  {
+   "sql": "SELECT * FROM t1 INNER JOIN t2 ON TRUE",
+   "input_dialect": "spark2",
+   "input_sql": "SELECT * FROM t1 INNER JOIN t2"
+  },
+  {
+   "sql": "SELECT * FROM t1 INNER JOIN t2 ON TRUE",
+   "input_dialect": "spark",
+   "input_sql": "SELECT * FROM t1 INNER JOIN t2"
+  },
+  {
+   "sql": "SELECT * FROM t1 INNER JOIN t2 ON TRUE",
+   "input_dialect": "databricks",
+   "input_sql": "SELECT * FROM t1 INNER JOIN t2"
+  },
+  {
+   "sql": "SELECT * FROM t1 INNER JOIN t2 ON TRUE",
+   "input_dialect": "sqlite",
+   "input_sql": "SELECT * FROM t1 INNER JOIN t2"
+  },
+  {
+   "sql": "PERCENTILE(DISTINCT x, 0.5)",
+   "input_dialect": "hive",
+   "input_sql": "PERCENTILE(DISTINCT x, 0.5)"
+  },
+  {
+   "sql": "PERCENTILE(DISTINCT x, 0.5)",
+   "input_dialect": "spark",
+   "input_sql": "PERCENTILE(DISTINCT x, 0.5)"
+  },
+  {
+   "sql": "PERCENTILE(DISTINCT x, 0.5)",
+   "input_dialect": "databricks",
+   "input_sql": "PERCENTILE(DISTINCT x, 0.5)"
+  },
+  {
+   "sql": "PERCENTILE(x, 0.5)",
+   "input_dialect": "hive",
+   "input_sql": "PERCENTILE(ALL x, 0.5)"
+  },
+  {
+   "sql": "PERCENTILE(x, 0.5)",
+   "input_dialect": "spark2",
+   "input_sql": "PERCENTILE(ALL x, 0.5)"
+  },
+  {
+   "sql": "PERCENTILE(x, 0.5)",
+   "input_dialect": "spark",
+   "input_sql": "PERCENTILE(ALL x, 0.5)"
+  },
+  {
+   "sql": "PERCENTILE(x, 0.5)",
+   "input_dialect": "databricks",
+   "input_sql": "PERCENTILE(ALL x, 0.5)"
+  },
+  {
+   "sql": "'\\\\\\\\a'",
+   "input_dialect": "drill",
+   "input_sql": "'\\\\\\\\a'"
+  },
+  {
+   "sql": "'\\\\\\\\a'",
+   "input_dialect": "duckdb",
+   "input_sql": "'\\\\a'"
+  },
+  {
+   "sql": "'\\\\\\\\a'",
+   "input_dialect": "presto",
+   "input_sql": "'\\\\a'"
+  },
+  {
+   "sql": "(UNIX_TIMESTAMP(y) - UNIX_TIMESTAMP(x)) * 1000",
+   "input_dialect": "presto",
+   "input_sql": "DATE_DIFF('millisecond', x, y)"
+  },
+  {
+   "sql": "UNIX_TIMESTAMP(y) - UNIX_TIMESTAMP(x)",
+   "input_dialect": "presto",
+   "input_sql": "DATE_DIFF('second', x, y)"
+  },
+  {
+   "sql": "(UNIX_TIMESTAMP(y) - UNIX_TIMESTAMP(x)) / 60",
+   "input_dialect": "presto",
+   "input_sql": "DATE_DIFF('minute', x, y)"
+  },
+  {
+   "sql": "(UNIX_TIMESTAMP(y) - UNIX_TIMESTAMP(x)) / 3600",
+   "input_dialect": "presto",
+   "input_sql": "DATE_DIFF('hour', x, y)"
+  },
+  {
+   "sql": "DATE_ADD('2020-01-01', -1)",
+   "input_dialect": "",
+   "input_sql": "DATE_SUB('2020-01-01', 1)"
+  },
+  {
+   "sql": "DATE_ADD(a, b * -1)",
+   "input_dialect": "",
+   "input_sql": "DATE_SUB(a, b)"
+  },
+  {
+   "sql": "ADD_MONTHS('2020-01-01', -2)",
+   "input_dialect": "",
+   "input_sql": "DATE_SUB('2020-01-01', 2, month)"
+  }
+ ],
+ "write": [
+  {
+   "sql": "x & 1",
+   "output_dialect": "duckdb",
+   "output_sql": "x & 1"
+  },
+  {
+   "sql": "x & 1",
+   "output_dialect": "hive",
+   "output_sql": "x & 1"
+  },
+  {
+   "sql": "x & 1",
+   "output_dialect": "presto",
+   "output_sql": "BITWISE_AND(x, 1)"
+  },
+  {
+   "sql": "x & 1",
+   "output_dialect": "spark",
+   "output_sql": "x & 1"
+  },
+  {
+   "sql": "x & 1 > 0",
+   "output_dialect": "duckdb",
+   "output_sql": "x & 1 > 0"
+  },
+  {
+   "sql": "x & 1 > 0",
+   "output_dialect": "presto",
+   "output_sql": "BITWISE_AND(x, 1) > 0"
+  },
+  {
+   "sql": "x & 1 > 0",
+   "output_dialect": "hive",
+   "output_sql": "x & 1 > 0"
+  },
+  {
+   "sql": "x & 1 > 0",
+   "output_dialect": "spark",
+   "output_sql": "x & 1 > 0"
+  },
+  {
+   "sql": "~x",
+   "output_dialect": "duckdb",
+   "output_sql": "~x"
+  },
+  {
+   "sql": "~x",
+   "output_dialect": "hive",
+   "output_sql": "~x"
+  },
+  {
+   "sql": "~x",
+   "output_dialect": "presto",
+   "output_sql": "BITWISE_NOT(x)"
+  },
+  {
+   "sql": "~x",
+   "output_dialect": "spark",
+   "output_sql": "~x"
+  },
+  {
+   "sql": "x | 1",
+   "output_dialect": "duckdb",
+   "output_sql": "x | 1"
+  },
+  {
+   "sql": "x | 1",
+   "output_dialect": "hive",
+   "output_sql": "x | 1"
+  },
+  {
+   "sql": "x | 1",
+   "output_dialect": "presto",
+   "output_sql": "BITWISE_OR(x, 1)"
+  },
+  {
+   "sql": "x | 1",
+   "output_dialect": "spark",
+   "output_sql": "x | 1"
+  },
+  {
+   "sql": "x << 1",
+   "output_dialect": "duckdb",
+   "output_sql": "x << 1"
+  },
+  {
+   "sql": "x << 1",
+   "output_dialect": "presto",
+   "output_sql": "BITWISE_LEFT_SHIFT(x, 1)"
+  },
+  {
+   "sql": "x << 1",
+   "output_dialect": "hive",
+   "output_sql": "x << 1"
+  },
+  {
+   "sql": "x << 1",
+   "output_dialect": "spark",
+   "output_sql": "SHIFTLEFT(x, 1)"
+  },
+  {
+   "sql": "x >> 1",
+   "output_dialect": "duckdb",
+   "output_sql": "x >> 1"
+  },
+  {
+   "sql": "x >> 1",
+   "output_dialect": "presto",
+   "output_sql": "BITWISE_RIGHT_SHIFT(x, 1)"
+  },
+  {
+   "sql": "x >> 1",
+   "output_dialect": "hive",
+   "output_sql": "x >> 1"
+  },
+  {
+   "sql": "x >> 1",
+   "output_dialect": "spark",
+   "output_sql": "SHIFTRIGHT(x, 1)"
+  },
+  {
+   "sql": "1s",
+   "output_dialect": "duckdb",
+   "output_sql": "TRY_CAST(1 AS SMALLINT)"
+  },
+  {
+   "sql": "1s",
+   "output_dialect": "presto",
+   "output_sql": "TRY_CAST(1 AS SMALLINT)"
+  },
+  {
+   "sql": "1s",
+   "output_dialect": "hive",
+   "output_sql": "CAST(1 AS SMALLINT)"
+  },
+  {
+   "sql": "1s",
+   "output_dialect": "spark",
+   "output_sql": "CAST(1 AS SMALLINT)"
+  },
+  {
+   "sql": "1S",
+   "output_dialect": "duckdb",
+   "output_sql": "TRY_CAST(1 AS SMALLINT)"
+  },
+  {
+   "sql": "1S",
+   "output_dialect": "presto",
+   "output_sql": "TRY_CAST(1 AS SMALLINT)"
+  },
+  {
+   "sql": "1S",
+   "output_dialect": "hive",
+   "output_sql": "CAST(1 AS SMALLINT)"
+  },
+  {
+   "sql": "1S",
+   "output_dialect": "spark",
+   "output_sql": "CAST(1 AS SMALLINT)"
+  },
+  {
+   "sql": "1Y",
+   "output_dialect": "duckdb",
+   "output_sql": "TRY_CAST(1 AS TINYINT)"
+  },
+  {
+   "sql": "1Y",
+   "output_dialect": "presto",
+   "output_sql": "TRY_CAST(1 AS TINYINT)"
+  },
+  {
+   "sql": "1Y",
+   "output_dialect": "hive",
+   "output_sql": "CAST(1 AS TINYINT)"
+  },
+  {
+   "sql": "1Y",
+   "output_dialect": "spark",
+   "output_sql": "CAST(1 AS TINYINT)"
+  },
+  {
+   "sql": "1L",
+   "output_dialect": "duckdb",
+   "output_sql": "TRY_CAST(1 AS BIGINT)"
+  },
+  {
+   "sql": "1L",
+   "output_dialect": "presto",
+   "output_sql": "TRY_CAST(1 AS BIGINT)"
+  },
+  {
+   "sql": "1L",
+   "output_dialect": "hive",
+   "output_sql": "CAST(1 AS BIGINT)"
+  },
+  {
+   "sql": "1L",
+   "output_dialect": "spark",
+   "output_sql": "CAST(1 AS BIGINT)"
+  },
+  {
+   "sql": "1.0bd",
+   "output_dialect": "duckdb",
+   "output_sql": "TRY_CAST(1.0 AS DECIMAL)"
+  },
+  {
+   "sql": "1.0bd",
+   "output_dialect": "presto",
+   "output_sql": "TRY_CAST(1.0 AS DECIMAL)"
+  },
+  {
+   "sql": "1.0bd",
+   "output_dialect": "hive",
+   "output_sql": "CAST(1.0 AS DECIMAL)"
+  },
+  {
+   "sql": "1.0bd",
+   "output_dialect": "spark",
+   "output_sql": "CAST(1.0 AS DECIMAL)"
+  },
+  {
+   "sql": "CAST(1 AS INT)",
+   "output_dialect": "duckdb",
+   "output_sql": "TRY_CAST(1 AS INT)"
+  },
+  {
+   "sql": "CAST(1 AS INT)",
+   "output_dialect": "presto",
+   "output_sql": "TRY_CAST(1 AS INTEGER)"
+  },
+  {
+   "sql": "CAST(1 AS INT)",
+   "output_dialect": "hive",
+   "output_sql": "CAST(1 AS INT)"
+  },
+  {
+   "sql": "CAST(1 AS INT)",
+   "output_dialect": "spark",
+   "output_sql": "CAST(1 AS INT)"
+  },
+  {
+   "sql": "CAST(a AS BIT)",
+   "output_dialect": "hive",
+   "output_sql": "CAST(a AS BOOLEAN)"
+  },
+  {
+   "sql": "CREATE TABLE x (w STRING) PARTITIONED BY (y INT, z INT)",
+   "output_dialect": "duckdb",
+   "output_sql": "CREATE TABLE x (w TEXT)"
+  },
+  {
+   "sql": "CREATE TABLE x (w STRING) PARTITIONED BY (y INT, z INT)",
+   "output_dialect": "presto",
+   "output_sql": "CREATE TABLE x (w VARCHAR, y INTEGER, z INTEGER) WITH (PARTITIONED_BY=ARRAY['y', 'z'])"
+  },
+  {
+   "sql": "CREATE TABLE x (w STRING) PARTITIONED BY (y INT, z INT)",
+   "output_dialect": "hive",
+   "output_sql": "CREATE TABLE x (w STRING) PARTITIONED BY (y INT, z INT)"
+  },
+  {
+   "sql": "CREATE TABLE x (w STRING) PARTITIONED BY (y INT, z INT)",
+   "output_dialect": "spark",
+   "output_sql": "CREATE TABLE x (w STRING, y INT, z INT) PARTITIONED BY (y, z)"
+  },
+  {
+   "sql": "CREATE TABLE test STORED AS parquet TBLPROPERTIES ('x'='1', 'Z'='2') AS SELECT 1",
+   "output_dialect": "duckdb",
+   "output_sql": "CREATE TABLE test AS SELECT 1"
+  },
+  {
+   "sql": "CREATE TABLE test STORED AS parquet TBLPROPERTIES ('x'='1', 'Z'='2') AS SELECT 1",
+   "output_dialect": "presto",
+   "output_sql": "CREATE TABLE test WITH (format='parquet', x='1', Z='2') AS SELECT 1"
+  },
+  {
+   "sql": "CREATE TABLE test STORED AS parquet TBLPROPERTIES ('x'='1', 'Z'='2') AS SELECT 1",
+   "output_dialect": "hive",
+   "output_sql": "CREATE TABLE test STORED AS PARQUET TBLPROPERTIES ('x'='1', 'Z'='2') AS SELECT 1"
+  },
+  {
+   "sql": "CREATE TABLE test STORED AS parquet TBLPROPERTIES ('x'='1', 'Z'='2') AS SELECT 1",
+   "output_dialect": "spark",
+   "output_sql": "CREATE TABLE test STORED AS PARQUET TBLPROPERTIES ('x'='1', 'Z'='2') AS SELECT 1"
+  },
+  {
+   "sql": "CREATE TABLE test STORED AS INPUTFORMAT 'foo1' OUTPUTFORMAT 'foo2'",
+   "output_dialect": "hive",
+   "output_sql": "CREATE TABLE test STORED AS INPUTFORMAT 'foo1' OUTPUTFORMAT 'foo2'"
+  },
+  {
+   "sql": "CREATE TABLE test STORED AS INPUTFORMAT 'foo1' OUTPUTFORMAT 'foo2'",
+   "output_dialect": "spark",
+   "output_sql": "CREATE TABLE test STORED AS INPUTFORMAT 'foo1' OUTPUTFORMAT 'foo2'"
+  },
+  {
+   "sql": "CREATE TABLE test STORED AS INPUTFORMAT 'foo1' OUTPUTFORMAT 'foo2'",
+   "output_dialect": "databricks",
+   "output_sql": "CREATE TABLE test STORED AS INPUTFORMAT 'foo1' OUTPUTFORMAT 'foo2'"
+  },
+  {
+   "sql": "ALTER TABLE x CHANGE COLUMN a a VARCHAR(10)",
+   "output_dialect": "hive",
+   "output_sql": "ALTER TABLE x CHANGE COLUMN a a VARCHAR(10)"
+  },
+  {
+   "sql": "ALTER TABLE x CHANGE COLUMN a a VARCHAR(10)",
+   "output_dialect": "spark",
+   "output_sql": "ALTER TABLE x ALTER COLUMN a TYPE VARCHAR(10)"
+  },
+  {
+   "sql": "ALTER TABLE x CHANGE COLUMN a a VARCHAR(10) COMMENT 'comment'",
+   "output_dialect": "hive",
+   "output_sql": "ALTER TABLE x CHANGE COLUMN a a VARCHAR(10) COMMENT 'comment'"
+  },
+  {
+   "sql": "ALTER TABLE x CHANGE COLUMN a a VARCHAR(10) COMMENT 'comment'",
+   "output_dialect": "spark",
+   "output_sql": "ALTER TABLE x ALTER COLUMN a COMMENT 'comment'"
+  },
+  {
+   "sql": "ALTER TABLE x CHANGE COLUMN a b VARCHAR(10)",
+   "output_dialect": "hive",
+   "output_sql": "ALTER TABLE x CHANGE COLUMN a b VARCHAR(10)"
+  },
+  {
+   "sql": "ALTER TABLE x CHANGE COLUMN a b VARCHAR(10)",
+   "output_dialect": "spark",
+   "output_sql": "ALTER TABLE x RENAME COLUMN a TO b"
+  },
+  {
+   "sql": "ALTER TABLE x CHANGE COLUMN a a VARCHAR(10) CASCADE",
+   "output_dialect": "hive",
+   "output_sql": "ALTER TABLE x CHANGE COLUMN a a VARCHAR(10) CASCADE"
+  },
+  {
+   "sql": "ALTER TABLE x CHANGE COLUMN a a VARCHAR(10) CASCADE",
+   "output_dialect": "spark",
+   "output_sql": "ALTER TABLE x ALTER COLUMN a TYPE VARCHAR(10)"
+  },
+  {
+   "sql": "CREATE TABLE db.example_table (col_a struct<struct_col_a:int, struct_col_b:string>)",
+   "output_dialect": "duckdb",
+   "output_sql": "CREATE TABLE db.example_table (col_a STRUCT(struct_col_a INT, struct_col_b TEXT))"
+  },
+  {
+   "sql": "CREATE TABLE db.example_table (col_a struct<struct_col_a:int, struct_col_b:string>)",
+   "output_dialect": "presto",
+   "output_sql": "CREATE TABLE db.example_table (col_a ROW(struct_col_a INTEGER, struct_col_b VARCHAR))"
+  },
+  {
+   "sql": "CREATE TABLE db.example_table (col_a struct<struct_col_a:int, struct_col_b:string>)",
+   "output_dialect": "hive",
+   "output_sql": "CREATE TABLE db.example_table (col_a STRUCT<struct_col_a: INT, struct_col_b: STRING>)"
+  },
+  {
+   "sql": "CREATE TABLE db.example_table (col_a struct<struct_col_a:int, struct_col_b:string>)",
+   "output_dialect": "spark",
+   "output_sql": "CREATE TABLE db.example_table (col_a STRUCT<struct_col_a: INT, struct_col_b: STRING>)"
+  },
+  {
+   "sql": "CREATE TABLE db.example_table (col_a struct<struct_col_a:int, struct_col_b:struct<nested_col_a:string, nested_col_b:string>>)",
+   "output_dialect": "bigquery",
+   "output_sql": "CREATE TABLE db.example_table (col_a STRUCT<struct_col_a INT64, struct_col_b STRUCT<nested_col_a STRING, nested_col_b STRING>>)"
+  },
+  {
+   "sql": "CREATE TABLE db.example_table (col_a struct<struct_col_a:int, struct_col_b:struct<nested_col_a:string, nested_col_b:string>>)",
+   "output_dialect": "duckdb",
+   "output_sql": "CREATE TABLE db.example_table (col_a STRUCT(struct_col_a INT, struct_col_b STRUCT(nested_col_a TEXT, nested_col_b TEXT)))"
+  },
+  {
+   "sql": "CREATE TABLE db.example_table (col_a struct<struct_col_a:int, struct_col_b:struct<nested_col_a:string, nested_col_b:string>>)",
+   "output_dialect": "presto",
+   "output_sql": "CREATE TABLE db.example_table (col_a ROW(struct_col_a INTEGER, struct_col_b ROW(nested_col_a VARCHAR, nested_col_b VARCHAR)))"
+  },
+  {
+   "sql": "CREATE TABLE db.example_table (col_a struct<struct_col_a:int, struct_col_b:struct<nested_col_a:string, nested_col_b:string>>)",
+   "output_dialect": "hive",
+   "output_sql": "CREATE TABLE db.example_table (col_a STRUCT<struct_col_a: INT, struct_col_b: STRUCT<nested_col_a: STRING, nested_col_b: STRING>>)"
+  },
+  {
+   "sql": "CREATE TABLE db.example_table (col_a struct<struct_col_a:int, struct_col_b:struct<nested_col_a:string, nested_col_b:string>>)",
+   "output_dialect": "spark",
+   "output_sql": "CREATE TABLE db.example_table (col_a STRUCT<struct_col_a: INT, struct_col_b: STRUCT<nested_col_a: STRING, nested_col_b: STRING>>)"
+  },
+  {
+   "sql": "ALTER TABLE db.example_table ADD PARTITION(col_a = 'a') LOCATION 'b'",
+   "output_dialect": "hive",
+   "output_sql": "ALTER TABLE db.example_table ADD PARTITION(col_a = 'a') LOCATION 'b'"
+  },
+  {
+   "sql": "ALTER TABLE db.example_table ADD PARTITION(col_a = 'a') LOCATION 'b'",
+   "output_dialect": "spark2",
+   "output_sql": "ALTER TABLE db.example_table ADD PARTITION(col_a = 'a') LOCATION 'b'"
+  },
+  {
+   "sql": "ALTER TABLE db.example_table ADD PARTITION(col_a = 'a') LOCATION 'b'",
+   "output_dialect": "spark",
+   "output_sql": "ALTER TABLE db.example_table ADD PARTITION(col_a = 'a') LOCATION 'b'"
+  },
+  {
+   "sql": "ALTER TABLE db.example_table ADD PARTITION(col_a = 'a') LOCATION 'b'",
+   "output_dialect": "databricks",
+   "output_sql": "ALTER TABLE db.example_table ADD PARTITION(col_a = 'a') LOCATION 'b'"
+  },
+  {
+   "sql": "SELECT ${hiveconf:some_var}",
+   "output_dialect": "hive",
+   "output_sql": "SELECT ${hiveconf:some_var}"
+  },
+  {
+   "sql": "SELECT ${hiveconf:some_var}",
+   "output_dialect": "spark",
+   "output_sql": "SELECT ${hiveconf:some_var}"
+  },
+  {
+   "sql": "SELECT A.1a AS b FROM test_a AS A",
+   "output_dialect": "spark",
+   "output_sql": "SELECT A.1a AS b FROM test_a AS A"
+  },
+  {
+   "sql": "SELECT 1_a AS a FROM test_table",
+   "output_dialect": "spark",
+   "output_sql": "SELECT 1_a AS a FROM test_table"
+  },
+  {
+   "sql": "SELECT 1_a AS a FROM test_table",
+   "output_dialect": "trino",
+   "output_sql": "SELECT \"1_a\" AS a FROM test_table"
+  },
+  {
+   "sql": "SELECT a_b AS 1_a FROM test_table",
+   "output_dialect": "spark",
+   "output_sql": "SELECT a_b AS 1_a FROM test_table"
+  },
+  {
+   "sql": "SELECT 1a_1a FROM test_a",
+   "output_dialect": "spark",
+   "output_sql": "SELECT 1a_1a FROM test_a"
+  },
+  {
+   "sql": "SELECT 1a AS 1a_1a FROM test_a",
+   "output_dialect": "spark",
+   "output_sql": "SELECT 1a AS 1a_1a FROM test_a"
+  },
+  {
+   "sql": "CREATE TABLE test_table (1a STRING)",
+   "output_dialect": "spark",
+   "output_sql": "CREATE TABLE test_table (1a STRING)"
+  },
+  {
+   "sql": "CREATE TABLE test_table2 (1a_1a STRING)",
+   "output_dialect": "spark",
+   "output_sql": "CREATE TABLE test_table2 (1a_1a STRING)"
+  },
+  {
+   "sql": "PERCENTILE_APPROX(x, 0.5)",
+   "output_dialect": "hive",
+   "output_sql": "PERCENTILE_APPROX(x, 0.5)"
+  },
+  {
+   "sql": "PERCENTILE_APPROX(x, 0.5)",
+   "output_dialect": "presto",
+   "output_sql": "APPROX_PERCENTILE(x, 0.5)"
+  },
+  {
+   "sql": "PERCENTILE_APPROX(x, 0.5)",
+   "output_dialect": "duckdb",
+   "output_sql": "APPROX_QUANTILE(x, 0.5)"
+  },
+  {
+   "sql": "PERCENTILE_APPROX(x, 0.5)",
+   "output_dialect": "spark",
+   "output_sql": "PERCENTILE_APPROX(x, 0.5)"
+  },
+  {
+   "sql": "APPROX_COUNT_DISTINCT(a)",
+   "output_dialect": "bigquery",
+   "output_sql": "APPROX_COUNT_DISTINCT(a)"
+  },
+  {
+   "sql": "APPROX_COUNT_DISTINCT(a)",
+   "output_dialect": "duckdb",
+   "output_sql": "APPROX_COUNT_DISTINCT(a)"
+  },
+  {
+   "sql": "APPROX_COUNT_DISTINCT(a)",
+   "output_dialect": "presto",
+   "output_sql": "APPROX_DISTINCT(a)"
+  },
+  {
+   "sql": "APPROX_COUNT_DISTINCT(a)",
+   "output_dialect": "hive",
+   "output_sql": "APPROX_COUNT_DISTINCT(a)"
+  },
+  {
+   "sql": "APPROX_COUNT_DISTINCT(a)",
+   "output_dialect": "snowflake",
+   "output_sql": "APPROX_COUNT_DISTINCT(a)"
+  },
+  {
+   "sql": "APPROX_COUNT_DISTINCT(a)",
+   "output_dialect": "spark",
+   "output_sql": "APPROX_COUNT_DISTINCT(a)"
+  },
+  {
+   "sql": "ARRAY_CONTAINS(x, 1)",
+   "output_dialect": "duckdb",
+   "output_sql": "ARRAY_CONTAINS(x, 1)"
+  },
+  {
+   "sql": "ARRAY_CONTAINS(x, 1)",
+   "output_dialect": "presto",
+   "output_sql": "CONTAINS(x, 1)"
+  },
+  {
+   "sql": "ARRAY_CONTAINS(x, 1)",
+   "output_dialect": "hive",
+   "output_sql": "ARRAY_CONTAINS(x, 1)"
+  },
+  {
+   "sql": "ARRAY_CONTAINS(x, 1)",
+   "output_dialect": "spark",
+   "output_sql": "ARRAY_CONTAINS(x, 1)"
+  },
+  {
+   "sql": "ARRAY_CONTAINS(x, 1)",
+   "output_dialect": "snowflake",
+   "output_sql": "ARRAY_CONTAINS(CAST(1 AS VARIANT), x)"
+  },
+  {
+   "sql": "SIZE(x)",
+   "output_dialect": "duckdb",
+   "output_sql": "ARRAY_LENGTH(x)"
+  },
+  {
+   "sql": "SIZE(x)",
+   "output_dialect": "presto",
+   "output_sql": "CARDINALITY(x)"
+  },
+  {
+   "sql": "SIZE(x)",
+   "output_dialect": "hive",
+   "output_sql": "SIZE(x)"
+  },
+  {
+   "sql": "SIZE(x)",
+   "output_dialect": "spark",
+   "output_sql": "SIZE(x)"
+  },
+  {
+   "sql": "LOCATE('a', x)",
+   "output_dialect": "duckdb",
+   "output_sql": "STRPOS(x, 'a')"
+  },
+  {
+   "sql": "LOCATE('a', x)",
+   "output_dialect": "presto",
+   "output_sql": "STRPOS(x, 'a')"
+  },
+  {
+   "sql": "LOCATE('a', x)",
+   "output_dialect": "hive",
+   "output_sql": "LOCATE('a', x)"
+  },
+  {
+   "sql": "LOCATE('a', x)",
+   "output_dialect": "spark",
+   "output_sql": "LOCATE('a', x)"
+  },
+  {
+   "sql": "LOCATE('a', x, 3)",
+   "output_dialect": "duckdb",
+   "output_sql": "CASE WHEN STRPOS(SUBSTRING(x, 3), 'a') = 0 THEN 0 ELSE STRPOS(SUBSTRING(x, 3), 'a') + 3 - 1 END"
+  },
+  {
+   "sql": "LOCATE('a', x, 3)",
+   "output_dialect": "presto",
+   "output_sql": "IF(STRPOS(SUBSTR(x, 3), 'a') = 0, 0, STRPOS(SUBSTR(x, 3), 'a') + 3 - 1)"
+  },
+  {
+   "sql": "LOCATE('a', x, 3)",
+   "output_dialect": "hive",
+   "output_sql": "LOCATE('a', x, 3)"
+  },
+  {
+   "sql": "LOCATE('a', x, 3)",
+   "output_dialect": "spark",
+   "output_sql": "LOCATE('a', x, 3)"
+  },
+  {
+   "sql": "INITCAP('new york')",
+   "output_dialect": "hive",
+   "output_sql": "INITCAP('new york')"
+  },
+  {
+   "sql": "INITCAP('new york')",
+   "output_dialect": "spark",
+   "output_sql": "INITCAP('new york')"
+  },
+  {
+   "sql": "SELECT * FROM x.z TABLESAMPLE(10 PERCENT) y",
+   "output_dialect": "hive",
+   "output_sql": "SELECT * FROM x.z TABLESAMPLE (10 PERCENT) AS y"
+  },
+  {
+   "sql": "SELECT * FROM x.z TABLESAMPLE(10 PERCENT) y",
+   "output_dialect": "spark",
+   "output_sql": "SELECT * FROM x.z TABLESAMPLE (10 PERCENT) AS y"
+  },
+  {
+   "sql": "SELECT SORT_ARRAY(x, FALSE)",
+   "output_dialect": "duckdb",
+   "output_sql": "SELECT ARRAY_REVERSE_SORT(x)"
+  },
+  {
+   "sql": "SELECT SORT_ARRAY(x, FALSE)",
+   "output_dialect": "presto",
+   "output_sql": "SELECT ARRAY_SORT(x, (a, b) -> CASE WHEN a < b THEN 1 WHEN a > b THEN -1 ELSE 0 END)"
+  },
+  {
+   "sql": "SELECT SORT_ARRAY(x, FALSE)",
+   "output_dialect": "hive",
+   "output_sql": "SELECT SORT_ARRAY(x, FALSE)"
+  },
+  {
+   "sql": "SELECT SORT_ARRAY(x, FALSE)",
+   "output_dialect": "spark",
+   "output_sql": "SELECT SORT_ARRAY(x, FALSE)"
+  },
+  {
+   "sql": "GET_JSON_OBJECT(x, '$.name')",
+   "output_dialect": "presto",
+   "output_sql": "JSON_EXTRACT_SCALAR(x, '$.name')"
+  },
+  {
+   "sql": "GET_JSON_OBJECT(x, '$.name')",
+   "output_dialect": "hive",
+   "output_sql": "GET_JSON_OBJECT(x, '$.name')"
+  },
+  {
+   "sql": "GET_JSON_OBJECT(x, '$.name')",
+   "output_dialect": "spark",
+   "output_sql": "GET_JSON_OBJECT(x, '$.name')"
+  },
+  {
+   "sql": "MAP(a, b, c, d)",
+   "output_dialect": "",
+   "output_sql": "MAP(ARRAY(a, c), ARRAY(b, d))"
+  },
+  {
+   "sql": "MAP(a, b, c, d)",
+   "output_dialect": "clickhouse",
+   "output_sql": "map(a, b, c, d)"
+  },
+  {
+   "sql": "MAP(a, b, c, d)",
+   "output_dialect": "duckdb",
+   "output_sql": "MAP([a, c], [b, d])"
+  },
+  {
+   "sql": "MAP(a, b, c, d)",
+   "output_dialect": "presto",
+   "output_sql": "MAP(ARRAY[a, c], ARRAY[b, d])"
+  },
+  {
+   "sql": "MAP(a, b, c, d)",
+   "output_dialect": "hive",
+   "output_sql": "MAP(a, b, c, d)"
+  },
+  {
+   "sql": "MAP(a, b, c, d)",
+   "output_dialect": "spark",
+   "output_sql": "MAP(a, b, c, d)"
+  },
+  {
+   "sql": "MAP(a, b, c, d)",
+   "output_dialect": "snowflake",
+   "output_sql": "OBJECT_CONSTRUCT(a, b, c, d)"
+  },
+  {
+   "sql": "MAP(a, b)",
+   "output_dialect": "duckdb",
+   "output_sql": "MAP([a], [b])"
+  },
+  {
+   "sql": "MAP(a, b)",
+   "output_dialect": "presto",
+   "output_sql": "MAP(ARRAY[a], ARRAY[b])"
+  },
+  {
+   "sql": "MAP(a, b)",
+   "output_dialect": "hive",
+   "output_sql": "MAP(a, b)"
+  },
+  {
+   "sql": "MAP(a, b)",
+   "output_dialect": "spark",
+   "output_sql": "MAP(a, b)"
+  },
+  {
+   "sql": "MAP(a, b)",
+   "output_dialect": "snowflake",
+   "output_sql": "OBJECT_CONSTRUCT(a, b)"
+  },
+  {
+   "sql": "LOG(10)",
+   "output_dialect": "duckdb",
+   "output_sql": "LN(10)"
+  },
+  {
+   "sql": "LOG(10)",
+   "output_dialect": "presto",
+   "output_sql": "LN(10)"
+  },
+  {
+   "sql": "LOG(10)",
+   "output_dialect": "hive",
+   "output_sql": "LN(10)"
+  },
+  {
+   "sql": "LOG(10)",
+   "output_dialect": "spark",
+   "output_sql": "LN(10)"
+  },
+  {
+   "sql": "ds = \"2020-01-01\"",
+   "output_dialect": "duckdb",
+   "output_sql": "ds = '2020-01-01'"
+  },
+  {
+   "sql": "ds = \"2020-01-01\"",
+   "output_dialect": "presto",
+   "output_sql": "ds = '2020-01-01'"
+  },
+  {
+   "sql": "ds = \"2020-01-01\"",
+   "output_dialect": "hive",
+   "output_sql": "ds = '2020-01-01'"
+  },
+  {
+   "sql": "ds = \"2020-01-01\"",
+   "output_dialect": "spark",
+   "output_sql": "ds = '2020-01-01'"
+  },
+  {
+   "sql": "ds = \"1''2\"",
+   "output_dialect": "duckdb",
+   "output_sql": "ds = '1''''2'"
+  },
+  {
+   "sql": "ds = \"1''2\"",
+   "output_dialect": "presto",
+   "output_sql": "ds = '1''''2'"
+  },
+  {
+   "sql": "ds = \"1''2\"",
+   "output_dialect": "hive",
+   "output_sql": "ds = '1\\'\\'2'"
+  },
+  {
+   "sql": "ds = \"1''2\"",
+   "output_dialect": "spark",
+   "output_sql": "ds = '1\\'\\'2'"
+  },
+  {
+   "sql": "x == 1",
+   "output_dialect": "duckdb",
+   "output_sql": "x = 1"
+  },
+  {
+   "sql": "x == 1",
+   "output_dialect": "presto",
+   "output_sql": "x = 1"
+  },
+  {
+   "sql": "x == 1",
+   "output_dialect": "hive",
+   "output_sql": "x = 1"
+  },
+  {
+   "sql": "x == 1",
+   "output_dialect": "spark",
+   "output_sql": "x = 1"
+  },
+  {
+   "sql": "x DIV y",
+   "output_dialect": "duckdb",
+   "output_sql": "x // y"
+  },
+  {
+   "sql": "x DIV y",
+   "output_dialect": "databricks",
+   "output_sql": "x DIV y"
+  },
+  {
+   "sql": "x DIV y",
+   "output_dialect": "presto",
+   "output_sql": "CAST(CAST(x AS DOUBLE) / y AS INTEGER)"
+  },
+  {
+   "sql": "x DIV y",
+   "output_dialect": "spark2",
+   "output_sql": "x DIV y"
+  },
+  {
+   "sql": "x DIV y",
+   "output_dialect": "spark",
+   "output_sql": "x DIV y"
+  },
+  {
+   "sql": "COLLECT_LIST(x)",
+   "output_dialect": "duckdb",
+   "output_sql": "ARRAY_AGG(x) FILTER(WHERE x IS NOT NULL)"
+  },
+  {
+   "sql": "COLLECT_LIST(x)",
+   "output_dialect": "presto",
+   "output_sql": "ARRAY_AGG(x) FILTER(WHERE x IS NOT NULL)"
+  },
+  {
+   "sql": "COLLECT_LIST(x)",
+   "output_dialect": "hive",
+   "output_sql": "COLLECT_LIST(x)"
+  },
+  {
+   "sql": "COLLECT_LIST(x)",
+   "output_dialect": "spark",
+   "output_sql": "COLLECT_LIST(x)"
+  },
+  {
+   "sql": "COLLECT_SET(x)",
+   "output_dialect": "doris",
+   "output_sql": "COLLECT_SET(x)"
+  },
+  {
+   "sql": "COLLECT_SET(x)",
+   "output_dialect": "hive",
+   "output_sql": "COLLECT_SET(x)"
+  },
+  {
+   "sql": "COLLECT_SET(x)",
+   "output_dialect": "presto",
+   "output_sql": "SET_AGG(x)"
+  },
+  {
+   "sql": "COLLECT_SET(x)",
+   "output_dialect": "snowflake",
+   "output_sql": "ARRAY_UNIQUE_AGG(x)"
+  },
+  {
+   "sql": "COLLECT_SET(x)",
+   "output_dialect": "spark",
+   "output_sql": "COLLECT_SET(x)"
+  },
+  {
+   "sql": "COLLECT_SET(x)",
+   "output_dialect": "trino",
+   "output_sql": "ARRAY_AGG(DISTINCT x)"
+  },
+  {
+   "sql": "SELECT * FROM x TABLESAMPLE (1 PERCENT) AS foo",
+   "output_dialect": "hive",
+   "output_sql": "SELECT * FROM x TABLESAMPLE (1 PERCENT) AS foo"
+  },
+  {
+   "sql": "SELECT * FROM x TABLESAMPLE (1 PERCENT) AS foo",
+   "output_dialect": "snowflake",
+   "output_sql": "SELECT * FROM x AS foo TABLESAMPLE (1)"
+  },
+  {
+   "sql": "SELECT * FROM x TABLESAMPLE (1 PERCENT) AS foo",
+   "output_dialect": "spark",
+   "output_sql": "SELECT * FROM x TABLESAMPLE (1 PERCENT) AS foo"
+  },
+  {
+   "sql": "SELECT a, SUM(c) FROM t GROUP BY a, DATE_FORMAT(b, 'yyyy'), GROUPING SETS ((a, DATE_FORMAT(b, 'yyyy')), a)",
+   "output_dialect": "hive",
+   "output_sql": "SELECT a, SUM(c) FROM t GROUP BY a, DATE_FORMAT(b, 'yyyy'), GROUPING SETS ((a, DATE_FORMAT(b, 'yyyy')), a)"
+  },
+  {
+   "sql": "SELECT TRUNC(CAST(ds AS TIMESTAMP), 'MONTH')",
+   "output_dialect": "presto",
+   "output_sql": "SELECT DATE_TRUNC('MONTH', TRY_CAST(ds AS TIMESTAMP))"
+  },
+  {
+   "sql": "REGEXP_EXTRACT('abc', '(a)(b)(c)')",
+   "output_dialect": "hive",
+   "output_sql": "REGEXP_EXTRACT('abc', '(a)(b)(c)')"
+  },
+  {
+   "sql": "REGEXP_EXTRACT('abc', '(a)(b)(c)')",
+   "output_dialect": "spark2",
+   "output_sql": "REGEXP_EXTRACT('abc', '(a)(b)(c)')"
+  },
+  {
+   "sql": "REGEXP_EXTRACT('abc', '(a)(b)(c)')",
+   "output_dialect": "spark",
+   "output_sql": "REGEXP_EXTRACT('abc', '(a)(b)(c)')"
+  },
+  {
+   "sql": "REGEXP_EXTRACT('abc', '(a)(b)(c)')",
+   "output_dialect": "databricks",
+   "output_sql": "REGEXP_EXTRACT('abc', '(a)(b)(c)')"
+  },
+  {
+   "sql": "REGEXP_EXTRACT('abc', '(a)(b)(c)')",
+   "output_dialect": "presto",
+   "output_sql": "REGEXP_EXTRACT('abc', '(a)(b)(c)', 1)"
+  },
+  {
+   "sql": "REGEXP_EXTRACT('abc', '(a)(b)(c)')",
+   "output_dialect": "trino",
+   "output_sql": "REGEXP_EXTRACT('abc', '(a)(b)(c)', 1)"
+  },
+  {
+   "sql": "REGEXP_EXTRACT('abc', '(a)(b)(c)')",
+   "output_dialect": "duckdb",
+   "output_sql": "REGEXP_EXTRACT('abc', '(a)(b)(c)', 1)"
+  },
+  {
+   "sql": "SELECT EXISTS(ARRAY(2, 3), x -> x % 2 = 0)",
+   "output_dialect": "spark2",
+   "output_sql": "SELECT EXISTS(ARRAY(2, 3), x -> x % 2 = 0)"
+  },
+  {
+   "sql": "SELECT EXISTS(ARRAY(2, 3), x -> x % 2 = 0)",
+   "output_dialect": "spark",
+   "output_sql": "SELECT EXISTS(ARRAY(2, 3), x -> x % 2 = 0)"
+  },
+  {
+   "sql": "SELECT EXISTS(ARRAY(2, 3), x -> x % 2 = 0)",
+   "output_dialect": "databricks",
+   "output_sql": "SELECT EXISTS(ARRAY(2, 3), x -> x % 2 = 0)"
+  },
+  {
+   "sql": "SELECT MAP(*), STRUCT(*) FROM t",
+   "output_dialect": "spark2",
+   "output_sql": "SELECT MAP(*), STRUCT(*) FROM t"
+  },
+  {
+   "sql": "SELECT MAP(*), STRUCT(*) FROM t",
+   "output_dialect": "spark",
+   "output_sql": "SELECT MAP(*), STRUCT(*) FROM t"
+  },
+  {
+   "sql": "SELECT MAP(*), STRUCT(*) FROM t",
+   "output_dialect": "databricks",
+   "output_sql": "SELECT MAP(*), STRUCT(*) FROM t"
+  },
+  {
+   "sql": "SELECT FIRST(sample_col, TRUE)",
+   "output_dialect": "hive",
+   "output_sql": "SELECT FIRST(sample_col, TRUE)"
+  },
+  {
+   "sql": "SELECT FIRST(sample_col, TRUE)",
+   "output_dialect": "spark2",
+   "output_sql": "SELECT FIRST(sample_col, TRUE)"
+  },
+  {
+   "sql": "SELECT FIRST(sample_col, TRUE)",
+   "output_dialect": "spark",
+   "output_sql": "SELECT FIRST(sample_col) IGNORE NULLS"
+  },
+  {
+   "sql": "SELECT FIRST(sample_col, TRUE)",
+   "output_dialect": "databricks",
+   "output_sql": "SELECT FIRST(sample_col) IGNORE NULLS"
+  },
+  {
+   "sql": "SELECT FIRST(sample_col, TRUE)",
+   "output_dialect": "duckdb",
+   "output_sql": "SELECT ANY_VALUE(sample_col)"
+  },
+  {
+   "sql": "SELECT FIRST_VALUE(sample_col, TRUE)",
+   "output_dialect": "hive",
+   "output_sql": "SELECT FIRST_VALUE(sample_col, TRUE)"
+  },
+  {
+   "sql": "SELECT FIRST_VALUE(sample_col, TRUE)",
+   "output_dialect": "spark2",
+   "output_sql": "SELECT FIRST_VALUE(sample_col, TRUE)"
+  },
+  {
+   "sql": "SELECT FIRST_VALUE(sample_col, TRUE)",
+   "output_dialect": "spark",
+   "output_sql": "SELECT FIRST_VALUE(sample_col) IGNORE NULLS"
+  },
+  {
+   "sql": "SELECT FIRST_VALUE(sample_col, TRUE)",
+   "output_dialect": "databricks",
+   "output_sql": "SELECT FIRST_VALUE(sample_col) IGNORE NULLS"
+  },
+  {
+   "sql": "SELECT FIRST_VALUE(sample_col, TRUE)",
+   "output_dialect": "duckdb",
+   "output_sql": "SELECT FIRST_VALUE(sample_col IGNORE NULLS)"
+  },
+  {
+   "sql": "SELECT LAST_VALUE(sample_col, TRUE)",
+   "output_dialect": "hive",
+   "output_sql": "SELECT LAST_VALUE(sample_col, TRUE)"
+  },
+  {
+   "sql": "SELECT LAST_VALUE(sample_col, TRUE)",
+   "output_dialect": "spark2",
+   "output_sql": "SELECT LAST_VALUE(sample_col, TRUE)"
+  },
+  {
+   "sql": "SELECT LAST_VALUE(sample_col, TRUE)",
+   "output_dialect": "spark",
+   "output_sql": "SELECT LAST_VALUE(sample_col) IGNORE NULLS"
+  },
+  {
+   "sql": "SELECT LAST_VALUE(sample_col, TRUE)",
+   "output_dialect": "databricks",
+   "output_sql": "SELECT LAST_VALUE(sample_col) IGNORE NULLS"
+  },
+  {
+   "sql": "SELECT LAST_VALUE(sample_col, TRUE)",
+   "output_dialect": "duckdb",
+   "output_sql": "SELECT LAST_VALUE(sample_col IGNORE NULLS)"
+  },
+  {
+   "sql": "SELECT LAST(sample_col, TRUE)",
+   "output_dialect": "hive",
+   "output_sql": "SELECT LAST(sample_col, TRUE)"
+  },
+  {
+   "sql": "SELECT LAST(sample_col, TRUE)",
+   "output_dialect": "spark2",
+   "output_sql": "SELECT LAST(sample_col, TRUE)"
+  },
+  {
+   "sql": "SELECT LAST(sample_col, TRUE)",
+   "output_dialect": "spark",
+   "output_sql": "SELECT LAST(sample_col) IGNORE NULLS"
+  },
+  {
+   "sql": "SELECT LAST(sample_col, TRUE)",
+   "output_dialect": "databricks",
+   "output_sql": "SELECT LAST(sample_col) IGNORE NULLS"
+  },
+  {
+   "sql": "WITH t AS (SELECT '{\"x-y\": \"z\"}' AS c) SELECT GET_JSON_OBJECT(c, '$.x-y') FROM t",
+   "output_dialect": "hive",
+   "output_sql": "WITH t AS (SELECT '{\"x-y\": \"z\"}' AS c) SELECT GET_JSON_OBJECT(c, '$.x-y') FROM t"
+  },
+  {
+   "sql": "WITH t AS (SELECT '{\"x-y\": \"z\"}' AS c) SELECT GET_JSON_OBJECT(c, '$.x-y') FROM t",
+   "output_dialect": "spark2",
+   "output_sql": "WITH t AS (SELECT '{\"x-y\": \"z\"}' AS c) SELECT GET_JSON_OBJECT(c, '$.x-y') FROM t"
+  },
+  {
+   "sql": "WITH t AS (SELECT '{\"x-y\": \"z\"}' AS c) SELECT GET_JSON_OBJECT(c, '$.x-y') FROM t",
+   "output_dialect": "spark",
+   "output_sql": "WITH t AS (SELECT '{\"x-y\": \"z\"}' AS c) SELECT GET_JSON_OBJECT(c, '$.x-y') FROM t"
+  },
+  {
+   "sql": "WITH t AS (SELECT '{\"x-y\": \"z\"}' AS c) SELECT GET_JSON_OBJECT(c, '$.x-y') FROM t",
+   "output_dialect": "databricks",
+   "output_sql": "WITH t AS (SELECT '{\"x-y\": \"z\"}' AS c) SELECT GET_JSON_OBJECT(c, '$[\"x-y\"]') FROM t"
+  },
+  {
+   "sql": "SELECT * FROM t1 FULL OUTER JOIN t2 ON TRUE",
+   "output_dialect": "hive",
+   "output_sql": "SELECT * FROM t1 FULL OUTER JOIN t2 ON TRUE"
+  },
+  {
+   "sql": "SELECT * FROM t1 FULL OUTER JOIN t2 ON TRUE",
+   "output_dialect": "spark2",
+   "output_sql": "SELECT * FROM t1 FULL OUTER JOIN t2 ON TRUE"
+  },
+  {
+   "sql": "SELECT * FROM t1 FULL OUTER JOIN t2 ON TRUE",
+   "output_dialect": "spark",
+   "output_sql": "SELECT * FROM t1 FULL OUTER JOIN t2 ON TRUE"
+  },
+  {
+   "sql": "SELECT * FROM t1 FULL OUTER JOIN t2 ON TRUE",
+   "output_dialect": "databricks",
+   "output_sql": "SELECT * FROM t1 FULL OUTER JOIN t2 ON TRUE"
+  },
+  {
+   "sql": "SELECT * FROM t1 FULL OUTER JOIN t2 ON TRUE",
+   "output_dialect": "sqlite",
+   "output_sql": "SELECT * FROM t1 FULL OUTER JOIN t2 ON TRUE"
+  },
+  {
+   "sql": "SELECT * FROM t1 FULL OUTER JOIN t2 ON TRUE",
+   "output_dialect": "duckdb",
+   "output_sql": "SELECT * FROM t1 FULL OUTER JOIN t2 ON TRUE"
+  },
+  {
+   "sql": "SELECT * FROM t1 LEFT JOIN t2 ON TRUE",
+   "output_dialect": "hive",
+   "output_sql": "SELECT * FROM t1 LEFT JOIN t2 ON TRUE"
+  },
+  {
+   "sql": "SELECT * FROM t1 LEFT JOIN t2 ON TRUE",
+   "output_dialect": "spark2",
+   "output_sql": "SELECT * FROM t1 LEFT JOIN t2 ON TRUE"
+  },
+  {
+   "sql": "SELECT * FROM t1 LEFT JOIN t2 ON TRUE",
+   "output_dialect": "spark",
+   "output_sql": "SELECT * FROM t1 LEFT JOIN t2 ON TRUE"
+  },
+  {
+   "sql": "SELECT * FROM t1 LEFT JOIN t2 ON TRUE",
+   "output_dialect": "databricks",
+   "output_sql": "SELECT * FROM t1 LEFT JOIN t2 ON TRUE"
+  },
+  {
+   "sql": "SELECT * FROM t1 LEFT JOIN t2 ON TRUE",
+   "output_dialect": "sqlite",
+   "output_sql": "SELECT * FROM t1 LEFT JOIN t2 ON TRUE"
+  },
+  {
+   "sql": "SELECT * FROM t1 LEFT JOIN t2 ON TRUE",
+   "output_dialect": "duckdb",
+   "output_sql": "SELECT * FROM t1 LEFT JOIN t2 ON TRUE"
+  },
+  {
+   "sql": "SELECT * FROM t1 RIGHT JOIN t2 ON TRUE",
+   "output_dialect": "hive",
+   "output_sql": "SELECT * FROM t1 RIGHT JOIN t2 ON TRUE"
+  },
+  {
+   "sql": "SELECT * FROM t1 RIGHT JOIN t2 ON TRUE",
+   "output_dialect": "spark2",
+   "output_sql": "SELECT * FROM t1 RIGHT JOIN t2 ON TRUE"
+  },
+  {
+   "sql": "SELECT * FROM t1 RIGHT JOIN t2 ON TRUE",
+   "output_dialect": "spark",
+   "output_sql": "SELECT * FROM t1 RIGHT JOIN t2 ON TRUE"
+  },
+  {
+   "sql": "SELECT * FROM t1 RIGHT JOIN t2 ON TRUE",
+   "output_dialect": "databricks",
+   "output_sql": "SELECT * FROM t1 RIGHT JOIN t2 ON TRUE"
+  },
+  {
+   "sql": "SELECT * FROM t1 RIGHT JOIN t2 ON TRUE",
+   "output_dialect": "sqlite",
+   "output_sql": "SELECT * FROM t1 RIGHT JOIN t2 ON TRUE"
+  },
+  {
+   "sql": "SELECT * FROM t1 RIGHT JOIN t2 ON TRUE",
+   "output_dialect": "duckdb",
+   "output_sql": "SELECT * FROM t1 RIGHT JOIN t2 ON TRUE"
+  },
+  {
+   "sql": "SELECT * FROM t1 LEFT OUTER JOIN t2 ON TRUE",
+   "output_dialect": "hive",
+   "output_sql": "SELECT * FROM t1 LEFT OUTER JOIN t2 ON TRUE"
+  },
+  {
+   "sql": "SELECT * FROM t1 LEFT OUTER JOIN t2 ON TRUE",
+   "output_dialect": "spark2",
+   "output_sql": "SELECT * FROM t1 LEFT OUTER JOIN t2 ON TRUE"
+  },
+  {
+   "sql": "SELECT * FROM t1 LEFT OUTER JOIN t2 ON TRUE",
+   "output_dialect": "spark",
+   "output_sql": "SELECT * FROM t1 LEFT OUTER JOIN t2 ON TRUE"
+  },
+  {
+   "sql": "SELECT * FROM t1 LEFT OUTER JOIN t2 ON TRUE",
+   "output_dialect": "databricks",
+   "output_sql": "SELECT * FROM t1 LEFT OUTER JOIN t2 ON TRUE"
+  },
+  {
+   "sql": "SELECT * FROM t1 LEFT OUTER JOIN t2 ON TRUE",
+   "output_dialect": "sqlite",
+   "output_sql": "SELECT * FROM t1 LEFT OUTER JOIN t2 ON TRUE"
+  },
+  {
+   "sql": "SELECT * FROM t1 LEFT OUTER JOIN t2 ON TRUE",
+   "output_dialect": "duckdb",
+   "output_sql": "SELECT * FROM t1 LEFT OUTER JOIN t2 ON TRUE"
+  },
+  {
+   "sql": "SELECT * FROM t1 RIGHT OUTER JOIN t2 ON TRUE",
+   "output_dialect": "hive",
+   "output_sql": "SELECT * FROM t1 RIGHT OUTER JOIN t2 ON TRUE"
+  },
+  {
+   "sql": "SELECT * FROM t1 RIGHT OUTER JOIN t2 ON TRUE",
+   "output_dialect": "spark2",
+   "output_sql": "SELECT * FROM t1 RIGHT OUTER JOIN t2 ON TRUE"
+  },
+  {
+   "sql": "SELECT * FROM t1 RIGHT OUTER JOIN t2 ON TRUE",
+   "output_dialect": "spark",
+   "output_sql": "SELECT * FROM t1 RIGHT OUTER JOIN t2 ON TRUE"
+  },
+  {
+   "sql": "SELECT * FROM t1 RIGHT OUTER JOIN t2 ON TRUE",
+   "output_dialect": "databricks",
+   "output_sql": "SELECT * FROM t1 RIGHT OUTER JOIN t2 ON TRUE"
+  },
+  {
+   "sql": "SELECT * FROM t1 RIGHT OUTER JOIN t2 ON TRUE",
+   "output_dialect": "sqlite",
+   "output_sql": "SELECT * FROM t1 RIGHT OUTER JOIN t2 ON TRUE"
+  },
+  {
+   "sql": "SELECT * FROM t1 RIGHT OUTER JOIN t2 ON TRUE",
+   "output_dialect": "duckdb",
+   "output_sql": "SELECT * FROM t1 RIGHT OUTER JOIN t2 ON TRUE"
+  },
+  {
+   "sql": "SELECT * FROM t1 INNER JOIN t2 ON TRUE",
+   "output_dialect": "hive",
+   "output_sql": "SELECT * FROM t1 INNER JOIN t2 ON TRUE"
+  },
+  {
+   "sql": "SELECT * FROM t1 INNER JOIN t2 ON TRUE",
+   "output_dialect": "spark2",
+   "output_sql": "SELECT * FROM t1 INNER JOIN t2 ON TRUE"
+  },
+  {
+   "sql": "SELECT * FROM t1 INNER JOIN t2 ON TRUE",
+   "output_dialect": "spark",
+   "output_sql": "SELECT * FROM t1 INNER JOIN t2 ON TRUE"
+  },
+  {
+   "sql": "SELECT * FROM t1 INNER JOIN t2 ON TRUE",
+   "output_dialect": "databricks",
+   "output_sql": "SELECT * FROM t1 INNER JOIN t2 ON TRUE"
+  },
+  {
+   "sql": "SELECT * FROM t1 INNER JOIN t2 ON TRUE",
+   "output_dialect": "sqlite",
+   "output_sql": "SELECT * FROM t1 INNER JOIN t2 ON TRUE"
+  },
+  {
+   "sql": "SELECT * FROM t1 INNER JOIN t2 ON TRUE",
+   "output_dialect": "duckdb",
+   "output_sql": "SELECT * FROM t1 INNER JOIN t2 ON TRUE"
+  },
+  {
+   "sql": "SELECT a, b FROM x LATERAL VIEW EXPLODE(y) t AS a LATERAL VIEW EXPLODE(z) u AS b",
+   "output_dialect": "presto",
+   "output_sql": "SELECT a, b FROM x CROSS JOIN UNNEST(y) AS t(a) CROSS JOIN UNNEST(z) AS u(b)"
+  },
+  {
+   "sql": "SELECT a, b FROM x LATERAL VIEW EXPLODE(y) t AS a LATERAL VIEW EXPLODE(z) u AS b",
+   "output_dialect": "duckdb",
+   "output_sql": "SELECT a, b FROM x CROSS JOIN UNNEST(y) AS t(a) CROSS JOIN UNNEST(z) AS u(b)"
+  },
+  {
+   "sql": "SELECT a, b FROM x LATERAL VIEW EXPLODE(y) t AS a LATERAL VIEW EXPLODE(z) u AS b",
+   "output_dialect": "hive",
+   "output_sql": "SELECT a, b FROM x LATERAL VIEW EXPLODE(y) t AS a LATERAL VIEW EXPLODE(z) u AS b"
+  },
+  {
+   "sql": "SELECT a, b FROM x LATERAL VIEW EXPLODE(y) t AS a LATERAL VIEW EXPLODE(z) u AS b",
+   "output_dialect": "spark",
+   "output_sql": "SELECT a, b FROM x LATERAL VIEW EXPLODE(y) t AS a LATERAL VIEW EXPLODE(z) u AS b"
+  },
+  {
+   "sql": "SELECT a FROM x LATERAL VIEW EXPLODE(y) t AS a",
+   "output_dialect": "presto",
+   "output_sql": "SELECT a FROM x CROSS JOIN UNNEST(y) AS t(a)"
+  },
+  {
+   "sql": "SELECT a FROM x LATERAL VIEW EXPLODE(y) t AS a",
+   "output_dialect": "duckdb",
+   "output_sql": "SELECT a FROM x CROSS JOIN UNNEST(y) AS t(a)"
+  },
+  {
+   "sql": "SELECT a FROM x LATERAL VIEW EXPLODE(y) t AS a",
+   "output_dialect": "hive",
+   "output_sql": "SELECT a FROM x LATERAL VIEW EXPLODE(y) t AS a"
+  },
+  {
+   "sql": "SELECT a FROM x LATERAL VIEW EXPLODE(y) t AS a",
+   "output_dialect": "spark",
+   "output_sql": "SELECT a FROM x LATERAL VIEW EXPLODE(y) t AS a"
+  },
+  {
+   "sql": "SELECT a FROM x LATERAL VIEW POSEXPLODE(y) t AS pos, col",
+   "output_dialect": "presto",
+   "output_sql": "SELECT a FROM x CROSS JOIN LATERAL (SELECT pos - 1 AS pos, col FROM UNNEST(y) WITH ORDINALITY AS t(col, pos))"
+  },
+  {
+   "sql": "SELECT a FROM x LATERAL VIEW POSEXPLODE(y) t AS pos, col",
+   "output_dialect": "trino",
+   "output_sql": "SELECT a FROM x CROSS JOIN LATERAL (SELECT pos - 1 AS pos, col FROM UNNEST(y) WITH ORDINALITY AS t(col, pos))"
+  },
+  {
+   "sql": "SELECT a FROM x LATERAL VIEW POSEXPLODE(y) t AS pos, col",
+   "output_dialect": "duckdb",
+   "output_sql": "SELECT a FROM x CROSS JOIN LATERAL (SELECT pos - 1 AS pos, col FROM UNNEST(y) WITH ORDINALITY AS t(col, pos))"
+  },
+  {
+   "sql": "SELECT a FROM x LATERAL VIEW POSEXPLODE(y) t AS pos, col",
+   "output_dialect": "hive",
+   "output_sql": "SELECT a FROM x LATERAL VIEW POSEXPLODE(y) t AS pos, col"
+  },
+  {
+   "sql": "SELECT a FROM x LATERAL VIEW POSEXPLODE(y) t AS pos, col",
+   "output_dialect": "spark",
+   "output_sql": "SELECT a FROM x LATERAL VIEW POSEXPLODE(y) t AS pos, col"
+  },
+  {
+   "sql": "SELECT * FROM x LATERAL VIEW POSEXPLODE(MAP(col, 'val')) t AS pos, key, value",
+   "output_dialect": "presto",
+   "output_sql": "SELECT * FROM x CROSS JOIN LATERAL (SELECT pos - 1 AS pos, key, value FROM UNNEST(MAP(ARRAY[col], ARRAY['val'])) WITH ORDINALITY AS t(key, value, pos))"
+  },
+  {
+   "sql": "SELECT * FROM x LATERAL VIEW POSEXPLODE(MAP(col, 'val')) t AS pos, key, value",
+   "output_dialect": "trino",
+   "output_sql": "SELECT * FROM x CROSS JOIN LATERAL (SELECT pos - 1 AS pos, key, value FROM UNNEST(MAP(ARRAY[col], ARRAY['val'])) WITH ORDINALITY AS t(key, value, pos))"
+  },
+  {
+   "sql": "SELECT * FROM x LATERAL VIEW POSEXPLODE(MAP(col, 'val')) t AS pos, key, value",
+   "output_dialect": "hive",
+   "output_sql": "SELECT * FROM x LATERAL VIEW POSEXPLODE(MAP(col, 'val')) t AS pos, key, value"
+  },
+  {
+   "sql": "SELECT * FROM x LATERAL VIEW POSEXPLODE(MAP(col, 'val')) t AS pos, key, value",
+   "output_dialect": "spark",
+   "output_sql": "SELECT * FROM x LATERAL VIEW POSEXPLODE(MAP(col, 'val')) t AS pos, key, value"
+  },
+  {
+   "sql": "SELECT a FROM x LATERAL VIEW EXPLODE(ARRAY(y)) t AS a",
+   "output_dialect": "presto",
+   "output_sql": "SELECT a FROM x CROSS JOIN UNNEST(ARRAY[y]) AS t(a)"
+  },
+  {
+   "sql": "SELECT a FROM x LATERAL VIEW EXPLODE(ARRAY(y)) t AS a",
+   "output_dialect": "duckdb",
+   "output_sql": "SELECT a FROM x CROSS JOIN UNNEST([y]) AS t(a)"
+  },
+  {
+   "sql": "SELECT a FROM x LATERAL VIEW EXPLODE(ARRAY(y)) t AS a",
+   "output_dialect": "hive",
+   "output_sql": "SELECT a FROM x LATERAL VIEW EXPLODE(ARRAY(y)) t AS a"
+  },
+  {
+   "sql": "SELECT a FROM x LATERAL VIEW EXPLODE(ARRAY(y)) t AS a",
+   "output_dialect": "spark",
+   "output_sql": "SELECT a FROM x LATERAL VIEW EXPLODE(ARRAY(y)) t AS a"
+  },
+  {
+   "sql": "SELECT fname, lname, age FROM person ORDER BY age DESC NULLS FIRST, fname ASC NULLS LAST, lname",
+   "output_dialect": "duckdb",
+   "output_sql": "SELECT fname, lname, age FROM person ORDER BY age DESC NULLS FIRST, fname ASC, lname NULLS FIRST"
+  },
+  {
+   "sql": "SELECT fname, lname, age FROM person ORDER BY age DESC NULLS FIRST, fname ASC NULLS LAST, lname",
+   "output_dialect": "presto",
+   "output_sql": "SELECT fname, lname, age FROM person ORDER BY age DESC NULLS FIRST, fname ASC, lname NULLS FIRST"
+  },
+  {
+   "sql": "SELECT fname, lname, age FROM person ORDER BY age DESC NULLS FIRST, fname ASC NULLS LAST, lname",
+   "output_dialect": "hive",
+   "output_sql": "SELECT fname, lname, age FROM person ORDER BY age DESC NULLS FIRST, fname ASC NULLS LAST, lname"
+  },
+  {
+   "sql": "SELECT fname, lname, age FROM person ORDER BY age DESC NULLS FIRST, fname ASC NULLS LAST, lname",
+   "output_dialect": "spark",
+   "output_sql": "SELECT fname, lname, age FROM person ORDER BY age DESC NULLS FIRST, fname ASC NULLS LAST, lname"
+  },
+  {
+   "sql": "PERCENTILE(x, 0.5)",
+   "output_dialect": "duckdb",
+   "output_sql": "QUANTILE(x, 0.5)"
+  },
+  {
+   "sql": "PERCENTILE(x, 0.5)",
+   "output_dialect": "presto",
+   "output_sql": "APPROX_PERCENTILE(x, 0.5)"
+  },
+  {
+   "sql": "PERCENTILE(x, 0.5)",
+   "output_dialect": "hive",
+   "output_sql": "PERCENTILE(x, 0.5)"
+  },
+  {
+   "sql": "PERCENTILE(x, 0.5)",
+   "output_dialect": "spark2",
+   "output_sql": "PERCENTILE(x, 0.5)"
+  },
+  {
+   "sql": "PERCENTILE(x, 0.5)",
+   "output_dialect": "spark",
+   "output_sql": "PERCENTILE(x, 0.5)"
+  },
+  {
+   "sql": "PERCENTILE(x, 0.5)",
+   "output_dialect": "databricks",
+   "output_sql": "PERCENTILE(x, 0.5)"
+  },
+  {
+   "sql": "PERCENTILE(DISTINCT x, 0.5)",
+   "output_dialect": "spark",
+   "output_sql": "PERCENTILE(DISTINCT x, 0.5)"
+  },
+  {
+   "sql": "PERCENTILE(DISTINCT x, 0.5)",
+   "output_dialect": "databricks",
+   "output_sql": "PERCENTILE(DISTINCT x, 0.5)"
+  },
+  {
+   "sql": "'\\''",
+   "output_dialect": "duckdb",
+   "output_sql": "''''"
+  },
+  {
+   "sql": "'\\''",
+   "output_dialect": "presto",
+   "output_sql": "''''"
+  },
+  {
+   "sql": "'\\''",
+   "output_dialect": "hive",
+   "output_sql": "'\\''"
+  },
+  {
+   "sql": "'\\''",
+   "output_dialect": "spark",
+   "output_sql": "'\\''"
+  },
+  {
+   "sql": "'\"x\"'",
+   "output_dialect": "duckdb",
+   "output_sql": "'\"x\"'"
+  },
+  {
+   "sql": "'\"x\"'",
+   "output_dialect": "presto",
+   "output_sql": "'\"x\"'"
+  },
+  {
+   "sql": "'\"x\"'",
+   "output_dialect": "hive",
+   "output_sql": "'\"x\"'"
+  },
+  {
+   "sql": "'\"x\"'",
+   "output_dialect": "spark",
+   "output_sql": "'\"x\"'"
+  },
+  {
+   "sql": "\"'x'\"",
+   "output_dialect": "duckdb",
+   "output_sql": "'''x'''"
+  },
+  {
+   "sql": "\"'x'\"",
+   "output_dialect": "presto",
+   "output_sql": "'''x'''"
+  },
+  {
+   "sql": "\"'x'\"",
+   "output_dialect": "hive",
+   "output_sql": "'\\'x\\''"
+  },
+  {
+   "sql": "\"'x'\"",
+   "output_dialect": "spark",
+   "output_sql": "'\\'x\\''"
+  },
+  {
+   "sql": "'\\\\\\\\a'",
+   "output_dialect": "drill",
+   "output_sql": "'\\\\\\\\a'"
+  },
+  {
+   "sql": "'\\\\\\\\a'",
+   "output_dialect": "duckdb",
+   "output_sql": "'\\\\a'"
+  },
+  {
+   "sql": "'\\\\\\\\a'",
+   "output_dialect": "hive",
+   "output_sql": "'\\\\\\\\a'"
+  },
+  {
+   "sql": "'\\\\\\\\a'",
+   "output_dialect": "presto",
+   "output_sql": "'\\\\a'"
+  },
+  {
+   "sql": "'\\\\\\\\a'",
+   "output_dialect": "spark",
+   "output_sql": "'\\\\\\\\a'"
+  },
+  {
+   "sql": "a RLIKE 'x'",
+   "output_dialect": "duckdb",
+   "output_sql": "REGEXP_MATCHES(a, 'x')"
+  },
+  {
+   "sql": "a RLIKE 'x'",
+   "output_dialect": "exasol",
+   "output_sql": "a REGEXP_LIKE '.*x.*'"
+  },
+  {
+   "sql": "a RLIKE 'x'",
+   "output_dialect": "presto",
+   "output_sql": "REGEXP_LIKE(a, 'x')"
+  },
+  {
+   "sql": "a RLIKE 'x'",
+   "output_dialect": "hive",
+   "output_sql": "a RLIKE 'x'"
+  },
+  {
+   "sql": "a RLIKE 'x'",
+   "output_dialect": "spark",
+   "output_sql": "a RLIKE 'x'"
+  },
+  {
+   "sql": "a REGEXP 'x'",
+   "output_dialect": "duckdb",
+   "output_sql": "REGEXP_MATCHES(a, 'x')"
+  },
+  {
+   "sql": "a REGEXP 'x'",
+   "output_dialect": "exasol",
+   "output_sql": "a REGEXP_LIKE '.*x.*'"
+  },
+  {
+   "sql": "a REGEXP 'x'",
+   "output_dialect": "presto",
+   "output_sql": "REGEXP_LIKE(a, 'x')"
+  },
+  {
+   "sql": "a REGEXP 'x'",
+   "output_dialect": "hive",
+   "output_sql": "a RLIKE 'x'"
+  },
+  {
+   "sql": "a REGEXP 'x'",
+   "output_dialect": "spark",
+   "output_sql": "a RLIKE 'x'"
+  },
+  {
+   "sql": "DATEDIFF(a, b)",
+   "output_dialect": "duckdb",
+   "output_sql": "DATE_DIFF('DAY', CAST(b AS DATE), CAST(a AS DATE))"
+  },
+  {
+   "sql": "DATEDIFF(a, b)",
+   "output_dialect": "presto",
+   "output_sql": "DATE_DIFF('DAY', CAST(CAST(b AS TIMESTAMP) AS DATE), CAST(CAST(a AS TIMESTAMP) AS DATE))"
+  },
+  {
+   "sql": "DATEDIFF(a, b)",
+   "output_dialect": "hive",
+   "output_sql": "DATEDIFF(a, b)"
+  },
+  {
+   "sql": "DATEDIFF(a, b)",
+   "output_dialect": "spark",
+   "output_sql": "DATEDIFF(a, b)"
+  },
+  {
+   "sql": "DATEDIFF(a, b)",
+   "output_dialect": "",
+   "output_sql": "DATEDIFF(CAST(a AS DATE), CAST(b AS DATE))"
+  },
+  {
+   "sql": "from_unixtime(x, \"yyyy-MM-dd'T'HH\")",
+   "output_dialect": "duckdb",
+   "output_sql": "STRFTIME(TO_TIMESTAMP(x), '%Y-%m-%d''T''%H')"
+  },
+  {
+   "sql": "from_unixtime(x, \"yyyy-MM-dd'T'HH\")",
+   "output_dialect": "presto",
+   "output_sql": "DATE_FORMAT(FROM_UNIXTIME(x), '%Y-%m-%d''T''%H')"
+  },
+  {
+   "sql": "from_unixtime(x, \"yyyy-MM-dd'T'HH\")",
+   "output_dialect": "hive",
+   "output_sql": "FROM_UNIXTIME(x, 'yyyy-MM-dd\\'T\\'HH')"
+  },
+  {
+   "sql": "from_unixtime(x, \"yyyy-MM-dd'T'HH\")",
+   "output_dialect": "spark",
+   "output_sql": "FROM_UNIXTIME(x, 'yyyy-MM-dd\\'T\\'HH')"
+  },
+  {
+   "sql": "DATE_FORMAT('2020-01-01', 'yyyy-MM-dd HH:mm:ss')",
+   "output_dialect": "bigquery",
+   "output_sql": "FORMAT_DATE('%F %T', CAST('2020-01-01' AS DATETIME))"
+  },
+  {
+   "sql": "DATE_FORMAT('2020-01-01', 'yyyy-MM-dd HH:mm:ss')",
+   "output_dialect": "duckdb",
+   "output_sql": "STRFTIME(CAST('2020-01-01' AS TIMESTAMP), '%Y-%m-%d %H:%M:%S')"
+  },
+  {
+   "sql": "DATE_FORMAT('2020-01-01', 'yyyy-MM-dd HH:mm:ss')",
+   "output_dialect": "presto",
+   "output_sql": "DATE_FORMAT(CAST('2020-01-01' AS TIMESTAMP), '%Y-%m-%d %T')"
+  },
+  {
+   "sql": "DATE_FORMAT('2020-01-01', 'yyyy-MM-dd HH:mm:ss')",
+   "output_dialect": "hive",
+   "output_sql": "DATE_FORMAT('2020-01-01', 'yyyy-MM-dd HH:mm:ss')"
+  },
+  {
+   "sql": "DATE_FORMAT('2020-01-01', 'yyyy-MM-dd HH:mm:ss')",
+   "output_dialect": "spark",
+   "output_sql": "DATE_FORMAT('2020-01-01', 'yyyy-MM-dd HH:mm:ss')"
+  },
+  {
+   "sql": "DATE_ADD('2020-01-01', 1)",
+   "output_dialect": "",
+   "output_sql": "TS_OR_DS_ADD('2020-01-01', 1, DAY)"
+  },
+  {
+   "sql": "DATE_ADD('2020-01-01', 1)",
+   "output_dialect": "bigquery",
+   "output_sql": "DATE_ADD(CAST(CAST('2020-01-01' AS DATETIME) AS DATE), INTERVAL 1 DAY)"
+  },
+  {
+   "sql": "DATE_ADD('2020-01-01', 1)",
+   "output_dialect": "duckdb",
+   "output_sql": "CAST('2020-01-01' AS DATE) + INTERVAL 1 DAY"
+  },
+  {
+   "sql": "DATE_ADD('2020-01-01', 1)",
+   "output_dialect": "hive",
+   "output_sql": "DATE_ADD('2020-01-01', 1)"
+  },
+  {
+   "sql": "DATE_ADD('2020-01-01', 1)",
+   "output_dialect": "presto",
+   "output_sql": "DATE_ADD('DAY', 1, CAST(CAST('2020-01-01' AS TIMESTAMP) AS DATE))"
+  },
+  {
+   "sql": "DATE_ADD('2020-01-01', 1)",
+   "output_dialect": "redshift",
+   "output_sql": "DATEADD(DAY, 1, '2020-01-01')"
+  },
+  {
+   "sql": "DATE_ADD('2020-01-01', 1)",
+   "output_dialect": "snowflake",
+   "output_sql": "DATEADD(DAY, 1, CAST(CAST('2020-01-01' AS TIMESTAMP) AS DATE))"
+  },
+  {
+   "sql": "DATE_ADD('2020-01-01', 1)",
+   "output_dialect": "spark",
+   "output_sql": "DATE_ADD('2020-01-01', 1)"
+  },
+  {
+   "sql": "DATE_ADD('2020-01-01', 1)",
+   "output_dialect": "tsql",
+   "output_sql": "DATEADD(DAY, 1, CAST(CAST('2020-01-01' AS DATETIME2) AS DATE))"
+  },
+  {
+   "sql": "DATE_SUB('2020-01-01', 1)",
+   "output_dialect": "",
+   "output_sql": "TS_OR_DS_ADD('2020-01-01', 1 * -1, DAY)"
+  },
+  {
+   "sql": "DATE_SUB('2020-01-01', 1)",
+   "output_dialect": "bigquery",
+   "output_sql": "DATE_ADD(CAST(CAST('2020-01-01' AS DATETIME) AS DATE), INTERVAL (1 * -1) DAY)"
+  },
+  {
+   "sql": "DATE_SUB('2020-01-01', 1)",
+   "output_dialect": "duckdb",
+   "output_sql": "CAST('2020-01-01' AS DATE) + INTERVAL (1 * -1) DAY"
+  },
+  {
+   "sql": "DATE_SUB('2020-01-01', 1)",
+   "output_dialect": "hive",
+   "output_sql": "DATE_ADD('2020-01-01', 1 * -1)"
+  },
+  {
+   "sql": "DATE_SUB('2020-01-01', 1)",
+   "output_dialect": "presto",
+   "output_sql": "DATE_ADD('DAY', 1 * -1, CAST(CAST('2020-01-01' AS TIMESTAMP) AS DATE))"
+  },
+  {
+   "sql": "DATE_SUB('2020-01-01', 1)",
+   "output_dialect": "redshift",
+   "output_sql": "DATEADD(DAY, 1 * -1, '2020-01-01')"
+  },
+  {
+   "sql": "DATE_SUB('2020-01-01', 1)",
+   "output_dialect": "snowflake",
+   "output_sql": "DATEADD(DAY, 1 * -1, CAST(CAST('2020-01-01' AS TIMESTAMP) AS DATE))"
+  },
+  {
+   "sql": "DATE_SUB('2020-01-01', 1)",
+   "output_dialect": "spark",
+   "output_sql": "DATE_ADD('2020-01-01', 1 * -1)"
+  },
+  {
+   "sql": "DATE_SUB('2020-01-01', 1)",
+   "output_dialect": "tsql",
+   "output_sql": "DATEADD(DAY, 1 * -1, CAST(CAST('2020-01-01' AS DATETIME2) AS DATE))"
+  },
+  {
+   "sql": "DATEDIFF(TO_DATE(y), x)",
+   "output_dialect": "duckdb",
+   "output_sql": "DATE_DIFF('DAY', CAST(x AS DATE), TRY_CAST(y AS DATE))"
+  },
+  {
+   "sql": "DATEDIFF(TO_DATE(y), x)",
+   "output_dialect": "presto",
+   "output_sql": "DATE_DIFF('DAY', CAST(CAST(x AS TIMESTAMP) AS DATE), CAST(CAST(CAST(CAST(y AS TIMESTAMP) AS DATE) AS TIMESTAMP) AS DATE))"
+  },
+  {
+   "sql": "DATEDIFF(TO_DATE(y), x)",
+   "output_dialect": "hive",
+   "output_sql": "DATEDIFF(TO_DATE(y), x)"
+  },
+  {
+   "sql": "DATEDIFF(TO_DATE(y), x)",
+   "output_dialect": "spark",
+   "output_sql": "DATEDIFF(TO_DATE(y), x)"
+  },
+  {
+   "sql": "DATEDIFF(TO_DATE(y), x)",
+   "output_dialect": "",
+   "output_sql": "DATEDIFF(TRY_CAST(y AS DATE), CAST(x AS DATE))"
+  },
+  {
+   "sql": "UNIX_TIMESTAMP(x)",
+   "output_dialect": "duckdb",
+   "output_sql": "EPOCH(STRPTIME(x, '%Y-%m-%d %H:%M:%S'))"
+  },
+  {
+   "sql": "UNIX_TIMESTAMP(x)",
+   "output_dialect": "presto",
+   "output_sql": "TO_UNIXTIME(COALESCE(TRY(DATE_PARSE(CAST(x AS VARCHAR), '%Y-%m-%d %T')), PARSE_DATETIME(DATE_FORMAT(x, '%Y-%m-%d %T'), 'yyyy-MM-dd HH:mm:ss')))"
+  },
+  {
+   "sql": "UNIX_TIMESTAMP(x)",
+   "output_dialect": "hive",
+   "output_sql": "UNIX_TIMESTAMP(x)"
+  },
+  {
+   "sql": "UNIX_TIMESTAMP(x)",
+   "output_dialect": "spark",
+   "output_sql": "UNIX_TIMESTAMP(x)"
+  },
+  {
+   "sql": "UNIX_TIMESTAMP(x)",
+   "output_dialect": "",
+   "output_sql": "STR_TO_UNIX(x, '%Y-%m-%d %H:%M:%S')"
+  },
+  {
+   "sql": "DAY(x)",
+   "output_dialect": "duckdb",
+   "output_sql": "DAY(CAST(x AS DATE))"
+  },
+  {
+   "sql": "DAY(x)",
+   "output_dialect": "presto",
+   "output_sql": "DAY(CAST(CAST(x AS TIMESTAMP) AS DATE))"
+  },
+  {
+   "sql": "DAY(x)",
+   "output_dialect": "hive",
+   "output_sql": "DAY(x)"
+  },
+  {
+   "sql": "DAY(x)",
+   "output_dialect": "spark",
+   "output_sql": "DAY(x)"
+  },
+  {
+   "sql": "MONTH(x)",
+   "output_dialect": "duckdb",
+   "output_sql": "MONTH(CAST(x AS DATE))"
+  },
+  {
+   "sql": "MONTH(x)",
+   "output_dialect": "presto",
+   "output_sql": "MONTH(CAST(CAST(x AS TIMESTAMP) AS DATE))"
+  },
+  {
+   "sql": "MONTH(x)",
+   "output_dialect": "hive",
+   "output_sql": "MONTH(x)"
+  },
+  {
+   "sql": "MONTH(x)",
+   "output_dialect": "spark",
+   "output_sql": "MONTH(x)"
+  },
+  {
+   "sql": "YEAR(x)",
+   "output_dialect": "duckdb",
+   "output_sql": "YEAR(CAST(x AS DATE))"
+  },
+  {
+   "sql": "YEAR(x)",
+   "output_dialect": "presto",
+   "output_sql": "YEAR(CAST(CAST(x AS TIMESTAMP) AS DATE))"
+  },
+  {
+   "sql": "YEAR(x)",
+   "output_dialect": "hive",
+   "output_sql": "YEAR(x)"
+  },
+  {
+   "sql": "YEAR(x)",
+   "output_dialect": "spark",
+   "output_sql": "YEAR(x)"
+  }
+ ]
+}

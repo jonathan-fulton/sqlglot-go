@@ -1,0 +1,198 @@
+{
+ "dialect": "fabric",
+ "identity": [
+  {
+   "sql": "CAST(x AS TIME)",
+   "write_sql": "CAST(x AS TIME(6))"
+  },
+  {
+   "sql": "CAST(x AS DATETIME2)",
+   "write_sql": "CAST(x AS DATETIME2(6))"
+  },
+  {
+   "sql": "CAST(x AS TIME(3))"
+  },
+  {
+   "sql": "CAST(x AS DATETIME2(3))"
+  },
+  {
+   "sql": "CAST(x AS TIME(6))"
+  },
+  {
+   "sql": "CAST(x AS DATETIME2(6))"
+  },
+  {
+   "sql": "CAST(x AS TIME(7))",
+   "write_sql": "CAST(x AS TIME(6))"
+  },
+  {
+   "sql": "CAST(x AS DATETIME2(7))",
+   "write_sql": "CAST(x AS DATETIME2(6))"
+  },
+  {
+   "sql": "CAST(x AS TIME(9))",
+   "write_sql": "CAST(x AS TIME(6))"
+  },
+  {
+   "sql": "CAST(x AS DATETIME2(9))",
+   "write_sql": "CAST(x AS DATETIME2(6))"
+  },
+  {
+   "sql": "CAST(x AS TIMESTAMPTZ) AT TIME ZONE 'Pacific Standard Time'",
+   "write_sql": "CAST(CAST(x AS DATETIMEOFFSET(6)) AT TIME ZONE 'Pacific Standard Time' AS DATETIME2(6))"
+  },
+  {
+   "sql": "CAST(x AS TIMESTAMPTZ(3)) AT TIME ZONE 'Pacific Standard Time'",
+   "write_sql": "CAST(CAST(x AS DATETIMEOFFSET(3)) AT TIME ZONE 'Pacific Standard Time' AS DATETIME2(3))"
+  },
+  {
+   "sql": "CAST(x AS TIMESTAMPTZ(6)) AT TIME ZONE 'Pacific Standard Time'",
+   "write_sql": "CAST(CAST(x AS DATETIMEOFFSET(6)) AT TIME ZONE 'Pacific Standard Time' AS DATETIME2(6))"
+  },
+  {
+   "sql": "CAST(x AS TIMESTAMPTZ(9)) AT TIME ZONE 'Pacific Standard Time'",
+   "write_sql": "CAST(CAST(x AS DATETIMEOFFSET(6)) AT TIME ZONE 'Pacific Standard Time' AS DATETIME2(6))"
+  },
+  {
+   "sql": "CAST(x AS TIMESTAMPTZ)",
+   "write_sql": "CAST(x AS DATETIME2(6))"
+  },
+  {
+   "sql": "CAST(x AS TIMESTAMPTZ(3))",
+   "write_sql": "CAST(x AS DATETIME2(3))"
+  },
+  {
+   "sql": "CAST(x AS TIMESTAMPTZ(6))",
+   "write_sql": "CAST(x AS DATETIME2(6))"
+  },
+  {
+   "sql": "CAST(x AS TIMESTAMPTZ(9))",
+   "write_sql": "CAST(x AS DATETIME2(6))"
+  },
+  {
+   "sql": "CAST(x AS BOOLEAN)",
+   "write_sql": "CAST(x AS BIT)"
+  },
+  {
+   "sql": "CAST(x AS DATE)"
+  },
+  {
+   "sql": "CAST(x AS DATETIME)",
+   "write_sql": "CAST(x AS DATETIME2(6))"
+  },
+  {
+   "sql": "CAST(x AS DECIMAL)"
+  },
+  {
+   "sql": "CAST(x AS DOUBLE)",
+   "write_sql": "CAST(x AS FLOAT)"
+  },
+  {
+   "sql": "CAST(x AS IMAGE)",
+   "write_sql": "CAST(x AS VARBINARY)"
+  },
+  {
+   "sql": "CAST(x AS INT)"
+  },
+  {
+   "sql": "CAST(x AS JSON)",
+   "write_sql": "CAST(x AS VARCHAR)"
+  },
+  {
+   "sql": "CAST(x AS MONEY)",
+   "write_sql": "CAST(x AS DECIMAL)"
+  },
+  {
+   "sql": "CAST(x AS NCHAR)",
+   "write_sql": "CAST(x AS CHAR)"
+  },
+  {
+   "sql": "CAST(x AS NVARCHAR)",
+   "write_sql": "CAST(x AS VARCHAR)"
+  },
+  {
+   "sql": "CAST(x AS ROWVERSION)"
+  },
+  {
+   "sql": "CAST(x AS SMALLDATETIME)",
+   "write_sql": "CAST(x AS DATETIME2(6))"
+  },
+  {
+   "sql": "CAST(x AS SMALLMONEY)",
+   "write_sql": "CAST(x AS DECIMAL)"
+  },
+  {
+   "sql": "CAST(x AS TEXT)",
+   "write_sql": "CAST(x AS VARCHAR(MAX))"
+  },
+  {
+   "sql": "CAST(x AS TIMESTAMP)",
+   "write_sql": "CAST(x AS DATETIME2(6))"
+  },
+  {
+   "sql": "CAST(x AS TIMESTAMPNTZ)",
+   "write_sql": "CAST(x AS DATETIME2(6))"
+  },
+  {
+   "sql": "CAST(x AS TINYINT)",
+   "write_sql": "CAST(x AS SMALLINT)"
+  },
+  {
+   "sql": "CAST(x AS UTINYINT)",
+   "write_sql": "CAST(x AS SMALLINT)"
+  },
+  {
+   "sql": "CAST(x AS UUID)",
+   "write_sql": "CAST(x AS UNIQUEIDENTIFIER)"
+  },
+  {
+   "sql": "CAST(x AS VARIANT)",
+   "write_sql": "CAST(x AS SQL_VARIANT)"
+  },
+  {
+   "sql": "CAST(x AS XML)",
+   "write_sql": "CAST(x AS VARCHAR)"
+  },
+  {
+   "sql": "UNIX_TO_TIME(column)",
+   "write_sql": "DATEADD(MICROSECONDS, CAST(ROUND(column * 1e6, 0) AS BIGINT), CAST('1970-01-01' AS DATETIME2(6)))"
+  },
+  {
+   "sql": "CREATE TABLE t (col VARCHAR)",
+   "write_sql": "CREATE TABLE t (col VARCHAR(1))"
+  },
+  {
+   "sql": "CREATE TABLE t (col VARCHAR(50))"
+  },
+  {
+   "sql": "CREATE TABLE t (col CHAR)",
+   "write_sql": "CREATE TABLE t (col CHAR(1))"
+  },
+  {
+   "sql": "CREATE TABLE t (col CHAR(10))"
+  }
+ ],
+ "read": [
+  {
+   "sql": "CREATE TABLE t (col VARCHAR(MAX))",
+   "input_dialect": "postgres",
+   "input_sql": "CREATE TABLE t (col VARCHAR)"
+  },
+  {
+   "sql": "CREATE TABLE t (col VARCHAR(MAX))",
+   "input_dialect": "tsql",
+   "input_sql": "CREATE TABLE t (col VARCHAR(MAX))"
+  },
+  {
+   "sql": "CREATE TABLE t (col CHAR(MAX))",
+   "input_dialect": "postgres",
+   "input_sql": "CREATE TABLE t (col CHAR)"
+  },
+  {
+   "sql": "CREATE TABLE t (col CHAR(MAX))",
+   "input_dialect": "tsql",
+   "input_sql": "CREATE TABLE t (col CHAR(MAX))"
+  }
+ ],
+ "write": []
+}

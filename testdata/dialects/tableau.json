@@ -1,0 +1,128 @@
+{
+ "dialect": "tableau",
+ "identity": [],
+ "read": [
+  {
+   "sql": "IF x = 'a' THEN y ELSE NULL END",
+   "input_dialect": "presto",
+   "input_sql": "IF(x = 'a', y, NULL)"
+  },
+  {
+   "sql": "IFNULL(a, 0)",
+   "input_dialect": "presto",
+   "input_sql": "COALESCE(a, 0)"
+  },
+  {
+   "sql": "COUNTD(a)",
+   "input_dialect": "presto",
+   "input_sql": "COUNT(DISTINCT a)"
+  },
+  {
+   "sql": "COUNTD((a))",
+   "input_dialect": "presto",
+   "input_sql": "COUNT(DISTINCT(a))"
+  },
+  {
+   "sql": "COUNT(a)",
+   "input_dialect": "presto",
+   "input_sql": "COUNT(a)"
+  }
+ ],
+ "write": [
+  {
+   "sql": "[x]",
+   "output_dialect": "hive",
+   "output_sql": "`x`"
+  },
+  {
+   "sql": "[x]",
+   "output_dialect": "tableau",
+   "output_sql": "[x]"
+  },
+  {
+   "sql": "\"x\"",
+   "output_dialect": "hive",
+   "output_sql": "'x'"
+  },
+  {
+   "sql": "\"x\"",
+   "output_dialect": "tableau",
+   "output_sql": "'x'"
+  },
+  {
+   "sql": "IF x = 'a' THEN y ELSE NULL END",
+   "output_dialect": "presto",
+   "output_sql": "IF(x = 'a', y, NULL)"
+  },
+  {
+   "sql": "IF x = 'a' THEN y ELSE NULL END",
+   "output_dialect": "hive",
+   "output_sql": "IF(x = 'a', y, NULL)"
+  },
+  {
+   "sql": "IF x = 'a' THEN y ELSE NULL END",
+   "output_dialect": "tableau",
+   "output_sql": "IF x = 'a' THEN y ELSE NULL END"
+  },
+  {
+   "sql": "IFNULL(a, 0)",
+   "output_dialect": "presto",
+   "output_sql": "COALESCE(a, 0)"
+  },
+  {
+   "sql": "IFNULL(a, 0)",
+   "output_dialect": "hive",
+   "output_sql": "COALESCE(a, 0)"
+  },
+  {
+   "sql": "IFNULL(a, 0)",
+   "output_dialect": "tableau",
+   "output_sql": "IFNULL(a, 0)"
+  },
+  {
+   "sql": "COUNTD(a)",
+   "output_dialect": "presto",
+   "output_sql": "COUNT(DISTINCT a)"
+  },
+  {
+   "sql": "COUNTD(a)",
+   "output_dialect": "hive",
+   "output_sql": "COUNT(DISTINCT a)"
+  },
+  {
+   "sql": "COUNTD(a)",
+   "output_dialect": "tableau",
+   "output_sql": "COUNTD(a)"
+  },
+  {
+   "sql": "COUNTD((a))",
+   "output_dialect": "presto",
+   "output_sql": "COUNT(DISTINCT (a))"
+  },
+  {
+   "sql": "COUNTD((a))",
+   "output_dialect": "hive",
+   "output_sql": "COUNT(DISTINCT (a))"
+  },
+  {
+   "sql": "COUNTD((a))",
+   "output_dialect": "tableau",
+   "output_sql": "COUNTD((a))"
+  },
+  {
+   "sql": "COUNT(a)",
+   "output_dialect": "presto",
+   "output_sql": "COUNT(a)"
+  },
+  {
+   "sql": "COUNT(a)",
+   "output_dialect": "hive",
+   "output_sql": "COUNT(a)"
+  },
+  {
+   "sql": "COUNT(a)",
+   "output_dialect": "tableau",
+   "output_sql": "COUNT(a)"
+  }
+ ]
+}

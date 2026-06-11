@@ -1,0 +1,1776 @@
+{
+ "dialect": "presto",
+ "identity": [
+  {
+   "sql": "ANALYZE tbl"
+  },
+  {
+   "sql": "ANALYZE tbl WITH (prop1=val1, prop2=val2)"
+  },
+  {
+   "sql": "DEALLOCATE PREPARE my_query",
+   "command_warning": true
+  },
+  {
+   "sql": "DESCRIBE INPUT x",
+   "command_warning": true
+  },
+  {
+   "sql": "DESCRIBE OUTPUT x",
+   "command_warning": true
+  },
+  {
+   "sql": "SELECT * FROM x qualify",
+   "write_sql": "SELECT * FROM x AS qualify"
+  },
+  {
+   "sql": "CAST(x AS IPADDRESS)"
+  },
+  {
+   "sql": "CAST(x AS IPPREFIX)"
+  },
+  {
+   "sql": "CAST(TDIGEST_AGG(1) AS TDIGEST)"
+  },
+  {
+   "sql": "CAST(x AS HYPERLOGLOG)"
+  },
+  {
+   "sql": "RESET SESSION hive.optimized_reader_enabled",
+   "command_warning": true
+  },
+  {
+   "sql": "TIMESTAMP '2025-06-20 11:22:29 Europe/Prague'",
+   "write_sql": "CAST('2025-06-20 11:22:29 Europe/Prague' AS TIMESTAMP WITH TIME ZONE)"
+  },
+  {
+   "sql": "CREATE OR REPLACE VIEW v SECURITY DEFINER AS SELECT id FROM t"
+  },
+  {
+   "sql": "CREATE OR REPLACE VIEW v SECURITY INVOKER AS SELECT id FROM t"
+  },
+  {
+   "sql": "FROM_UTF8(x, y)"
+  },
+  {
+   "sql": "SELECT\n  *\nFROM orders\nMATCH_RECOGNIZE (\n  PARTITION BY custkey\n  ORDER BY\n    orderdate\n  MEASURES\n    A.totalprice AS starting_price,\n    LAST(B.totalprice) AS bottom_price,\n    LAST(C.totalprice) AS top_price\n  ONE ROW PER MATCH\n  AFTER MATCH SKIP PAST LAST ROW\n  PATTERN (A B+ C+ D+)\n  DEFINE\n    B AS totalprice < PREV(totalprice),\n    C AS totalprice > PREV(totalprice) AND totalprice <= A.totalprice,\n    D AS totalprice > PREV(totalprice),\n    E AS MAX(foo) >= NEXT(bar)\n)",
+   "pretty": true
+  },
+  {
+   "sql": "FROM_UNIXTIME(a, b)"
+  },
+  {
+   "sql": "FROM_UNIXTIME(a, b, c)"
+  },
+  {
+   "sql": "TRIM(a, b)"
+  },
+  {
+   "sql": "VAR_POP(a)"
+  },
+  {
+   "sql": "DATE_ADD('DAY', 1, y)"
+  },
+  {
+   "sql": "DATE_ADD('DAY', FLOOR(5), y)"
+  },
+  {
+   "sql": "SELECT DATE_ADD('DAY', MOD(5, 2.5), y), DATE_ADD('DAY', CEIL(5.5), y)",
+   "write_sql": "SELECT DATE_ADD('DAY', CAST(5 % 2.5 AS BIGINT), y), DATE_ADD('DAY', CAST(CEIL(5.5) AS BIGINT), y)"
+  }
+ ],
+ "read": [
+  {
+   "sql": "BITWISE_AND_AGG(x)",
+   "input_dialect": "presto",
+   "input_sql": "BITWISE_AND_AGG(x)"
+  },
+  {
+   "sql": "BITWISE_AND_AGG(x)",
+   "input_dialect": "trino",
+   "input_sql": "BITWISE_AND_AGG(x)"
+  },
+  {
+   "sql": "BITWISE_AND_AGG(x)",
+   "input_dialect": "oracle",
+   "input_sql": "BITWISE_AND_AGG(x)"
+  },
+  {
+   "sql": "BITWISE_OR_AGG(x)",
+   "input_dialect": "presto",
+   "input_sql": "BITWISE_OR_AGG(x)"
+  },
+  {
+   "sql": "BITWISE_OR_AGG(x)",
+   "input_dialect": "trino",
+   "input_sql": "BITWISE_OR_AGG(x)"
+  },
+  {
+   "sql": "BITWISE_OR_AGG(x)",
+   "input_dialect": "oracle",
+   "input_sql": "BITWISE_OR_AGG(x)"
+  },
+  {
+   "sql": "BITWISE_XOR_AGG(x)",
+   "input_dialect": "presto",
+   "input_sql": "BITWISE_XOR_AGG(x)"
+  },
+  {
+   "sql": "BITWISE_XOR_AGG(x)",
+   "input_dialect": "trino",
+   "input_sql": "BITWISE_XOR_AGG(x)"
+  },
+  {
+   "sql": "BITWISE_XOR_AGG(x)",
+   "input_dialect": "oracle",
+   "input_sql": "BITWISE_XOR_AGG(x)"
+  },
+  {
+   "sql": "CAST(x AS BOOLEAN)",
+   "input_dialect": "tsql",
+   "input_sql": "CAST(x AS BIT)"
+  },
+  {
+   "sql": "SELECT CAST('10C' AS INTEGER)",
+   "input_dialect": "postgres",
+   "input_sql": "SELECT CAST('10C' AS INTEGER)"
+  },
+  {
+   "sql": "SELECT CAST('10C' AS INTEGER)",
+   "input_dialect": "presto",
+   "input_sql": "SELECT CAST('10C' AS INTEGER)"
+  },
+  {
+   "sql": "SELECT CAST('10C' AS INTEGER)",
+   "input_dialect": "redshift",
+   "input_sql": "SELECT CAST('10C' AS INTEGER)"
+  },
+  {
+   "sql": "SELECT CAST('1970-01-01 00:00:00' AS TIMESTAMP)",
+   "input_dialect": "postgres",
+   "input_sql": "SELECT 'epoch'::TIMESTAMP"
+  },
+  {
+   "sql": "FROM_BASE64(x)",
+   "input_dialect": "hive",
+   "input_sql": "UNBASE64(x)"
+  },
+  {
+   "sql": "TO_BASE64(x)",
+   "input_dialect": "hive",
+   "input_sql": "BASE64(x)"
+  },
+  {
+   "sql": "TO_UTF8(x)",
+   "input_dialect": "duckdb",
+   "input_sql": "ENCODE(x)"
+  },
+  {
+   "sql": "TO_UTF8(x)",
+   "input_dialect": "spark",
+   "input_sql": "ENCODE(x, 'utf-8')"
+  },
+  {
+   "sql": "FROM_UTF8(x)",
+   "input_dialect": "duckdb",
+   "input_sql": "DECODE(x)"
+  },
+  {
+   "sql": "FROM_UTF8(x)",
+   "input_dialect": "spark",
+   "input_sql": "DECODE(x, 'utf-8')"
+  },
+  {
+   "sql": "REPLACE(subject, pattern, replacement)",
+   "input_dialect": "bigquery",
+   "input_sql": "REPLACE(subject, pattern, replacement)"
+  },
+  {
+   "sql": "REPLACE(subject, pattern, replacement)",
+   "input_dialect": "duckdb",
+   "input_sql": "REPLACE(subject, pattern, replacement)"
+  },
+  {
+   "sql": "REPLACE(subject, pattern, replacement)",
+   "input_dialect": "hive",
+   "input_sql": "REPLACE(subject, pattern, replacement)"
+  },
+  {
+   "sql": "REPLACE(subject, pattern, replacement)",
+   "input_dialect": "spark",
+   "input_sql": "REPLACE(subject, pattern, replacement)"
+  },
+  {
+   "sql": "REPLACE(subject, pattern, replacement)",
+   "input_dialect": "presto",
+   "input_sql": "REPLACE(subject, pattern, replacement)"
+  },
+  {
+   "sql": "SIGN(x)",
+   "input_dialect": "presto",
+   "input_sql": "SIGN(x)"
+  },
+  {
+   "sql": "SIGN(x)",
+   "input_dialect": "spark",
+   "input_sql": "SIGNUM(x)"
+  },
+  {
+   "sql": "SIGN(x)",
+   "input_dialect": "starrocks",
+   "input_sql": "SIGN(x)"
+  },
+  {
+   "sql": "SELECT DATE_ADD('DAY', 1, CAST(CURRENT_DATE AS TIMESTAMP))",
+   "input_dialect": "redshift",
+   "input_sql": "SELECT DATEADD(DAY, 1, CURRENT_DATE)"
+  },
+  {
+   "sql": "((DAY_OF_WEEK(CAST(CAST(TRY_CAST('2012-08-08 01:00:00' AS TIMESTAMP WITH TIME ZONE) AS TIMESTAMP) AS DATE)) % 7) + 1)",
+   "input_dialect": "spark",
+   "input_sql": "DAYOFWEEK(CAST('2012-08-08 01:00:00' AS TIMESTAMP))"
+  },
+  {
+   "sql": "DAY_OF_WEEK(CAST('2012-08-08 01:00:00' AS TIMESTAMP))",
+   "input_dialect": "duckdb",
+   "input_sql": "ISODOW(CAST('2012-08-08 01:00:00' AS TIMESTAMP))"
+  },
+  {
+   "sql": "SELECT AT_TIMEZONE(CAST('2012-10-31 00:00' AS TIMESTAMP WITH TIME ZONE), 'America/Sao_Paulo')",
+   "input_dialect": "spark",
+   "input_sql": "SELECT FROM_UTC_TIMESTAMP(TIMESTAMP '2012-10-31 00:00', 'America/Sao_Paulo')"
+  },
+  {
+   "sql": "CAST(x AS TIMESTAMP)",
+   "input_dialect": "mysql",
+   "input_sql": "CAST(x AS DATETIME)"
+  },
+  {
+   "sql": "CAST(x AS TIMESTAMP)",
+   "input_dialect": "clickhouse",
+   "input_sql": "CAST(x AS DATETIME64)"
+  },
+  {
+   "sql": "CAST(x AS TIMESTAMP)",
+   "input_dialect": "mysql",
+   "input_sql": "TIMESTAMP(x)"
+  },
+  {
+   "sql": "DATE_ADD('DAY', CAST(x AS BIGINT), y)",
+   "input_dialect": "presto",
+   "input_sql": "DATE_ADD('DAY', x, y)"
+  },
+  {
+   "sql": "DATE_ADD('MINUTE', CAST(FLOOR(CAST(EXTRACT(MINUTE FROM CURRENT_TIMESTAMP) AS DOUBLE) / NULLIF(30, 0)) * 30 AS BIGINT), col)",
+   "input_dialect": "spark",
+   "input_sql": "TIMESTAMPADD(MINUTE, FLOOR(EXTRACT(MINUTE FROM CURRENT_TIMESTAMP)/30)*30, col)"
+  },
+  {
+   "sql": "SELECT WEEK_OF_YEAR(y)",
+   "input_dialect": "presto",
+   "input_sql": "SELECT WEEK(y)"
+  }
+ ],
+ "write": [
+  {
+   "sql": "CAST(x AS BOOLEAN)",
+   "output_dialect": "presto",
+   "output_sql": "CAST(x AS BOOLEAN)"
+  },
+  {
+   "sql": "CAST(x AS BOOLEAN)",
+   "output_dialect": "tsql",
+   "output_sql": "CAST(x AS BIT)"
+  },
+  {
+   "sql": "SELECT FROM_ISO8601_TIMESTAMP('2020-05-11T11:15:05')",
+   "output_dialect": "duckdb",
+   "output_sql": "SELECT CAST('2020-05-11T11:15:05' AS TIMESTAMPTZ)"
+  },
+  {
+   "sql": "SELECT FROM_ISO8601_TIMESTAMP('2020-05-11T11:15:05')",
+   "output_dialect": "presto",
+   "output_sql": "SELECT FROM_ISO8601_TIMESTAMP('2020-05-11T11:15:05')"
+  },
+  {
+   "sql": "CAST(x AS INTERVAL YEAR TO MONTH)",
+   "output_dialect": "oracle",
+   "output_sql": "CAST(x AS INTERVAL YEAR TO MONTH)"
+  },
+  {
+   "sql": "CAST(x AS INTERVAL YEAR TO MONTH)",
+   "output_dialect": "presto",
+   "output_sql": "CAST(x AS INTERVAL YEAR TO MONTH)"
+  },
+  {
+   "sql": "CAST(x AS INTERVAL DAY TO SECOND)",
+   "output_dialect": "oracle",
+   "output_sql": "CAST(x AS INTERVAL DAY TO SECOND)"
+  },
+  {
+   "sql": "CAST(x AS INTERVAL DAY TO SECOND)",
+   "output_dialect": "presto",
+   "output_sql": "CAST(x AS INTERVAL DAY TO SECOND)"
+  },
+  {
+   "sql": "FROM_BASE64(x)",
+   "output_dialect": "hive",
+   "output_sql": "UNBASE64(x)"
+  },
+  {
+   "sql": "FROM_BASE64(x)",
+   "output_dialect": "presto",
+   "output_sql": "FROM_BASE64(x)"
+  },
+  {
+   "sql": "TO_BASE64(x)",
+   "output_dialect": "hive",
+   "output_sql": "BASE64(x)"
+  },
+  {
+   "sql": "TO_BASE64(x)",
+   "output_dialect": "presto",
+   "output_sql": "TO_BASE64(x)"
+  },
+  {
+   "sql": "CAST(a AS ARRAY(INT))",
+   "output_dialect": "bigquery",
+   "output_sql": "CAST(a AS ARRAY<INT64>)"
+  },
+  {
+   "sql": "CAST(a AS ARRAY(INT))",
+   "output_dialect": "duckdb",
+   "output_sql": "CAST(a AS INT[])"
+  },
+  {
+   "sql": "CAST(a AS ARRAY(INT))",
+   "output_dialect": "presto",
+   "output_sql": "CAST(a AS ARRAY(INTEGER))"
+  },
+  {
+   "sql": "CAST(a AS ARRAY(INT))",
+   "output_dialect": "spark",
+   "output_sql": "CAST(a AS ARRAY<INT>)"
+  },
+  {
+   "sql": "CAST(a AS ARRAY(INT))",
+   "output_dialect": "snowflake",
+   "output_sql": "CAST(a AS ARRAY(INT))"
+  },
+  {
+   "sql": "CAST(a AS VARCHAR)",
+   "output_dialect": "bigquery",
+   "output_sql": "CAST(a AS STRING)"
+  },
+  {
+   "sql": "CAST(a AS VARCHAR)",
+   "output_dialect": "duckdb",
+   "output_sql": "CAST(a AS TEXT)"
+  },
+  {
+   "sql": "CAST(a AS VARCHAR)",
+   "output_dialect": "presto",
+   "output_sql": "CAST(a AS VARCHAR)"
+  },
+  {
+   "sql": "CAST(a AS VARCHAR)",
+   "output_dialect": "spark",
+   "output_sql": "CAST(a AS STRING)"
+  },
+  {
+   "sql": "CAST(ARRAY[1, 2] AS ARRAY(BIGINT))",
+   "output_dialect": "bigquery",
+   "output_sql": "ARRAY<INT64>[1, 2]"
+  },
+  {
+   "sql": "CAST(ARRAY[1, 2] AS ARRAY(BIGINT))",
+   "output_dialect": "duckdb",
+   "output_sql": "CAST([1, 2] AS BIGINT[])"
+  },
+  {
+   "sql": "CAST(ARRAY[1, 2] AS ARRAY(BIGINT))",
+   "output_dialect": "presto",
+   "output_sql": "CAST(ARRAY[1, 2] AS ARRAY(BIGINT))"
+  },
+  {
+   "sql": "CAST(ARRAY[1, 2] AS ARRAY(BIGINT))",
+   "output_dialect": "spark",
+   "output_sql": "CAST(ARRAY(1, 2) AS ARRAY<BIGINT>)"
+  },
+  {
+   "sql": "CAST(ARRAY[1, 2] AS ARRAY(BIGINT))",
+   "output_dialect": "snowflake",
+   "output_sql": "CAST([1, 2] AS ARRAY(BIGINT))"
+  },
+  {
+   "sql": "CAST(MAP(ARRAY['key'], ARRAY[1]) AS MAP(VARCHAR, INT))",
+   "output_dialect": "duckdb",
+   "output_sql": "CAST(MAP(['key'], [1]) AS MAP(TEXT, INT))"
+  },
+  {
+   "sql": "CAST(MAP(ARRAY['key'], ARRAY[1]) AS MAP(VARCHAR, INT))",
+   "output_dialect": "presto",
+   "output_sql": "CAST(MAP(ARRAY['key'], ARRAY[1]) AS MAP(VARCHAR, INTEGER))"
+  },
+  {
+   "sql": "CAST(MAP(ARRAY['key'], ARRAY[1]) AS MAP(VARCHAR, INT))",
+   "output_dialect": "hive",
+   "output_sql": "CAST(MAP('key', 1) AS MAP<STRING, INT>)"
+  },
+  {
+   "sql": "CAST(MAP(ARRAY['key'], ARRAY[1]) AS MAP(VARCHAR, INT))",
+   "output_dialect": "snowflake",
+   "output_sql": "CAST(OBJECT_CONSTRUCT('key', 1) AS MAP(VARCHAR, INT))"
+  },
+  {
+   "sql": "CAST(MAP(ARRAY['key'], ARRAY[1]) AS MAP(VARCHAR, INT))",
+   "output_dialect": "spark",
+   "output_sql": "CAST(MAP_FROM_ARRAYS(ARRAY('key'), ARRAY(1)) AS MAP<STRING, INT>)"
+  },
+  {
+   "sql": "CAST(MAP(ARRAY['a','b','c'], ARRAY[ARRAY[1], ARRAY[2], ARRAY[3]]) AS MAP(VARCHAR, ARRAY(INT)))",
+   "output_dialect": "bigquery",
+   "output_sql": "CAST(MAP(['a', 'b', 'c'], [[1], [2], [3]]) AS MAP<STRING, ARRAY<INT64>>)"
+  },
+  {
+   "sql": "CAST(MAP(ARRAY['a','b','c'], ARRAY[ARRAY[1], ARRAY[2], ARRAY[3]]) AS MAP(VARCHAR, ARRAY(INT)))",
+   "output_dialect": "duckdb",
+   "output_sql": "CAST(MAP(['a', 'b', 'c'], [[1], [2], [3]]) AS MAP(TEXT, INT[]))"
+  },
+  {
+   "sql": "CAST(MAP(ARRAY['a','b','c'], ARRAY[ARRAY[1], ARRAY[2], ARRAY[3]]) AS MAP(VARCHAR, ARRAY(INT)))",
+   "output_dialect": "presto",
+   "output_sql": "CAST(MAP(ARRAY['a', 'b', 'c'], ARRAY[ARRAY[1], ARRAY[2], ARRAY[3]]) AS MAP(VARCHAR, ARRAY(INTEGER)))"
+  },
+  {
+   "sql": "CAST(MAP(ARRAY['a','b','c'], ARRAY[ARRAY[1], ARRAY[2], ARRAY[3]]) AS MAP(VARCHAR, ARRAY(INT)))",
+   "output_dialect": "hive",
+   "output_sql": "CAST(MAP('a', ARRAY(1), 'b', ARRAY(2), 'c', ARRAY(3)) AS MAP<STRING, ARRAY<INT>>)"
+  },
+  {
+   "sql": "CAST(MAP(ARRAY['a','b','c'], ARRAY[ARRAY[1], ARRAY[2], ARRAY[3]]) AS MAP(VARCHAR, ARRAY(INT)))",
+   "output_dialect": "spark",
+   "output_sql": "CAST(MAP_FROM_ARRAYS(ARRAY('a', 'b', 'c'), ARRAY(ARRAY(1), ARRAY(2), ARRAY(3))) AS MAP<STRING, ARRAY<INT>>)"
+  },
+  {
+   "sql": "CAST(MAP(ARRAY['a','b','c'], ARRAY[ARRAY[1], ARRAY[2], ARRAY[3]]) AS MAP(VARCHAR, ARRAY(INT)))",
+   "output_dialect": "snowflake",
+   "output_sql": "CAST(OBJECT_CONSTRUCT('a', [1], 'b', [2], 'c', [3]) AS MAP(VARCHAR, ARRAY(INT)))"
+  },
+  {
+   "sql": "CAST(x AS TIME(5) WITH TIME ZONE)",
+   "output_dialect": "duckdb",
+   "output_sql": "CAST(x AS TIMETZ)"
+  },
+  {
+   "sql": "CAST(x AS TIME(5) WITH TIME ZONE)",
+   "output_dialect": "postgres",
+   "output_sql": "CAST(x AS TIMETZ(5))"
+  },
+  {
+   "sql": "CAST(x AS TIME(5) WITH TIME ZONE)",
+   "output_dialect": "presto",
+   "output_sql": "CAST(x AS TIME(5) WITH TIME ZONE)"
+  },
+  {
+   "sql": "CAST(x AS TIME(5) WITH TIME ZONE)",
+   "output_dialect": "redshift",
+   "output_sql": "CAST(x AS TIME(5) WITH TIME ZONE)"
+  },
+  {
+   "sql": "CAST(x AS TIMESTAMP(9) WITH TIME ZONE)",
+   "output_dialect": "bigquery",
+   "output_sql": "CAST(x AS TIMESTAMP)"
+  },
+  {
+   "sql": "CAST(x AS TIMESTAMP(9) WITH TIME ZONE)",
+   "output_dialect": "duckdb",
+   "output_sql": "CAST(x AS TIMESTAMPTZ)"
+  },
+  {
+   "sql": "CAST(x AS TIMESTAMP(9) WITH TIME ZONE)",
+   "output_dialect": "presto",
+   "output_sql": "CAST(x AS TIMESTAMP(9) WITH TIME ZONE)"
+  },
+  {
+   "sql": "CAST(x AS TIMESTAMP(9) WITH TIME ZONE)",
+   "output_dialect": "hive",
+   "output_sql": "CAST(x AS TIMESTAMP)"
+  },
+  {
+   "sql": "CAST(x AS TIMESTAMP(9) WITH TIME ZONE)",
+   "output_dialect": "spark",
+   "output_sql": "CAST(x AS TIMESTAMP)"
+  },
+  {
+   "sql": "CREATE TABLE test WITH (FORMAT = 'PARQUET') AS SELECT 1",
+   "output_dialect": "duckdb",
+   "output_sql": "CREATE TABLE test AS SELECT 1"
+  },
+  {
+   "sql": "CREATE TABLE test WITH (FORMAT = 'PARQUET') AS SELECT 1",
+   "output_dialect": "presto",
+   "output_sql": "CREATE TABLE test WITH (format='PARQUET') AS SELECT 1"
+  },
+  {
+   "sql": "CREATE TABLE test WITH (FORMAT = 'PARQUET') AS SELECT 1",
+   "output_dialect": "hive",
+   "output_sql": "CREATE TABLE test STORED AS PARQUET AS SELECT 1"
+  },
+  {
+   "sql": "CREATE TABLE test WITH (FORMAT = 'PARQUET') AS SELECT 1",
+   "output_dialect": "spark",
+   "output_sql": "CREATE TABLE test USING PARQUET AS SELECT 1"
+  },
+  {
+   "sql": "CREATE TABLE test STORED AS 'PARQUET' AS SELECT 1",
+   "output_dialect": "duckdb",
+   "output_sql": "CREATE TABLE test AS SELECT 1"
+  },
+  {
+   "sql": "CREATE TABLE test STORED AS 'PARQUET' AS SELECT 1",
+   "output_dialect": "presto",
+   "output_sql": "CREATE TABLE test WITH (format='PARQUET') AS SELECT 1"
+  },
+  {
+   "sql": "CREATE TABLE test STORED AS 'PARQUET' AS SELECT 1",
+   "output_dialect": "hive",
+   "output_sql": "CREATE TABLE test STORED AS PARQUET AS SELECT 1"
+  },
+  {
+   "sql": "CREATE TABLE test STORED AS 'PARQUET' AS SELECT 1",
+   "output_dialect": "spark",
+   "output_sql": "CREATE TABLE test STORED AS PARQUET AS SELECT 1"
+  },
+  {
+   "sql": "CREATE TABLE test WITH (FORMAT = 'PARQUET', X = '1', Z = '2') AS SELECT 1",
+   "output_dialect": "duckdb",
+   "output_sql": "CREATE TABLE test AS SELECT 1"
+  },
+  {
+   "sql": "CREATE TABLE test WITH (FORMAT = 'PARQUET', X = '1', Z = '2') AS SELECT 1",
+   "output_dialect": "presto",
+   "output_sql": "CREATE TABLE test WITH (format='PARQUET', X='1', Z='2') AS SELECT 1"
+  },
+  {
+   "sql": "CREATE TABLE test WITH (FORMAT = 'PARQUET', X = '1', Z = '2') AS SELECT 1",
+   "output_dialect": "hive",
+   "output_sql": "CREATE TABLE test STORED AS PARQUET TBLPROPERTIES ('X'='1', 'Z'='2') AS SELECT 1"
+  },
+  {
+   "sql": "CREATE TABLE test WITH (FORMAT = 'PARQUET', X = '1', Z = '2') AS SELECT 1",
+   "output_dialect": "spark",
+   "output_sql": "CREATE TABLE test USING PARQUET TBLPROPERTIES ('X'='1', 'Z'='2') AS SELECT 1"
+  },
+  {
+   "sql": "CREATE TABLE x (w VARCHAR, y INTEGER, z INTEGER) WITH (PARTITIONED_BY=ARRAY['y', 'z'])",
+   "output_dialect": "duckdb",
+   "output_sql": "CREATE TABLE x (w TEXT, y INT, z INT)"
+  },
+  {
+   "sql": "CREATE TABLE x (w VARCHAR, y INTEGER, z INTEGER) WITH (PARTITIONED_BY=ARRAY['y', 'z'])",
+   "output_dialect": "presto",
+   "output_sql": "CREATE TABLE x (w VARCHAR, y INTEGER, z INTEGER) WITH (PARTITIONED_BY=ARRAY['y', 'z'])"
+  },
+  {
+   "sql": "CREATE TABLE x (w VARCHAR, y INTEGER, z INTEGER) WITH (PARTITIONED_BY=ARRAY['y', 'z'])",
+   "output_dialect": "hive",
+   "output_sql": "CREATE TABLE x (w STRING) PARTITIONED BY (y INT, z INT)"
+  },
+  {
+   "sql": "CREATE TABLE x (w VARCHAR, y INTEGER, z INTEGER) WITH (PARTITIONED_BY=ARRAY['y', 'z'])",
+   "output_dialect": "spark",
+   "output_sql": "CREATE TABLE x (w STRING, y INT, z INT) PARTITIONED BY (y, z)"
+  },
+  {
+   "sql": "CREATE TABLE x WITH (bucket_by = ARRAY['y'], bucket_count = 64) AS SELECT 1 AS y",
+   "output_dialect": "duckdb",
+   "output_sql": "CREATE TABLE x AS SELECT 1 AS y"
+  },
+  {
+   "sql": "CREATE TABLE x WITH (bucket_by = ARRAY['y'], bucket_count = 64) AS SELECT 1 AS y",
+   "output_dialect": "presto",
+   "output_sql": "CREATE TABLE x WITH (bucket_by=ARRAY['y'], bucket_count=64) AS SELECT 1 AS y"
+  },
+  {
+   "sql": "CREATE TABLE x WITH (bucket_by = ARRAY['y'], bucket_count = 64) AS SELECT 1 AS y",
+   "output_dialect": "hive",
+   "output_sql": "CREATE TABLE x TBLPROPERTIES ('bucket_by'=ARRAY('y'), 'bucket_count'=64) AS SELECT 1 AS y"
+  },
+  {
+   "sql": "CREATE TABLE x WITH (bucket_by = ARRAY['y'], bucket_count = 64) AS SELECT 1 AS y",
+   "output_dialect": "spark",
+   "output_sql": "CREATE TABLE x TBLPROPERTIES ('bucket_by'=ARRAY('y'), 'bucket_count'=64) AS SELECT 1 AS y"
+  },
+  {
+   "sql": "CREATE TABLE db.example_table (col_a ROW(struct_col_a INTEGER, struct_col_b VARCHAR))",
+   "output_dialect": "duckdb",
+   "output_sql": "CREATE TABLE db.example_table (col_a STRUCT(struct_col_a INT, struct_col_b TEXT))"
+  },
+  {
+   "sql": "CREATE TABLE db.example_table (col_a ROW(struct_col_a INTEGER, struct_col_b VARCHAR))",
+   "output_dialect": "presto",
+   "output_sql": "CREATE TABLE db.example_table (col_a ROW(struct_col_a INTEGER, struct_col_b VARCHAR))"
+  },
+  {
+   "sql": "CREATE TABLE db.example_table (col_a ROW(struct_col_a INTEGER, struct_col_b VARCHAR))",
+   "output_dialect": "hive",
+   "output_sql": "CREATE TABLE db.example_table (col_a STRUCT<struct_col_a: INT, struct_col_b: STRING>)"
+  },
+  {
+   "sql": "CREATE TABLE db.example_table (col_a ROW(struct_col_a INTEGER, struct_col_b VARCHAR))",
+   "output_dialect": "spark",
+   "output_sql": "CREATE TABLE db.example_table (col_a STRUCT<struct_col_a: INT, struct_col_b: STRING>)"
+  },
+  {
+   "sql": "CREATE TABLE db.example_table (col_a ROW(struct_col_a INTEGER, struct_col_b ROW(nested_col_a VARCHAR, nested_col_b VARCHAR)))",
+   "output_dialect": "duckdb",
+   "output_sql": "CREATE TABLE db.example_table (col_a STRUCT(struct_col_a INT, struct_col_b STRUCT(nested_col_a TEXT, nested_col_b TEXT)))"
+  },
+  {
+   "sql": "CREATE TABLE db.example_table (col_a ROW(struct_col_a INTEGER, struct_col_b ROW(nested_col_a VARCHAR, nested_col_b VARCHAR)))",
+   "output_dialect": "presto",
+   "output_sql": "CREATE TABLE db.example_table (col_a ROW(struct_col_a INTEGER, struct_col_b ROW(nested_col_a VARCHAR, nested_col_b VARCHAR)))"
+  },
+  {
+   "sql": "CREATE TABLE db.example_table (col_a ROW(struct_col_a INTEGER, struct_col_b ROW(nested_col_a VARCHAR, nested_col_b VARCHAR)))",
+   "output_dialect": "hive",
+   "output_sql": "CREATE TABLE db.example_table (col_a STRUCT<struct_col_a: INT, struct_col_b: STRUCT<nested_col_a: STRING, nested_col_b: STRING>>)"
+  },
+  {
+   "sql": "CREATE TABLE db.example_table (col_a ROW(struct_col_a INTEGER, struct_col_b ROW(nested_col_a VARCHAR, nested_col_b VARCHAR)))",
+   "output_dialect": "spark",
+   "output_sql": "CREATE TABLE db.example_table (col_a STRUCT<struct_col_a: INT, struct_col_b: STRUCT<nested_col_a: STRING, nested_col_b: STRING>>)"
+  },
+  {
+   "sql": "SELECT fname, lname, age FROM person ORDER BY age DESC NULLS FIRST, fname ASC NULLS LAST, lname",
+   "output_dialect": "presto",
+   "output_sql": "SELECT fname, lname, age FROM person ORDER BY age DESC NULLS FIRST, fname ASC, lname"
+  },
+  {
+   "sql": "SELECT fname, lname, age FROM person ORDER BY age DESC NULLS FIRST, fname ASC NULLS LAST, lname",
+   "output_dialect": "spark",
+   "output_sql": "SELECT fname, lname, age FROM person ORDER BY age DESC NULLS FIRST, fname ASC NULLS LAST, lname NULLS LAST"
+  },
+  {
+   "sql": "CREATE OR REPLACE VIEW x (cola) SELECT 1 as cola",
+   "output_dialect": "spark",
+   "output_sql": "CREATE OR REPLACE VIEW x (cola) AS SELECT 1 AS cola"
+  },
+  {
+   "sql": "CREATE OR REPLACE VIEW x (cola) SELECT 1 as cola",
+   "output_dialect": "presto",
+   "output_sql": "CREATE OR REPLACE VIEW x AS SELECT 1 AS cola"
+  },
+  {
+   "sql": "CREATE TABLE IF NOT EXISTS x (\"cola\" INTEGER, \"ds\" TEXT) COMMENT 'comment' WITH (PARTITIONED BY=(\"ds\"))",
+   "output_dialect": "spark",
+   "output_sql": "CREATE TABLE IF NOT EXISTS x (`cola` INT, `ds` STRING) COMMENT 'comment' PARTITIONED BY (`ds`)"
+  },
+  {
+   "sql": "CREATE TABLE IF NOT EXISTS x (\"cola\" INTEGER, \"ds\" TEXT) COMMENT 'comment' WITH (PARTITIONED BY=(\"ds\"))",
+   "output_dialect": "presto",
+   "output_sql": "CREATE TABLE IF NOT EXISTS x (\"cola\" INTEGER, \"ds\" VARCHAR) COMMENT 'comment' WITH (PARTITIONED_BY=ARRAY['ds'])"
+  },
+  {
+   "sql": "TO_UTF8(x)",
+   "output_dialect": "duckdb",
+   "output_sql": "ENCODE(x)"
+  },
+  {
+   "sql": "TO_UTF8(x)",
+   "output_dialect": "presto",
+   "output_sql": "TO_UTF8(x)"
+  },
+  {
+   "sql": "TO_UTF8(x)",
+   "output_dialect": "spark",
+   "output_sql": "ENCODE(x, 'utf-8')"
+  },
+  {
+   "sql": "FROM_UTF8(x)",
+   "output_dialect": "duckdb",
+   "output_sql": "DECODE(x)"
+  },
+  {
+   "sql": "FROM_UTF8(x)",
+   "output_dialect": "presto",
+   "output_sql": "FROM_UTF8(x)"
+  },
+  {
+   "sql": "FROM_UTF8(x)",
+   "output_dialect": "spark",
+   "output_sql": "DECODE(x, 'utf-8')"
+  },
+  {
+   "sql": "ENCODE(x, 'invalid')",
+   "output_dialect": "presto",
+   "unsupported": true
+  },
+  {
+   "sql": "ENCODE(x, 'invalid')",
+   "output_dialect": "duckdb",
+   "unsupported": true
+  },
+  {
+   "sql": "DECODE(x, 'invalid')",
+   "output_dialect": "presto",
+   "unsupported": true
+  },
+  {
+   "sql": "DECODE(x, 'invalid')",
+   "output_dialect": "duckdb",
+   "unsupported": true
+  },
+  {
+   "sql": "TO_HEX(x)",
+   "output_dialect": "spark",
+   "output_sql": "HEX(x)"
+  },
+  {
+   "sql": "FROM_HEX(x)",
+   "output_dialect": "spark",
+   "output_sql": "UNHEX(x)"
+  },
+  {
+   "sql": "HEX(x)",
+   "output_dialect": "presto",
+   "output_sql": "TO_HEX(x)"
+  },
+  {
+   "sql": "UNHEX(x)",
+   "output_dialect": "presto",
+   "output_sql": "FROM_HEX(x)"
+  },
+  {
+   "sql": "INITCAP(col)",
+   "output_dialect": "presto",
+   "output_sql": "REGEXP_REPLACE(col, '(\\w)(\\w*)', x -> UPPER(x[1]) || LOWER(x[2]))"
+  },
+  {
+   "sql": "SELECT INTERVAL '1' SeCoNds",
+   "output_dialect": "bigquery",
+   "output_sql": "SELECT INTERVAL '1' SECOND"
+  },
+  {
+   "sql": "SELECT INTERVAL '1' SeCoNds",
+   "output_dialect": "presto",
+   "output_sql": "SELECT INTERVAL '1' SECOND"
+  },
+  {
+   "sql": "SELECT INTERVAL '1' SeCoNds",
+   "output_dialect": "trino",
+   "output_sql": "SELECT INTERVAL '1' SECOND"
+  },
+  {
+   "sql": "SELECT INTERVAL '1' SeCoNds",
+   "output_dialect": "mysql",
+   "output_sql": "SELECT INTERVAL '1' SECOND"
+  },
+  {
+   "sql": "SELECT INTERVAL '1' SeCoNds",
+   "output_dialect": "doris",
+   "output_sql": "SELECT INTERVAL '1' SECOND"
+  },
+  {
+   "sql": "SELECT INTERVAL '1' minutes",
+   "output_dialect": "bigquery",
+   "output_sql": "SELECT INTERVAL '1' MINUTE"
+  },
+  {
+   "sql": "SELECT INTERVAL '1' minutes",
+   "output_dialect": "presto",
+   "output_sql": "SELECT INTERVAL '1' MINUTE"
+  },
+  {
+   "sql": "SELECT INTERVAL '1' minutes",
+   "output_dialect": "trino",
+   "output_sql": "SELECT INTERVAL '1' MINUTE"
+  },
+  {
+   "sql": "SELECT INTERVAL '1' minutes",
+   "output_dialect": "mysql",
+   "output_sql": "SELECT INTERVAL '1' MINUTE"
+  },
+  {
+   "sql": "SELECT INTERVAL '1' minutes",
+   "output_dialect": "doris",
+   "output_sql": "SELECT INTERVAL '1' MINUTE"
+  },
+  {
+   "sql": "SELECT INTERVAL '1' hours",
+   "output_dialect": "bigquery",
+   "output_sql": "SELECT INTERVAL '1' HOUR"
+  },
+  {
+   "sql": "SELECT INTERVAL '1' hours",
+   "output_dialect": "presto",
+   "output_sql": "SELECT INTERVAL '1' HOUR"
+  },
+  {
+   "sql": "SELECT INTERVAL '1' hours",
+   "output_dialect": "trino",
+   "output_sql": "SELECT INTERVAL '1' HOUR"
+  },
+  {
+   "sql": "SELECT INTERVAL '1' hours",
+   "output_dialect": "mysql",
+   "output_sql": "SELECT INTERVAL '1' HOUR"
+  },
+  {
+   "sql": "SELECT INTERVAL '1' hours",
+   "output_dialect": "doris",
+   "output_sql": "SELECT INTERVAL '1' HOUR"
+  },
+  {
+   "sql": "SELECT INTERVAL '1' days",
+   "output_dialect": "bigquery",
+   "output_sql": "SELECT INTERVAL '1' DAY"
+  },
+  {
+   "sql": "SELECT INTERVAL '1' days",
+   "output_dialect": "presto",
+   "output_sql": "SELECT INTERVAL '1' DAY"
+  },
+  {
+   "sql": "SELECT INTERVAL '1' days",
+   "output_dialect": "trino",
+   "output_sql": "SELECT INTERVAL '1' DAY"
+  },
+  {
+   "sql": "SELECT INTERVAL '1' days",
+   "output_dialect": "mysql",
+   "output_sql": "SELECT INTERVAL '1' DAY"
+  },
+  {
+   "sql": "SELECT INTERVAL '1' days",
+   "output_dialect": "doris",
+   "output_sql": "SELECT INTERVAL '1' DAY"
+  },
+  {
+   "sql": "SELECT INTERVAL '1' months",
+   "output_dialect": "bigquery",
+   "output_sql": "SELECT INTERVAL '1' MONTH"
+  },
+  {
+   "sql": "SELECT INTERVAL '1' months",
+   "output_dialect": "presto",
+   "output_sql": "SELECT INTERVAL '1' MONTH"
+  },
+  {
+   "sql": "SELECT INTERVAL '1' months",
+   "output_dialect": "trino",
+   "output_sql": "SELECT INTERVAL '1' MONTH"
+  },
+  {
+   "sql": "SELECT INTERVAL '1' months",
+   "output_dialect": "mysql",
+   "output_sql": "SELECT INTERVAL '1' MONTH"
+  },
+  {
+   "sql": "SELECT INTERVAL '1' months",
+   "output_dialect": "doris",
+   "output_sql": "SELECT INTERVAL '1' MONTH"
+  },
+  {
+   "sql": "SELECT INTERVAL '1' years",
+   "output_dialect": "bigquery",
+   "output_sql": "SELECT INTERVAL '1' YEAR"
+  },
+  {
+   "sql": "SELECT INTERVAL '1' years",
+   "output_dialect": "presto",
+   "output_sql": "SELECT INTERVAL '1' YEAR"
+  },
+  {
+   "sql": "SELECT INTERVAL '1' years",
+   "output_dialect": "trino",
+   "output_sql": "SELECT INTERVAL '1' YEAR"
+  },
+  {
+   "sql": "SELECT INTERVAL '1' years",
+   "output_dialect": "mysql",
+   "output_sql": "SELECT INTERVAL '1' YEAR"
+  },
+  {
+   "sql": "SELECT INTERVAL '1' years",
+   "output_dialect": "doris",
+   "output_sql": "SELECT INTERVAL '1' YEAR"
+  },
+  {
+   "sql": "SELECT JSON_EXTRACT_SCALAR(TRY(FILTER(CAST(JSON_EXTRACT('{\"k1\": [{\"k2\": \"{\\\"k3\\\": 1}\", \"k4\": \"v\"}]}', '$.k1') AS ARRAY(MAP(VARCHAR, VARCHAR))), x -> x['k4'] = 'v')[1]['k2']), '$.k3')",
+   "output_dialect": "presto",
+   "output_sql": "SELECT JSON_EXTRACT_SCALAR(TRY(FILTER(CAST(JSON_EXTRACT('{\"k1\": [{\"k2\": \"{\\\"k3\\\": 1}\", \"k4\": \"v\"}]}', '$.k1') AS ARRAY(MAP(VARCHAR, VARCHAR))), x -> x['k4'] = 'v')[1]['k2']), '$.k3')"
+  },
+  {
+   "sql": "SELECT JSON_EXTRACT_SCALAR(TRY(FILTER(CAST(JSON_EXTRACT('{\"k1\": [{\"k2\": \"{\\\"k3\\\": 1}\", \"k4\": \"v\"}]}', '$.k1') AS ARRAY(MAP(VARCHAR, VARCHAR))), x -> x['k4'] = 'v')[1]['k2']), '$.k3')",
+   "output_dialect": "spark",
+   "output_sql": "SELECT GET_JSON_OBJECT(FILTER(FROM_JSON(GET_JSON_OBJECT('{\"k1\": [{\"k2\": \"{\\\\\"k3\\\\\": 1}\", \"k4\": \"v\"}]}', '$.k1'), 'ARRAY<MAP<STRING, STRING>>'), x -> x['k4'] = 'v')[0]['k2'], '$.k3')"
+  },
+  {
+   "sql": "SELECT CAST(JSON '[1,23,456]' AS ARRAY(INTEGER))",
+   "output_dialect": "spark",
+   "output_sql": "SELECT FROM_JSON('[1,23,456]', 'ARRAY<INT>')"
+  },
+  {
+   "sql": "SELECT CAST(JSON '[1,23,456]' AS ARRAY(INTEGER))",
+   "output_dialect": "presto",
+   "output_sql": "SELECT CAST(JSON_PARSE('[1,23,456]') AS ARRAY(INTEGER))"
+  },
+  {
+   "sql": "SELECT CAST(JSON '{\"k1\":1,\"k2\":23,\"k3\":456}' AS MAP(VARCHAR, INTEGER))",
+   "output_dialect": "spark",
+   "output_sql": "SELECT FROM_JSON('{\"k1\":1,\"k2\":23,\"k3\":456}', 'MAP<STRING, INT>')"
+  },
+  {
+   "sql": "SELECT CAST(JSON '{\"k1\":1,\"k2\":23,\"k3\":456}' AS MAP(VARCHAR, INTEGER))",
+   "output_dialect": "presto",
+   "output_sql": "SELECT CAST(JSON_PARSE('{\"k1\":1,\"k2\":23,\"k3\":456}') AS MAP(VARCHAR, INTEGER))"
+  },
+  {
+   "sql": "SELECT CAST(ARRAY [1, 23, 456] AS JSON)",
+   "output_dialect": "spark",
+   "output_sql": "SELECT TO_JSON(ARRAY(1, 23, 456))"
+  },
+  {
+   "sql": "SELECT CAST(ARRAY [1, 23, 456] AS JSON)",
+   "output_dialect": "presto",
+   "output_sql": "SELECT CAST(ARRAY[1, 23, 456] AS JSON)"
+  },
+  {
+   "sql": "SELECT COALESCE(ELEMENT_AT(MAP_FROM_ENTRIES(ARRAY[(51, '1')]), id), quantity) FROM my_table",
+   "output_dialect": "postgres",
+   "unsupported": true
+  },
+  {
+   "sql": "SELECT COALESCE(ELEMENT_AT(MAP_FROM_ENTRIES(ARRAY[(51, '1')]), id), quantity) FROM my_table",
+   "output_dialect": "presto",
+   "output_sql": "SELECT COALESCE(ELEMENT_AT(MAP_FROM_ENTRIES(ARRAY[(51, '1')]), id), quantity) FROM my_table"
+  },
+  {
+   "sql": "SELECT ELEMENT_AT(ARRAY[1, 2, 3], 4)",
+   "output_dialect": "",
+   "output_sql": "SELECT ARRAY(1, 2, 3)[3]"
+  },
+  {
+   "sql": "SELECT ELEMENT_AT(ARRAY[1, 2, 3], 4)",
+   "output_dialect": "bigquery",
+   "output_sql": "SELECT [1, 2, 3][SAFE_ORDINAL(4)]"
+  },
+  {
+   "sql": "SELECT ELEMENT_AT(ARRAY[1, 2, 3], 4)",
+   "output_dialect": "postgres",
+   "output_sql": "SELECT (ARRAY[1, 2, 3])[4]"
+  },
+  {
+   "sql": "SELECT ELEMENT_AT(ARRAY[1, 2, 3], 4)",
+   "output_dialect": "presto",
+   "output_sql": "SELECT ELEMENT_AT(ARRAY[1, 2, 3], 4)"
+  },
+  {
+   "sql": "''''",
+   "output_dialect": "duckdb",
+   "output_sql": "''''"
+  },
+  {
+   "sql": "''''",
+   "output_dialect": "presto",
+   "output_sql": "''''"
+  },
+  {
+   "sql": "''''",
+   "output_dialect": "hive",
+   "output_sql": "'\\''"
+  },
+  {
+   "sql": "''''",
+   "output_dialect": "spark",
+   "output_sql": "'\\''"
+  },
+  {
+   "sql": "'x'",
+   "output_dialect": "duckdb",
+   "output_sql": "'x'"
+  },
+  {
+   "sql": "'x'",
+   "output_dialect": "presto",
+   "output_sql": "'x'"
+  },
+  {
+   "sql": "'x'",
+   "output_dialect": "hive",
+   "output_sql": "'x'"
+  },
+  {
+   "sql": "'x'",
+   "output_dialect": "spark",
+   "output_sql": "'x'"
+  },
+  {
+   "sql": "'''x'''",
+   "output_dialect": "duckdb",
+   "output_sql": "'''x'''"
+  },
+  {
+   "sql": "'''x'''",
+   "output_dialect": "presto",
+   "output_sql": "'''x'''"
+  },
+  {
+   "sql": "'''x'''",
+   "output_dialect": "hive",
+   "output_sql": "'\\'x\\''"
+  },
+  {
+   "sql": "'''x'''",
+   "output_dialect": "spark",
+   "output_sql": "'\\'x\\''"
+  },
+  {
+   "sql": "'''x'",
+   "output_dialect": "duckdb",
+   "output_sql": "'''x'"
+  },
+  {
+   "sql": "'''x'",
+   "output_dialect": "presto",
+   "output_sql": "'''x'"
+  },
+  {
+   "sql": "'''x'",
+   "output_dialect": "hive",
+   "output_sql": "'\\'x'"
+  },
+  {
+   "sql": "'''x'",
+   "output_dialect": "spark",
+   "output_sql": "'\\'x'"
+  },
+  {
+   "sql": "x IN ('a', 'a''b')",
+   "output_dialect": "duckdb",
+   "output_sql": "x IN ('a', 'a''b')"
+  },
+  {
+   "sql": "x IN ('a', 'a''b')",
+   "output_dialect": "presto",
+   "output_sql": "x IN ('a', 'a''b')"
+  },
+  {
+   "sql": "x IN ('a', 'a''b')",
+   "output_dialect": "hive",
+   "output_sql": "x IN ('a', 'a\\'b')"
+  },
+  {
+   "sql": "x IN ('a', 'a''b')",
+   "output_dialect": "spark",
+   "output_sql": "x IN ('a', 'a\\'b')"
+  },
+  {
+   "sql": "REGEXP_REPLACE('abcd', '[ab]')",
+   "output_dialect": "presto",
+   "output_sql": "REGEXP_REPLACE('abcd', '[ab]', '')"
+  },
+  {
+   "sql": "REGEXP_REPLACE('abcd', '[ab]')",
+   "output_dialect": "spark",
+   "output_sql": "REGEXP_REPLACE('abcd', '[ab]', '')"
+  },
+  {
+   "sql": "REGEXP_LIKE(a, 'x')",
+   "output_dialect": "duckdb",
+   "output_sql": "REGEXP_MATCHES(a, 'x')"
+  },
+  {
+   "sql": "REGEXP_LIKE(a, 'x')",
+   "output_dialect": "presto",
+   "output_sql": "REGEXP_LIKE(a, 'x')"
+  },
+  {
+   "sql": "REGEXP_LIKE(a, 'x')",
+   "output_dialect": "hive",
+   "output_sql": "a RLIKE 'x'"
+  },
+  {
+   "sql": "REGEXP_LIKE(a, 'x')",
+   "output_dialect": "spark",
+   "output_sql": "a RLIKE 'x'"
+  },
+  {
+   "sql": "SPLIT(x, 'a.')",
+   "output_dialect": "duckdb",
+   "output_sql": "STR_SPLIT(x, 'a.')"
+  },
+  {
+   "sql": "SPLIT(x, 'a.')",
+   "output_dialect": "presto",
+   "output_sql": "SPLIT(x, 'a.')"
+  },
+  {
+   "sql": "SPLIT(x, 'a.')",
+   "output_dialect": "hive",
+   "output_sql": "SPLIT(x, CONCAT('\\\\Q', 'a.', '\\\\E'))"
+  },
+  {
+   "sql": "SPLIT(x, 'a.')",
+   "output_dialect": "spark",
+   "output_sql": "SPLIT(x, CONCAT('\\\\Q', 'a.', '\\\\E'))"
+  },
+  {
+   "sql": "REGEXP_SPLIT(x, 'a.')",
+   "output_dialect": "duckdb",
+   "output_sql": "STR_SPLIT_REGEX(x, 'a.')"
+  },
+  {
+   "sql": "REGEXP_SPLIT(x, 'a.')",
+   "output_dialect": "presto",
+   "output_sql": "REGEXP_SPLIT(x, 'a.')"
+  },
+  {
+   "sql": "REGEXP_SPLIT(x, 'a.')",
+   "output_dialect": "hive",
+   "output_sql": "SPLIT(x, 'a.')"
+  },
+  {
+   "sql": "REGEXP_SPLIT(x, 'a.')",
+   "output_dialect": "spark",
+   "output_sql": "SPLIT(x, 'a.')"
+  },
+  {
+   "sql": "CARDINALITY(x)",
+   "output_dialect": "duckdb",
+   "output_sql": "ARRAY_LENGTH(x)"
+  },
+  {
+   "sql": "CARDINALITY(x)",
+   "output_dialect": "presto",
+   "output_sql": "CARDINALITY(x)"
+  },
+  {
+   "sql": "CARDINALITY(x)",
+   "output_dialect": "hive",
+   "output_sql": "SIZE(x)"
+  },
+  {
+   "sql": "CARDINALITY(x)",
+   "output_dialect": "spark",
+   "output_sql": "SIZE(x)"
+  },
+  {
+   "sql": "ARRAY_JOIN(x, '-', 'a')",
+   "output_dialect": "hive",
+   "output_sql": "CONCAT_WS('-', x)"
+  },
+  {
+   "sql": "ARRAY_JOIN(x, '-', 'a')",
+   "output_dialect": "spark",
+   "output_sql": "ARRAY_JOIN(x, '-', 'a')"
+  },
+  {
+   "sql": "STRPOS(haystack, needle, occurrence)",
+   "output_dialect": "bigquery",
+   "output_sql": "INSTR(haystack, needle, 1, occurrence)"
+  },
+  {
+   "sql": "STRPOS(haystack, needle, occurrence)",
+   "output_dialect": "oracle",
+   "output_sql": "INSTR(haystack, needle, 1, occurrence)"
+  },
+  {
+   "sql": "STRPOS(haystack, needle, occurrence)",
+   "output_dialect": "presto",
+   "output_sql": "STRPOS(haystack, needle, occurrence)"
+  },
+  {
+   "sql": "STRPOS(haystack, needle, occurrence)",
+   "output_dialect": "tableau",
+   "output_sql": "FINDNTH(haystack, needle, occurrence)"
+  },
+  {
+   "sql": "STRPOS(haystack, needle, occurrence)",
+   "output_dialect": "trino",
+   "output_sql": "STRPOS(haystack, needle, occurrence)"
+  },
+  {
+   "sql": "STRPOS(haystack, needle, occurrence)",
+   "output_dialect": "teradata",
+   "output_sql": "INSTR(haystack, needle, 1, occurrence)"
+  },
+  {
+   "sql": "REPLACE(subject, pattern)",
+   "output_dialect": "bigquery",
+   "output_sql": "REPLACE(subject, pattern, '')"
+  },
+  {
+   "sql": "REPLACE(subject, pattern)",
+   "output_dialect": "duckdb",
+   "output_sql": "REPLACE(subject, pattern, '')"
+  },
+  {
+   "sql": "REPLACE(subject, pattern)",
+   "output_dialect": "hive",
+   "output_sql": "REPLACE(subject, pattern, '')"
+  },
+  {
+   "sql": "REPLACE(subject, pattern)",
+   "output_dialect": "snowflake",
+   "output_sql": "REPLACE(subject, pattern, '')"
+  },
+  {
+   "sql": "REPLACE(subject, pattern)",
+   "output_dialect": "spark",
+   "output_sql": "REPLACE(subject, pattern, '')"
+  },
+  {
+   "sql": "REPLACE(subject, pattern)",
+   "output_dialect": "presto",
+   "output_sql": "REPLACE(subject, pattern, '')"
+  },
+  {
+   "sql": "REPLACE(subject, pattern, replacement)",
+   "output_dialect": "bigquery",
+   "output_sql": "REPLACE(subject, pattern, replacement)"
+  },
+  {
+   "sql": "REPLACE(subject, pattern, replacement)",
+   "output_dialect": "duckdb",
+   "output_sql": "REPLACE(subject, pattern, replacement)"
+  },
+  {
+   "sql": "REPLACE(subject, pattern, replacement)",
+   "output_dialect": "hive",
+   "output_sql": "REPLACE(subject, pattern, replacement)"
+  },
+  {
+   "sql": "REPLACE(subject, pattern, replacement)",
+   "output_dialect": "snowflake",
+   "output_sql": "REPLACE(subject, pattern, replacement)"
+  },
+  {
+   "sql": "REPLACE(subject, pattern, replacement)",
+   "output_dialect": "spark",
+   "output_sql": "REPLACE(subject, pattern, replacement)"
+  },
+  {
+   "sql": "REPLACE(subject, pattern, replacement)",
+   "output_dialect": "presto",
+   "output_sql": "REPLACE(subject, pattern, replacement)"
+  },
+  {
+   "sql": "SIGN(x)",
+   "output_dialect": "presto",
+   "output_sql": "SIGN(x)"
+  },
+  {
+   "sql": "SIGN(x)",
+   "output_dialect": "spark",
+   "output_sql": "SIGN(x)"
+  },
+  {
+   "sql": "SIGN(x)",
+   "output_dialect": "starrocks",
+   "output_sql": "SIGN(x)"
+  },
+  {
+   "sql": "SELECT FROM_UNIXTIME(col) FROM tbl",
+   "output_dialect": "presto",
+   "output_sql": "SELECT FROM_UNIXTIME(col) FROM tbl"
+  },
+  {
+   "sql": "SELECT FROM_UNIXTIME(col) FROM tbl",
+   "output_dialect": "spark",
+   "output_sql": "SELECT CAST(FROM_UNIXTIME(col) AS TIMESTAMP) FROM tbl"
+  },
+  {
+   "sql": "SELECT FROM_UNIXTIME(col) FROM tbl",
+   "output_dialect": "trino",
+   "output_sql": "SELECT FROM_UNIXTIME(col) FROM tbl"
+  },
+  {
+   "sql": "DATE_FORMAT(x, '%Y-%m-%d %H:%i:%S')",
+   "output_dialect": "bigquery",
+   "output_sql": "FORMAT_DATE('%F %T', x)"
+  },
+  {
+   "sql": "DATE_FORMAT(x, '%Y-%m-%d %H:%i:%S')",
+   "output_dialect": "duckdb",
+   "output_sql": "STRFTIME(x, '%Y-%m-%d %H:%M:%S')"
+  },
+  {
+   "sql": "DATE_FORMAT(x, '%Y-%m-%d %H:%i:%S')",
+   "output_dialect": "presto",
+   "output_sql": "DATE_FORMAT(x, '%Y-%m-%d %T')"
+  },
+  {
+   "sql": "DATE_FORMAT(x, '%Y-%m-%d %H:%i:%S')",
+   "output_dialect": "hive",
+   "output_sql": "DATE_FORMAT(x, 'yyyy-MM-dd HH:mm:ss')"
+  },
+  {
+   "sql": "DATE_FORMAT(x, '%Y-%m-%d %H:%i:%S')",
+   "output_dialect": "spark",
+   "output_sql": "DATE_FORMAT(x, 'yyyy-MM-dd HH:mm:ss')"
+  },
+  {
+   "sql": "DATE_PARSE(x, '%Y-%m-%d %H:%i:%S')",
+   "output_dialect": "duckdb",
+   "output_sql": "STRPTIME(x, '%Y-%m-%d %H:%M:%S')"
+  },
+  {
+   "sql": "DATE_PARSE(x, '%Y-%m-%d %H:%i:%S')",
+   "output_dialect": "presto",
+   "output_sql": "DATE_PARSE(x, '%Y-%m-%d %T')"
+  },
+  {
+   "sql": "DATE_PARSE(x, '%Y-%m-%d %H:%i:%S')",
+   "output_dialect": "hive",
+   "output_sql": "CAST(x AS TIMESTAMP)"
+  },
+  {
+   "sql": "DATE_PARSE(x, '%Y-%m-%d %H:%i:%S')",
+   "output_dialect": "spark",
+   "output_sql": "TO_TIMESTAMP(x, 'yyyy-MM-dd HH:mm:ss')"
+  },
+  {
+   "sql": "DATE_PARSE(x, '%Y-%m-%d')",
+   "output_dialect": "duckdb",
+   "output_sql": "STRPTIME(x, '%Y-%m-%d')"
+  },
+  {
+   "sql": "DATE_PARSE(x, '%Y-%m-%d')",
+   "output_dialect": "presto",
+   "output_sql": "DATE_PARSE(x, '%Y-%m-%d')"
+  },
+  {
+   "sql": "DATE_PARSE(x, '%Y-%m-%d')",
+   "output_dialect": "hive",
+   "output_sql": "CAST(x AS TIMESTAMP)"
+  },
+  {
+   "sql": "DATE_PARSE(x, '%Y-%m-%d')",
+   "output_dialect": "spark",
+   "output_sql": "TO_TIMESTAMP(x, 'yyyy-MM-dd')"
+  },
+  {
+   "sql": "DATE_FORMAT(x, '%T')",
+   "output_dialect": "hive",
+   "output_sql": "DATE_FORMAT(x, 'HH:mm:ss')"
+  },
+  {
+   "sql": "DATE_PARSE(SUBSTR(x, 1, 10), '%Y-%m-%d')",
+   "output_dialect": "duckdb",
+   "output_sql": "STRPTIME(SUBSTRING(x, 1, 10), '%Y-%m-%d')"
+  },
+  {
+   "sql": "DATE_PARSE(SUBSTR(x, 1, 10), '%Y-%m-%d')",
+   "output_dialect": "presto",
+   "output_sql": "DATE_PARSE(SUBSTR(x, 1, 10), '%Y-%m-%d')"
+  },
+  {
+   "sql": "DATE_PARSE(SUBSTR(x, 1, 10), '%Y-%m-%d')",
+   "output_dialect": "hive",
+   "output_sql": "CAST(SUBSTRING(x, 1, 10) AS TIMESTAMP)"
+  },
+  {
+   "sql": "DATE_PARSE(SUBSTR(x, 1, 10), '%Y-%m-%d')",
+   "output_dialect": "spark",
+   "output_sql": "TO_TIMESTAMP(SUBSTRING(x, 1, 10), 'yyyy-MM-dd')"
+  },
+  {
+   "sql": "DATE_PARSE(SUBSTRING(x, 1, 10), '%Y-%m-%d')",
+   "output_dialect": "duckdb",
+   "output_sql": "STRPTIME(SUBSTRING(x, 1, 10), '%Y-%m-%d')"
+  },
+  {
+   "sql": "DATE_PARSE(SUBSTRING(x, 1, 10), '%Y-%m-%d')",
+   "output_dialect": "presto",
+   "output_sql": "DATE_PARSE(SUBSTR(x, 1, 10), '%Y-%m-%d')"
+  },
+  {
+   "sql": "DATE_PARSE(SUBSTRING(x, 1, 10), '%Y-%m-%d')",
+   "output_dialect": "hive",
+   "output_sql": "CAST(SUBSTRING(x, 1, 10) AS TIMESTAMP)"
+  },
+  {
+   "sql": "DATE_PARSE(SUBSTRING(x, 1, 10), '%Y-%m-%d')",
+   "output_dialect": "spark",
+   "output_sql": "TO_TIMESTAMP(SUBSTRING(x, 1, 10), 'yyyy-MM-dd')"
+  },
+  {
+   "sql": "FROM_UNIXTIME(x)",
+   "output_dialect": "duckdb",
+   "output_sql": "TO_TIMESTAMP(x)"
+  },
+  {
+   "sql": "FROM_UNIXTIME(x)",
+   "output_dialect": "presto",
+   "output_sql": "FROM_UNIXTIME(x)"
+  },
+  {
+   "sql": "FROM_UNIXTIME(x)",
+   "output_dialect": "hive",
+   "output_sql": "FROM_UNIXTIME(x)"
+  },
+  {
+   "sql": "FROM_UNIXTIME(x)",
+   "output_dialect": "spark",
+   "output_sql": "CAST(FROM_UNIXTIME(x) AS TIMESTAMP)"
+  },
+  {
+   "sql": "TO_UNIXTIME(x)",
+   "output_dialect": "duckdb",
+   "output_sql": "EPOCH(x)"
+  },
+  {
+   "sql": "TO_UNIXTIME(x)",
+   "output_dialect": "presto",
+   "output_sql": "TO_UNIXTIME(x)"
+  },
+  {
+   "sql": "TO_UNIXTIME(x)",
+   "output_dialect": "hive",
+   "output_sql": "UNIX_TIMESTAMP(x)"
+  },
+  {
+   "sql": "TO_UNIXTIME(x)",
+   "output_dialect": "spark",
+   "output_sql": "UNIX_TIMESTAMP(x)"
+  },
+  {
+   "sql": "DATE_ADD('DAY', 1, x)",
+   "output_dialect": "duckdb",
+   "output_sql": "x + INTERVAL 1 DAY"
+  },
+  {
+   "sql": "DATE_ADD('DAY', 1, x)",
+   "output_dialect": "presto",
+   "output_sql": "DATE_ADD('DAY', 1, x)"
+  },
+  {
+   "sql": "DATE_ADD('DAY', 1, x)",
+   "output_dialect": "hive",
+   "output_sql": "DATE_ADD(x, 1)"
+  },
+  {
+   "sql": "DATE_ADD('DAY', 1, x)",
+   "output_dialect": "spark",
+   "output_sql": "DATE_ADD(x, 1)"
+  },
+  {
+   "sql": "DATE_ADD('DAY', 1 * -1, x)",
+   "output_dialect": "presto",
+   "output_sql": "DATE_ADD('DAY', 1 * -1, x)"
+  },
+  {
+   "sql": "NOW()",
+   "output_dialect": "presto",
+   "output_sql": "CURRENT_TIMESTAMP"
+  },
+  {
+   "sql": "NOW()",
+   "output_dialect": "hive",
+   "output_sql": "CURRENT_TIMESTAMP()"
+  },
+  {
+   "sql": "DAY_OF_WEEK(CAST('2012-08-08 01:00:00' AS TIMESTAMP))",
+   "output_dialect": "spark",
+   "output_sql": "((DAYOFWEEK(CAST('2012-08-08 01:00:00' AS TIMESTAMP)) % 7) + 1)"
+  },
+  {
+   "sql": "DAY_OF_WEEK(CAST('2012-08-08 01:00:00' AS TIMESTAMP))",
+   "output_dialect": "presto",
+   "output_sql": "DAY_OF_WEEK(CAST('2012-08-08 01:00:00' AS TIMESTAMP))"
+  },
+  {
+   "sql": "DAY_OF_WEEK(CAST('2012-08-08 01:00:00' AS TIMESTAMP))",
+   "output_dialect": "duckdb",
+   "output_sql": "ISODOW(CAST('2012-08-08 01:00:00' AS TIMESTAMP))"
+  },
+  {
+   "sql": "DAY_OF_MONTH(timestamp '2012-08-08 01:00:00')",
+   "output_dialect": "spark",
+   "output_sql": "DAYOFMONTH(CAST('2012-08-08 01:00:00' AS TIMESTAMP))"
+  },
+  {
+   "sql": "DAY_OF_MONTH(timestamp '2012-08-08 01:00:00')",
+   "output_dialect": "presto",
+   "output_sql": "DAY_OF_MONTH(CAST('2012-08-08 01:00:00' AS TIMESTAMP))"
+  },
+  {
+   "sql": "DAY_OF_MONTH(timestamp '2012-08-08 01:00:00')",
+   "output_dialect": "duckdb",
+   "output_sql": "DAYOFMONTH(CAST('2012-08-08 01:00:00' AS TIMESTAMP))"
+  },
+  {
+   "sql": "DAY_OF_YEAR(timestamp '2012-08-08 01:00:00')",
+   "output_dialect": "spark",
+   "output_sql": "DAYOFYEAR(CAST('2012-08-08 01:00:00' AS TIMESTAMP))"
+  },
+  {
+   "sql": "DAY_OF_YEAR(timestamp '2012-08-08 01:00:00')",
+   "output_dialect": "presto",
+   "output_sql": "DAY_OF_YEAR(CAST('2012-08-08 01:00:00' AS TIMESTAMP))"
+  },
+  {
+   "sql": "DAY_OF_YEAR(timestamp '2012-08-08 01:00:00')",
+   "output_dialect": "duckdb",
+   "output_sql": "DAYOFYEAR(CAST('2012-08-08 01:00:00' AS TIMESTAMP))"
+  },
+  {
+   "sql": "WEEK_OF_YEAR(timestamp '2012-08-08 01:00:00')",
+   "output_dialect": "spark",
+   "output_sql": "WEEKOFYEAR(CAST('2012-08-08 01:00:00' AS TIMESTAMP))"
+  },
+  {
+   "sql": "WEEK_OF_YEAR(timestamp '2012-08-08 01:00:00')",
+   "output_dialect": "presto",
+   "output_sql": "WEEK_OF_YEAR(CAST('2012-08-08 01:00:00' AS TIMESTAMP))"
+  },
+  {
+   "sql": "WEEK_OF_YEAR(timestamp '2012-08-08 01:00:00')",
+   "output_dialect": "duckdb",
+   "output_sql": "WEEKOFYEAR(CAST('2012-08-08 01:00:00' AS TIMESTAMP))"
+  },
+  {
+   "sql": "SELECT CAST('2012-10-31 00:00' AS TIMESTAMP) AT TIME ZONE 'America/Sao_Paulo'",
+   "output_dialect": "spark",
+   "output_sql": "SELECT FROM_UTC_TIMESTAMP(CAST('2012-10-31 00:00' AS TIMESTAMP), 'America/Sao_Paulo')"
+  },
+  {
+   "sql": "SELECT CAST('2012-10-31 00:00' AS TIMESTAMP) AT TIME ZONE 'America/Sao_Paulo'",
+   "output_dialect": "presto",
+   "output_sql": "SELECT AT_TIMEZONE(CAST('2012-10-31 00:00' AS TIMESTAMP), 'America/Sao_Paulo')"
+  },
+  {
+   "sql": "CAST(x AS TIMESTAMP)",
+   "output_dialect": "presto",
+   "output_sql": "CAST(x AS TIMESTAMP)"
+  },
+  {
+   "sql": "TIMESTAMP(x, '12:00:00')",
+   "output_dialect": "duckdb",
+   "output_sql": "TIMESTAMP(x, '12:00:00')"
+  },
+  {
+   "sql": "TIMESTAMP(x, '12:00:00')",
+   "output_dialect": "presto",
+   "output_sql": "TIMESTAMP(x, '12:00:00')"
+  },
+  {
+   "sql": "DATE_ADD('DAY', CAST(x AS BIGINT), y)",
+   "output_dialect": "presto",
+   "output_sql": "DATE_ADD('DAY', CAST(x AS BIGINT), y)"
+  },
+  {
+   "sql": "SELECT DATE_ADD('MINUTE', 30, col)",
+   "output_dialect": "presto",
+   "output_sql": "SELECT DATE_ADD('MINUTE', 30, col)"
+  },
+  {
+   "sql": "SELECT DATE_ADD('MINUTE', 30, col)",
+   "output_dialect": "trino",
+   "output_sql": "SELECT DATE_ADD('MINUTE', 30, col)"
+  },
+  {
+   "sql": "SELECT WEEK_OF_YEAR(y)",
+   "output_dialect": "spark",
+   "output_sql": "SELECT WEEKOFYEAR(y)"
+  },
+  {
+   "sql": "SELECT WEEK_OF_YEAR(y)",
+   "output_dialect": "presto",
+   "output_sql": "SELECT WEEK_OF_YEAR(y)"
+  },
+  {
+   "sql": "SELECT WEEK_OF_YEAR(y)",
+   "output_dialect": "trino",
+   "output_sql": "SELECT WEEK_OF_YEAR(y)"
+  },
+  {
+   "sql": "TO_CHAR(ts, 'dd')",
+   "output_dialect": "bigquery",
+   "output_sql": "FORMAT_DATE('%d', ts)"
+  },
+  {
+   "sql": "TO_CHAR(ts, 'dd')",
+   "output_dialect": "presto",
+   "output_sql": "DATE_FORMAT(ts, '%d')"
+  },
+  {
+   "sql": "TO_CHAR(ts, 'hh')",
+   "output_dialect": "bigquery",
+   "output_sql": "FORMAT_DATE('%H', ts)"
+  },
+  {
+   "sql": "TO_CHAR(ts, 'hh')",
+   "output_dialect": "presto",
+   "output_sql": "DATE_FORMAT(ts, '%H')"
+  },
+  {
+   "sql": "TO_CHAR(ts, 'hh24')",
+   "output_dialect": "bigquery",
+   "output_sql": "FORMAT_DATE('%H', ts)"
+  },
+  {
+   "sql": "TO_CHAR(ts, 'hh24')",
+   "output_dialect": "presto",
+   "output_sql": "DATE_FORMAT(ts, '%H')"
+  },
+  {
+   "sql": "TO_CHAR(ts, 'mi')",
+   "output_dialect": "bigquery",
+   "output_sql": "FORMAT_DATE('%M', ts)"
+  },
+  {
+   "sql": "TO_CHAR(ts, 'mi')",
+   "output_dialect": "presto",
+   "output_sql": "DATE_FORMAT(ts, '%i')"
+  },
+  {
+   "sql": "TO_CHAR(ts, 'mm')",
+   "output_dialect": "bigquery",
+   "output_sql": "FORMAT_DATE('%m', ts)"
+  },
+  {
+   "sql": "TO_CHAR(ts, 'mm')",
+   "output_dialect": "presto",
+   "output_sql": "DATE_FORMAT(ts, '%m')"
+  },
+  {
+   "sql": "TO_CHAR(ts, 'ss')",
+   "output_dialect": "bigquery",
+   "output_sql": "FORMAT_DATE('%S', ts)"
+  },
+  {
+   "sql": "TO_CHAR(ts, 'ss')",
+   "output_dialect": "presto",
+   "output_sql": "DATE_FORMAT(ts, '%s')"
+  },
+  {
+   "sql": "TO_CHAR(ts, 'yyyy')",
+   "output_dialect": "bigquery",
+   "output_sql": "FORMAT_DATE('%Y', ts)"
+  },
+  {
+   "sql": "TO_CHAR(ts, 'yyyy')",
+   "output_dialect": "presto",
+   "output_sql": "DATE_FORMAT(ts, '%Y')"
+  },
+  {
+   "sql": "TO_CHAR(ts, 'yy')",
+   "output_dialect": "bigquery",
+   "output_sql": "FORMAT_DATE('%y', ts)"
+  },
+  {
+   "sql": "TO_CHAR(ts, 'yy')",
+   "output_dialect": "presto",
+   "output_sql": "DATE_FORMAT(ts, '%y')"
+  },
+  {
+   "sql": "u&'Hello winter \\2603 !'",
+   "output_dialect": "oracle",
+   "output_sql": "U'Hello winter \\2603 !'"
+  },
+  {
+   "sql": "u&'Hello winter \\2603 !'",
+   "output_dialect": "presto",
+   "output_sql": "U&'Hello winter \\2603 !'"
+  },
+  {
+   "sql": "u&'Hello winter \\2603 !'",
+   "output_dialect": "snowflake",
+   "output_sql": "'Hello winter \\u2603 !'"
+  },
+  {
+   "sql": "u&'Hello winter \\2603 !'",
+   "output_dialect": "spark",
+   "output_sql": "'Hello winter \\u2603 !'"
+  },
+  {
+   "sql": "u&'Hello winter #2603 !' UESCAPE '#'",
+   "output_dialect": "oracle",
+   "output_sql": "U'Hello winter \\2603 !'"
+  },
+  {
+   "sql": "u&'Hello winter #2603 !' UESCAPE '#'",
+   "output_dialect": "presto",
+   "output_sql": "U&'Hello winter #2603 !' UESCAPE '#'"
+  },
+  {
+   "sql": "u&'Hello winter #2603 !' UESCAPE '#'",
+   "output_dialect": "snowflake",
+   "output_sql": "'Hello winter \\u2603 !'"
+  },
+  {
+   "sql": "u&'Hello winter #2603 !' UESCAPE '#'",
+   "output_dialect": "spark",
+   "output_sql": "'Hello winter \\u2603 !'"
+  },
+  {
+   "sql": "U&'Hello winter \\2603 !'",
+   "output_dialect": "oracle",
+   "output_sql": "U'Hello winter \\2603 !'"
+  },
+  {
+   "sql": "U&'Hello winter \\2603 !'",
+   "output_dialect": "presto",
+   "output_sql": "U&'Hello winter \\2603 !'"
+  },
+  {
+   "sql": "U&'Hello winter \\2603 !'",
+   "output_dialect": "snowflake",
+   "output_sql": "'Hello winter \\u2603 !'"
+  },
+  {
+   "sql": "U&'Hello winter \\2603 !'",
+   "output_dialect": "spark",
+   "output_sql": "'Hello winter \\u2603 !'"
+  },
+  {
+   "sql": "U&'Hello winter #2603 !' UESCAPE '#'",
+   "output_dialect": "oracle",
+   "output_sql": "U'Hello winter \\2603 !'"
+  },
+  {
+   "sql": "U&'Hello winter #2603 !' UESCAPE '#'",
+   "output_dialect": "presto",
+   "output_sql": "U&'Hello winter #2603 !' UESCAPE '#'"
+  },
+  {
+   "sql": "U&'Hello winter #2603 !' UESCAPE '#'",
+   "output_dialect": "snowflake",
+   "output_sql": "'Hello winter \\u2603 !'"
+  },
+  {
+   "sql": "U&'Hello winter #2603 !' UESCAPE '#'",
+   "output_dialect": "spark",
+   "output_sql": "'Hello winter \\u2603 !'"
+  },
+  {
+   "sql": "SELECT a FROM x CROSS JOIN UNNEST(ARRAY(y)) AS t (a)",
+   "output_dialect": "presto",
+   "output_sql": "SELECT a FROM x CROSS JOIN UNNEST(ARRAY[y]) AS t(a)"
+  },
+  {
+   "sql": "SELECT a FROM x CROSS JOIN UNNEST(ARRAY(y)) AS t (a)",
+   "output_dialect": "hive",
+   "output_sql": "SELECT a FROM x LATERAL VIEW EXPLODE(ARRAY(y)) t AS a"
+  },
+  {
+   "sql": "SELECT a FROM x CROSS JOIN UNNEST(ARRAY(y)) AS t (a)",
+   "output_dialect": "spark",
+   "output_sql": "SELECT a FROM x LATERAL VIEW EXPLODE(ARRAY(y)) t AS a"
+  },
+  {
+   "sql": "SELECT a FROM x CROSS JOIN UNNEST(ARRAY(y)) AS t (a) CROSS JOIN b",
+   "output_dialect": "presto",
+   "output_sql": "SELECT a FROM x CROSS JOIN UNNEST(ARRAY[y]) AS t(a) CROSS JOIN b"
+  },
+  {
+   "sql": "SELECT a FROM x CROSS JOIN UNNEST(ARRAY(y)) AS t (a) CROSS JOIN b",
+   "output_dialect": "hive",
+   "output_sql": "SELECT a FROM x CROSS JOIN b LATERAL VIEW EXPLODE(ARRAY(y)) t AS a"
+  }
+ ]
+}

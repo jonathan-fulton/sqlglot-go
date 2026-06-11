@@ -1,0 +1,2227 @@
+{
+ "dialect": "clickhouse",
+ "identity": [
+  {
+   "sql": "SELECT approx_top_sum(column, weight) FROM t"
+  },
+  {
+   "sql": "SELECT approx_top_sum(N)(column, weight) FROM t"
+  },
+  {
+   "sql": "SELECT approx_top_sum(N, reserved)(column, weight) FROM t"
+  },
+  {
+   "sql": "SELECT uniqExactIf(x, y) FROM t"
+  },
+  {
+   "sql": "SELECT countIfMerge(state) FROM t"
+  },
+  {
+   "sql": "SELECT uniqExactIfMerge(state) FROM t"
+  },
+  {
+   "sql": "SELECT avgArgMinIfState(x, y) FROM t"
+  },
+  {
+   "sql": "SELECT quantileIfState(0.5)(col, cond) FROM t"
+  },
+  {
+   "sql": "SELECT sumMap(k, v) FROM t"
+  },
+  {
+   "sql": "SELECT minMap(k, v) FROM t"
+  },
+  {
+   "sql": "SELECT maxMap(k, v) FROM t"
+  },
+  {
+   "sql": "SELECT sumMapIf(k, v, cond) FROM t"
+  },
+  {
+   "sql": "SELECT minMapIf(k, v, cond) FROM t"
+  },
+  {
+   "sql": "SELECT maxMapIf(k, v, cond) FROM t"
+  },
+  {
+   "sql": "SELECT sumMapState(k, v) FROM t"
+  },
+  {
+   "sql": "SELECT sumMapIfState(k, v, cond) FROM t"
+  },
+  {
+   "sql": "SELECT sumMergeIfMerge(s) FROM (SELECT sumMergeIfState(agg, 1 = 1) AS s FROM (SELECT sumState(toFloat64(number)) AS agg FROM numbers(10)))"
+  },
+  {
+   "sql": "SELECT * FROM arrays_test ARRAY JOIN arr1, arrays_test.arr2 AS foo, ['a', 'b', 'c'] AS elem"
+  },
+  {
+   "sql": "SELECT s, arr FROM arrays_test ARRAY JOIN arr"
+  },
+  {
+   "sql": "SELECT s, arr, a FROM arrays_test LEFT ARRAY JOIN arr AS a"
+  },
+  {
+   "sql": "SELECT s, arr_external FROM arrays_test ARRAY JOIN [1, 2, 3] AS arr_external"
+  },
+  {
+   "sql": "SELECT * FROM arrays_test ARRAY JOIN [1, 2, 3] AS arr_external1, ['a', 'b', 'c'] AS arr_external2, splitByString(',', 'asd,qwerty,zxc') AS arr_external3"
+  },
+  {
+   "sql": "SELECT col.^nested, t.col2.^nested, t.col3.^nested.twice FROM t"
+  },
+  {
+   "sql": "cast(notEmpty(report_task_id)?report_task_id:'-1' AS text)",
+   "write_sql": "CAST(CASE WHEN notEmpty(report_task_id) THEN report_task_id ELSE '-1' END AS String)"
+  },
+  {
+   "sql": "CAST(x AS BLOB)",
+   "write_sql": "CAST(x AS String)"
+  },
+  {
+   "sql": "CAST(x AS CHAR)",
+   "write_sql": "CAST(x AS String)"
+  },
+  {
+   "sql": "CAST(x AS LONGBLOB)",
+   "write_sql": "CAST(x AS String)"
+  },
+  {
+   "sql": "CAST(x AS LONGTEXT)",
+   "write_sql": "CAST(x AS String)"
+  },
+  {
+   "sql": "CAST(x AS MEDIUMBLOB)",
+   "write_sql": "CAST(x AS String)"
+  },
+  {
+   "sql": "CAST(x AS MEDIUMTEXT)",
+   "write_sql": "CAST(x AS String)"
+  },
+  {
+   "sql": "CAST(x AS TINYBLOB)",
+   "write_sql": "CAST(x AS String)"
+  },
+  {
+   "sql": "CAST(x AS TINYTEXT)",
+   "write_sql": "CAST(x AS String)"
+  },
+  {
+   "sql": "CAST(x AS TEXT)",
+   "write_sql": "CAST(x AS String)"
+  },
+  {
+   "sql": "CAST(x AS VARBINARY)",
+   "write_sql": "CAST(x AS String)"
+  },
+  {
+   "sql": "CAST(x AS VARCHAR)",
+   "write_sql": "CAST(x AS String)"
+  },
+  {
+   "sql": "SELECT DISTINCT ON (\"id\") * FROM t"
+  },
+  {
+   "sql": "SELECT 1 OR (1 = 2)"
+  },
+  {
+   "sql": "SELECT 1 AND (1 = 2)"
+  },
+  {
+   "sql": "SELECT json.a.:Int64"
+  },
+  {
+   "sql": "SELECT json.a.:JSON.b.:Int64"
+  },
+  {
+   "sql": "SELECT json.a.b.:\"Array(JSON)\".c"
+  },
+  {
+   "sql": "SELECT json.a.b.:\"Array(Array(JSON))\".c"
+  },
+  {
+   "sql": "SELECT json.a.b[].c",
+   "write_sql": "SELECT json.a.b.:\"Array(JSON)\".c"
+  },
+  {
+   "sql": "SELECT json.a.b[][]",
+   "write_sql": "SELECT json.a.b.:\"Array(Array(JSON))\""
+  },
+  {
+   "sql": "WITH arrayJoin([(1, [2, 3])]) AS arr SELECT arr"
+  },
+  {
+   "sql": "CAST(1 AS Bool)"
+  },
+  {
+   "sql": "SELECT toString(CHAR(104.1, 101, 108.9, 108.9, 111, 32))"
+  },
+  {
+   "sql": "@macro"
+  },
+  {
+   "sql": "SELECT toFloat(like)"
+  },
+  {
+   "sql": "SELECT like"
+  },
+  {
+   "sql": "SELECT STR_TO_DATE(str, fmt, tz)"
+  },
+  {
+   "sql": "SELECT STR_TO_DATE('05 12 2000', '%d %m %Y')"
+  },
+  {
+   "sql": "SELECT EXTRACT(YEAR FROM toDateTime('2023-02-01'))"
+  },
+  {
+   "sql": "extract(haystack, pattern)"
+  },
+  {
+   "sql": "SELECT * FROM x LIMIT 1 UNION ALL SELECT * FROM y"
+  },
+  {
+   "sql": "SELECT CAST(x AS Tuple(String, Array(Nullable(Float64))))"
+  },
+  {
+   "sql": "countIf(x, y)"
+  },
+  {
+   "sql": "x = y"
+  },
+  {
+   "sql": "x <> y"
+  },
+  {
+   "sql": "SELECT * FROM (SELECT a FROM b SAMPLE 0.01)"
+  },
+  {
+   "sql": "SELECT * FROM (SELECT a FROM b SAMPLE 1 / 10 OFFSET 1 / 2)"
+  },
+  {
+   "sql": "SELECT sum(foo * bar) FROM bla SAMPLE 10000000"
+  },
+  {
+   "sql": "CAST(x AS Nested(ID UInt32, Serial UInt32, EventTime DateTime))"
+  },
+  {
+   "sql": "CAST(x AS Enum('hello' = 1, 'world' = 2))"
+  },
+  {
+   "sql": "CAST(x AS Enum('hello', 'world'))"
+  },
+  {
+   "sql": "CAST(x AS Enum('hello' = 1, 'world'))"
+  },
+  {
+   "sql": "CAST(x AS Enum8('hello' = -123, 'world'))"
+  },
+  {
+   "sql": "CAST(x AS FixedString(1))"
+  },
+  {
+   "sql": "CAST(x AS LowCardinality(FixedString))"
+  },
+  {
+   "sql": "SELECT isNaN(1.0)"
+  },
+  {
+   "sql": "SELECT startsWith('Spider-Man', 'Spi')"
+  },
+  {
+   "sql": "SELECT xor(TRUE, FALSE)"
+  },
+  {
+   "sql": "CAST(['hello'], 'Array(Enum8(''hello'' = 1))')"
+  },
+  {
+   "sql": "SELECT x, COUNT() FROM y GROUP BY x WITH TOTALS"
+  },
+  {
+   "sql": "SELECT INTERVAL t.days DAY"
+  },
+  {
+   "sql": "SELECT match('abc', '([a-z]+)')"
+  },
+  {
+   "sql": "dictGet(x, 'y')"
+  },
+  {
+   "sql": "WITH final AS (SELECT 1) SELECT * FROM final"
+  },
+  {
+   "sql": "SELECT * FROM x FINAL"
+  },
+  {
+   "sql": "SELECT * FROM x AS y FINAL"
+  },
+  {
+   "sql": "'a' IN mapKeys(map('a', 1, 'b', 2))"
+  },
+  {
+   "sql": "CAST((1, 2) AS Tuple(a Int8, b Int16))"
+  },
+  {
+   "sql": "SELECT * FROM foo LEFT ANY JOIN bla"
+  },
+  {
+   "sql": "SELECT * FROM foo LEFT ASOF JOIN bla"
+  },
+  {
+   "sql": "SELECT * FROM foo ASOF JOIN bla"
+  },
+  {
+   "sql": "SELECT * FROM foo ANY JOIN bla"
+  },
+  {
+   "sql": "SELECT * FROM foo GLOBAL ANY JOIN bla"
+  },
+  {
+   "sql": "SELECT * FROM foo GLOBAL LEFT ANY JOIN bla"
+  },
+  {
+   "sql": "SELECT quantile(0.5)(a)"
+  },
+  {
+   "sql": "SELECT quantiles(0.5)(a) AS x FROM t"
+  },
+  {
+   "sql": "SELECT quantilesIf(0.5)(a, a > 1) AS x FROM t"
+  },
+  {
+   "sql": "SELECT quantileState(0.5)(a) AS x FROM t"
+  },
+  {
+   "sql": "SELECT deltaSumMerge(a) AS x FROM t"
+  },
+  {
+   "sql": "SELECT quantiles(0.1, 0.2, 0.3)(a)"
+  },
+  {
+   "sql": "SELECT quantileTiming(0.5)(RANGE(100))"
+  },
+  {
+   "sql": "SELECT histogram(5)(a)"
+  },
+  {
+   "sql": "SELECT groupUniqArray(2)(a)"
+  },
+  {
+   "sql": "SELECT exponentialTimeDecayedAvg(60)(a, b)"
+  },
+  {
+   "sql": "levenshteinDistance(col1, col2)",
+   "write_sql": "editDistance(col1, col2)"
+  },
+  {
+   "sql": "jaroWinklerSimilarity('hello', 'world')"
+  },
+  {
+   "sql": "SELECT * FROM foo WHERE x GLOBAL IN (SELECT * FROM bar)"
+  },
+  {
+   "sql": "SELECT * FROM foo WHERE x GLOBAL NOT IN (SELECT * FROM bar)"
+  },
+  {
+   "sql": "POSITION(haystack, needle)"
+  },
+  {
+   "sql": "POSITION(haystack, needle, position)"
+  },
+  {
+   "sql": "CAST(x AS DATETIME)",
+   "write_sql": "CAST(x AS DateTime)"
+  },
+  {
+   "sql": "CAST(x AS TIMESTAMPTZ)",
+   "write_sql": "CAST(x AS DateTime)"
+  },
+  {
+   "sql": "CAST(x as MEDIUMINT)",
+   "write_sql": "CAST(x AS Int32)"
+  },
+  {
+   "sql": "CAST(x AS DECIMAL(38, 2))",
+   "write_sql": "CAST(x AS Decimal(38, 2))"
+  },
+  {
+   "sql": "SELECT arrayJoin([1, 2, 3] AS src) AS dst, 'Hello', src"
+  },
+  {
+   "sql": "SELECT JSONExtractString('{\"x\": {\"y\": 1}}', 'x', 'y')"
+  },
+  {
+   "sql": "SELECT * FROM table LIMIT 1 BY a, b"
+  },
+  {
+   "sql": "SELECT * FROM table LIMIT 2 OFFSET 1 BY a, b"
+  },
+  {
+   "sql": "TRUNCATE TABLE t1 ON CLUSTER test_cluster"
+  },
+  {
+   "sql": "TRUNCATE TABLE t1 ON CLUSTER '{cluster}'"
+  },
+  {
+   "sql": "TRUNCATE DATABASE db"
+  },
+  {
+   "sql": "TRUNCATE DATABASE db ON CLUSTER test_cluster"
+  },
+  {
+   "sql": "TRUNCATE DATABASE db ON CLUSTER '{cluster}'"
+  },
+  {
+   "sql": "trunc(3.14159, 2)"
+  },
+  {
+   "sql": "trunc(3.14159)"
+  },
+  {
+   "sql": "EXCHANGE TABLES x.a AND y.b",
+   "command_warning": true
+  },
+  {
+   "sql": "CREATE TABLE test (id UInt8) ENGINE=Null()"
+  },
+  {
+   "sql": "SELECT * FROM foo ORDER BY bar OFFSET 0 ROWS FETCH NEXT 10 ROWS WITH TIES"
+  },
+  {
+   "sql": "SELECT DATE_BIN(toDateTime('2023-01-01 14:45:00'), INTERVAL '1' MINUTE, toDateTime('2023-01-01 14:35:30'), 'UTC')"
+  },
+  {
+   "sql": "SELECT CAST(1730098800 AS DateTime64) AS DATETIME, 'test' AS interp ORDER BY DATETIME WITH FILL FROM toDateTime64(1730098800, 3) - INTERVAL '7' HOUR TO toDateTime64(1730185140, 3) - INTERVAL '7' HOUR STEP toIntervalSecond(900) INTERPOLATE (interp)"
+  },
+  {
+   "sql": "SELECT number, COUNT() OVER (PARTITION BY number % 3) AS partition_count FROM numbers(10) WINDOW window_name AS (PARTITION BY number) QUALIFY partition_count = 4 ORDER BY number"
+  },
+  {
+   "sql": "SELECT id, quantileGK(100, 0.95)(reading) OVER (PARTITION BY id ORDER BY id RANGE BETWEEN 30000 PRECEDING AND CURRENT ROW) AS window FROM table"
+  },
+  {
+   "sql": "SELECT * FROM table LIMIT 1 BY CONCAT(datalayerVariantNo, datalayerProductId, warehouse)"
+  },
+  {
+   "sql": "SELECT JSONExtractString('{\"a\": \"hello\", \"b\": [-100, 200.0, 300]}', 'a')"
+  },
+  {
+   "sql": "ATTACH DATABASE DEFAULT ENGINE = ORDINARY",
+   "command_warning": true
+  },
+  {
+   "sql": "SELECT n, source FROM (SELECT toFloat32(number % 10) AS n, 'original' AS source FROM numbers(10) WHERE number % 3 = 1) ORDER BY n WITH FILL"
+  },
+  {
+   "sql": "SELECT n, source FROM (SELECT toFloat32(number % 10) AS n, 'original' AS source FROM numbers(10) WHERE number % 3 = 1) ORDER BY n WITH FILL FROM 0 TO 5.51 STEP 0.5"
+  },
+  {
+   "sql": "SELECT toDate((number * 10) * 86400) AS d1, toDate(number * 86400) AS d2, 'original' AS source FROM numbers(10) WHERE (number % 3) = 1 ORDER BY d2 WITH FILL, d1 WITH FILL STEP 5"
+  },
+  {
+   "sql": "SELECT n, source, inter FROM (SELECT toFloat32(number % 10) AS n, 'original' AS source, number AS inter FROM numbers(10) WHERE number % 3 = 1) ORDER BY n WITH FILL FROM 0 TO 5.51 STEP 0.5 INTERPOLATE (inter AS inter + 1)"
+  },
+  {
+   "sql": "SELECT SUM(1) AS impressions, arrayJoin(cities) AS city, arrayJoin(browsers) AS browser FROM (SELECT ['Istanbul', 'Berlin', 'Bobruisk'] AS cities, ['Firefox', 'Chrome', 'Chrome'] AS browsers) GROUP BY 2, 3"
+  },
+  {
+   "sql": "SELECT sum(1) AS impressions, (arrayJoin(arrayZip(cities, browsers)) AS t).1 AS city, t.2 AS browser FROM (SELECT ['Istanbul', 'Berlin', 'Bobruisk'] AS cities, ['Firefox', 'Chrome', 'Chrome'] AS browsers) GROUP BY 2, 3"
+  },
+  {
+   "sql": "SELECT CAST(tuple(1 AS \"a\", 2 AS \"b\", 3.0 AS \"c\").2 AS Nullable(String))"
+  },
+  {
+   "sql": "CREATE TABLE test (id UInt8) ENGINE=AggregatingMergeTree() ORDER BY tuple()"
+  },
+  {
+   "sql": "CREATE TABLE test UUID '28f1c61c-2970-457a-bffe-454156ddcfef' (n UInt64) ENGINE=MergeTree"
+  },
+  {
+   "sql": "CREATE TABLE test ON CLUSTER default (id UInt8) ENGINE=AggregatingMergeTree() ORDER BY tuple()"
+  },
+  {
+   "sql": "CREATE TABLE test ON CLUSTER '{cluster}' (id UInt8) ENGINE=AggregatingMergeTree() ORDER BY tuple()"
+  },
+  {
+   "sql": "CREATE MATERIALIZED VIEW test_view ON CLUSTER cl1 (id UInt8) ENGINE=AggregatingMergeTree() ORDER BY tuple() AS SELECT * FROM test_data"
+  },
+  {
+   "sql": "CREATE MATERIALIZED VIEW test_view ON CLUSTER '{cluster}' (id UInt8) ENGINE=AggregatingMergeTree() ORDER BY tuple() AS SELECT * FROM test_data"
+  },
+  {
+   "sql": "CREATE MATERIALIZED VIEW test_view ON CLUSTER cl1 TO table1 AS SELECT * FROM test_data"
+  },
+  {
+   "sql": "CREATE MATERIALIZED VIEW test_view ON CLUSTER '{cluster}' TO table1 AS SELECT * FROM test_data"
+  },
+  {
+   "sql": "CREATE MATERIALIZED VIEW test_view TO db.table1 (id UInt8) AS SELECT * FROM test_data"
+  },
+  {
+   "sql": "CREATE TABLE t (foo String CODEC(LZ4HC(9), ZSTD, DELTA), size String ALIAS formatReadableSize(size_bytes), INDEX idx1 a TYPE bloom_filter(0.001) GRANULARITY 1, INDEX idx2 a TYPE set(100) GRANULARITY 2, INDEX idx3 a TYPE minmax GRANULARITY 3)"
+  },
+  {
+   "sql": "SELECT generate_series FROM generate_series(0, 10) AS g(x)"
+  },
+  {
+   "sql": "SELECT t.c FROM (SELECT arrayJoin([1,2,3,4,5]) AS c) AS t WHERE (t.c + 0) NOT IN (1,2)",
+   "write_sql": "SELECT t.c FROM (SELECT arrayJoin([1, 2, 3, 4, 5]) AS c) AS t WHERE NOT ((t.c + 0) IN (1, 2))"
+  },
+  {
+   "sql": "SELECT * FROM t1, t2",
+   "write_sql": "SELECT * FROM t1 CROSS JOIN t2"
+  },
+  {
+   "sql": "SELECT and(1, 2)",
+   "write_sql": "SELECT 1 AND 2"
+  },
+  {
+   "sql": "SELECT or(1, 2)",
+   "write_sql": "SELECT 1 OR 2"
+  },
+  {
+   "sql": "SELECT generate_series FROM generate_series(0, 10) AS g",
+   "write_sql": "SELECT generate_series FROM generate_series(0, 10) AS g(generate_series)"
+  },
+  {
+   "sql": "INSERT INTO tab VALUES ({'key1': 1, 'key2': 10}), ({'key1': 2, 'key2': 20}), ({'key1': 3, 'key2': 30})",
+   "write_sql": "INSERT INTO tab VALUES ((map('key1', 1, 'key2', 10))), ((map('key1', 2, 'key2', 20))), ((map('key1', 3, 'key2', 30)))"
+  },
+  {
+   "sql": "SELECT (toUInt8('1') + toUInt8('2')) IS NOT NULL",
+   "write_sql": "SELECT NOT ((toUInt8('1') + toUInt8('2')) IS NULL)"
+  },
+  {
+   "sql": "SELECT $1$foo$1$",
+   "write_sql": "SELECT 'foo'"
+  },
+  {
+   "sql": "SELECT * FROM table LIMIT 1, 2 BY a, b",
+   "write_sql": "SELECT * FROM table LIMIT 2 OFFSET 1 BY a, b"
+  },
+  {
+   "sql": "SELECT SUM(1) AS impressions FROM (SELECT ['Istanbul', 'Berlin', 'Bobruisk'] AS cities) WHERE arrayJoin(cities) IN ['Istanbul', 'Berlin']",
+   "write_sql": "SELECT SUM(1) AS impressions FROM (SELECT ['Istanbul', 'Berlin', 'Bobruisk'] AS cities) WHERE arrayJoin(cities) IN ('Istanbul', 'Berlin')"
+  },
+  {
+   "sql": "SELECT SUBSTRING_INDEX(str, delim, count)"
+  },
+  {
+   "sql": "SELECT SUBSTRING_INDEX('a.b.c.d', '.', 2)"
+  },
+  {
+   "sql": "SELECT SUBSTRING_INDEX('a.b.c.d', '.', -2)"
+  },
+  {
+   "sql": "SELECT xor(0, 1, 1, 0)",
+   "write_sql": "SELECT xor(xor(xor(0, 1), 1), 0)"
+  },
+  {
+   "sql": "SELECT POSITION(needle IN haystack)",
+   "write_sql": "SELECT POSITION(haystack, needle)"
+  },
+  {
+   "sql": "SELECT * FROM x LIMIT 10 SETTINGS max_results = 100, result = 'break'"
+  },
+  {
+   "sql": "SELECT * FROM x LIMIT 10 SETTINGS max_results = 100, result_"
+  },
+  {
+   "sql": "SELECT * FROM x FORMAT PrettyCompact"
+  },
+  {
+   "sql": "SELECT * FROM x LIMIT 10 SETTINGS max_results = 100, result_ FORMAT PrettyCompact"
+  },
+  {
+   "sql": "SELECT isNaN(x)"
+  },
+  {
+   "sql": "SELECT startsWith('a', 'b')"
+  },
+  {
+   "sql": "SYSTEM STOP MERGES foo.bar",
+   "command_warning": true
+  },
+  {
+   "sql": "INSERT INTO FUNCTION s3('url', 'CSV', 'name String, value UInt32', 'gzip') SELECT name, value FROM existing_table"
+  },
+  {
+   "sql": "INSERT INTO FUNCTION remote('localhost', default.simple_table) VALUES (100, 'inserted via remote()')",
+   "write_sql": "INSERT INTO FUNCTION remote('localhost', default.simple_table) VALUES ((100), ('inserted via remote()'))"
+  },
+  {
+   "sql": "INSERT INTO TABLE FUNCTION hdfs('hdfs://hdfs1:9000/test', 'TSV', 'name String, column2 UInt32, column3 UInt32') VALUES ('test', 1, 2)",
+   "write_sql": "INSERT INTO FUNCTION hdfs('hdfs://hdfs1:9000/test', 'TSV', 'name String, column2 UInt32, column3 UInt32') VALUES (('test'), (1), (2))"
+  },
+  {
+   "sql": "INSERT INTO t (n.a, n.b) VALUES (1, [1, 2])",
+   "write_sql": "INSERT INTO t (n.a, n.b) VALUES ((1), ([1, 2]))"
+  },
+  {
+   "sql": "SELECT 1 FORMAT TabSeparated"
+  },
+  {
+   "sql": "SELECT * FROM t FORMAT TabSeparated"
+  },
+  {
+   "sql": "SELECT FORMAT"
+  },
+  {
+   "sql": "1 AS FORMAT"
+  },
+  {
+   "sql": "SELECT formatDateTime(NOW(), '%Y-%m-%d', '%T')"
+  },
+  {
+   "sql": "ALTER TABLE visits DROP PARTITION 201901"
+  },
+  {
+   "sql": "ALTER TABLE visits DROP PARTITION ALL"
+  },
+  {
+   "sql": "ALTER TABLE visits DROP PARTITION tuple(toYYYYMM(toDate('2019-01-25')))"
+  },
+  {
+   "sql": "ALTER TABLE visits DROP PARTITION ID '201901'"
+  },
+  {
+   "sql": "ALTER TABLE visits REPLACE PARTITION 201901 FROM visits_tmp"
+  },
+  {
+   "sql": "ALTER TABLE visits REPLACE PARTITION ALL FROM visits_tmp"
+  },
+  {
+   "sql": "ALTER TABLE visits REPLACE PARTITION tuple(toYYYYMM(toDate('2019-01-25'))) FROM visits_tmp"
+  },
+  {
+   "sql": "ALTER TABLE visits REPLACE PARTITION ID '201901' FROM visits_tmp"
+  },
+  {
+   "sql": "ALTER TABLE visits ON CLUSTER test_cluster DROP COLUMN col1"
+  },
+  {
+   "sql": "ALTER TABLE visits ON CLUSTER '{cluster}' DROP COLUMN col1"
+  },
+  {
+   "sql": "DELETE FROM tbl ON CLUSTER test_cluster WHERE date = '2019-01-01'"
+  },
+  {
+   "sql": "DELETE FROM tbl ON CLUSTER '{cluster}' WHERE date = '2019-01-01'"
+  },
+  {
+   "sql": "INSERT INTO t (col1, col2) VALUES ('abcd', 1234)",
+   "write_sql": "INSERT INTO t (col1, col2) VALUES (('abcd'), (1234))"
+  },
+  {
+   "sql": "SELECT TRIM(TRAILING ')' FROM '(   Hello, world!   )')"
+  },
+  {
+   "sql": "SELECT TRIM(LEADING '(' FROM '(   Hello, world!   )')"
+  },
+  {
+   "sql": "current_timestamp"
+  },
+  {
+   "sql": "SELECT * APPLY(sum) FROM columns_transformers"
+  },
+  {
+   "sql": "SELECT COLUMNS('[jk]') APPLY(toString) FROM columns_transformers"
+  },
+  {
+   "sql": "SELECT COLUMNS('[jk]') APPLY(toString) APPLY(length) APPLY(max) FROM columns_transformers"
+  },
+  {
+   "sql": "SELECT * APPLY(sum), COLUMNS('col') APPLY(sum) APPLY(avg) FROM t"
+  },
+  {
+   "sql": "SELECT * FROM ABC WHERE hasAny(COLUMNS('.*field') APPLY(toUInt64) APPLY(to), (SELECT groupUniqArray(toUInt64(field))))"
+  },
+  {
+   "sql": "SELECT col apply",
+   "write_sql": "SELECT col AS apply"
+  },
+  {
+   "sql": "SELECT name FROM data WHERE (SELECT DISTINCT name FROM data) IS NOT NULL",
+   "write_sql": "SELECT name FROM data WHERE NOT ((SELECT DISTINCT name FROM data) IS NULL)"
+  },
+  {
+   "sql": "SELECT 1_2_3_4_5",
+   "write_sql": "SELECT 12345"
+  },
+  {
+   "sql": "SELECT 1_b"
+  },
+  {
+   "sql": "SELECT COUNT(1) FROM table SETTINGS additional_table_filters = {'a': 'b', 'c': 'd'}"
+  },
+  {
+   "sql": "SELECT arrayConcat([1, 2], [3, 4])"
+  },
+  {
+   "sql": "SELECT parseDateTime('2021-01-04+23:00:00', '%Y-%m-%d+%H:%i:%s')"
+  },
+  {
+   "sql": "SELECT parseDateTime('2021-01-04+23:00:00', '%Y-%m-%d+%H:%i:%s', 'Asia/Istanbul')"
+  },
+  {
+   "sql": "farmFingerprint64(x1, x2, x3)"
+  },
+  {
+   "sql": "cityHash64()"
+  },
+  {
+   "sql": "cityHash64(x)"
+  },
+  {
+   "sql": "cityHash64(x, y, z)"
+  },
+  {
+   "sql": "cosineDistance(x, y)"
+  },
+  {
+   "sql": "L2Distance(x, y)"
+  },
+  {
+   "sql": "tuple(1 = 1, 'foo' = 'foo')"
+  },
+  {
+   "sql": "SELECT LIKE(a, b)",
+   "write_sql": "SELECT a LIKE b"
+  },
+  {
+   "sql": "SELECT notLike(a, b)",
+   "write_sql": "SELECT NOT a LIKE b"
+  },
+  {
+   "sql": "SELECT ilike(a, b)",
+   "write_sql": "SELECT a ILIKE b"
+  },
+  {
+   "sql": "currentDatabase()",
+   "write_sql": "CURRENT_DATABASE()"
+  },
+  {
+   "sql": "currentSchemas(TRUE)",
+   "write_sql": "CURRENT_SCHEMAS(TRUE)"
+  },
+  {
+   "sql": "VERSION()"
+  },
+  {
+   "sql": "SELECT quantilesExactExclusive(0.25, 0.5, 0.75)(x) AS y FROM (SELECT number AS x FROM num)"
+  },
+  {
+   "sql": "SELECT or(0, 1, -2)",
+   "write_sql": "SELECT 0 OR 1 OR -2"
+  },
+  {
+   "sql": "SELECT and(1, 2, 3)",
+   "write_sql": "SELECT 1 AND 2 AND 3"
+  },
+  {
+   "sql": "SELECT or(and(3, 0), 5)",
+   "write_sql": "SELECT (3 AND 0) OR 5"
+  },
+  {
+   "sql": "arrayCompact([1, 1, nan, nan, 2, 3, 3, 3])"
+  },
+  {
+   "sql": "arrayConcat([1, 2], [3, 4])"
+  },
+  {
+   "sql": "arrayDistinct([1, 2, 2, 3, 1])"
+  },
+  {
+   "sql": "arrayExcept([1, 2, 3, 2, 4], [3, 5])"
+  },
+  {
+   "sql": "SELECT UTCTimestamp()",
+   "write_sql": "SELECT CURRENT_TIMESTAMP('UTC')"
+  },
+  {
+   "sql": "SELECT * FROM foo1 ANY JOIN foo2 ON foo1.id = foo2.id"
+  },
+  {
+   "sql": "SELECT * FROM foo1 ALL JOIN foo2 ON foo1.id = foo2.id"
+  },
+  {
+   "sql": "SELECT * FROM foo1 LEFT ANY JOIN foo2 ON foo1.id = foo2.id"
+  },
+  {
+   "sql": "SELECT * FROM foo1 LEFT ALL JOIN foo2 ON foo1.id = foo2.id"
+  },
+  {
+   "sql": "SELECT * FROM foo1 RIGHT ANY JOIN foo2 ON foo1.id = foo2.id"
+  },
+  {
+   "sql": "SELECT * FROM foo1 RIGHT ALL JOIN foo2 ON foo1.id = foo2.id"
+  },
+  {
+   "sql": "SELECT * FROM foo1 FULL ANY JOIN foo2 ON foo1.id = foo2.id"
+  },
+  {
+   "sql": "SELECT * FROM foo1 FULL ALL JOIN foo2 ON foo1.id = foo2.id"
+  },
+  {
+   "sql": "SELECT * FROM foo1 GLOBAL ANY JOIN foo2 ON foo1.id = foo2.id"
+  },
+  {
+   "sql": "SELECT * FROM foo1 GLOBAL ALL JOIN foo2 ON foo1.id = foo2.id"
+  },
+  {
+   "sql": "SELECT * FROM foo1 GLOBAL LEFT ANY JOIN foo2 ON foo1.id = foo2.id"
+  },
+  {
+   "sql": "SELECT * FROM foo1 GLOBAL LEFT ALL JOIN foo2 ON foo1.id = foo2.id"
+  },
+  {
+   "sql": "SELECT * FROM foo1 GLOBAL RIGHT ANY JOIN foo2 ON foo1.id = foo2.id"
+  },
+  {
+   "sql": "SELECT * FROM foo1 GLOBAL RIGHT ALL JOIN foo2 ON foo1.id = foo2.id"
+  },
+  {
+   "sql": "SELECT * FROM foo1 GLOBAL FULL ANY JOIN foo2 ON foo1.id = foo2.id"
+  },
+  {
+   "sql": "SELECT * FROM foo1 GLOBAL FULL ALL JOIN foo2 ON foo1.id = foo2.id"
+  },
+  {
+   "sql": "SELECT []"
+  },
+  {
+   "sql": "SELECT * FROM VALUES ((1, 1), (2, 1), (3, 1), (4, 1))"
+  },
+  {
+   "sql": "SELECT type, id FROM VALUES ('id Int, type Int', (1, 1), (2, 1), (3, 1), (4, 1))"
+  },
+  {
+   "sql": "INSERT INTO t (col1, col2) VALUES ('abcd', 1234)",
+   "write_sql": "INSERT INTO t (col1, col2) VALUES (('abcd'), (1234))"
+  },
+  {
+   "sql": "INSERT INTO t (col1, col2) FORMAT Values('abcd', 1234)",
+   "write_sql": "INSERT INTO t (col1, col2) VALUES (('abcd'), (1234))"
+  },
+  {
+   "sql": "CREATE TABLE my_db.my_table AS another_db.another_table"
+  },
+  {
+   "sql": "WITH 'x' AS foo SELECT foo"
+  },
+  {
+   "sql": "WITH ['c'] AS field_names SELECT field_names"
+  },
+  {
+   "sql": "WITH SUM(bytes) AS foo SELECT foo FROM system.parts"
+  },
+  {
+   "sql": "WITH (SELECT foo) AS bar SELECT bar + 5"
+  },
+  {
+   "sql": "WITH test1 AS (SELECT i + 1, j + 1 FROM test1) SELECT * FROM test1"
+  },
+  {
+   "sql": "arraySlice(x, 1)"
+  },
+  {
+   "sql": "SELECT DATE_SUB(date, INTERVAL '3' YEAR)"
+  },
+  {
+   "sql": "SELECT DATESUB(date, INTERVAL '3' YEAR)",
+   "write_sql": "SELECT DATE_SUB(date, INTERVAL '3' YEAR)"
+  },
+  {
+   "sql": "SELECT DATE_ADD(date, INTERVAL '3' YEAR)"
+  },
+  {
+   "sql": "SELECT DATEADD(date, INTERVAL '3' YEAR)",
+   "write_sql": "SELECT DATE_ADD(date, INTERVAL '3' YEAR)"
+  },
+  {
+   "sql": "SELECT TIMESTAMP_ADD(date, INTERVAL '3' YEAR)"
+  },
+  {
+   "sql": "SELECT TIMESTAMPADD(date, INTERVAL '3' YEAR)",
+   "write_sql": "SELECT TIMESTAMP_ADD(date, INTERVAL '3' YEAR)"
+  },
+  {
+   "sql": "SELECT DATE_SUB(SECOND, 1, bar)"
+  },
+  {
+   "sql": "SELECT DATESUB(SECOND, 1, bar)",
+   "write_sql": "SELECT DATE_SUB(SECOND, 1, bar)"
+  },
+  {
+   "sql": "SELECT DATE_ADD(SECOND, 1, bar)"
+  },
+  {
+   "sql": "SELECT DATEADD(SECOND, 1, bar)",
+   "write_sql": "SELECT DATE_ADD(SECOND, 1, bar)"
+  },
+  {
+   "sql": "SELECT DATE_DIFF(SECOND, 1, bar)"
+  },
+  {
+   "sql": "SELECT DATEDIFF(SECOND, 1, bar)",
+   "write_sql": "SELECT DATE_DIFF(SECOND, 1, bar)"
+  },
+  {
+   "sql": "SELECT TIMESTAMP_SUB(SECOND, 1, bar)"
+  },
+  {
+   "sql": "SELECT TIMESTAMPSUB(SECOND, 1, bar)",
+   "write_sql": "SELECT TIMESTAMP_SUB(SECOND, 1, bar)"
+  },
+  {
+   "sql": "SELECT DATE_DIFF(SECOND, 1, bar, 'UTC')"
+  },
+  {
+   "sql": "SELECT DATEDIFF(SECOND, 1, bar, 'UTC')",
+   "write_sql": "SELECT DATE_DIFF(SECOND, 1, bar, 'UTC')"
+  },
+  {
+   "sql": "CREATE FUNCTION linear_equation AS (x, k, b) -> k * x + b"
+  },
+  {
+   "sql": "CREATE MATERIALIZED VIEW a.b TO a.c (c Int32) AS SELECT * FROM a.d"
+  },
+  {
+   "sql": "CREATE TABLE ip_data (ip4 IPv4, ip6 IPv6) ENGINE=TinyLog()"
+  },
+  {
+   "sql": "CREATE TABLE dates (dt1 Date32) ENGINE=TinyLog()"
+  },
+  {
+   "sql": "CREATE TABLE named_tuples (a Tuple(select String, i Int64))"
+  },
+  {
+   "sql": "CREATE TABLE t (a String) EMPTY AS SELECT * FROM dummy"
+  },
+  {
+   "sql": "CREATE TABLE t1 (a String EPHEMERAL, b String EPHEMERAL func(), c String MATERIALIZED func(), d String ALIAS func()) ENGINE=TinyLog()"
+  },
+  {
+   "sql": "CREATE TABLE t (a String, b String, c UInt64, PROJECTION p1 (SELECT a, sum(c) GROUP BY a, b), PROJECTION p2 (SELECT b, sum(c) GROUP BY b)) ENGINE=MergeTree()"
+  },
+  {
+   "sql": "CREATE TABLE xyz (ts DateTime, data String) ENGINE=MergeTree() ORDER BY ts SETTINGS index_granularity = 8192 COMMENT '{\"key\": \"value\"}'"
+  },
+  {
+   "sql": "INSERT INTO FUNCTION s3('a', 'b', 'c', 'd', 'e') PARTITION BY CONCAT(s1, s2, s3, s4) SETTINGS set1 = 1, set2 = '2' SELECT * FROM some_table SETTINGS foo = 3"
+  },
+  {
+   "sql": "CREATE TABLE data5 (\"x\" UInt32, \"y\" UInt32) ENGINE=MergeTree ORDER BY (round(y / 1000000000), cityHash64(x)) SAMPLE BY cityHash64(x)"
+  },
+  {
+   "sql": "CREATE TABLE foo (x UInt32) TTL time_column + INTERVAL '1' MONTH DELETE WHERE column = 'value'"
+  },
+  {
+   "sql": "CREATE FUNCTION parity_str AS (n) -> IF(n % 2, 'odd', 'even')",
+   "write_sql": "CREATE FUNCTION parity_str AS n -> CASE WHEN n % 2 THEN 'odd' ELSE 'even' END"
+  },
+  {
+   "sql": "CREATE TABLE a ENGINE=Memory AS SELECT 1 AS c COMMENT 'foo'",
+   "write_sql": "CREATE TABLE a ENGINE=Memory AS (SELECT 1 AS c) COMMENT 'foo'"
+  },
+  {
+   "sql": "CREATE TABLE t1 (\"x\" UInt32, \"y\" Dynamic, \"z\" Dynamic(max_types = 10)) ENGINE=MergeTree ORDER BY x"
+  },
+  {
+   "sql": "CREATE TABLE test_table (id Int32, name String) ENGINE=MergeTree PRIMARY KEY id",
+   "write_sql": "CREATE TABLE test_table (id Int32, name String) ENGINE=MergeTree PRIMARY KEY (id)"
+  },
+  {
+   "sql": "CREATE TABLE test_table (id Int32, name String) ENGINE=MergeTree PRIMARY KEY tuple()",
+   "write_sql": "CREATE TABLE test_table (id Int32, name String) ENGINE=MergeTree PRIMARY KEY (tuple())"
+  },
+  {
+   "sql": "CREATE TABLE t (a UInt32, CONSTRAINT a_constraint CHECK (a < 10)) ENGINE=MergeTree ORDER BY a"
+  },
+  {
+   "sql": "CREATE TABLE t (a UInt32, CONSTRAINT c1 ASSUME (a > 5)) ENGINE=MergeTree ORDER BY a"
+  },
+  {
+   "sql": "CREATE TABLE t (a UInt32, CONSTRAINT a_constraint CHECK a < 10) ENGINE=MergeTree ORDER BY a",
+   "write_sql": "CREATE TABLE t (a UInt32, CONSTRAINT a_constraint CHECK (a < 10)) ENGINE=MergeTree ORDER BY a"
+  },
+  {
+   "sql": "CREATE TABLE t (a UInt32, CONSTRAINT c1 ASSUME a > 5) ENGINE=MergeTree ORDER BY a",
+   "write_sql": "CREATE TABLE t (a UInt32, CONSTRAINT c1 ASSUME (a > 5)) ENGINE=MergeTree ORDER BY a"
+  },
+  {
+   "sql": "CREATE TABLE t (a UInt32, CONSTRAINT t CHECK (SELECT 1)) ENGINE=MergeTree ORDER BY a"
+  },
+  {
+   "sql": "CREATE TABLE t (a UInt32, CONSTRAINT t ASSUME (SELECT 1)) ENGINE=MergeTree ORDER BY a"
+  },
+  {
+   "sql": "CREATE TABLE t (check UInt32)"
+  },
+  {
+   "sql": "CREATE TABLE t (assume UInt32)"
+  },
+  {
+   "sql": "CREATE DICTIONARY dict1 (key UInt64) PRIMARY KEY (key) SOURCE(CLICKHOUSE(HOST 'localhost' PORT tcpPort() USER 'default' DB CURRENT_DATABASE())) LIFETIME(MIN 1 MAX 10) LAYOUT(FLAT())"
+  },
+  {
+   "sql": "CREATE DICTIONARY dict1 (key UInt64) PRIMARY KEY (key) SOURCE(FILE(PATH '/tmp/test.csv' FORMAT CSVWithNames)) LIFETIME(MIN 0 MAX 1) LAYOUT(FLAT())"
+  },
+  {
+   "sql": "CREATE DICTIONARY dict1 (key UInt64) PRIMARY KEY (key) SOURCE(NULL()) LAYOUT(CACHE(SIZE_IN_CELLS 1000)) LIFETIME(MIN 0 MAX 1)"
+  },
+  {
+   "sql": "CREATE DICTIONARY dict1 (key UInt64) PRIMARY KEY (key) SOURCE(EXECUTABLE(COMMAND 'echo \"1\"' FORMAT TabSeparated)) LIFETIME(MIN 0 MAX 1) LAYOUT(FLAT())"
+  },
+  {
+   "sql": "CREATE TABLE t1 (a String MATERIALIZED func())"
+  },
+  {
+   "sql": "DROP TABLE t SYNC"
+  },
+  {
+   "sql": "DROP DATABASE IF EXISTS d SYNC"
+  },
+  {
+   "sql": "DETACH TABLE t"
+  },
+  {
+   "sql": "DETACH TABLE IF EXISTS t"
+  },
+  {
+   "sql": "DETACH TABLE IF EXISTS db.t"
+  },
+  {
+   "sql": "DETACH TABLE t ON CLUSTER c"
+  },
+  {
+   "sql": "DETACH TABLE t PERMANENTLY"
+  },
+  {
+   "sql": "DETACH TABLE t SYNC"
+  },
+  {
+   "sql": "DETACH TABLE IF EXISTS db.t ON CLUSTER c PERMANENTLY SYNC"
+  },
+  {
+   "sql": "DETACH VIEW t"
+  },
+  {
+   "sql": "DETACH VIEW IF EXISTS t"
+  },
+  {
+   "sql": "DETACH VIEW IF EXISTS db.t"
+  },
+  {
+   "sql": "DETACH VIEW t ON CLUSTER c"
+  },
+  {
+   "sql": "DETACH VIEW t PERMANENTLY"
+  },
+  {
+   "sql": "DETACH VIEW t SYNC"
+  },
+  {
+   "sql": "DETACH VIEW IF EXISTS db.t ON CLUSTER c PERMANENTLY SYNC"
+  },
+  {
+   "sql": "DETACH DICTIONARY t"
+  },
+  {
+   "sql": "DETACH DICTIONARY IF EXISTS t"
+  },
+  {
+   "sql": "DETACH DICTIONARY IF EXISTS db.t"
+  },
+  {
+   "sql": "DETACH DICTIONARY t ON CLUSTER c"
+  },
+  {
+   "sql": "DETACH DICTIONARY t PERMANENTLY"
+  },
+  {
+   "sql": "DETACH DICTIONARY t SYNC"
+  },
+  {
+   "sql": "DETACH DICTIONARY IF EXISTS db.t ON CLUSTER c PERMANENTLY SYNC"
+  },
+  {
+   "sql": "DETACH DATABASE t"
+  },
+  {
+   "sql": "DETACH DATABASE IF EXISTS t"
+  },
+  {
+   "sql": "DETACH DATABASE IF EXISTS db.t"
+  },
+  {
+   "sql": "DETACH DATABASE t ON CLUSTER c"
+  },
+  {
+   "sql": "DETACH DATABASE t PERMANENTLY"
+  },
+  {
+   "sql": "DETACH DATABASE t SYNC"
+  },
+  {
+   "sql": "DETACH DATABASE IF EXISTS db.t ON CLUSTER c PERMANENTLY SYNC"
+  },
+  {
+   "sql": "DROP DATABASE test ON CLUSTER test_cluster"
+  },
+  {
+   "sql": "DROP DATABASE test ON CLUSTER '{cluster}'"
+  },
+  {
+   "sql": "DROP TABLE test ON CLUSTER test_cluster"
+  },
+  {
+   "sql": "DROP TABLE test ON CLUSTER '{cluster}'"
+  },
+  {
+   "sql": "DROP VIEW test ON CLUSTER test_cluster"
+  },
+  {
+   "sql": "DROP VIEW test ON CLUSTER '{cluster}'"
+  },
+  {
+   "sql": "DROP DICTIONARY test ON CLUSTER test_cluster"
+  },
+  {
+   "sql": "DROP DICTIONARY test ON CLUSTER '{cluster}'"
+  },
+  {
+   "sql": "DROP FUNCTION test ON CLUSTER test_cluster"
+  },
+  {
+   "sql": "DROP FUNCTION test ON CLUSTER '{cluster}'"
+  },
+  {
+   "sql": "SELECT TRANSFORM(foo, [1, 2], ['first', 'second']) FROM table"
+  },
+  {
+   "sql": "SELECT TRANSFORM(foo, [1, 2], ['first', 'second'], 'default') FROM table"
+  },
+  {
+   "sql": "SELECT CAST(val AS Point)"
+  },
+  {
+   "sql": "SELECT CAST(val AS Ring)"
+  },
+  {
+   "sql": "SELECT CAST(val AS LineString)"
+  },
+  {
+   "sql": "SELECT CAST(val AS MultiLineString)"
+  },
+  {
+   "sql": "SELECT CAST(val AS Polygon)"
+  },
+  {
+   "sql": "SELECT CAST(val AS MultiPolygon)"
+  },
+  {
+   "sql": "GRANT SELECT(x, y) ON db.table TO john WITH GRANT OPTION"
+  },
+  {
+   "sql": "GRANT INSERT(x, y) ON db.table TO john"
+  },
+  {
+   "sql": "SELECT groupConcat(', ')(part_name) FROM system.parts"
+  },
+  {
+   "sql": "SELECT groupConcat(part_name) FROM t"
+  },
+  {
+   "sql": "SELECT groupConcat(', ', 2)(part_name) FROM t"
+  },
+  {
+   "sql": "SELECT groupConcatIf(x, cond) FROM t"
+  },
+  {
+   "sql": "SELECT groupConcatIf(', ')(x, cond) FROM t"
+  },
+  {
+   "sql": "SELECT CAST(val AS JSON)"
+  },
+  {
+   "sql": "SELECT CAST(val AS JSON(col1 String, SKIP col2))"
+  },
+  {
+   "sql": "SELECT CAST(val AS JSON(col1 String, SKIP REGEXP 'col[0-9]+'))"
+  },
+  {
+   "sql": "SELECT CAST(val AS JSON(col1 String, max_dynamic_paths = 2))"
+  },
+  {
+   "sql": "SELECT CAST(val AS JSON(col1.nested String, SKIP col2.nested))"
+  },
+  {
+   "sql": "SELECT CAST(val as JSON())",
+   "write_sql": "SELECT CAST(val AS JSON)"
+  },
+  {
+   "sql": "SELECT CAST(val AS JSON(\n                col1 String,\n                skip col2,\n                max_dynamic_paths=2\n            ))",
+   "write_sql": "SELECT CAST(val AS JSON(col1 String, SKIP col2, max_dynamic_paths = 2))"
+  },
+  {
+   "sql": "SELECT CAST(val AS JSON(col1 String, col2 JSON(colA String, SKIP colB)))"
+  },
+  {
+   "sql": "SELECT CAST(val AS Nothing)"
+  },
+  {
+   "sql": "SELECT CAST(val AS Nullable(Nothing))"
+  },
+  {
+   "sql": "REVOKE SELECT(x, y) ON db.table FROM john"
+  },
+  {
+   "sql": "REVOKE INSERT(x, y) ON db.table FROM john"
+  },
+  {
+   "sql": "CREATE VIEW v DEFINER='alice' SQL SECURITY DEFINER AS SELECT 1"
+  },
+  {
+   "sql": "CREATE VIEW v SQL SECURITY DEFINER DEFINER='alice' AS SELECT 1"
+  },
+  {
+   "sql": "CREATE VIEW v SQL SECURITY DEFINER DEFINER=CURRENT_USER AS SELECT 1"
+  },
+  {
+   "sql": "CREATE VIEW v SQL SECURITY INVOKER AS SELECT 1"
+  },
+  {
+   "sql": "CREATE VIEW v SQL SECURITY NONE AS SELECT 1"
+  },
+  {
+   "sql": "CREATE MATERIALIZED VIEW v TO t SQL SECURITY DEFINER DEFINER='alice' AS SELECT 1"
+  },
+  {
+   "sql": "CREATE MATERIALIZED VIEW v TO t SQL SECURITY INVOKER AS SELECT 1"
+  },
+  {
+   "sql": "CREATE MATERIALIZED VIEW v TO t SQL SECURITY NONE AS SELECT 1"
+  },
+  {
+   "sql": "ALTER TABLE v MODIFY SQL SECURITY DEFINER DEFINER='alice'"
+  },
+  {
+   "sql": "ALTER TABLE v MODIFY SQL SECURITY DEFINER DEFINER=CURRENT_USER"
+  },
+  {
+   "sql": "splitByChar('', x)"
+  },
+  {
+   "sql": "CREATE VIEW myschema.myview (c1 String NOT NULL) AS SELECT c1 FROM file('base/dir/*.parquet', Parquet)"
+  },
+  {
+   "sql": "SELECT * FROM file('path', Parquet) WHERE x > 1"
+  },
+  {
+   "sql": "SELECT * FROM file('path', Parquet)"
+  },
+  {
+   "sql": "SELECT row_number(column1) OVER (PARTITION BY column2 ORDER BY column3) FROM table"
+  },
+  {
+   "sql": "SELECT row_number() OVER (PARTITION BY column2 ORDER BY column3) FROM table"
+  }
+ ],
+ "read": [
+  {
+   "sql": "trunc(3.14159, 2)",
+   "input_dialect": "postgres",
+   "input_sql": "TRUNC(3.14159, 2)"
+  },
+  {
+   "sql": "SELECT CAST(STR_TO_DATE(SUBSTRING(a.eta, 1, 10), '%Y-%m-%d') AS Nullable(DATE))",
+   "input_dialect": "clickhouse",
+   "input_sql": "SELECT CAST(STR_TO_DATE(SUBSTRING(a.eta, 1, 10), '%Y-%m-%d') AS Nullable(DATE))"
+  },
+  {
+   "sql": "SELECT CAST(STR_TO_DATE(SUBSTRING(a.eta, 1, 10), '%Y-%m-%d') AS Nullable(DATE))",
+   "input_dialect": "oracle",
+   "input_sql": "SELECT to_date(substr(a.eta, 1,10), 'YYYY-MM-DD')"
+  },
+  {
+   "sql": "CHAR(67) || CHAR(65) || CHAR(84)",
+   "input_dialect": "clickhouse",
+   "input_sql": "CHAR(67) || CHAR(65) || CHAR(84)"
+  },
+  {
+   "sql": "CHAR(67) || CHAR(65) || CHAR(84)",
+   "input_dialect": "oracle",
+   "input_sql": "CHR(67) || CHR(65) || CHR(84)"
+  },
+  {
+   "sql": "SELECT lagInFrame(salary, 1, 0) OVER (ORDER BY hire_date) AS prev_sal FROM employees",
+   "input_dialect": "clickhouse",
+   "input_sql": "SELECT lagInFrame(salary, 1, 0) OVER (ORDER BY hire_date) AS prev_sal FROM employees"
+  },
+  {
+   "sql": "SELECT lagInFrame(salary, 1, 0) OVER (ORDER BY hire_date) AS prev_sal FROM employees",
+   "input_dialect": "oracle",
+   "input_sql": "SELECT LAG(salary, 1, 0) OVER (ORDER BY hire_date) AS prev_sal FROM employees"
+  },
+  {
+   "sql": "SELECT leadInFrame(salary, 1, 0) OVER (ORDER BY hire_date) AS prev_sal FROM employees",
+   "input_dialect": "clickhouse",
+   "input_sql": "SELECT leadInFrame(salary, 1, 0) OVER (ORDER BY hire_date) AS prev_sal FROM employees"
+  },
+  {
+   "sql": "SELECT leadInFrame(salary, 1, 0) OVER (ORDER BY hire_date) AS prev_sal FROM employees",
+   "input_dialect": "oracle",
+   "input_sql": "SELECT LEAD(salary, 1, 0) OVER (ORDER BY hire_date) AS prev_sal FROM employees"
+  },
+  {
+   "sql": "SELECT CAST(STR_TO_DATE('05 12 2000', '%d %m %Y') AS Nullable(DATE))",
+   "input_dialect": "clickhouse",
+   "input_sql": "SELECT CAST(STR_TO_DATE('05 12 2000', '%d %m %Y') AS Nullable(DATE))"
+  },
+  {
+   "sql": "SELECT CAST(STR_TO_DATE('05 12 2000', '%d %m %Y') AS Nullable(DATE))",
+   "input_dialect": "postgres",
+   "input_sql": "SELECT TO_DATE('05 12 2000', 'DD MM YYYY')"
+  },
+  {
+   "sql": "SELECT * FROM x AS prewhere",
+   "input_dialect": "clickhouse",
+   "input_sql": "SELECT * FROM x AS prewhere"
+  },
+  {
+   "sql": "SELECT * FROM x AS prewhere",
+   "input_dialect": "duckdb",
+   "input_sql": "SELECT * FROM x prewhere"
+  },
+  {
+   "sql": "SELECT a, b FROM (SELECT * FROM x) AS t(a, b)",
+   "input_dialect": "clickhouse",
+   "input_sql": "SELECT a, b FROM (SELECT * FROM x) AS t(a, b)"
+  },
+  {
+   "sql": "SELECT a, b FROM (SELECT * FROM x) AS t(a, b)",
+   "input_dialect": "duckdb",
+   "input_sql": "SELECT a, b FROM (SELECT * FROM x) AS t(a, b)"
+  },
+  {
+   "sql": "has([1], x)",
+   "input_dialect": "postgres",
+   "input_sql": "x = any(array[1])"
+  },
+  {
+   "sql": "NOT has([1], x)",
+   "input_dialect": "postgres",
+   "input_sql": "any(array[1]) <> x"
+  },
+  {
+   "sql": "has([1], x)",
+   "input_dialect": "clickhouse",
+   "input_sql": "has([1], x)"
+  },
+  {
+   "sql": "has([1], x)",
+   "input_dialect": "presto",
+   "input_sql": "CONTAINS(ARRAY[1], x)"
+  },
+  {
+   "sql": "has([1], x)",
+   "input_dialect": "spark",
+   "input_sql": "ARRAY_CONTAINS(ARRAY(1), x)"
+  },
+  {
+   "sql": "SELECT CAST('2020-01-01' AS Nullable(DateTime)) + INTERVAL '500' MICROSECOND",
+   "input_dialect": "duckdb",
+   "input_sql": "SELECT TIMESTAMP '2020-01-01' + INTERVAL '500 us'"
+  },
+  {
+   "sql": "SELECT CAST('2020-01-01' AS Nullable(DateTime)) + INTERVAL '500' MICROSECOND",
+   "input_dialect": "postgres",
+   "input_sql": "SELECT TIMESTAMP '2020-01-01' + INTERVAL '500 us'"
+  },
+  {
+   "sql": "SELECT CURRENT_DATE()",
+   "input_dialect": "clickhouse",
+   "input_sql": "SELECT CURRENT_DATE()"
+  },
+  {
+   "sql": "SELECT CURRENT_DATE()",
+   "input_dialect": "postgres",
+   "input_sql": "SELECT CURRENT_DATE"
+  },
+  {
+   "sql": "SELECT CURRENT_TIMESTAMP()",
+   "input_dialect": "clickhouse",
+   "input_sql": "SELECT CURRENT_TIMESTAMP()"
+  },
+  {
+   "sql": "SELECT CURRENT_TIMESTAMP()",
+   "input_dialect": "postgres",
+   "input_sql": "SELECT CURRENT_TIMESTAMP"
+  },
+  {
+   "sql": "SELECT match('ThOmAs', CONCAT('(?i)', 'thomas'))",
+   "input_dialect": "postgres",
+   "input_sql": "SELECT 'ThOmAs' ~* 'thomas'"
+  },
+  {
+   "sql": "SELECT match('ThOmAs', CONCAT('(?i)', x)) FROM t",
+   "input_dialect": "postgres",
+   "input_sql": "SELECT 'ThOmAs' ~* x FROM t"
+  },
+  {
+   "sql": "SELECT '\\0'",
+   "input_dialect": "mysql",
+   "input_sql": "SELECT '\u0000'"
+  },
+  {
+   "sql": "DATE_ADD(DAY, 1, x)",
+   "input_dialect": "clickhouse",
+   "input_sql": "dateAdd(DAY, 1, x)"
+  },
+  {
+   "sql": "DATE_ADD(DAY, 1, x)",
+   "input_dialect": "presto",
+   "input_sql": "DATE_ADD('DAY', 1, x)"
+  },
+  {
+   "sql": "DATE_DIFF(DAY, a, b)",
+   "input_dialect": "clickhouse",
+   "input_sql": "dateDiff(DAY, a, b)"
+  },
+  {
+   "sql": "DATE_DIFF(DAY, a, b)",
+   "input_dialect": "presto",
+   "input_sql": "DATE_DIFF('DAY', a, b)"
+  },
+  {
+   "sql": "SELECT xor(1, 0)",
+   "input_dialect": "clickhouse",
+   "input_sql": "SELECT xor(1, 0)"
+  },
+  {
+   "sql": "SELECT xor(1, 0)",
+   "input_dialect": "mysql",
+   "input_sql": "SELECT 1 XOR 0"
+  },
+  {
+   "sql": "SELECT xor(xor(1, 0), 1)",
+   "input_dialect": "mysql",
+   "input_sql": "SELECT 1 XOR 0 XOR 1"
+  },
+  {
+   "sql": "CONCAT(a, b)",
+   "input_dialect": "clickhouse",
+   "input_sql": "CONCAT(a, b)"
+  },
+  {
+   "sql": "CONCAT(a, b)",
+   "input_dialect": "mysql",
+   "input_sql": "CONCAT(a, b)"
+  },
+  {
+   "sql": "SELECT uniq(x) FROM (SELECT any(y) AS x FROM (SELECT 1 AS y))",
+   "input_dialect": "bigquery",
+   "input_sql": "SELECT APPROX_COUNT_DISTINCT(x) FROM (SELECT ANY_VALUE(y) x FROM (SELECT 1 y))"
+  },
+  {
+   "sql": "SELECT quantile(0.5)(a)",
+   "input_dialect": "duckdb",
+   "input_sql": "SELECT quantile(a, 0.5)"
+  },
+  {
+   "sql": "SELECT quantile(0.5)(a)",
+   "input_dialect": "clickhouse",
+   "input_sql": "SELECT median(a)"
+  },
+  {
+   "sql": "SELECT quantiles(0.5, 0.4)(a)",
+   "input_dialect": "duckdb",
+   "input_sql": "SELECT quantile(a, [0.5, 0.4])"
+  },
+  {
+   "sql": "SELECT quantiles(0.5)(a)",
+   "input_dialect": "duckdb",
+   "input_sql": "SELECT quantile(a, [0.5])"
+  },
+  {
+   "sql": "SELECT formatDateTime(NOW(), '%Y-%m-%d')",
+   "input_dialect": "clickhouse",
+   "input_sql": "SELECT formatDateTime(NOW(), '%Y-%m-%d')"
+  },
+  {
+   "sql": "SELECT formatDateTime(NOW(), '%Y-%m-%d')",
+   "input_dialect": "mysql",
+   "input_sql": "SELECT DATE_FORMAT(NOW(), '%Y-%m-%d')"
+  },
+  {
+   "sql": "SELECT col FROM (SELECT 1 AS col) AS _t",
+   "input_dialect": "duckdb",
+   "input_sql": "SELECT col FROM (VALUES (1)) AS _t(col)"
+  },
+  {
+   "sql": "SELECT col1, col2 FROM (SELECT 1 AS col1, 2 AS col2 UNION ALL SELECT 3, 4) AS _t",
+   "input_dialect": "duckdb",
+   "input_sql": "SELECT col1, col2 FROM (VALUES (1, 2), (3, 4)) AS _t(col1, col2)"
+  },
+  {
+   "sql": "CREATE DATABASE x",
+   "input_dialect": "duckdb",
+   "input_sql": "CREATE SCHEMA x"
+  },
+  {
+   "sql": "DROP DATABASE x",
+   "input_dialect": "duckdb",
+   "input_sql": "DROP SCHEMA x"
+  },
+  {
+   "sql": "SELECT groupConcat(', ')(part_name) FROM t",
+   "input_dialect": "mysql",
+   "input_sql": "SELECT GROUP_CONCAT(part_name SEPARATOR ', ') FROM t"
+  },
+  {
+   "sql": "splitByString('s', x)",
+   "input_dialect": "bigquery",
+   "input_sql": "SPLIT(x, 's')"
+  },
+  {
+   "sql": "splitByString('s', x)",
+   "input_dialect": "duckdb",
+   "input_sql": "STRING_SPLIT(x, 's')"
+  },
+  {
+   "sql": "splitByRegexp('\\\\d+', x)",
+   "input_dialect": "duckdb",
+   "input_sql": "STRING_SPLIT_REGEX(x, '\\d+')"
+  },
+  {
+   "sql": "splitByRegexp('\\\\d+', x)",
+   "input_dialect": "hive",
+   "input_sql": "SPLIT(x, '\\\\d+')"
+  }
+ ],
+ "write": [
+  {
+   "sql": "\n            CREATE TABLE my_db.my_table\n            (\n                someId UUID,\n                aggregatedColumn AggregateFunction(any, String),\n                aggregatedColumnWithParams AggregateFunction(any(somecolumn), String),\n            )\n            ENGINE = AggregatingMergeTree()\n            ORDER BY (someId)\n                    ",
+   "output_dialect": "clickhouse",
+   "pretty": true,
+   "output_sql": "CREATE TABLE my_db.my_table (\n  someId UUID,\n  aggregatedColumn AggregateFunction(any, String),\n  aggregatedColumnWithParams AggregateFunction(any(somecolumn), String)\n)\nENGINE=AggregatingMergeTree()\nORDER BY (\n  someId\n)"
+  },
+  {
+   "sql": "SELECT col[1]",
+   "output_dialect": "bigquery",
+   "output_sql": "SELECT col[0]"
+  },
+  {
+   "sql": "SELECT col[1]",
+   "output_dialect": "duckdb",
+   "output_sql": "SELECT col[1]"
+  },
+  {
+   "sql": "SELECT col[1]",
+   "output_dialect": "hive",
+   "output_sql": "SELECT col[0]"
+  },
+  {
+   "sql": "SELECT col[1]",
+   "output_dialect": "clickhouse",
+   "output_sql": "SELECT col[1]"
+  },
+  {
+   "sql": "SELECT col[1]",
+   "output_dialect": "presto",
+   "output_sql": "SELECT col[1]"
+  },
+  {
+   "sql": "SELECT SUBSTRING_INDEX('a.b.c.d', '.', 2)",
+   "output_dialect": "databricks",
+   "output_sql": "SELECT SUBSTRING_INDEX('a.b.c.d', '.', 2)"
+  },
+  {
+   "sql": "SELECT SUBSTRING_INDEX('a.b.c.d', '.', 2)",
+   "output_dialect": "spark",
+   "output_sql": "SELECT SUBSTRING_INDEX('a.b.c.d', '.', 2)"
+  },
+  {
+   "sql": "SELECT SUBSTRING_INDEX('a.b.c.d', '.', 2)",
+   "output_dialect": "mysql",
+   "output_sql": "SELECT SUBSTRING_INDEX('a.b.c.d', '.', 2)"
+  },
+  {
+   "sql": "SELECT substringIndex('a.b.c.d', '.', 2)",
+   "output_dialect": "databricks",
+   "output_sql": "SELECT SUBSTRING_INDEX('a.b.c.d', '.', 2)"
+  },
+  {
+   "sql": "SELECT substringIndex('a.b.c.d', '.', 2)",
+   "output_dialect": "spark",
+   "output_sql": "SELECT SUBSTRING_INDEX('a.b.c.d', '.', 2)"
+  },
+  {
+   "sql": "SELECT substringIndex('a.b.c.d', '.', 2)",
+   "output_dialect": "mysql",
+   "output_sql": "SELECT SUBSTRING_INDEX('a.b.c.d', '.', 2)"
+  },
+  {
+   "sql": "SELECT substringIndex('a.b.c.d', '.', 2)",
+   "output_dialect": "clickhouse",
+   "output_sql": "SELECT substringIndex('a.b.c.d', '.', 2)"
+  },
+  {
+   "sql": "SELECT CAST(STR_TO_DATE('05 12 2000', '%d %m %Y') AS Nullable(DATE))",
+   "output_dialect": "clickhouse",
+   "output_sql": "SELECT CAST(STR_TO_DATE('05 12 2000', '%d %m %Y') AS Nullable(DATE))"
+  },
+  {
+   "sql": "SELECT CAST(STR_TO_DATE('05 12 2000', '%d %m %Y') AS Nullable(DATE))",
+   "output_dialect": "postgres",
+   "output_sql": "SELECT CAST(CAST(TO_DATE('05 12 2000', 'DD MM YYYY') AS TIMESTAMP) AS DATE)"
+  },
+  {
+   "sql": "SELECT * FROM x PREWHERE y = 1 WHERE z = 2",
+   "output_dialect": "",
+   "output_sql": "SELECT * FROM x WHERE z = 2"
+  },
+  {
+   "sql": "SELECT * FROM x PREWHERE y = 1 WHERE z = 2",
+   "output_dialect": "clickhouse",
+   "output_sql": "SELECT * FROM x PREWHERE y = 1 WHERE z = 2"
+  },
+  {
+   "sql": "SELECT arrayJoin([1,2,3])",
+   "output_dialect": "clickhouse",
+   "output_sql": "SELECT arrayJoin([1, 2, 3])"
+  },
+  {
+   "sql": "SELECT arrayJoin([1,2,3])",
+   "output_dialect": "postgres",
+   "output_sql": "SELECT UNNEST(ARRAY[1, 2, 3])"
+  },
+  {
+   "sql": "has([1], x)",
+   "output_dialect": "presto",
+   "output_sql": "CONTAINS(ARRAY[1], x)"
+  },
+  {
+   "sql": "has([1], x)",
+   "output_dialect": "spark",
+   "output_sql": "ARRAY_CONTAINS(ARRAY(1), x)"
+  },
+  {
+   "sql": "SELECT CAST('2020-01-01' AS Nullable(DateTime)) + INTERVAL '500' MICROSECOND",
+   "output_dialect": "clickhouse",
+   "output_sql": "SELECT CAST('2020-01-01' AS Nullable(DateTime)) + INTERVAL '500' MICROSECOND"
+  },
+  {
+   "sql": "SELECT CAST('2020-01-01' AS Nullable(DateTime)) + INTERVAL '500' MICROSECOND",
+   "output_dialect": "duckdb",
+   "output_sql": "SELECT CAST('2020-01-01' AS TIMESTAMP) + INTERVAL '500' MICROSECOND"
+  },
+  {
+   "sql": "SELECT CAST('2020-01-01' AS Nullable(DateTime)) + INTERVAL '500' MICROSECOND",
+   "output_dialect": "postgres",
+   "output_sql": "SELECT CAST('2020-01-01' AS TIMESTAMP) + INTERVAL '500 MICROSECOND'"
+  },
+  {
+   "sql": "SELECT '\\0'",
+   "output_dialect": "clickhouse",
+   "output_sql": "SELECT '\\0'"
+  },
+  {
+   "sql": "SELECT '\\0'",
+   "output_dialect": "mysql",
+   "output_sql": "SELECT '\u0000'"
+  },
+  {
+   "sql": "DATE_ADD(DAY, 1, x)",
+   "output_dialect": "clickhouse",
+   "output_sql": "DATE_ADD(DAY, 1, x)"
+  },
+  {
+   "sql": "DATE_ADD(DAY, 1, x)",
+   "output_dialect": "presto",
+   "output_sql": "DATE_ADD('DAY', 1, x)"
+  },
+  {
+   "sql": "DATE_ADD(DAY, 1, x)",
+   "output_dialect": "",
+   "output_sql": "DATE_ADD(x, 1, 'DAY')"
+  },
+  {
+   "sql": "DATE_DIFF(DAY, a, b)",
+   "output_dialect": "clickhouse",
+   "output_sql": "DATE_DIFF(DAY, a, b)"
+  },
+  {
+   "sql": "DATE_DIFF(DAY, a, b)",
+   "output_dialect": "presto",
+   "output_sql": "DATE_DIFF('DAY', a, b)"
+  },
+  {
+   "sql": "DATE_DIFF(DAY, a, b)",
+   "output_dialect": "",
+   "output_sql": "DATEDIFF(b, a, DAY)"
+  },
+  {
+   "sql": "SELECT xor(1, 0)",
+   "output_dialect": "mysql",
+   "output_sql": "SELECT 1 XOR 0"
+  },
+  {
+   "sql": "SELECT xor(0, 1, xor(1, 0, 0))",
+   "output_dialect": "clickhouse",
+   "output_sql": "SELECT xor(xor(0, 1), (xor(xor(1, 0), 0)))"
+  },
+  {
+   "sql": "SELECT xor(0, 1, xor(1, 0, 0))",
+   "output_dialect": "mysql",
+   "output_sql": "SELECT 0 XOR 1 XOR (1 XOR 0 XOR 0)"
+  },
+  {
+   "sql": "SELECT xor(xor(1, 0), 1)",
+   "output_dialect": "clickhouse",
+   "output_sql": "SELECT xor((xor(1, 0)), 1)"
+  },
+  {
+   "sql": "SELECT xor(xor(1, 0), 1)",
+   "output_dialect": "mysql",
+   "output_sql": "SELECT (1 XOR 0) XOR 1"
+  },
+  {
+   "sql": "CONCAT(a, b)",
+   "output_dialect": "mysql",
+   "output_sql": "CONCAT(a, b)"
+  },
+  {
+   "sql": "CONCAT(a, b)",
+   "output_dialect": "postgres",
+   "output_sql": "a || b"
+  },
+  {
+   "sql": "'Enum8(\\'Sunday\\' = 0)'",
+   "output_dialect": "clickhouse",
+   "output_sql": "'Enum8(''Sunday'' = 0)'"
+  },
+  {
+   "sql": "SELECT uniq(x) FROM (SELECT any(y) AS x FROM (SELECT 1 AS y))",
+   "output_dialect": "bigquery",
+   "output_sql": "SELECT APPROX_COUNT_DISTINCT(x) FROM (SELECT ANY_VALUE(y) AS x FROM (SELECT 1 AS y))"
+  },
+  {
+   "sql": "SELECT fname, lname, age FROM person ORDER BY age DESC NULLS FIRST, fname ASC NULLS LAST, lname",
+   "output_dialect": "clickhouse",
+   "output_sql": "SELECT fname, lname, age FROM person ORDER BY age DESC NULLS FIRST, fname ASC, lname"
+  },
+  {
+   "sql": "SELECT fname, lname, age FROM person ORDER BY age DESC NULLS FIRST, fname ASC NULLS LAST, lname",
+   "output_dialect": "spark",
+   "output_sql": "SELECT fname, lname, age FROM person ORDER BY age DESC NULLS FIRST, fname ASC NULLS LAST, lname NULLS LAST"
+  },
+  {
+   "sql": "CAST(1 AS NULLABLE(Int64))",
+   "output_dialect": "clickhouse",
+   "output_sql": "CAST(1 AS Nullable(Int64))"
+  },
+  {
+   "sql": "CAST(1 AS Nullable(DateTime64(6, 'UTC')))",
+   "output_dialect": "clickhouse",
+   "output_sql": "CAST(1 AS Nullable(DateTime64(6, 'UTC')))"
+  },
+  {
+   "sql": "SELECT x #! comment",
+   "output_dialect": "",
+   "output_sql": "SELECT x /* comment */"
+  },
+  {
+   "sql": "SELECT quantileIf(0.5)(a, true)",
+   "output_dialect": "clickhouse",
+   "output_sql": "SELECT quantileIf(0.5)(a, TRUE)"
+  },
+  {
+   "sql": "SELECT * FROM foo JOIN bar USING id, name",
+   "output_dialect": "clickhouse",
+   "output_sql": "SELECT * FROM foo JOIN bar USING (id, name)"
+  },
+  {
+   "sql": "SELECT * FROM foo ANY LEFT JOIN bla ON foo.c1 = bla.c2",
+   "output_dialect": "clickhouse",
+   "output_sql": "SELECT * FROM foo LEFT ANY JOIN bla ON foo.c1 = bla.c2"
+  },
+  {
+   "sql": "SELECT * FROM foo GLOBAL ANY LEFT JOIN bla ON foo.c1 = bla.c2",
+   "output_dialect": "clickhouse",
+   "output_sql": "SELECT * FROM foo GLOBAL LEFT ANY JOIN bla ON foo.c1 = bla.c2"
+  },
+  {
+   "sql": "\n            SELECT\n                loyalty,\n                count()\n            FROM hits SEMI LEFT JOIN users USING (UserID)\n            GROUP BY loyalty\n            ORDER BY loyalty ASC\n            ",
+   "output_dialect": "clickhouse",
+   "output_sql": "SELECT loyalty, count() FROM hits LEFT SEMI JOIN users USING (UserID) GROUP BY loyalty ORDER BY loyalty ASC"
+  },
+  {
+   "sql": "SELECT quantile(0.5)(a)",
+   "output_dialect": "clickhouse",
+   "output_sql": "SELECT quantile(0.5)(a)"
+  },
+  {
+   "sql": "SELECT quantiles(0.5, 0.4)(a)",
+   "output_dialect": "clickhouse",
+   "output_sql": "SELECT quantiles(0.5, 0.4)(a)"
+  },
+  {
+   "sql": "SELECT quantiles(0.5)(a)",
+   "output_dialect": "clickhouse",
+   "output_sql": "SELECT quantiles(0.5)(a)"
+  },
+  {
+   "sql": "SELECT IS_NAN(x), ISNAN(x)",
+   "output_dialect": "clickhouse",
+   "output_sql": "SELECT isNaN(x), isNaN(x)"
+  },
+  {
+   "sql": "SELECT STARTS_WITH('a', 'b'), STARTSWITH('a', 'b')",
+   "output_dialect": "clickhouse",
+   "output_sql": "SELECT startsWith('a', 'b'), startsWith('a', 'b')"
+  },
+  {
+   "sql": "SELECT formatDateTime(NOW(), '%Y-%m-%d')",
+   "output_dialect": "clickhouse",
+   "output_sql": "SELECT formatDateTime(NOW(), '%Y-%m-%d')"
+  },
+  {
+   "sql": "SELECT formatDateTime(NOW(), '%Y-%m-%d')",
+   "output_dialect": "mysql",
+   "output_sql": "SELECT DATE_FORMAT(NOW(), '%Y-%m-%d')"
+  },
+  {
+   "sql": "INSERT INTO t (col1, col2) VALUES ('abcd', 1234)",
+   "output_dialect": "clickhouse",
+   "output_sql": "INSERT INTO t (col1, col2) VALUES (('abcd'), (1234))"
+  },
+  {
+   "sql": "INSERT INTO t (col1, col2) VALUES ('abcd', 1234)",
+   "output_dialect": "postgres",
+   "output_sql": "INSERT INTO t (col1, col2) VALUES (('abcd'), (1234))"
+  },
+  {
+   "sql": "CREATE DATABASE x",
+   "output_dialect": "clickhouse",
+   "output_sql": "CREATE DATABASE x"
+  },
+  {
+   "sql": "CREATE DATABASE x",
+   "output_dialect": "duckdb",
+   "output_sql": "CREATE SCHEMA x"
+  },
+  {
+   "sql": "DROP DATABASE x",
+   "output_dialect": "clickhouse",
+   "output_sql": "DROP DATABASE x"
+  },
+  {
+   "sql": "DROP DATABASE x",
+   "output_dialect": "duckdb",
+   "output_sql": "DROP SCHEMA x"
+  },
+  {
+   "sql": "\n            CREATE TABLE example1 (\n               timestamp DateTime,\n               x UInt32 TTL now() + INTERVAL 1 MONTH,\n               y String TTL timestamp + INTERVAL 1 DAY,\n               z String\n            )\n            ENGINE = MergeTree\n            ORDER BY tuple()\n            ",
+   "output_dialect": "clickhouse",
+   "pretty": true,
+   "output_sql": "CREATE TABLE example1 (\n  timestamp DateTime,\n  x UInt32 TTL now() + INTERVAL '1' MONTH,\n  y String TTL timestamp + INTERVAL '1' DAY,\n  z String\n)\nENGINE=MergeTree\nORDER BY tuple()"
+  },
+  {
+   "sql": "\n            CREATE TABLE test (id UInt64, timestamp DateTime64, data String, max_hits UInt64, sum_hits UInt64) ENGINE = MergeTree\n            PRIMARY KEY (id, toStartOfDay(timestamp), timestamp)\n            TTL timestamp + INTERVAL 1 DAY\n            GROUP BY id, toStartOfDay(timestamp)\n            SET\n               max_hits = max(max_hits),\n               sum_hits = sum(sum_hits)\n            ",
+   "output_dialect": "clickhouse",
+   "pretty": true,
+   "output_sql": "CREATE TABLE test (\n  id UInt64,\n  timestamp DateTime64,\n  data String,\n  max_hits UInt64,\n  sum_hits UInt64\n)\nENGINE=MergeTree\nPRIMARY KEY (id, dateTrunc('DAY', timestamp), timestamp)\nTTL\n  timestamp + INTERVAL '1' DAY\nGROUP BY\n  id,\n  dateTrunc('DAY', timestamp)\nSET\n  max_hits = max(max_hits),\n  sum_hits = sum(sum_hits)"
+  },
+  {
+   "sql": "\n            CREATE TABLE test (id String, data String) ENGINE = AggregatingMergeTree()\n                ORDER BY tuple()\n            SETTINGS\n                max_suspicious_broken_parts=500,\n                parts_to_throw_insert=100\n            ",
+   "output_dialect": "clickhouse",
+   "pretty": true,
+   "output_sql": "CREATE TABLE test (\n  id String,\n  data String\n)\nENGINE=AggregatingMergeTree()\nORDER BY tuple()\nSETTINGS\n  max_suspicious_broken_parts = 500,\n  parts_to_throw_insert = 100"
+  },
+  {
+   "sql": "\n            CREATE TABLE example_table\n            (\n                d DateTime,\n                a Int\n            )\n            ENGINE = MergeTree\n            PARTITION BY toYYYYMM(d)\n            ORDER BY d\n            TTL d + INTERVAL 1 MONTH DELETE,\n                d + INTERVAL 1 WEEK TO VOLUME 'aaa',\n                d + INTERVAL 2 WEEK TO DISK 'bbb';\n            ",
+   "output_dialect": "clickhouse",
+   "pretty": true,
+   "output_sql": "CREATE TABLE example_table (\n  d DateTime,\n  a Int32\n)\nENGINE=MergeTree\nPARTITION BY toYYYYMM(d)\nORDER BY d\nTTL\n  d + INTERVAL '1' MONTH DELETE,\n  d + INTERVAL '1' WEEK TO VOLUME 'aaa',\n  d + INTERVAL '2' WEEK TO DISK 'bbb'"
+  },
+  {
+   "sql": "\n            CREATE TABLE table_with_where\n            (\n                d DateTime,\n                a Int\n            )\n            ENGINE = MergeTree\n            PARTITION BY toYYYYMM(d)\n            ORDER BY d\n            TTL d + INTERVAL 1 MONTH DELETE WHERE toDayOfWeek(d) = 1;\n            ",
+   "output_dialect": "clickhouse",
+   "pretty": true,
+   "output_sql": "CREATE TABLE table_with_where (\n  d DateTime,\n  a Int32\n)\nENGINE=MergeTree\nPARTITION BY toYYYYMM(d)\nORDER BY d\nTTL\n  d + INTERVAL '1' MONTH DELETE\nWHERE\n  toDayOfWeek(d) = 1"
+  },
+  {
+   "sql": "\n            CREATE TABLE table_for_recompression\n            (\n                d DateTime,\n                key UInt64,\n                value String\n            ) ENGINE MergeTree()\n            ORDER BY tuple()\n            PARTITION BY key\n            TTL d + INTERVAL 1 MONTH RECOMPRESS CODEC(ZSTD(17)), d + INTERVAL 1 YEAR RECOMPRESS CODEC(LZ4HC(10))\n            SETTINGS min_rows_for_wide_part = 0, min_bytes_for_wide_part = 0;\n            ",
+   "output_dialect": "clickhouse",
+   "pretty": true,
+   "output_sql": "CREATE TABLE table_for_recompression (\n  d DateTime,\n  key UInt64,\n  value String\n)\nENGINE=MergeTree()\nORDER BY tuple()\nPARTITION BY key\nTTL\n  d + INTERVAL '1' MONTH RECOMPRESS CODEC(ZSTD(17)),\n  d + INTERVAL '1' YEAR RECOMPRESS CODEC(LZ4HC(10))\nSETTINGS\n  min_rows_for_wide_part = 0,\n  min_bytes_for_wide_part = 0"
+  },
+  {
+   "sql": "\n            CREATE TABLE table_for_aggregation\n            (\n                d DateTime,\n                k1 Int,\n                k2 Int,\n                x Int,\n                y Int\n            )\n            ENGINE = MergeTree\n            ORDER BY (k1, k2)\n            TTL d + INTERVAL 1 MONTH GROUP BY k1, k2 SET x = max(x), y = min(y);\n            ",
+   "output_dialect": "clickhouse",
+   "pretty": true,
+   "output_sql": "CREATE TABLE table_for_aggregation (\n  d DateTime,\n  k1 Int32,\n  k2 Int32,\n  x Int32,\n  y Int32\n)\nENGINE=MergeTree\nORDER BY (k1, k2)\nTTL\n  d + INTERVAL '1' MONTH\nGROUP BY\n  k1,\n  k2\nSET\n  x = max(x),\n  y = min(y)"
+  },
+  {
+   "sql": "\n            CREATE DICTIONARY discounts_dict (\n                advertiser_id UInt64,\n                discount_start_date Date,\n                discount_end_date Date,\n                amount Float64\n            )\n            PRIMARY KEY id\n            SOURCE(CLICKHOUSE(TABLE 'discounts'))\n            LIFETIME(MIN 1 MAX 1000)\n            LAYOUT(RANGE_HASHED(range_lookup_strategy 'max'))\n            RANGE(MIN discount_start_date MAX discount_end_date)\n            ",
+   "output_dialect": "clickhouse",
+   "pretty": true,
+   "output_sql": "CREATE DICTIONARY discounts_dict (\n  advertiser_id UInt64,\n  discount_start_date DATE,\n  discount_end_date DATE,\n  amount Float64\n)\nPRIMARY KEY (id)\nSOURCE(CLICKHOUSE(\n  TABLE 'discounts'\n))\nLIFETIME(MIN 1 MAX 1000)\nLAYOUT(RANGE_HASHED(\n  range_lookup_strategy 'max'\n))\nRANGE(MIN discount_start_date MAX discount_end_date)"
+  },
+  {
+   "sql": "\n            CREATE DICTIONARY my_ip_trie_dictionary (\n                prefix String,\n                asn UInt32,\n                cca2 String DEFAULT '??'\n            )\n            PRIMARY KEY prefix\n            SOURCE(CLICKHOUSE(TABLE 'my_ip_addresses'))\n            LAYOUT(IP_TRIE)\n            LIFETIME(3600);\n            ",
+   "output_dialect": "clickhouse",
+   "pretty": true,
+   "output_sql": "CREATE DICTIONARY my_ip_trie_dictionary (\n  prefix String,\n  asn UInt32,\n  cca2 String DEFAULT '??'\n)\nPRIMARY KEY (prefix)\nSOURCE(CLICKHOUSE(\n  TABLE 'my_ip_addresses'\n))\nLAYOUT(IP_TRIE())\nLIFETIME(MIN 0 MAX 3600)"
+  },
+  {
+   "sql": "\n            CREATE DICTIONARY polygons_test_dictionary\n            (\n                key Array(Array(Array(Tuple(Float64, Float64)))),\n                name String\n            )\n            PRIMARY KEY key\n            SOURCE(CLICKHOUSE(TABLE 'polygons_test_table'))\n            LAYOUT(POLYGON(STORE_POLYGON_KEY_COLUMN 1))\n            LIFETIME(0);\n            ",
+   "output_dialect": "clickhouse",
+   "pretty": true,
+   "output_sql": "CREATE DICTIONARY polygons_test_dictionary (\n  key Array(Array(Array(Tuple(Float64, Float64)))),\n  name String\n)\nPRIMARY KEY (key)\nSOURCE(CLICKHOUSE(\n  TABLE 'polygons_test_table'\n))\nLAYOUT(POLYGON(\n  STORE_POLYGON_KEY_COLUMN 1\n))\nLIFETIME(MIN 0 MAX 0)"
+  },
+  {
+   "sql": "\n            CREATE TABLE t (\n                a AggregateFunction(quantiles(0.5, 0.9), UInt64),\n                b AggregateFunction(quantiles, UInt64),\n                c SimpleAggregateFunction(sum, Float64),\n                d AggregateFunction(count)\n            )",
+   "output_dialect": "clickhouse",
+   "pretty": true,
+   "output_sql": "CREATE TABLE t (\n  a AggregateFunction(quantiles(0.5, 0.9), UInt64),\n  b AggregateFunction(quantiles, UInt64),\n  c SimpleAggregateFunction(sum, Float64),\n  d AggregateFunction(count)\n)"
+  },
+  {
+   "sql": "SELECT groupConcat(', ')(part_name) FROM t",
+   "output_dialect": "clickhouse",
+   "output_sql": "SELECT groupConcat(', ')(part_name) FROM t"
+  },
+  {
+   "sql": "SELECT groupConcat(', ')(part_name) FROM t",
+   "output_dialect": "mysql",
+   "output_sql": "SELECT GROUP_CONCAT(part_name SEPARATOR ', ') FROM t"
+  },
+  {
+   "sql": "SELECT groupConcat(', ')(part_name) FROM t",
+   "output_dialect": "duckdb",
+   "output_sql": "SELECT LISTAGG(part_name, ', ') FROM t"
+  },
+  {
+   "sql": "SELECT {abc: UInt32}, {b: String}, {c: DateTime},{d: Map(String, Array(UInt8))}, {e: Tuple(UInt8, String)}",
+   "output_dialect": "clickhouse",
+   "output_sql": "SELECT {abc: UInt32}, {b: String}, {c: DateTime}, {d: Map(String, Array(UInt8))}, {e: Tuple(UInt8, String)}"
+  },
+  {
+   "sql": "SELECT {abc: UInt32}, {b: String}, {c: DateTime},{d: Map(String, Array(UInt8))}, {e: Tuple(UInt8, String)}",
+   "output_dialect": "",
+   "output_sql": "SELECT :abc, :b, :c, :d, :e"
+  },
+  {
+   "sql": "SELECT * FROM {table: Identifier}",
+   "output_dialect": "clickhouse",
+   "output_sql": "SELECT * FROM {table: Identifier}"
+  },
+  {
+   "sql": "pow(2, 32)::UInt8",
+   "output_dialect": "clickhouse",
+   "output_sql": "CAST(pow(2, 32) AS UInt8)"
+  },
+  {
+   "sql": "pow(2, 32)::UInt16",
+   "output_dialect": "clickhouse",
+   "output_sql": "CAST(pow(2, 32) AS UInt16)"
+  },
+  {
+   "sql": "pow(2, 32)::UInt32",
+   "output_dialect": "clickhouse",
+   "output_sql": "CAST(pow(2, 32) AS UInt32)"
+  },
+  {
+   "sql": "pow(2, 32)::UInt64",
+   "output_dialect": "clickhouse",
+   "output_sql": "CAST(pow(2, 32) AS UInt64)"
+  },
+  {
+   "sql": "pow(2, 32)::UInt128",
+   "output_dialect": "clickhouse",
+   "output_sql": "CAST(pow(2, 32) AS UInt128)"
+  },
+  {
+   "sql": "pow(2, 32)::UInt256",
+   "output_dialect": "clickhouse",
+   "output_sql": "CAST(pow(2, 32) AS UInt256)"
+  },
+  {
+   "sql": "pow(2, 32)::Int8",
+   "output_dialect": "clickhouse",
+   "output_sql": "CAST(pow(2, 32) AS Int8)"
+  },
+  {
+   "sql": "pow(2, 32)::Int16",
+   "output_dialect": "clickhouse",
+   "output_sql": "CAST(pow(2, 32) AS Int16)"
+  },
+  {
+   "sql": "pow(2, 32)::Int32",
+   "output_dialect": "clickhouse",
+   "output_sql": "CAST(pow(2, 32) AS Int32)"
+  },
+  {
+   "sql": "pow(2, 32)::Int64",
+   "output_dialect": "clickhouse",
+   "output_sql": "CAST(pow(2, 32) AS Int64)"
+  },
+  {
+   "sql": "pow(2, 32)::Int128",
+   "output_dialect": "clickhouse",
+   "output_sql": "CAST(pow(2, 32) AS Int128)"
+  },
+  {
+   "sql": "pow(2, 32)::Int256",
+   "output_dialect": "clickhouse",
+   "output_sql": "CAST(pow(2, 32) AS Int256)"
+  },
+  {
+   "sql": "splitByString('s', x)",
+   "output_dialect": "clickhouse",
+   "output_sql": "splitByString('s', x)"
+  },
+  {
+   "sql": "splitByString('s', x)",
+   "output_dialect": "doris",
+   "output_sql": "SPLIT_BY_STRING(x, 's')"
+  },
+  {
+   "sql": "splitByString('s', x)",
+   "output_dialect": "duckdb",
+   "output_sql": "STR_SPLIT(x, 's')"
+  },
+  {
+   "sql": "splitByString('s', x)",
+   "output_dialect": "hive",
+   "output_sql": "SPLIT(x, CONCAT('\\\\Q', 's', '\\\\E'))"
+  },
+  {
+   "sql": "splitByRegexp('\\\\d+', x)",
+   "output_dialect": "clickhouse",
+   "output_sql": "splitByRegexp('\\\\d+', x)"
+  },
+  {
+   "sql": "splitByRegexp('\\\\d+', x)",
+   "output_dialect": "duckdb",
+   "output_sql": "STR_SPLIT_REGEX(x, '\\d+')"
+  },
+  {
+   "sql": "splitByRegexp('\\\\d+', x)",
+   "output_dialect": "hive",
+   "output_sql": "SPLIT(x, '\\\\d+')"
+  },
+  {
+   "sql": "x ? 1 : 2",
+   "output_dialect": "clickhouse",
+   "output_sql": "CASE WHEN x THEN 1 ELSE 2 END"
+  },
+  {
+   "sql": "IF(BAR(col), sign > 0 ? FOO() : 0, 1)",
+   "output_dialect": "clickhouse",
+   "output_sql": "CASE WHEN BAR(col) THEN CASE WHEN sign > 0 THEN FOO() ELSE 0 END ELSE 1 END"
+  },
+  {
+   "sql": "x AND FOO() > 3 + 2 ? 1 : 2",
+   "output_dialect": "clickhouse",
+   "output_sql": "CASE WHEN x AND FOO() > 3 + 2 THEN 1 ELSE 2 END"
+  },
+  {
+   "sql": "x ? (y ? 1 : 2) : 3",
+   "output_dialect": "clickhouse",
+   "output_sql": "CASE WHEN x THEN (CASE WHEN y THEN 1 ELSE 2 END) ELSE 3 END"
+  },
+  {
+   "sql": "x AND (foo() ? FALSE : TRUE) ? (y ? 1 : 2) : 3",
+   "output_dialect": "clickhouse",
+   "output_sql": "CASE WHEN x AND (CASE WHEN foo() THEN FALSE ELSE TRUE END) THEN (CASE WHEN y THEN 1 ELSE 2 END) ELSE 3 END"
+  },
+  {
+   "sql": "toStartOfSECOND(x)",
+   "output_dialect": "clickhouse, version=23.8",
+   "output_sql": "dateTrunc('second', x)"
+  },
+  {
+   "sql": "toStartOfSECOND(x)",
+   "output_dialect": "clickhouse, version=24.1",
+   "output_sql": "dateTrunc('SECOND', x)"
+  },
+  {
+   "sql": "toStartOfSECOND(x)",
+   "output_dialect": "databricks",
+   "output_sql": "DATE_TRUNC('SECOND', x)"
+  },
+  {
+   "sql": "toStartOfSECOND(x)",
+   "output_dialect": "duckdb",
+   "output_sql": "DATE_TRUNC('SECOND', x)"
+  },
+  {
+   "sql": "toStartOfSECOND(x)",
+   "output_dialect": "doris",
+   "output_sql": "DATE_TRUNC(x, 'SECOND')"
+  },
+  {
+   "sql": "toStartOfSECOND(x)",
+   "output_dialect": "presto",
+   "output_sql": "DATE_TRUNC('SECOND', x)"
+  },
+  {
+   "sql": "toStartOfSECOND(x)",
+   "output_dialect": "spark",
+   "output_sql": "DATE_TRUNC('SECOND', x)"
+  },
+  {
+   "sql": "toStartOfDAY(x)",
+   "output_dialect": "clickhouse, version=23.8",
+   "output_sql": "dateTrunc('day', x)"
+  },
+  {
+   "sql": "toStartOfDAY(x)",
+   "output_dialect": "clickhouse, version=24.1",
+   "output_sql": "dateTrunc('DAY', x)"
+  },
+  {
+   "sql": "toStartOfDAY(x)",
+   "output_dialect": "databricks",
+   "output_sql": "DATE_TRUNC('DAY', x)"
+  },
+  {
+   "sql": "toStartOfDAY(x)",
+   "output_dialect": "duckdb",
+   "output_sql": "DATE_TRUNC('DAY', x)"
+  },
+  {
+   "sql": "toStartOfDAY(x)",
+   "output_dialect": "doris",
+   "output_sql": "DATE_TRUNC(x, 'DAY')"
+  },
+  {
+   "sql": "toStartOfDAY(x)",
+   "output_dialect": "presto",
+   "output_sql": "DATE_TRUNC('DAY', x)"
+  },
+  {
+   "sql": "toStartOfDAY(x)",
+   "output_dialect": "spark",
+   "output_sql": "DATE_TRUNC('DAY', x)"
+  },
+  {
+   "sql": "toStartOfMONTH(x)",
+   "output_dialect": "clickhouse, version=23.8",
+   "output_sql": "dateTrunc('month', x)"
+  },
+  {
+   "sql": "toStartOfMONTH(x)",
+   "output_dialect": "clickhouse, version=24.1",
+   "output_sql": "dateTrunc('MONTH', x)"
+  },
+  {
+   "sql": "toStartOfMONTH(x)",
+   "output_dialect": "databricks",
+   "output_sql": "DATE_TRUNC('MONTH', x)"
+  },
+  {
+   "sql": "toStartOfMONTH(x)",
+   "output_dialect": "duckdb",
+   "output_sql": "DATE_TRUNC('MONTH', x)"
+  },
+  {
+   "sql": "toStartOfMONTH(x)",
+   "output_dialect": "doris",
+   "output_sql": "DATE_TRUNC(x, 'MONTH')"
+  },
+  {
+   "sql": "toStartOfMONTH(x)",
+   "output_dialect": "presto",
+   "output_sql": "DATE_TRUNC('MONTH', x)"
+  },
+  {
+   "sql": "toStartOfMONTH(x)",
+   "output_dialect": "spark",
+   "output_sql": "DATE_TRUNC('MONTH', x)"
+  },
+  {
+   "sql": "toStartOfYEAR(x)",
+   "output_dialect": "clickhouse, version=23.8",
+   "output_sql": "dateTrunc('year', x)"
+  },
+  {
+   "sql": "toStartOfYEAR(x)",
+   "output_dialect": "clickhouse, version=24.1",
+   "output_sql": "dateTrunc('YEAR', x)"
+  },
+  {
+   "sql": "toStartOfYEAR(x)",
+   "output_dialect": "databricks",
+   "output_sql": "DATE_TRUNC('YEAR', x)"
+  },
+  {
+   "sql": "toStartOfYEAR(x)",
+   "output_dialect": "duckdb",
+   "output_sql": "DATE_TRUNC('YEAR', x)"
+  },
+  {
+   "sql": "toStartOfYEAR(x)",
+   "output_dialect": "doris",
+   "output_sql": "DATE_TRUNC(x, 'YEAR')"
+  },
+  {
+   "sql": "toStartOfYEAR(x)",
+   "output_dialect": "presto",
+   "output_sql": "DATE_TRUNC('YEAR', x)"
+  },
+  {
+   "sql": "toStartOfYEAR(x)",
+   "output_dialect": "spark",
+   "output_sql": "DATE_TRUNC('YEAR', x)"
+  },
+  {
+   "sql": "toMonday(x)",
+   "output_dialect": "clickhouse, version=23.8",
+   "output_sql": "dateTrunc('week', x)"
+  },
+  {
+   "sql": "toMonday(x)",
+   "output_dialect": "clickhouse, version=24.1",
+   "output_sql": "dateTrunc('WEEK', x)"
+  },
+  {
+   "sql": "toMonday(x)",
+   "output_dialect": "databricks",
+   "output_sql": "DATE_TRUNC('WEEK', x)"
+  },
+  {
+   "sql": "toMonday(x)",
+   "output_dialect": "duckdb",
+   "output_sql": "DATE_TRUNC('WEEK', x)"
+  },
+  {
+   "sql": "toMonday(x)",
+   "output_dialect": "doris",
+   "output_sql": "DATE_TRUNC(x, 'WEEK')"
+  },
+  {
+   "sql": "toMonday(x)",
+   "output_dialect": "presto",
+   "output_sql": "DATE_TRUNC('WEEK', x)"
+  },
+  {
+   "sql": "toMonday(x)",
+   "output_dialect": "spark",
+   "output_sql": "DATE_TRUNC('WEEK', x)"
+  },
+  {
+   "sql": "date_trunc('WEEK', today())",
+   "output_dialect": "clickhouse, version=23.8",
+   "output_sql": "dateTrunc('week', today())"
+  },
+  {
+   "sql": "date_trunc('WEEK', today())",
+   "output_dialect": "clickhouse, version=24.1",
+   "output_sql": "dateTrunc('WEEK', today())"
+  }
+ ]
+}

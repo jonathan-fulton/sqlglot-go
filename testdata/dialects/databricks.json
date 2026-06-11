@@ -1,0 +1,818 @@
+{
+ "dialect": "databricks",
+ "identity": [
+  {
+   "sql": "SELECT DATE_ADD(MONTH, 1, '2020-01-01')"
+  },
+  {
+   "sql": "SELECT DATEADD(e, 24) FROM t",
+   "write_sql": "SELECT DATE_ADD(e, 24) FROM t"
+  },
+  {
+   "sql": "ANALYZE TABLE tbl COMPUTE DELTA STATISTICS NOSCAN"
+  },
+  {
+   "sql": "ANALYZE TABLE tbl COMPUTE DELTA STATISTICS FOR ALL COLUMNS"
+  },
+  {
+   "sql": "ANALYZE TABLE tbl COMPUTE DELTA STATISTICS FOR COLUMNS foo, bar"
+  },
+  {
+   "sql": "ANALYZE TABLE ctlg.db.tbl COMPUTE DELTA STATISTICS NOSCAN"
+  },
+  {
+   "sql": "ANALYZE TABLES COMPUTE STATISTICS NOSCAN"
+  },
+  {
+   "sql": "ANALYZE TABLES FROM db COMPUTE STATISTICS"
+  },
+  {
+   "sql": "ANALYZE TABLES IN db COMPUTE STATISTICS"
+  },
+  {
+   "sql": "ANALYZE TABLE ctlg.db.tbl PARTITION(foo = 'foo', bar = 'bar') COMPUTE STATISTICS NOSCAN"
+  },
+  {
+   "sql": "CREATE TABLE foo (my_arr ARRAY<STRING COLLATE UTF8_BINARY>)"
+  },
+  {
+   "sql": "CREATE TABLE foo (m MAP<STRING, STRING COLLATE UTF8_BINARY>)"
+  },
+  {
+   "sql": "SELECT CAST('a' AS STRING COLLATE UTF8_BINARY)"
+  },
+  {
+   "sql": "SELECT COSH(1.5)"
+  },
+  {
+   "sql": "DESCRIBE EXTENDED staging.onetrade_startb AS JSON"
+  },
+  {
+   "sql": "SELECT BITMAP_BIT_POSITION(10)"
+  },
+  {
+   "sql": "SELECT BITMAP_BUCKET_NUMBER(32769)"
+  },
+  {
+   "sql": "SELECT BITMAP_CONSTRUCT_AGG(value)"
+  },
+  {
+   "sql": "SELECT EXP(1)"
+  },
+  {
+   "sql": "SELECT MODE(category)"
+  },
+  {
+   "sql": "SELECT MODE(price, TRUE) AS deterministic_mode FROM products"
+  },
+  {
+   "sql": "REGEXP_LIKE(x, y)"
+  },
+  {
+   "sql": "SELECT CAST(NULL AS VOID)"
+  },
+  {
+   "sql": "SELECT void FROM t"
+  },
+  {
+   "sql": "SELECT * FROM stream"
+  },
+  {
+   "sql": "SELECT * FROM STREAM t"
+  },
+  {
+   "sql": "SELECT t.current_time FROM t"
+  },
+  {
+   "sql": "ALTER TABLE labels ADD COLUMN label_score FLOAT"
+  },
+  {
+   "sql": "DESCRIBE HISTORY a.b"
+  },
+  {
+   "sql": "DESCRIBE history.tbl"
+  },
+  {
+   "sql": "CREATE TABLE t (a STRUCT<c: MAP<STRING, STRING>>)"
+  },
+  {
+   "sql": "CREATE TABLE t (c STRUCT<interval: DOUBLE COMMENT 'aaa'>)"
+  },
+  {
+   "sql": "CREATE TABLE my_table TBLPROPERTIES (a.b=15)"
+  },
+  {
+   "sql": "CREATE TABLE my_table TBLPROPERTIES ('a.b'=15)"
+  },
+  {
+   "sql": "CREATE TABLE table1 CLUSTER BY AUTO"
+  },
+  {
+   "sql": "ALTER TABLE t CLUSTER BY NONE"
+  },
+  {
+   "sql": "CREATE TABLE t CLUSTER BY (col1)"
+  },
+  {
+   "sql": "CREATE TABLE t CLUSTER BY (col1, col2)"
+  },
+  {
+   "sql": "SELECT col1 FROM t CLUSTER BY col1"
+  },
+  {
+   "sql": "SELECT col1, col2 FROM t CLUSTER BY col1, col2"
+  },
+  {
+   "sql": "SELECT CAST('11 23:4:0' AS INTERVAL DAY TO HOUR)"
+  },
+  {
+   "sql": "SELECT CAST('11 23:4:0' AS INTERVAL DAY TO MINUTE)"
+  },
+  {
+   "sql": "SELECT CAST('11 23:4:0' AS INTERVAL DAY TO SECOND)"
+  },
+  {
+   "sql": "SELECT CAST('23:00:00' AS INTERVAL HOUR TO MINUTE)"
+  },
+  {
+   "sql": "SELECT CAST('23:00:00' AS INTERVAL HOUR TO SECOND)"
+  },
+  {
+   "sql": "SELECT CAST('23:00:00' AS INTERVAL MINUTE TO SECOND)"
+  },
+  {
+   "sql": "CREATE TABLE target SHALLOW CLONE source"
+  },
+  {
+   "sql": "INSERT INTO a REPLACE WHERE cond VALUES (1), (2)"
+  },
+  {
+   "sql": "CREATE FUNCTION a.b(x INT) RETURNS INT RETURN x + 1"
+  },
+  {
+   "sql": "CREATE FUNCTION a AS b"
+  },
+  {
+   "sql": "SELECT ${x} FROM ${y} WHERE ${z} > 1"
+  },
+  {
+   "sql": "CREATE TABLE foo (x DATE GENERATED ALWAYS AS (CAST(y AS DATE)))"
+  },
+  {
+   "sql": "TRUNCATE TABLE t1 PARTITION(age = 10, name = 'test', address)"
+  },
+  {
+   "sql": "SELECT PARSE_JSON('{}')"
+  },
+  {
+   "sql": "SELECT RANDSTR(123)"
+  },
+  {
+   "sql": "SELECT RANDSTR(123, 456)"
+  },
+  {
+   "sql": "PARSE_URL('https://example.com/path')"
+  },
+  {
+   "sql": "PARSE_URL('https://example.com/path', 'HOST')"
+  },
+  {
+   "sql": "PARSE_URL('https://example.com/path', 'QUERY', 'param')"
+  },
+  {
+   "sql": "CREATE TABLE IF NOT EXISTS db.table (a TIMESTAMP, b BOOLEAN GENERATED ALWAYS AS (NOT a IS NULL)) USING DELTA"
+  },
+  {
+   "sql": "SELECT * FROM sales UNPIVOT INCLUDE NULLS (sales FOR quarter IN (q1 AS `Jan-Mar`))"
+  },
+  {
+   "sql": "SELECT * FROM sales UNPIVOT EXCLUDE NULLS (sales FOR quarter IN (q1 AS `Jan-Mar`))"
+  },
+  {
+   "sql": "CREATE FUNCTION add_one(x INT) RETURNS INT LANGUAGE PYTHON AS $$def add_one(x):\n  return x+1$$"
+  },
+  {
+   "sql": "CREATE FUNCTION add_one(x INT) RETURNS INT LANGUAGE PYTHON AS $FOO$def add_one(x):\n  return x+1$FOO$"
+  },
+  {
+   "sql": "TRUNCATE TABLE t1 PARTITION(age = 10, name = 'test', city LIKE 'LA')"
+  },
+  {
+   "sql": "COPY INTO target FROM `s3://link` FILEFORMAT = AVRO VALIDATE = ALL FILES = ('file1', 'file2') FORMAT_OPTIONS ('opt1'='true', 'opt2'='test') COPY_OPTIONS ('mergeSchema'='true')"
+  },
+  {
+   "sql": "SELECT * FROM t1, t2",
+   "write_sql": "SELECT * FROM t1 CROSS JOIN t2"
+  },
+  {
+   "sql": "SELECT TIMESTAMP '2025-04-29 18.47.18'::DATE",
+   "write_sql": "SELECT CAST(CAST('2025-04-29 18.47.18' AS DATE) AS TIMESTAMP)"
+  },
+  {
+   "sql": "SELECT DATE_FORMAT(CAST(FROM_UTC_TIMESTAMP(foo, 'America/Los_Angeles') AS TIMESTAMP), 'yyyy-MM-dd HH:mm:ss') AS foo FROM t",
+   "write_sql": "SELECT DATE_FORMAT(CAST(FROM_UTC_TIMESTAMP(CAST(foo AS TIMESTAMP), 'America/Los_Angeles') AS TIMESTAMP), 'yyyy-MM-dd HH:mm:ss') AS foo FROM t"
+  },
+  {
+   "sql": "DATE_DIFF(day, created_at, current_date())",
+   "write_sql": "DATEDIFF(DAY, created_at, CURRENT_DATE)"
+  },
+  {
+   "sql": "SELECT r\"\\\\foo.bar\\\"",
+   "write_sql": "SELECT '\\\\\\\\foo.bar\\\\'"
+  },
+  {
+   "sql": "FROM_UTC_TIMESTAMP(x::TIMESTAMP, tz)",
+   "write_sql": "FROM_UTC_TIMESTAMP(CAST(x AS TIMESTAMP), tz)"
+  },
+  {
+   "sql": "SELECT SUBSTRING_INDEX(str, delim, count)"
+  },
+  {
+   "sql": "BITMAP_OR_AGG(x)"
+  },
+  {
+   "sql": "SELECT SUBSTR('Spark' FROM 5 FOR 1)",
+   "write_sql": "SELECT SUBSTRING('Spark', 5, 1)"
+  },
+  {
+   "sql": "SELECT SUBSTR('Spark SQL', 5)",
+   "write_sql": "SELECT SUBSTRING('Spark SQL', 5)"
+  },
+  {
+   "sql": "SELECT SUBSTR(ENCODE('Spark SQL', 'utf-8'), 5)",
+   "write_sql": "SELECT SUBSTRING(ENCODE('Spark SQL', 'utf-8'), 5)"
+  },
+  {
+   "sql": "CREATE TABLE t1 (foo BIGINT NOT NULL CONSTRAINT foo_c FOREIGN KEY REFERENCES t2)"
+  },
+  {
+   "sql": "CREATE TABLE t1 (foo BIGINT NOT NULL CONSTRAINT foo_c FOREIGN KEY REFERENCES t2 (foo))"
+  },
+  {
+   "sql": "CREATE TABLE t1 (foo BIGINT NOT NULL CONSTRAINT foo_c FOREIGN KEY REFERENCES t2 MATCH FULL)"
+  },
+  {
+   "sql": "CREATE TABLE t1 (foo BIGINT NOT NULL CONSTRAINT foo_c FOREIGN KEY REFERENCES t2 NOT ENFORCED)"
+  },
+  {
+   "sql": "SELECT test, LISTAGG(email, '') AS Email FROM organizations GROUP BY test"
+  },
+  {
+   "sql": "WITH t AS (VALUES ('foo_val') AS t(foo1)) SELECT foo1 FROM t",
+   "write_sql": "WITH t AS (SELECT * FROM VALUES ('foo_val') AS t(foo1)) SELECT foo1 FROM t"
+  },
+  {
+   "sql": "NTILE() OVER (ORDER BY 1)"
+  },
+  {
+   "sql": "CURRENT_VERSION()"
+  },
+  {
+   "sql": "SELECT ELT(2, 'foo', 'bar', 'baz') AS Result"
+  },
+  {
+   "sql": "GETDATE()",
+   "write_sql": "CURRENT_TIMESTAMP()"
+  },
+  {
+   "sql": "NOW()",
+   "write_sql": "CURRENT_TIMESTAMP()"
+  },
+  {
+   "sql": "CURRENT_TIMEZONE()"
+  },
+  {
+   "sql": "CURDATE()",
+   "write_sql": "CURRENT_DATE"
+  },
+  {
+   "sql": "CURDATE",
+   "write_sql": "CURRENT_DATE"
+  },
+  {
+   "sql": "SELECT MAKE_INTERVAL(100, 11, 12, 13, 14, 14, 15)"
+  },
+  {
+   "sql": "SELECT name, GROUPING_ID() FROM customer GROUP BY ROLLUP (name)"
+  },
+  {
+   "sql": "BIT_GET(11, 0)",
+   "write_sql": "GETBIT(11, 0)"
+  },
+  {
+   "sql": "SELECT CURDATE()",
+   "write_sql": "SELECT CURRENT_DATE"
+  },
+  {
+   "sql": "CREATE TABLE tbl (id BIGINT NOT NULL GENERATED BY DEFAULT AS IDENTITY (START WITH 1 INCREMENT BY 1))"
+  },
+  {
+   "sql": "CREATE TABLE tbl (id BIGINT NOT NULL GENERATED ALWAYS AS IDENTITY (START WITH 1 INCREMENT BY 1))"
+  },
+  {
+   "sql": "WITH t AS (SELECT '{\"x-y\": \"z\"}' AS c) SELECT get_json_object(c, '$.x-y') FROM t",
+   "write_sql": "WITH t AS (SELECT '{\"x-y\": \"z\"}' AS c) SELECT GET_JSON_OBJECT(c, '$[\"x-y\"]') FROM t"
+  },
+  {
+   "sql": "DECLARE VAR x INT",
+   "write_sql": "DECLARE x INT"
+  },
+  {
+   "sql": "DECLARE x INT"
+  },
+  {
+   "sql": "DECLARE VARIABLE myvar INT DEFAULT 1",
+   "write_sql": "DECLARE myvar INT = 1"
+  },
+  {
+   "sql": "DECLARE x, y, z INT DEFAULT 1",
+   "write_sql": "DECLARE x, y, z INT = 1"
+  },
+  {
+   "sql": "DECLARE x INT = 1"
+  },
+  {
+   "sql": "DECLARE OR REPLACE x INT = 1"
+  },
+  {
+   "sql": "GRANT CREATE ON SCHEMA my_schema TO `alf@melmak.et`"
+  },
+  {
+   "sql": "GRANT SELECT ON TABLE sample_data TO `alf@melmak.et`"
+  },
+  {
+   "sql": "GRANT ALL PRIVILEGES ON TABLE forecasts TO finance"
+  },
+  {
+   "sql": "GRANT SELECT ON TABLE t TO `fab9e00e-ca35-11ec-9d64-0242ac120002`"
+  },
+  {
+   "sql": "SELECT c1:price, c1:price.foo, c1:price.bar[1]"
+  },
+  {
+   "sql": "SELECT TRY_CAST(c1:price AS ARRAY<VARIANT>)"
+  },
+  {
+   "sql": "SELECT TRY_CAST(c1:[\"foo bar\"][\"baz qux\"] AS ARRAY<VARIANT>)"
+  },
+  {
+   "sql": "SELECT c1:item[1].price FROM VALUES ('{ \"item\": [ { \"model\" : \"basic\", \"price\" : 6.12 }, { \"model\" : \"medium\", \"price\" : 9.24 } ] }') AS T(c1)"
+  },
+  {
+   "sql": "SELECT c1:item[*].price FROM VALUES ('{ \"item\": [ { \"model\" : \"basic\", \"price\" : 6.12 }, { \"model\" : \"medium\", \"price\" : 9.24 } ] }') AS T(c1)"
+  },
+  {
+   "sql": "SELECT FROM_JSON(c1:item[*].price, 'ARRAY<DOUBLE>')[0] FROM VALUES ('{ \"item\": [ { \"model\" : \"basic\", \"price\" : 6.12 }, { \"model\" : \"medium\", \"price\" : 9.24 } ] }') AS T(c1)"
+  },
+  {
+   "sql": "SELECT INLINE(FROM_JSON(c1:item[*], 'ARRAY<STRUCT<model STRING, price DOUBLE>>')) FROM VALUES ('{ \"item\": [ { \"model\" : \"basic\", \"price\" : 6.12 }, { \"model\" : \"medium\", \"price\" : 9.24 } ] }') AS T(c1)"
+  },
+  {
+   "sql": "SELECT c1:['price'] FROM VALUES ('{ \"price\": 5 }') AS T(c1)",
+   "write_sql": "SELECT c1:price FROM VALUES ('{ \"price\": 5 }') AS T(c1)"
+  },
+  {
+   "sql": "SELECT GET_JSON_OBJECT(c1, '$.price') FROM VALUES ('{ \"price\": 5 }') AS T(c1)"
+  },
+  {
+   "sql": "SELECT GET_JSON_OBJECT(col, path_col)"
+  },
+  {
+   "sql": "SELECT GET_JSON_OBJECT(col, CONCAT('$.', field_name))"
+  },
+  {
+   "sql": "SELECT GET_JSON_OBJECT(GET_JSON_OBJECT(col, '$[0]'), '$.a')"
+  },
+  {
+   "sql": "SELECT raw:`zip code`, raw:`fb:testid`, raw:store['bicycle'], raw:store[\"zip code\"]",
+   "write_sql": "SELECT raw:[\"zip code\"], raw:[\"fb:testid\"], raw:store.bicycle, raw:store[\"zip code\"]"
+  },
+  {
+   "sql": "SELECT OVERLAY('Spark SQL', 'ANSI ', 7, 0)",
+   "write_sql": "SELECT OVERLAY('Spark SQL' PLACING 'ANSI ' FROM 7 FOR 0)"
+  },
+  {
+   "sql": "SELECT OVERLAY('Spark SQL' PLACING 'CORE' FROM 7)"
+  },
+  {
+   "sql": "SELECT OVERLAY(ENCODE('Spark SQL', 'utf-8') PLACING ENCODE('_', 'utf-8') FROM 6)"
+  },
+  {
+   "sql": "SELECT OVERLAY('Spark SQL' PLACING 'ANSI ' FROM 7 FOR 0)"
+  },
+  {
+   "sql": "SELECT '20'?::INTEGER",
+   "write_sql": "SELECT TRY_CAST('20' AS INT)"
+  },
+  {
+   "sql": "REVOKE CREATE ON SCHEMA my_schema FROM `alf@melmak.et`"
+  },
+  {
+   "sql": "REVOKE SELECT ON TABLE sample_data FROM `alf@melmak.et`"
+  },
+  {
+   "sql": "REVOKE ALL PRIVILEGES ON TABLE forecasts FROM finance"
+  },
+  {
+   "sql": "REVOKE SELECT ON TABLE t FROM `fab9e00e-ca35-11ec-9d64-0242ac120002`"
+  },
+  {
+   "sql": "SET VAR v = 5",
+   "write_sql": "SET VARIABLE v = 5"
+  },
+  {
+   "sql": "SET VARIABLE v = 5"
+  },
+  {
+   "sql": "SET VARIABLE v1 = 1, v2 = '2'"
+  },
+  {
+   "sql": "SET VARIABLE (v1, v2) = (SELECT 1, 2)"
+  },
+  {
+   "sql": "SET VARIABLE v = (SELECT MAX(c1) FROM VALUES (1), (2) AS T(c1))"
+  },
+  {
+   "sql": "SET VARIABLE v = DEFAULT"
+  },
+  {
+   "sql": "CREATE STREAMING TABLE raw_data AS SELECT * FROM STREAM READ_FILES('abfss://container@storageAccount.dfs.core.windows.net/base/path')"
+  },
+  {
+   "sql": "CREATE OR REFRESH STREAMING TABLE csv_data (id INT, ts TIMESTAMP, event STRING) AS SELECT * FROM STREAM READ_FILES('s3://bucket/path', format => 'csv', schema => 'id int, ts timestamp, event string')"
+  },
+  {
+   "sql": "CREATE FUNCTION a() ENVIRONMENT (dependencies = '[\"foo1==1\", \"foo2==2\"]', environment_version = 'None')"
+  },
+  {
+   "sql": "CREATE FUNCTION a() HANDLER 'handler_function'"
+  },
+  {
+   "sql": "CREATE FUNCTION a() PARAMETER STYLE PANDAS"
+  }
+ ],
+ "read": [
+  {
+   "sql": "SELECT TYPEOF(1)",
+   "input_dialect": "databricks",
+   "input_sql": "SELECT TYPEOF(1)"
+  },
+  {
+   "sql": "SELECT TYPEOF(1)",
+   "input_dialect": "snowflake",
+   "input_sql": "SELECT TYPEOF(1)"
+  },
+  {
+   "sql": "SELECT TYPEOF(1)",
+   "input_dialect": "hive",
+   "input_sql": "SELECT TYPEOF(1)"
+  },
+  {
+   "sql": "SELECT TYPEOF(1)",
+   "input_dialect": "clickhouse",
+   "input_sql": "SELECT toTypeName(1)"
+  },
+  {
+   "sql": "SELECT GET_JSON_OBJECT(c1, '$.item[1].price')",
+   "input_dialect": "spark",
+   "input_sql": "SELECT GET_JSON_OBJECT(c1, '$.item[1].price')"
+  },
+  {
+   "sql": "CREATE TABLE t1 AS (SELECT c FROM t2)",
+   "input_dialect": "teradata",
+   "input_sql": "CREATE TABLE t1 AS (SELECT c FROM t2) WITH DATA"
+  },
+  {
+   "sql": "SELECT X'1A2B'",
+   "input_dialect": "spark2",
+   "input_sql": "SELECT X'1A2B'"
+  },
+  {
+   "sql": "SELECT X'1A2B'",
+   "input_dialect": "spark",
+   "input_sql": "SELECT X'1A2B'"
+  },
+  {
+   "sql": "SELECT X'1A2B'",
+   "input_dialect": "databricks",
+   "input_sql": "SELECT x'1A2B'"
+  },
+  {
+   "sql": "SELECT ANY(col) FROM VALUES (TRUE), (FALSE) AS tab(col)",
+   "input_dialect": "databricks",
+   "input_sql": "SELECT ANY(col) FROM VALUES (TRUE), (FALSE) AS tab(col)"
+  },
+  {
+   "sql": "SELECT ANY(col) FROM VALUES (TRUE), (FALSE) AS tab(col)",
+   "input_dialect": "spark",
+   "input_sql": "SELECT ANY(col) FROM VALUES (TRUE), (FALSE) AS tab(col)"
+  },
+  {
+   "sql": "SELECT IF(x > 0, 'positive', 'non-positive')",
+   "input_dialect": "databricks",
+   "input_sql": "SELECT IFF(x > 0, 'positive', 'non-positive')"
+  },
+  {
+   "sql": "SELECT TRY_DIVIDE(a, b)",
+   "input_dialect": "databricks",
+   "input_sql": "SELECT TRY_DIVIDE(a, b)"
+  }
+ ],
+ "write": [
+  {
+   "sql": "SELECT DATEADD(year, 1, '2020-01-01')",
+   "output_dialect": "tsql",
+   "output_sql": "SELECT DATEADD(YEAR, 1, '2020-01-01')"
+  },
+  {
+   "sql": "SELECT DATEADD(year, 1, '2020-01-01')",
+   "output_dialect": "databricks",
+   "output_sql": "SELECT DATE_ADD(YEAR, 1, '2020-01-01')"
+  },
+  {
+   "sql": "SELECT DATEDIFF('end', 'start')",
+   "output_dialect": "databricks",
+   "output_sql": "SELECT DATEDIFF(DAY, 'start', 'end')"
+  },
+  {
+   "sql": "SELECT DATE_ADD('2020-01-01', 1)",
+   "output_dialect": "tsql",
+   "output_sql": "SELECT DATEADD(DAY, 1, CAST(CAST('2020-01-01' AS DATETIME2) AS DATE))"
+  },
+  {
+   "sql": "SELECT DATE_ADD('2020-01-01', 1)",
+   "output_dialect": "databricks",
+   "output_sql": "SELECT DATE_ADD('2020-01-01', 1)"
+  },
+  {
+   "sql": "SELECT SUBSTRING_INDEX('a.b.c.d', '.', 2)",
+   "output_dialect": "databricks",
+   "output_sql": "SELECT SUBSTRING_INDEX('a.b.c.d', '.', 2)"
+  },
+  {
+   "sql": "SELECT SUBSTRING_INDEX('a.b.c.d', '.', 2)",
+   "output_dialect": "spark",
+   "output_sql": "SELECT SUBSTRING_INDEX('a.b.c.d', '.', 2)"
+  },
+  {
+   "sql": "SELECT SUBSTRING_INDEX('a.b.c.d', '.', 2)",
+   "output_dialect": "mysql",
+   "output_sql": "SELECT SUBSTRING_INDEX('a.b.c.d', '.', 2)"
+  },
+  {
+   "sql": "SELECT TYPEOF(1)",
+   "output_dialect": "clickhouse",
+   "output_sql": "SELECT toTypeName(1)"
+  },
+  {
+   "sql": "SELECT c1:item[1].price",
+   "output_dialect": "databricks",
+   "output_sql": "SELECT c1:item[1].price"
+  },
+  {
+   "sql": "SELECT c1:item[1].price",
+   "output_dialect": "spark",
+   "output_sql": "SELECT GET_JSON_OBJECT(c1, '$.item[1].price')"
+  },
+  {
+   "sql": "SELECT GET_JSON_OBJECT(c1, '$.item[1].price')",
+   "output_dialect": "databricks",
+   "output_sql": "SELECT GET_JSON_OBJECT(c1, '$.item[1].price')"
+  },
+  {
+   "sql": "SELECT GET_JSON_OBJECT(c1, '$.item[1].price')",
+   "output_dialect": "spark",
+   "output_sql": "SELECT GET_JSON_OBJECT(c1, '$.item[1].price')"
+  },
+  {
+   "sql": "CREATE TABLE foo (x INT GENERATED ALWAYS AS (YEAR(y)))",
+   "output_dialect": "databricks",
+   "output_sql": "CREATE TABLE foo (x INT GENERATED ALWAYS AS (YEAR(y)))"
+  },
+  {
+   "sql": "CREATE TABLE foo (x INT GENERATED ALWAYS AS (YEAR(y)))",
+   "output_dialect": "tsql",
+   "output_sql": "CREATE TABLE foo (x AS YEAR(CAST(y AS DATE)))"
+  },
+  {
+   "sql": "SELECT X'1A2B'",
+   "output_dialect": "spark2",
+   "output_sql": "SELECT X'1A2B'"
+  },
+  {
+   "sql": "SELECT X'1A2B'",
+   "output_dialect": "spark",
+   "output_sql": "SELECT X'1A2B'"
+  },
+  {
+   "sql": "SELECT X'1A2B'",
+   "output_dialect": "databricks",
+   "output_sql": "SELECT X'1A2B'"
+  },
+  {
+   "sql": "CREATE OR REPLACE FUNCTION func(a BIGINT, b BIGINT) RETURNS TABLE (a INT) RETURN SELECT a",
+   "output_dialect": "databricks",
+   "output_sql": "CREATE OR REPLACE FUNCTION func(a BIGINT, b BIGINT) RETURNS TABLE (a INT) RETURN SELECT a"
+  },
+  {
+   "sql": "CREATE OR REPLACE FUNCTION func(a BIGINT, b BIGINT) RETURNS TABLE (a INT) RETURN SELECT a",
+   "output_dialect": "duckdb",
+   "output_sql": "CREATE OR REPLACE FUNCTION func(a BIGINT, b BIGINT) AS TABLE SELECT a"
+  },
+  {
+   "sql": "CREATE OR REPLACE FUNCTION func(a BIGINT, b BIGINT) RETURNS BIGINT RETURN a",
+   "output_dialect": "databricks",
+   "output_sql": "CREATE OR REPLACE FUNCTION func(a BIGINT, b BIGINT) RETURNS BIGINT RETURN a"
+  },
+  {
+   "sql": "CREATE OR REPLACE FUNCTION func(a BIGINT, b BIGINT) RETURNS BIGINT RETURN a",
+   "output_dialect": "duckdb",
+   "output_sql": "CREATE OR REPLACE FUNCTION func(a BIGINT, b BIGINT) AS a"
+  },
+  {
+   "sql": "SELECT ANY(col) FROM VALUES (TRUE), (FALSE) AS tab(col)",
+   "output_dialect": "spark",
+   "output_sql": "SELECT ANY(col) FROM VALUES (TRUE), (FALSE) AS tab(col)"
+  },
+  {
+   "sql": "UNIFORM(1, 10, 5)",
+   "output_dialect": "snowflake",
+   "output_sql": "UNIFORM(1, 10, RANDOM(5))"
+  },
+  {
+   "sql": "UNIFORM(1, 10, 5)",
+   "output_dialect": "databricks",
+   "output_sql": "UNIFORM(1, 10, 5)"
+  },
+  {
+   "sql": "UNIFORM(1, 10)",
+   "output_dialect": "databricks",
+   "output_sql": "UNIFORM(1, 10)"
+  },
+  {
+   "sql": "UNIFORM(1, 10)",
+   "output_dialect": "snowflake",
+   "output_sql": "UNIFORM(1, 10, RANDOM())"
+  },
+  {
+   "sql": "SELECT DATEDIFF(year, 'start', 'end')",
+   "output_dialect": "tsql",
+   "output_sql": "SELECT DATEDIFF(YEAR, 'start', 'end')"
+  },
+  {
+   "sql": "SELECT DATEDIFF(year, 'start', 'end')",
+   "output_dialect": "databricks",
+   "output_sql": "SELECT DATEDIFF(YEAR, 'start', 'end')"
+  },
+  {
+   "sql": "SELECT DATEDIFF(microsecond, 'start', 'end')",
+   "output_dialect": "databricks",
+   "output_sql": "SELECT DATEDIFF(MICROSECOND, 'start', 'end')"
+  },
+  {
+   "sql": "SELECT DATEDIFF(microsecond, 'start', 'end')",
+   "output_dialect": "postgres",
+   "output_sql": "SELECT CAST(EXTRACT(epoch FROM CAST('end' AS TIMESTAMP) - CAST('start' AS TIMESTAMP)) * 1000000 AS BIGINT)"
+  },
+  {
+   "sql": "SELECT DATEDIFF(millisecond, 'start', 'end')",
+   "output_dialect": "databricks",
+   "output_sql": "SELECT DATEDIFF(MILLISECOND, 'start', 'end')"
+  },
+  {
+   "sql": "SELECT DATEDIFF(millisecond, 'start', 'end')",
+   "output_dialect": "postgres",
+   "output_sql": "SELECT CAST(EXTRACT(epoch FROM CAST('end' AS TIMESTAMP) - CAST('start' AS TIMESTAMP)) * 1000 AS BIGINT)"
+  },
+  {
+   "sql": "SELECT DATEDIFF(second, 'start', 'end')",
+   "output_dialect": "databricks",
+   "output_sql": "SELECT DATEDIFF(SECOND, 'start', 'end')"
+  },
+  {
+   "sql": "SELECT DATEDIFF(second, 'start', 'end')",
+   "output_dialect": "postgres",
+   "output_sql": "SELECT CAST(EXTRACT(epoch FROM CAST('end' AS TIMESTAMP) - CAST('start' AS TIMESTAMP)) AS BIGINT)"
+  },
+  {
+   "sql": "SELECT DATEDIFF(minute, 'start', 'end')",
+   "output_dialect": "databricks",
+   "output_sql": "SELECT DATEDIFF(MINUTE, 'start', 'end')"
+  },
+  {
+   "sql": "SELECT DATEDIFF(minute, 'start', 'end')",
+   "output_dialect": "postgres",
+   "output_sql": "SELECT CAST(EXTRACT(epoch FROM CAST('end' AS TIMESTAMP) - CAST('start' AS TIMESTAMP)) / 60 AS BIGINT)"
+  },
+  {
+   "sql": "SELECT DATEDIFF(hour, 'start', 'end')",
+   "output_dialect": "databricks",
+   "output_sql": "SELECT DATEDIFF(HOUR, 'start', 'end')"
+  },
+  {
+   "sql": "SELECT DATEDIFF(hour, 'start', 'end')",
+   "output_dialect": "postgres",
+   "output_sql": "SELECT CAST(EXTRACT(epoch FROM CAST('end' AS TIMESTAMP) - CAST('start' AS TIMESTAMP)) / 3600 AS BIGINT)"
+  },
+  {
+   "sql": "SELECT DATEDIFF(day, 'start', 'end')",
+   "output_dialect": "databricks",
+   "output_sql": "SELECT DATEDIFF(DAY, 'start', 'end')"
+  },
+  {
+   "sql": "SELECT DATEDIFF(day, 'start', 'end')",
+   "output_dialect": "postgres",
+   "output_sql": "SELECT CAST(EXTRACT(epoch FROM CAST('end' AS TIMESTAMP) - CAST('start' AS TIMESTAMP)) / 86400 AS BIGINT)"
+  },
+  {
+   "sql": "SELECT DATEDIFF(week, 'start', 'end')",
+   "output_dialect": "databricks",
+   "output_sql": "SELECT DATEDIFF(WEEK, 'start', 'end')"
+  },
+  {
+   "sql": "SELECT DATEDIFF(week, 'start', 'end')",
+   "output_dialect": "postgres",
+   "output_sql": "SELECT CAST(EXTRACT(days FROM (CAST('end' AS TIMESTAMP) - CAST('start' AS TIMESTAMP))) / 7 AS BIGINT)"
+  },
+  {
+   "sql": "SELECT DATEDIFF(month, 'start', 'end')",
+   "output_dialect": "databricks",
+   "output_sql": "SELECT DATEDIFF(MONTH, 'start', 'end')"
+  },
+  {
+   "sql": "SELECT DATEDIFF(month, 'start', 'end')",
+   "output_dialect": "postgres",
+   "output_sql": "SELECT CAST(EXTRACT(year FROM AGE(CAST('end' AS TIMESTAMP), CAST('start' AS TIMESTAMP))) * 12 + EXTRACT(month FROM AGE(CAST('end' AS TIMESTAMP), CAST('start' AS TIMESTAMP))) AS BIGINT)"
+  },
+  {
+   "sql": "SELECT DATEDIFF(quarter, 'start', 'end')",
+   "output_dialect": "databricks",
+   "output_sql": "SELECT DATEDIFF(QUARTER, 'start', 'end')"
+  },
+  {
+   "sql": "SELECT DATEDIFF(quarter, 'start', 'end')",
+   "output_dialect": "postgres",
+   "output_sql": "SELECT CAST(EXTRACT(year FROM AGE(CAST('end' AS TIMESTAMP), CAST('start' AS TIMESTAMP))) * 4 + EXTRACT(month FROM AGE(CAST('end' AS TIMESTAMP), CAST('start' AS TIMESTAMP))) / 3 AS BIGINT)"
+  },
+  {
+   "sql": "SELECT DATEDIFF(year, 'start', 'end')",
+   "output_dialect": "databricks",
+   "output_sql": "SELECT DATEDIFF(YEAR, 'start', 'end')"
+  },
+  {
+   "sql": "SELECT DATEDIFF(year, 'start', 'end')",
+   "output_dialect": "postgres",
+   "output_sql": "SELECT CAST(EXTRACT(year FROM AGE(CAST('end' AS TIMESTAMP), CAST('start' AS TIMESTAMP))) AS BIGINT)"
+  },
+  {
+   "sql": "SELECT IF(x > 0, 'positive', 'non-positive')",
+   "output_dialect": "databricks",
+   "output_sql": "SELECT IF(x > 0, 'positive', 'non-positive')"
+  },
+  {
+   "sql": "SELECT IF(x > 0, 'positive', 'non-positive')",
+   "output_dialect": "snowflake",
+   "output_sql": "SELECT IFF(x > 0, 'positive', 'non-positive')"
+  },
+  {
+   "sql": "SELECT col:`fr'uit`",
+   "output_dialect": "databricks",
+   "output_sql": "SELECT col:[\"fr'uit\"]"
+  },
+  {
+   "sql": "SELECT col:`fr'uit`",
+   "output_dialect": "postgres",
+   "output_sql": "SELECT JSON_EXTRACT_PATH(col, 'fr''uit')"
+  },
+  {
+   "sql": "SELECT TRY_DIVIDE(a, b)",
+   "output_dialect": "databricks",
+   "output_sql": "SELECT TRY_DIVIDE(a, b)"
+  },
+  {
+   "sql": "SELECT TRY_DIVIDE(a, b)",
+   "output_dialect": "snowflake",
+   "output_sql": "SELECT IFF(b <> 0, a / b, NULL)"
+  },
+  {
+   "sql": "SELECT TRY_DIVIDE(a, b)",
+   "output_dialect": "duckdb",
+   "output_sql": "SELECT CASE WHEN b <> 0 THEN a / b ELSE NULL END"
+  },
+  {
+   "sql": "SELECT TRY_DIVIDE(a, b)",
+   "output_dialect": "spark",
+   "output_sql": "SELECT TRY_DIVIDE(a, b)"
+  },
+  {
+   "sql": "CREATE TABLE x (SELECT 1)",
+   "output_dialect": "databricks",
+   "output_sql": "CREATE TABLE x AS (SELECT 1)"
+  },
+  {
+   "sql": "WITH x (select 1) SELECT * FROM x",
+   "output_dialect": "databricks",
+   "output_sql": "WITH x AS (SELECT 1) SELECT * FROM x"
+  }
+ ]
+}

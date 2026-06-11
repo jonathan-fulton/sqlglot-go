@@ -1,0 +1,226 @@
+{
+ "dialect": "trino",
+ "identity": [
+  {
+   "sql": "ANALYZE tbl"
+  },
+  {
+   "sql": "ANALYZE tbl WITH (prop1=val1, prop2=val2)"
+  },
+  {
+   "sql": "SELECT ARRAY_FIRST(ARRAY['a', 'b']) FROM tbl"
+  },
+  {
+   "sql": "SELECT ARRAY_FIRST(ARRAY['a', 'b'], x -> x = 'b') FROM tbl"
+  },
+  {
+   "sql": "ALTER TABLE users RENAME TO people"
+  },
+  {
+   "sql": "ALTER TABLE IF EXISTS users RENAME TO people"
+  },
+  {
+   "sql": "ALTER TABLE users ADD COLUMN zip VARCHAR"
+  },
+  {
+   "sql": "ALTER TABLE IF EXISTS users ADD COLUMN IF NOT EXISTS zip VARCHAR"
+  },
+  {
+   "sql": "ALTER TABLE users DROP COLUMN zip"
+  },
+  {
+   "sql": "ALTER TABLE IF EXISTS users DROP COLUMN IF EXISTS zip"
+  },
+  {
+   "sql": "ALTER TABLE users RENAME COLUMN id TO user_id"
+  },
+  {
+   "sql": "ALTER TABLE IF EXISTS users RENAME COLUMN IF EXISTS id TO user_id"
+  },
+  {
+   "sql": "ALTER TABLE users ALTER COLUMN id SET DATA TYPE BIGINT"
+  },
+  {
+   "sql": "ALTER TABLE users ALTER COLUMN id DROP NOT NULL"
+  },
+  {
+   "sql": "ALTER TABLE people SET AUTHORIZATION alice",
+   "command_warning": true
+  },
+  {
+   "sql": "ALTER TABLE people SET AUTHORIZATION ROLE PUBLIC",
+   "command_warning": true
+  },
+  {
+   "sql": "ALTER TABLE people SET PROPERTIES x = 'y'",
+   "command_warning": true
+  },
+  {
+   "sql": "ALTER TABLE people SET PROPERTIES foo = 123, 'foo bar' = 456",
+   "command_warning": true
+  },
+  {
+   "sql": "ALTER TABLE people SET PROPERTIES x = DEFAULT",
+   "command_warning": true
+  },
+  {
+   "sql": "ALTER VIEW people RENAME TO users"
+  },
+  {
+   "sql": "ALTER VIEW people SET AUTHORIZATION alice",
+   "command_warning": true
+  },
+  {
+   "sql": "CREATE SCHEMA foo WITH (LOCATION='s3://bucket/foo')"
+  },
+  {
+   "sql": "CREATE TABLE foo.bar WITH (LOCATION='s3://bucket/foo/bar') AS SELECT 1"
+  },
+  {
+   "sql": "CREATE TABLE foo (a VARCHAR, b INTEGER, c DATE) WITH (PARTITIONED_BY=ARRAY['a', 'b'])"
+  },
+  {
+   "sql": "CREATE TABLE \"foo\" (\"a\" VARCHAR, \"b\" INTEGER, \"c\" DATE) WITH (PARTITIONED_BY=ARRAY['a', 'b'])",
+   "identify": true
+  },
+  {
+   "sql": "CREATE TABLE foo (a VARCHAR, b INTEGER, c DATE) WITH (PARTITIONING=ARRAY['a', 'bucket(4, b)', 'month(c)'])"
+  },
+  {
+   "sql": "CREATE TABLE \"foo\" (\"a\" VARCHAR, \"b\" INTEGER, \"c\" DATE) WITH (PARTITIONING=ARRAY['a', 'bucket(4, b)', 'month(c)'])",
+   "identify": true
+  },
+  {
+   "sql": "JSON_VALUE(jl.extra_attributes, 'lax $.amount_source' RETURNING VARCHAR)"
+  },
+  {
+   "sql": "SELECT JSON_VALUE('{\"item\": \"shoes\", \"price\": \"49.95\"}', 'strict $.price')"
+  },
+  {
+   "sql": "SELECT JSON_VALUE('{\"item\": \"shoes\", \"price\": \"49.95\"}', 'lax $.price' RETURNING DECIMAL(4, 2))"
+  },
+  {
+   "sql": "SELECT JSON_VALUE('{\"item\": \"shoes\", \"price\": \"49.95\"}', 'lax $.price' RETURNING DECIMAL(4, 2) NULL ON EMPTY NULL ON ERROR) AS price"
+  },
+  {
+   "sql": "SELECT JSON_VALUE('{\"item\": \"shoes\", \"price\": \"49.95\"}', 'lax $.price' RETURNING DECIMAL(4, 2) ERROR ON EMPTY ERROR ON ERROR) AS price"
+  },
+  {
+   "sql": "SELECT JSON_VALUE('{\"item\": \"shoes\", \"price\": \"49.95\"}', 'lax $.price' RETURNING DECIMAL(4, 2) DEFAULT 1 ON EMPTY DEFAULT 1 ON ERROR) AS price"
+  },
+  {
+   "sql": "SELECT LISTAGG(DISTINCT col, ',') WITHIN GROUP (ORDER BY col ASC) FROM tbl"
+  },
+  {
+   "sql": "SELECT LISTAGG(col, '; ' ON OVERFLOW ERROR) WITHIN GROUP (ORDER BY col ASC) FROM tbl"
+  },
+  {
+   "sql": "SELECT LISTAGG(col, '; ' ON OVERFLOW TRUNCATE WITH COUNT) WITHIN GROUP (ORDER BY col ASC) FROM tbl"
+  },
+  {
+   "sql": "SELECT LISTAGG(col, '; ' ON OVERFLOW TRUNCATE WITHOUT COUNT) WITHIN GROUP (ORDER BY col ASC) FROM tbl"
+  },
+  {
+   "sql": "SELECT LISTAGG(col, '; ' ON OVERFLOW TRUNCATE '...' WITH COUNT) WITHIN GROUP (ORDER BY col ASC) FROM tbl"
+  },
+  {
+   "sql": "SELECT LISTAGG(col, '; ' ON OVERFLOW TRUNCATE '...' WITHOUT COUNT) WITHIN GROUP (ORDER BY col ASC) FROM tbl"
+  },
+  {
+   "sql": "SELECT LISTAGG(col) WITHIN GROUP (ORDER BY col DESC) FROM tbl",
+   "write_sql": "SELECT LISTAGG(col, ',') WITHIN GROUP (ORDER BY col DESC) FROM tbl"
+  },
+  {
+   "sql": "SELECT TRIM('!' FROM '!foo!')"
+  },
+  {
+   "sql": "SELECT TRIM(BOTH '$' FROM '$var$')"
+  },
+  {
+   "sql": "SELECT TRIM(TRAILING 'ER' FROM UPPER('worker'))"
+  },
+  {
+   "sql": "SELECT TRIM(LEADING FROM '  abcd')",
+   "write_sql": "SELECT LTRIM('  abcd')"
+  },
+  {
+   "sql": "SELECT TRIM('!foo!', '!')",
+   "write_sql": "SELECT TRIM('!' FROM '!foo!')"
+  },
+  {
+   "sql": "REFRESH MATERIALIZED VIEW mynamespace.test_view"
+  },
+  {
+   "sql": "JSON_QUERY(m.properties, 'lax $.area' OMIT QUOTES NULL ON ERROR)"
+  },
+  {
+   "sql": "JSON_EXTRACT(content, json_path)"
+  },
+  {
+   "sql": "JSON_QUERY(content, 'lax $.HY.*')"
+  },
+  {
+   "sql": "JSON_QUERY(content, 'strict $.HY.*' WITH WRAPPER)"
+  },
+  {
+   "sql": "JSON_QUERY(content, 'strict $.HY.*' WITH ARRAY WRAPPER)"
+  },
+  {
+   "sql": "JSON_QUERY(content, 'strict $.HY.*' WITH UNCONDITIONAL WRAPPER)"
+  },
+  {
+   "sql": "JSON_QUERY(content, 'strict $.HY.*' WITHOUT CONDITIONAL WRAPPER)"
+  },
+  {
+   "sql": "JSON_QUERY(description, 'strict $.comment' KEEP QUOTES)"
+  },
+  {
+   "sql": "JSON_QUERY(description, 'strict $.comment' OMIT QUOTES ON SCALAR STRING)"
+  },
+  {
+   "sql": "JSON_QUERY(content, 'strict $.HY.*' WITH UNCONDITIONAL WRAPPER KEEP QUOTES)"
+  },
+  {
+   "sql": "SELECT TIMESTAMP '2012-10-31 01:00 -2'",
+   "write_sql": "SELECT CAST('2012-10-31 01:00 -2' AS TIMESTAMP WITH TIME ZONE)"
+  },
+  {
+   "sql": "SELECT TIMESTAMP '2012-10-31 01:00 +2'",
+   "write_sql": "SELECT CAST('2012-10-31 01:00 +2' AS TIMESTAMP WITH TIME ZONE)"
+  },
+  {
+   "sql": "SELECT * FROM tbl MATCH_RECOGNIZE (PARTITION BY id ORDER BY col MEASURES FIRST(col, 2) AS col1, LAST(col, 2) AS col2 PATTERN (B* A) DEFINE A AS col = 1)"
+  },
+  {
+   "sql": "SELECT VERSION()"
+  }
+ ],
+ "read": [],
+ "write": [
+  {
+   "sql": "SELECT TIMESTAMP '2012-10-31 01:00:00 +02:00'",
+   "output_dialect": "duckdb",
+   "output_sql": "SELECT CAST('2012-10-31 01:00:00 +02:00' AS TIMESTAMPTZ)"
+  },
+  {
+   "sql": "SELECT TIMESTAMP '2012-10-31 01:00:00 +02:00'",
+   "output_dialect": "trino",
+   "output_sql": "SELECT CAST('2012-10-31 01:00:00 +02:00' AS TIMESTAMP WITH TIME ZONE)"
+  },
+  {
+   "sql": "SELECT FORMAT('%s', 123)",
+   "output_dialect": "duckdb",
+   "output_sql": "SELECT FORMAT('{}', 123)"
+  },
+  {
+   "sql": "SELECT FORMAT('%s', 123)",
+   "output_dialect": "snowflake",
+   "output_sql": "SELECT TO_CHAR(123)"
+  },
+  {
+   "sql": "SELECT FORMAT('%s', 123)",
+   "output_dialect": "trino",
+   "output_sql": "SELECT FORMAT('%s', 123)"
+  }
+ ]
+}

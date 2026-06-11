@@ -1,0 +1,1243 @@
+{
+ "dialect": "redshift",
+ "identity": [
+  {
+   "sql": "ALTER TABLE s.t ALTER SORTKEY (c)"
+  },
+  {
+   "sql": "ALTER TABLE t ALTER SORTKEY AUTO"
+  },
+  {
+   "sql": "ALTER TABLE t ALTER SORTKEY NONE"
+  },
+  {
+   "sql": "ALTER TABLE t ALTER SORTKEY (c1, c2)"
+  },
+  {
+   "sql": "ALTER TABLE t ALTER SORTKEY (c1, c2)"
+  },
+  {
+   "sql": "ALTER TABLE t ALTER COMPOUND SORTKEY (c1, c2)"
+  },
+  {
+   "sql": "ALTER TABLE t ALTER DISTSTYLE ALL"
+  },
+  {
+   "sql": "ALTER TABLE t ALTER DISTSTYLE EVEN"
+  },
+  {
+   "sql": "ALTER TABLE t ALTER DISTSTYLE AUTO"
+  },
+  {
+   "sql": "ALTER TABLE t ALTER DISTSTYLE KEY DISTKEY c"
+  },
+  {
+   "sql": "ALTER TABLE t SET TABLE PROPERTIES ('a' = '5', 'b' = 'c')"
+  },
+  {
+   "sql": "ALTER TABLE t SET LOCATION 's3://bucket/folder/'"
+  },
+  {
+   "sql": "ALTER TABLE t SET FILE FORMAT AVRO"
+  },
+  {
+   "sql": "ALTER TABLE t ALTER DISTKEY c",
+   "write_sql": "ALTER TABLE t ALTER DISTSTYLE KEY DISTKEY c"
+  },
+  {
+   "sql": "ANALYZE TBL(col1, col2)"
+  },
+  {
+   "sql": "ANALYZE VERBOSE TBL"
+  },
+  {
+   "sql": "ANALYZE TBL PREDICATE COLUMNS"
+  },
+  {
+   "sql": "ANALYZE TBL ALL COLUMNS"
+  },
+  {
+   "sql": "1::\"int\"",
+   "write_sql": "CAST(1 AS INTEGER)"
+  },
+  {
+   "sql": "SELECT c.*, o FROM bloo AS c, c.c_orders AS o"
+  },
+  {
+   "sql": "SELECT c.*, o, l FROM bloo AS c, c.c_orders AS o, o.o_lineitems AS l"
+  },
+  {
+   "sql": "CREATE TABLE SOUP (LIKE other_table) DISTKEY(soup1) SORTKEY(soup2) DISTSTYLE ALL"
+  },
+  {
+   "sql": "GRANT SELECT ON ALL TABLES IN SCHEMA qa_tickit TO fred",
+   "command_warning": true
+  },
+  {
+   "sql": "GRANT USAGE ON DATASHARE salesshare TO NAMESPACE '13b8833d-17c6-4f16-8fe4-1a018f5ed00d'",
+   "command_warning": true
+  },
+  {
+   "sql": "GRANT USAGE FOR SCHEMAS IN DATABASE Sales_db TO ROLE Sales",
+   "command_warning": true
+  },
+  {
+   "sql": "GRANT EXECUTE FOR FUNCTIONS IN SCHEMA Sales_schema TO bob",
+   "command_warning": true
+  },
+  {
+   "sql": "GRANT SELECT FOR TABLES IN DATABASE Sales_db TO alice WITH GRANT OPTION",
+   "command_warning": true
+  },
+  {
+   "sql": "GRANT ALL FOR TABLES IN SCHEMA ShareSchema DATABASE ShareDb TO ROLE Sales",
+   "command_warning": true
+  },
+  {
+   "sql": "GRANT ASSUMEROLE ON 'arn:aws:iam::123456789012:role/Redshift-Exfunc' TO reg_user1 FOR EXTERNAL FUNCTION",
+   "command_warning": true
+  },
+  {
+   "sql": "GRANT ROLE sample_role1 TO ROLE sample_role2",
+   "command_warning": true
+  },
+  {
+   "sql": "GRANT SELECT ON TABLE sales TO fred"
+  },
+  {
+   "sql": "GRANT ALL ON SCHEMA qa_tickit TO GROUP qa_users"
+  },
+  {
+   "sql": "GRANT ALL ON TABLE qa_tickit.sales TO GROUP qa_users"
+  },
+  {
+   "sql": "GRANT ALL ON TABLE qa_tickit.sales TO GROUP qa_users, GROUP ro_users"
+  },
+  {
+   "sql": "GRANT ALL ON view_date TO view_user"
+  },
+  {
+   "sql": "GRANT SELECT(cust_name, cust_phone), UPDATE(cust_contact_preference) ON cust_profile TO GROUP sales_group"
+  },
+  {
+   "sql": "GRANT ALL(cust_name, cust_phone, cust_contact_preference) ON cust_profile TO GROUP sales_admin"
+  },
+  {
+   "sql": "GRANT USAGE ON DATABASE sales_db TO Bob"
+  },
+  {
+   "sql": "GRANT USAGE ON SCHEMA sales_schema TO ROLE Analyst_role"
+  },
+  {
+   "sql": "GRANT SELECT ON sales_db.sales_schema.tickit_sales_redshift TO Bob"
+  },
+  {
+   "sql": "SELECT GETBIT(FROM_HEX('4d'), 2)"
+  },
+  {
+   "sql": "SELECT EXP(1)"
+  },
+  {
+   "sql": "ALTER TABLE table_name ALTER COLUMN bla TYPE VARCHAR"
+  },
+  {
+   "sql": "SELECT CAST(value AS FLOAT(8))"
+  },
+  {
+   "sql": "1 div",
+   "write_sql": "1 AS div"
+  },
+  {
+   "sql": "LISTAGG(DISTINCT foo, ', ')"
+  },
+  {
+   "sql": "CREATE MATERIALIZED VIEW orders AUTO REFRESH YES AS SELECT 1"
+  },
+  {
+   "sql": "SELECT DATEADD(DAY, 1, 'today')"
+  },
+  {
+   "sql": "SELECT * FROM #x"
+  },
+  {
+   "sql": "SELECT INTERVAL '5 DAY'"
+  },
+  {
+   "sql": "SELECT date_col - INTERVAL '30' FROM t"
+  },
+  {
+   "sql": "SELECT date_col - INTERVAL '1' AS one_second_later"
+  },
+  {
+   "sql": "SELECT date_col - INTERVAL '30' DAY FROM t",
+   "write_sql": "SELECT date_col - INTERVAL '30 DAY' FROM t"
+  },
+  {
+   "sql": "SELECT date_col - INTERVAL '1' HOUR AS one_hour_later",
+   "write_sql": "SELECT date_col - INTERVAL '1 HOUR' AS one_hour_later"
+  },
+  {
+   "sql": "foo$"
+  },
+  {
+   "sql": "CAST('bla' AS SUPER)"
+  },
+  {
+   "sql": "CREATE TABLE real1 (realcol REAL)"
+  },
+  {
+   "sql": "CAST('foo' AS HLLSKETCH)"
+  },
+  {
+   "sql": "'abc' SIMILAR TO '(b|c)%'"
+  },
+  {
+   "sql": "'%' SIMILAR TO '^%' ESCAPE '^'"
+  },
+  {
+   "sql": "CREATE TABLE datetable (start_date DATE, end_date DATE)"
+  },
+  {
+   "sql": "SELECT APPROXIMATE AS y"
+  },
+  {
+   "sql": "SELECT APPROXIMATE PERCENTILE_DISC(0.5) WITHIN GROUP (ORDER BY totalprice)"
+  },
+  {
+   "sql": "CREATE TABLE t (c BIGINT IDENTITY(0, 1))"
+  },
+  {
+   "sql": "COPY test_staging_tbl FROM 's3://your/bucket/prefix/here' IAM_ROLE default FORMAT AS AVRO 'auto'"
+  },
+  {
+   "sql": "COPY test_staging_tbl FROM 's3://your/bucket/prefix/here' IAM_ROLE default FORMAT AS JSON 's3://jsonpaths_file'"
+  },
+  {
+   "sql": "SELECT * FROM venue WHERE (venuecity, venuestate) IN (('Miami', 'FL'), ('Tampa', 'FL')) ORDER BY venueid"
+  },
+  {
+   "sql": "SELECT tablename, \"column\" FROM pg_table_def WHERE \"column\" LIKE '%start\\\\_%' LIMIT 5"
+  },
+  {
+   "sql": "SELECT JSON_EXTRACT_PATH_TEXT('{\"f2\":{\"f3\":1},\"f4\":{\"f5\":99,\"f6\":\"star\"}', 'f4', 'f6', TRUE)"
+  },
+  {
+   "sql": "DATE_PART(year, \"somecol\")",
+   "write_sql": "EXTRACT(year FROM \"somecol\")"
+  },
+  {
+   "sql": "SELECT CONCAT('abc', 'def')",
+   "write_sql": "SELECT 'abc' || 'def'"
+  },
+  {
+   "sql": "SELECT CONCAT_WS('DELIM', 'abc', 'def', 'ghi')",
+   "write_sql": "SELECT 'abc' || 'DELIM' || 'def' || 'DELIM' || 'ghi'"
+  },
+  {
+   "sql": "SELECT TOP 1 x FROM y",
+   "write_sql": "SELECT x FROM y LIMIT 1"
+  },
+  {
+   "sql": "SELECT DATE_DIFF('month', CAST('2020-02-29 00:00:00' AS TIMESTAMP), CAST('2020-03-02 00:00:00' AS TIMESTAMP))",
+   "write_sql": "SELECT DATEDIFF(MONTH, CAST('2020-02-29 00:00:00' AS TIMESTAMP), CAST('2020-03-02 00:00:00' AS TIMESTAMP))"
+  },
+  {
+   "sql": "SELECT * FROM x WHERE y = DATEADD('month', -1, DATE_TRUNC('month', (SELECT y FROM #temp_table)))",
+   "write_sql": "SELECT * FROM x WHERE y = DATEADD(MONTH, -1, DATE_TRUNC('MONTH', (SELECT y FROM #temp_table)))"
+  },
+  {
+   "sql": "SELECT 'a''b'",
+   "write_sql": "SELECT 'a\\'b'"
+  },
+  {
+   "sql": "CREATE TABLE t (c BIGINT GENERATED BY DEFAULT AS IDENTITY (0, 1))",
+   "write_sql": "CREATE TABLE t (c BIGINT IDENTITY(0, 1))"
+  },
+  {
+   "sql": "SELECT DATEADD(HOUR, 0, CAST('2020-02-02 01:03:05.124' AS TIMESTAMP))"
+  },
+  {
+   "sql": "SELECT DATEDIFF(SECOND, '2020-02-02 00:00:00.000', '2020-02-02 01:03:05.124')"
+  },
+  {
+   "sql": "CREATE OR REPLACE VIEW v1 AS SELECT id, AVG(average_metric1) AS m1, AVG(average_metric2) AS m2 FROM t GROUP BY id WITH NO SCHEMA BINDING"
+  },
+  {
+   "sql": "SELECT caldate + INTERVAL '1 SECOND' AS dateplus FROM date WHERE caldate = '12-31-2008'"
+  },
+  {
+   "sql": "SELECT COUNT(*) FROM event WHERE eventname LIKE '%Ring%' OR eventname LIKE '%Die%'"
+  },
+  {
+   "sql": "CREATE TABLE SOUP (LIKE other_table) DISTKEY(soup1) SORTKEY(soup2) DISTSTYLE ALL"
+  },
+  {
+   "sql": "CREATE TABLE sales (salesid INTEGER NOT NULL) DISTKEY(listid) COMPOUND SORTKEY(listid, sellerid) DISTSTYLE AUTO"
+  },
+  {
+   "sql": "COPY customer FROM 's3://mybucket/customer' IAM_ROLE 'arn:aws:iam::0123456789012:role/MyRedshiftRole' REGION 'us-east-1' FORMAT orc"
+  },
+  {
+   "sql": "COPY customer FROM 's3://mybucket/mydata' CREDENTIALS 'aws_iam_role=arn:aws:iam::<aws-account-id>:role/<role-name>;master_symmetric_key=<root-key>' emptyasnull blanksasnull timeformat 'YYYY-MM-DD HH:MI:SS'"
+  },
+  {
+   "sql": "UNLOAD ('select * from venue') TO 's3://mybucket/unload/' IAM_ROLE 'arn:aws:iam::0123456789012:role/MyRedshiftRole'",
+   "command_warning": true
+  },
+  {
+   "sql": "CREATE TABLE SOUP (SOUP1 VARCHAR(50) NOT NULL ENCODE ZSTD, SOUP2 VARCHAR(70) NULL ENCODE DELTA)"
+  },
+  {
+   "sql": "SELECT DATEADD('day', ndays, caldate)",
+   "write_sql": "SELECT DATEADD(DAY, ndays, caldate)"
+  },
+  {
+   "sql": "CONVERT(INT, x)",
+   "write_sql": "CAST(x AS INTEGER)"
+  },
+  {
+   "sql": "SELECT DATE_ADD('day', 1, DATE('2023-01-01'))",
+   "write_sql": "SELECT DATEADD(DAY, 1, DATE('2023-01-01'))"
+  },
+  {
+   "sql": "SELECT\n  c_name,\n  orders.o_orderkey AS orderkey,\n  index AS orderkey_index\nFROM customer_orders_lineitem AS c, c.c_orders AS orders AT index\nORDER BY\n  orderkey_index",
+   "pretty": true
+  },
+  {
+   "sql": "SELECT attr AS attr, JSON_TYPEOF(val) AS value_type FROM customer_orders_lineitem AS c, UNPIVOT c.c_orders[0] WHERE c_custkey = 9451"
+  },
+  {
+   "sql": "SELECT attr AS attr, JSON_TYPEOF(val) AS value_type FROM customer_orders_lineitem AS c, UNPIVOT c.c_orders AS val AT attr WHERE c_custkey = 9451"
+  },
+  {
+   "sql": "SELECT JSON_PARSE('[]')"
+  },
+  {
+   "sql": "SELECT ARRAY(1, 2, 3)"
+  },
+  {
+   "sql": "SELECT ARRAY[1, 2, 3]"
+  },
+  {
+   "sql": "SELECT CONVERT_TIMEZONE('America/New_York', '2024-08-06 09:10:00.000')",
+   "write_sql": "SELECT CONVERT_TIMEZONE('UTC', 'America/New_York', '2024-08-06 09:10:00.000')"
+  },
+  {
+   "sql": "SELECT 1 EXCLUDE",
+   "write_sql": "SELECT 1 AS EXCLUDE"
+  },
+  {
+   "sql": "SELECT 1 EXCLUDE FROM t",
+   "write_sql": "SELECT 1 AS EXCLUDE FROM t"
+  },
+  {
+   "sql": "SELECT 1 AS EXCLUDE"
+  },
+  {
+   "sql": "SELECT * FROM (SELECT 1 AS EXCLUDE) AS t"
+  },
+  {
+   "sql": "SELECT 1 AS EXCLUDE, 2 AS foo"
+  },
+  {
+   "sql": "select a.foo, b.bar, a.baz from a, b where a.baz = b.baz (+)",
+   "write_sql": "SELECT a.foo, b.bar, a.baz FROM a, b WHERE a.baz = b.baz (+)"
+  },
+  {
+   "sql": "SELECT COSH(1.5)"
+  },
+  {
+   "sql": "ROUND(CAST(a AS DOUBLE PRECISION) / CAST(b AS DOUBLE PRECISION), 2)"
+  },
+  {
+   "sql": "DATEDIFF(days, a, b)",
+   "write_sql": "DATEDIFF(DAY, a, b)"
+  },
+  {
+   "sql": "SELECT VERSION()"
+  },
+  {
+   "sql": "SELECT TEXTLEN('hello world')",
+   "write_sql": "SELECT LENGTH('hello world')"
+  },
+  {
+   "sql": "REVOKE SELECT ON ALL TABLES IN SCHEMA qa_tickit FROM fred",
+   "command_warning": true
+  },
+  {
+   "sql": "REVOKE USAGE ON DATASHARE salesshare FROM NAMESPACE '13b8833d-17c6-4f16-8fe4-1a018f5ed00d'",
+   "command_warning": true
+  },
+  {
+   "sql": "REVOKE USAGE FOR SCHEMAS IN DATABASE Sales_db FROM ROLE Sales",
+   "command_warning": true
+  },
+  {
+   "sql": "REVOKE EXECUTE FOR FUNCTIONS IN SCHEMA Sales_schema FROM bob",
+   "command_warning": true
+  },
+  {
+   "sql": "REVOKE SELECT FOR TABLES IN DATABASE Sales_db FROM alice",
+   "command_warning": true
+  },
+  {
+   "sql": "REVOKE ROLE sample_role1 FROM ROLE sample_role2",
+   "command_warning": true
+  },
+  {
+   "sql": "REVOKE SELECT ON TABLE sales FROM fred"
+  },
+  {
+   "sql": "REVOKE ALL ON SCHEMA qa_tickit FROM GROUP qa_users"
+  },
+  {
+   "sql": "REVOKE USAGE ON DATABASE sales_db FROM Bob"
+  },
+  {
+   "sql": "REVOKE USAGE ON SCHEMA sales_schema FROM ROLE Analyst_role"
+  },
+  {
+   "sql": "SELECT LAG(x) IGNORE NULLS OVER (PARTITION BY y ORDER BY z)"
+  },
+  {
+   "sql": "SELECT LAG(x) RESPECT NULLS OVER (PARTITION BY y ORDER BY z)"
+  },
+  {
+   "sql": "SELECT LAG(x IGNORE NULLS) OVER (PARTITION BY y ORDER BY z)",
+   "write_sql": "SELECT LAG(x) IGNORE NULLS OVER (PARTITION BY y ORDER BY z)"
+  },
+  {
+   "sql": "SELECT LAG(x RESPECT NULLS) OVER (PARTITION BY y ORDER BY z)",
+   "write_sql": "SELECT LAG(x) RESPECT NULLS OVER (PARTITION BY y ORDER BY z)"
+  },
+  {
+   "sql": "INSERT INTO t (a) VALUES (1), (2), (3)"
+  },
+  {
+   "sql": "INSERT INTO t (a, b) VALUES (1, 2), (3, 4)"
+  },
+  {
+   "sql": "CREATE TABLE table_backup BACKUP NO AS SELECT * FROM event"
+  },
+  {
+   "sql": "CREATE TABLE table_backup BACKUP YES AS SELECT * FROM event"
+  },
+  {
+   "sql": "CREATE TABLE table_backup (i INTEGER, b VARCHAR) BACKUP NO"
+  },
+  {
+   "sql": "CREATE TABLE table_backup (i INTEGER, b VARCHAR) BACKUP YES"
+  },
+  {
+   "sql": "select foo, bar from table_1 minus select foo, bar from table_2",
+   "write_sql": "SELECT foo, bar FROM table_1 EXCEPT SELECT foo, bar FROM table_2"
+  }
+ ],
+ "read": [
+  {
+   "sql": "GETDATE()",
+   "input_dialect": "duckdb",
+   "input_sql": "CURRENT_TIMESTAMP"
+  },
+  {
+   "sql": "LISTAGG(sellerid, ', ')",
+   "input_dialect": "duckdb",
+   "input_sql": "STRING_AGG(sellerid, ', ')"
+  },
+  {
+   "sql": "LISTAGG(sellerid, ', ')",
+   "input_dialect": "databricks",
+   "input_sql": "STRING_AGG(sellerid, ', ')"
+  },
+  {
+   "sql": "SELECT APPROXIMATE COUNT(DISTINCT y)",
+   "input_dialect": "spark",
+   "input_sql": "SELECT APPROX_COUNT_DISTINCT(y)"
+  },
+  {
+   "sql": "SELECT CAST('01:03:05.124' AS TIME(2) WITH TIME ZONE)",
+   "input_dialect": "postgres",
+   "input_sql": "SELECT CAST('01:03:05.124' AS TIMETZ(2))"
+  },
+  {
+   "sql": "SELECT CAST('2020-02-02 01:03:05.124' AS TIMESTAMP(2) WITH TIME ZONE)",
+   "input_dialect": "postgres",
+   "input_sql": "SELECT CAST('2020-02-02 01:03:05.124' AS TIMESTAMPTZ(2))"
+  },
+  {
+   "sql": "SELECT INTERVAL '5 DAYS'",
+   "input_dialect": "",
+   "input_sql": "SELECT INTERVAL '5' days"
+  },
+  {
+   "sql": "SELECT STRTOL('abc', 16)",
+   "input_dialect": "trino",
+   "input_sql": "SELECT FROM_BASE('abc', 16)"
+  },
+  {
+   "sql": "x LIKE 'abc' || '%'",
+   "input_dialect": "duckdb",
+   "input_sql": "STARTS_WITH(x, 'abc')"
+  },
+  {
+   "sql": "SELECT * FROM (SELECT 1, 2) AS t",
+   "input_dialect": "",
+   "input_sql": "SELECT * FROM (VALUES (1, 2)) AS t"
+  },
+  {
+   "sql": "SELECT * FROM (SELECT 1 AS id) AS t1 CROSS JOIN (SELECT 1 AS id) AS t2",
+   "input_dialect": "",
+   "input_sql": "SELECT * FROM (VALUES (1)) AS t1(id) CROSS JOIN (VALUES (1)) AS t2(id)"
+  },
+  {
+   "sql": "SELECT a, b FROM (SELECT 1 AS a, 2 AS b) AS t",
+   "input_dialect": "",
+   "input_sql": "SELECT a, b FROM (VALUES (1, 2)) AS t (a, b)"
+  },
+  {
+   "sql": "SELECT a, b FROM (SELECT 1 AS a, 2 AS b UNION ALL SELECT 3, 4) AS \"t\"",
+   "input_dialect": "",
+   "input_sql": "SELECT a, b FROM (VALUES (1, 2), (3, 4)) AS \"t\" (a, b)"
+  },
+  {
+   "sql": "SELECT a, b FROM (SELECT 1 AS a, 2 AS b UNION ALL SELECT 3, 4 UNION ALL SELECT 5, 6 UNION ALL SELECT 7, 8) AS t",
+   "input_dialect": "",
+   "input_sql": "SELECT a, b FROM (VALUES (1, 2), (3, 4), (5, 6), (7, 8)) AS t (a, b)"
+  },
+  {
+   "sql": "INSERT INTO t (a, b) SELECT a, b FROM (SELECT 1 AS a, 2 AS b UNION ALL SELECT 3, 4) AS t",
+   "input_dialect": "",
+   "input_sql": "INSERT INTO t(a, b) SELECT a, b FROM (VALUES (1, 2), (3, 4)) AS t (a, b)"
+  },
+  {
+   "sql": "CREATE TABLE \"TEST\" (\"cola\" VARCHAR(MAX))",
+   "input_dialect": "redshift",
+   "input_sql": "CREATE TABLE TEST (cola VARCHAR(max))",
+   "identify": true
+  },
+  {
+   "sql": "CREATE TABLE \"TEST\" (\"cola\" VARCHAR(MAX))",
+   "input_dialect": "tsql",
+   "input_sql": "CREATE TABLE TEST (cola VARCHAR(max))",
+   "identify": true
+  }
+ ],
+ "write": [
+  {
+   "sql": "ALTER TABLE db.t1 RENAME TO db.t2",
+   "output_dialect": "spark",
+   "output_sql": "ALTER TABLE db.t1 RENAME TO db.t2"
+  },
+  {
+   "sql": "ALTER TABLE db.t1 RENAME TO db.t2",
+   "output_dialect": "redshift",
+   "output_sql": "ALTER TABLE db.t1 RENAME TO t2"
+  },
+  {
+   "sql": "CREATE TABLE t1 (LIKE t2)",
+   "output_dialect": "postgres",
+   "output_sql": "CREATE TABLE t1 (LIKE t2)"
+  },
+  {
+   "sql": "CREATE TABLE t1 (LIKE t2)",
+   "output_dialect": "presto",
+   "output_sql": "CREATE TABLE t1 (LIKE t2)"
+  },
+  {
+   "sql": "CREATE TABLE t1 (LIKE t2)",
+   "output_dialect": "redshift",
+   "output_sql": "CREATE TABLE t1 (LIKE t2)"
+  },
+  {
+   "sql": "CREATE TABLE t1 (LIKE t2)",
+   "output_dialect": "trino",
+   "output_sql": "CREATE TABLE t1 (LIKE t2)"
+  },
+  {
+   "sql": "CREATE TABLE t1 (col VARCHAR, LIKE t2)",
+   "output_dialect": "postgres",
+   "output_sql": "CREATE TABLE t1 (col VARCHAR, LIKE t2)"
+  },
+  {
+   "sql": "CREATE TABLE t1 (col VARCHAR, LIKE t2)",
+   "output_dialect": "presto",
+   "output_sql": "CREATE TABLE t1 (col VARCHAR, LIKE t2)"
+  },
+  {
+   "sql": "CREATE TABLE t1 (col VARCHAR, LIKE t2)",
+   "output_dialect": "redshift",
+   "output_sql": "CREATE TABLE t1 (col VARCHAR, LIKE t2)"
+  },
+  {
+   "sql": "CREATE TABLE t1 (col VARCHAR, LIKE t2)",
+   "output_dialect": "trino",
+   "output_sql": "CREATE TABLE t1 (col VARCHAR, LIKE t2)"
+  },
+  {
+   "sql": "SELECT * FROM t FETCH FIRST 1 ROWS ONLY",
+   "output_dialect": "redshift",
+   "output_sql": "SELECT * FROM t LIMIT 1"
+  },
+  {
+   "sql": "SELECT * FROM t FETCH FIRST 1 ROWS ONLY",
+   "output_dialect": "postgres",
+   "output_sql": "SELECT * FROM t FETCH FIRST 1 ROWS ONLY"
+  },
+  {
+   "sql": "SELECT *, 4 AS col4 EXCLUDE (col2, col3) FROM (SELECT 1 AS col1, 2 AS col2, 3 AS col3)",
+   "output_dialect": "redshift",
+   "output_sql": "SELECT *, 4 AS col4 EXCLUDE (col2, col3) FROM (SELECT 1 AS col1, 2 AS col2, 3 AS col3)"
+  },
+  {
+   "sql": "SELECT *, 4 AS col4 EXCLUDE (col2, col3) FROM (SELECT 1 AS col1, 2 AS col2, 3 AS col3)",
+   "output_dialect": "duckdb",
+   "output_sql": "SELECT * EXCLUDE (col2, col3) FROM (SELECT *, 4 AS col4 FROM (SELECT 1 AS col1, 2 AS col2, 3 AS col3))"
+  },
+  {
+   "sql": "SELECT *, 4 AS col4 EXCLUDE (col2, col3) FROM (SELECT 1 AS col1, 2 AS col2, 3 AS col3)",
+   "output_dialect": "snowflake",
+   "output_sql": "SELECT * EXCLUDE (col2, col3) FROM (SELECT *, 4 AS col4 FROM (SELECT 1 AS col1, 2 AS col2, 3 AS col3))"
+  },
+  {
+   "sql": "SELECT *, 4 AS col4 EXCLUDE col2, col3 FROM (SELECT 1 AS col1, 2 AS col2, 3 AS col3)",
+   "output_dialect": "redshift",
+   "output_sql": "SELECT *, 4 AS col4 EXCLUDE (col2, col3) FROM (SELECT 1 AS col1, 2 AS col2, 3 AS col3)"
+  },
+  {
+   "sql": "SELECT *, 4 AS col4 EXCLUDE col2, col3 FROM (SELECT 1 AS col1, 2 AS col2, 3 AS col3)",
+   "output_dialect": "duckdb",
+   "output_sql": "SELECT * EXCLUDE (col2, col3) FROM (SELECT *, 4 AS col4 FROM (SELECT 1 AS col1, 2 AS col2, 3 AS col3))"
+  },
+  {
+   "sql": "SELECT *, 4 AS col4 EXCLUDE col2, col3 FROM (SELECT 1 AS col1, 2 AS col2, 3 AS col3)",
+   "output_dialect": "snowflake",
+   "output_sql": "SELECT * EXCLUDE (col2, col3) FROM (SELECT *, 4 AS col4 FROM (SELECT 1 AS col1, 2 AS col2, 3 AS col3))"
+  },
+  {
+   "sql": "SELECT col1, *, col2 EXCLUDE(col3) FROM (SELECT 1 AS col1, 2 AS col2, 3 AS col3)",
+   "output_dialect": "redshift",
+   "output_sql": "SELECT col1, *, col2 EXCLUDE (col3) FROM (SELECT 1 AS col1, 2 AS col2, 3 AS col3)"
+  },
+  {
+   "sql": "SELECT col1, *, col2 EXCLUDE(col3) FROM (SELECT 1 AS col1, 2 AS col2, 3 AS col3)",
+   "output_dialect": "duckdb",
+   "output_sql": "SELECT * EXCLUDE (col3) FROM (SELECT col1, *, col2 FROM (SELECT 1 AS col1, 2 AS col2, 3 AS col3))"
+  },
+  {
+   "sql": "SELECT col1, *, col2 EXCLUDE(col3) FROM (SELECT 1 AS col1, 2 AS col2, 3 AS col3)",
+   "output_dialect": "snowflake",
+   "output_sql": "SELECT * EXCLUDE (col3) FROM (SELECT col1, *, col2 FROM (SELECT 1 AS col1, 2 AS col2, 3 AS col3))"
+  },
+  {
+   "sql": "CREATE OR REPLACE VIEW v1 AS SELECT cola, colb FROM t1 WITH NO SCHEMA BINDING",
+   "output_dialect": "redshift",
+   "output_sql": "CREATE OR REPLACE VIEW v1 AS SELECT cola, colb FROM t1 WITH NO SCHEMA BINDING"
+  },
+  {
+   "sql": "SELECT SPLIT_TO_ARRAY('12,345,6789')",
+   "output_dialect": "postgres",
+   "output_sql": "SELECT STRING_TO_ARRAY('12,345,6789', ',')"
+  },
+  {
+   "sql": "SELECT SPLIT_TO_ARRAY('12,345,6789')",
+   "output_dialect": "redshift",
+   "output_sql": "SELECT SPLIT_TO_ARRAY('12,345,6789', ',')"
+  },
+  {
+   "sql": "GETDATE()",
+   "output_dialect": "duckdb",
+   "output_sql": "CURRENT_TIMESTAMP"
+  },
+  {
+   "sql": "GETDATE()",
+   "output_dialect": "redshift",
+   "output_sql": "GETDATE()"
+  },
+  {
+   "sql": "SELECT JSON_EXTRACT_PATH_TEXT('{ \"farm\": {\"barn\": { \"color\": \"red\", \"feed stocked\": true }}}', 'farm', 'barn', 'color')",
+   "output_dialect": "bigquery",
+   "output_sql": "SELECT JSON_EXTRACT_SCALAR('{ \"farm\": {\"barn\": { \"color\": \"red\", \"feed stocked\": true }}}', '$.farm.barn.color')"
+  },
+  {
+   "sql": "SELECT JSON_EXTRACT_PATH_TEXT('{ \"farm\": {\"barn\": { \"color\": \"red\", \"feed stocked\": true }}}', 'farm', 'barn', 'color')",
+   "output_dialect": "databricks",
+   "output_sql": "SELECT GET_JSON_OBJECT('{ \"farm\": {\"barn\": { \"color\": \"red\", \"feed stocked\": true }}}', '$.farm.barn.color')"
+  },
+  {
+   "sql": "SELECT JSON_EXTRACT_PATH_TEXT('{ \"farm\": {\"barn\": { \"color\": \"red\", \"feed stocked\": true }}}', 'farm', 'barn', 'color')",
+   "output_dialect": "duckdb",
+   "output_sql": "SELECT '{ \"farm\": {\"barn\": { \"color\": \"red\", \"feed stocked\": true }}}' ->> '$.farm.barn.color'"
+  },
+  {
+   "sql": "SELECT JSON_EXTRACT_PATH_TEXT('{ \"farm\": {\"barn\": { \"color\": \"red\", \"feed stocked\": true }}}', 'farm', 'barn', 'color')",
+   "output_dialect": "postgres",
+   "output_sql": "SELECT JSON_EXTRACT_PATH_TEXT('{ \"farm\": {\"barn\": { \"color\": \"red\", \"feed stocked\": true }}}', 'farm', 'barn', 'color')"
+  },
+  {
+   "sql": "SELECT JSON_EXTRACT_PATH_TEXT('{ \"farm\": {\"barn\": { \"color\": \"red\", \"feed stocked\": true }}}', 'farm', 'barn', 'color')",
+   "output_dialect": "presto",
+   "output_sql": "SELECT JSON_EXTRACT_SCALAR('{ \"farm\": {\"barn\": { \"color\": \"red\", \"feed stocked\": true }}}', '$.farm.barn.color')"
+  },
+  {
+   "sql": "SELECT JSON_EXTRACT_PATH_TEXT('{ \"farm\": {\"barn\": { \"color\": \"red\", \"feed stocked\": true }}}', 'farm', 'barn', 'color')",
+   "output_dialect": "redshift",
+   "output_sql": "SELECT JSON_EXTRACT_PATH_TEXT('{ \"farm\": {\"barn\": { \"color\": \"red\", \"feed stocked\": true }}}', 'farm', 'barn', 'color')"
+  },
+  {
+   "sql": "SELECT JSON_EXTRACT_PATH_TEXT('{ \"farm\": {\"barn\": { \"color\": \"red\", \"feed stocked\": true }}}', 'farm', 'barn', 'color')",
+   "output_dialect": "spark",
+   "output_sql": "SELECT GET_JSON_OBJECT('{ \"farm\": {\"barn\": { \"color\": \"red\", \"feed stocked\": true }}}', '$.farm.barn.color')"
+  },
+  {
+   "sql": "SELECT JSON_EXTRACT_PATH_TEXT('{ \"farm\": {\"barn\": { \"color\": \"red\", \"feed stocked\": true }}}', 'farm', 'barn', 'color')",
+   "output_dialect": "sqlite",
+   "output_sql": "SELECT '{ \"farm\": {\"barn\": { \"color\": \"red\", \"feed stocked\": true }}}' ->> '$.farm.barn.color'"
+  },
+  {
+   "sql": "LISTAGG(sellerid, ', ')",
+   "output_dialect": "duckdb",
+   "output_sql": "LISTAGG(sellerid, ', ')"
+  },
+  {
+   "sql": "LISTAGG(sellerid, ', ')",
+   "output_dialect": "redshift",
+   "output_sql": "LISTAGG(sellerid, ', ')"
+  },
+  {
+   "sql": "LISTAGG(sellerid, ', ')",
+   "output_dialect": "spark, version=3.0.0",
+   "output_sql": "ARRAY_JOIN(COLLECT_LIST(sellerid), ', ')"
+  },
+  {
+   "sql": "LISTAGG(sellerid, ', ')",
+   "output_dialect": "spark, version=4.0.0",
+   "output_sql": "LISTAGG(sellerid, ', ')"
+  },
+  {
+   "sql": "LISTAGG(sellerid, ', ')",
+   "output_dialect": "spark",
+   "output_sql": "LISTAGG(sellerid, ', ')"
+  },
+  {
+   "sql": "LISTAGG(sellerid, ', ')",
+   "output_dialect": "databricks",
+   "output_sql": "LISTAGG(sellerid, ', ')"
+  },
+  {
+   "sql": "SELECT APPROXIMATE COUNT(DISTINCT y)",
+   "output_dialect": "redshift",
+   "output_sql": "SELECT APPROXIMATE COUNT(DISTINCT y)"
+  },
+  {
+   "sql": "SELECT APPROXIMATE COUNT(DISTINCT y)",
+   "output_dialect": "spark",
+   "output_sql": "SELECT APPROX_COUNT_DISTINCT(y)"
+  },
+  {
+   "sql": "x ~* 'pat'",
+   "output_dialect": "redshift",
+   "output_sql": "x ~* 'pat'"
+  },
+  {
+   "sql": "x ~* 'pat'",
+   "output_dialect": "snowflake",
+   "output_sql": "REGEXP_LIKE(x, 'pat', 'i')"
+  },
+  {
+   "sql": "SELECT CAST('01:03:05.124' AS TIME(2) WITH TIME ZONE)",
+   "output_dialect": "postgres",
+   "output_sql": "SELECT CAST('01:03:05.124' AS TIMETZ(2))"
+  },
+  {
+   "sql": "SELECT CAST('01:03:05.124' AS TIME(2) WITH TIME ZONE)",
+   "output_dialect": "redshift",
+   "output_sql": "SELECT CAST('01:03:05.124' AS TIME(2) WITH TIME ZONE)"
+  },
+  {
+   "sql": "SELECT CAST('2020-02-02 01:03:05.124' AS TIMESTAMP(2) WITH TIME ZONE)",
+   "output_dialect": "postgres",
+   "output_sql": "SELECT CAST('2020-02-02 01:03:05.124' AS TIMESTAMPTZ(2))"
+  },
+  {
+   "sql": "SELECT CAST('2020-02-02 01:03:05.124' AS TIMESTAMP(2) WITH TIME ZONE)",
+   "output_dialect": "redshift",
+   "output_sql": "SELECT CAST('2020-02-02 01:03:05.124' AS TIMESTAMP(2) WITH TIME ZONE)"
+  },
+  {
+   "sql": "SELECT ADD_MONTHS('2008-03-31', 1)",
+   "output_dialect": "bigquery",
+   "output_sql": "SELECT DATE_ADD(CAST('2008-03-31' AS DATETIME), INTERVAL 1 MONTH)"
+  },
+  {
+   "sql": "SELECT ADD_MONTHS('2008-03-31', 1)",
+   "output_dialect": "duckdb",
+   "output_sql": "SELECT CAST('2008-03-31' AS TIMESTAMP) + INTERVAL 1 MONTH"
+  },
+  {
+   "sql": "SELECT ADD_MONTHS('2008-03-31', 1)",
+   "output_dialect": "redshift",
+   "output_sql": "SELECT DATEADD(MONTH, 1, '2008-03-31')"
+  },
+  {
+   "sql": "SELECT ADD_MONTHS('2008-03-31', 1)",
+   "output_dialect": "trino",
+   "output_sql": "SELECT DATE_ADD('MONTH', 1, CAST('2008-03-31' AS TIMESTAMP))"
+  },
+  {
+   "sql": "SELECT ADD_MONTHS('2008-03-31', 1)",
+   "output_dialect": "tsql",
+   "output_sql": "SELECT DATEADD(MONTH, 1, CAST('2008-03-31' AS DATETIME2))"
+  },
+  {
+   "sql": "SELECT STRTOL('abc', 16)",
+   "output_dialect": "redshift",
+   "output_sql": "SELECT STRTOL('abc', 16)"
+  },
+  {
+   "sql": "SELECT STRTOL('abc', 16)",
+   "output_dialect": "trino",
+   "output_sql": "SELECT FROM_BASE('abc', 16)"
+  },
+  {
+   "sql": "SELECT SNAPSHOT, type",
+   "output_dialect": "",
+   "output_sql": "SELECT SNAPSHOT, type"
+  },
+  {
+   "sql": "SELECT SNAPSHOT, type",
+   "output_dialect": "redshift",
+   "output_sql": "SELECT \"SNAPSHOT\", \"type\""
+  },
+  {
+   "sql": "x is true",
+   "output_dialect": "redshift",
+   "output_sql": "x IS TRUE"
+  },
+  {
+   "sql": "x is true",
+   "output_dialect": "presto",
+   "output_sql": "x"
+  },
+  {
+   "sql": "x is false",
+   "output_dialect": "redshift",
+   "output_sql": "x IS FALSE"
+  },
+  {
+   "sql": "x is false",
+   "output_dialect": "presto",
+   "output_sql": "NOT x"
+  },
+  {
+   "sql": "x is not false",
+   "output_dialect": "redshift",
+   "output_sql": "NOT x IS FALSE"
+  },
+  {
+   "sql": "x is not false",
+   "output_dialect": "presto",
+   "output_sql": "NOT NOT x"
+  },
+  {
+   "sql": "LEN(x)",
+   "output_dialect": "redshift",
+   "output_sql": "LENGTH(x)"
+  },
+  {
+   "sql": "LEN(x)",
+   "output_dialect": "presto",
+   "output_sql": "LENGTH(x)"
+  },
+  {
+   "sql": "x LIKE 'abc' || '%'",
+   "output_dialect": "redshift",
+   "output_sql": "x LIKE 'abc' || '%'"
+  },
+  {
+   "sql": "SELECT SYSDATE",
+   "output_dialect": "",
+   "output_sql": "SELECT CURRENT_TIMESTAMP()"
+  },
+  {
+   "sql": "SELECT SYSDATE",
+   "output_dialect": "postgres",
+   "output_sql": "SELECT CURRENT_TIMESTAMP"
+  },
+  {
+   "sql": "SELECT SYSDATE",
+   "output_dialect": "redshift",
+   "output_sql": "SELECT SYSDATE"
+  },
+  {
+   "sql": "SELECT DATE_PART(minute, timestamp '2023-01-04 04:05:06.789')",
+   "output_dialect": "postgres",
+   "output_sql": "SELECT EXTRACT(minute FROM CAST('2023-01-04 04:05:06.789' AS TIMESTAMP))"
+  },
+  {
+   "sql": "SELECT DATE_PART(minute, timestamp '2023-01-04 04:05:06.789')",
+   "output_dialect": "redshift",
+   "output_sql": "SELECT EXTRACT(minute FROM CAST('2023-01-04 04:05:06.789' AS TIMESTAMP))"
+  },
+  {
+   "sql": "SELECT DATE_PART(minute, timestamp '2023-01-04 04:05:06.789')",
+   "output_dialect": "snowflake",
+   "output_sql": "SELECT DATE_PART(minute, CAST('2023-01-04 04:05:06.789' AS TIMESTAMP))"
+  },
+  {
+   "sql": "SELECT DATE_PART(month, date '20220502')",
+   "output_dialect": "postgres",
+   "output_sql": "SELECT EXTRACT(month FROM CAST('20220502' AS DATE))"
+  },
+  {
+   "sql": "SELECT DATE_PART(month, date '20220502')",
+   "output_dialect": "redshift",
+   "output_sql": "SELECT EXTRACT(month FROM CAST('20220502' AS DATE))"
+  },
+  {
+   "sql": "SELECT DATE_PART(month, date '20220502')",
+   "output_dialect": "snowflake",
+   "output_sql": "SELECT DATE_PART(month, CAST('20220502' AS DATE))"
+  },
+  {
+   "sql": "create table \"group\" (\"col\" char(10))",
+   "output_dialect": "redshift",
+   "output_sql": "CREATE TABLE \"group\" (\"col\" CHAR(10))"
+  },
+  {
+   "sql": "create table \"group\" (\"col\" char(10))",
+   "output_dialect": "mysql",
+   "output_sql": "CREATE TABLE `group` (`col` CHAR(10))"
+  },
+  {
+   "sql": "create table if not exists city_slash_id(\"city/id\" integer not null, state char(2) not null)",
+   "output_dialect": "redshift",
+   "output_sql": "CREATE TABLE IF NOT EXISTS city_slash_id (\"city/id\" INTEGER NOT NULL, state CHAR(2) NOT NULL)"
+  },
+  {
+   "sql": "create table if not exists city_slash_id(\"city/id\" integer not null, state char(2) not null)",
+   "output_dialect": "presto",
+   "output_sql": "CREATE TABLE IF NOT EXISTS city_slash_id (\"city/id\" INTEGER NOT NULL, state CHAR(2) NOT NULL)"
+  },
+  {
+   "sql": "SELECT ST_AsEWKT(ST_GeomFromEWKT('SRID=4326;POINT(10 20)')::geography)",
+   "output_dialect": "redshift",
+   "output_sql": "SELECT ST_ASEWKT(CAST(ST_GEOMFROMEWKT('SRID=4326;POINT(10 20)') AS GEOGRAPHY))"
+  },
+  {
+   "sql": "SELECT ST_AsEWKT(ST_GeomFromEWKT('SRID=4326;POINT(10 20)')::geography)",
+   "output_dialect": "bigquery",
+   "output_sql": "SELECT ST_AsEWKT(CAST(ST_GeomFromEWKT('SRID=4326;POINT(10 20)') AS GEOGRAPHY))"
+  },
+  {
+   "sql": "SELECT ST_AsEWKT(ST_GeogFromText('LINESTRING(110 40, 2 3, -10 80, -7 9)')::geometry)",
+   "output_dialect": "redshift",
+   "output_sql": "SELECT ST_ASEWKT(CAST(ST_GEOGFROMTEXT('LINESTRING(110 40, 2 3, -10 80, -7 9)') AS GEOMETRY))"
+  },
+  {
+   "sql": "SELECT 'abc'::BINARY",
+   "output_dialect": "redshift",
+   "output_sql": "SELECT CAST('abc' AS VARBYTE)"
+  },
+  {
+   "sql": "CREATE TABLE a (b BINARY VARYING(10))",
+   "output_dialect": "redshift",
+   "output_sql": "CREATE TABLE a (b VARBYTE(10))"
+  },
+  {
+   "sql": "SELECT 'abc'::CHARACTER",
+   "output_dialect": "redshift",
+   "output_sql": "SELECT CAST('abc' AS CHAR)"
+  },
+  {
+   "sql": "SELECT DISTINCT ON (a) a, b FROM x ORDER BY c DESC",
+   "output_dialect": "bigquery",
+   "output_sql": "SELECT a, b FROM (SELECT a AS a, b AS b, ROW_NUMBER() OVER (PARTITION BY a ORDER BY c DESC NULLS FIRST) AS _row_number FROM x) AS _t WHERE _row_number = 1"
+  },
+  {
+   "sql": "SELECT DISTINCT ON (a) a, b FROM x ORDER BY c DESC",
+   "output_dialect": "databricks",
+   "output_sql": "SELECT a, b FROM (SELECT a AS a, b AS b, ROW_NUMBER() OVER (PARTITION BY a ORDER BY c DESC NULLS FIRST) AS _row_number FROM x) AS _t WHERE _row_number = 1"
+  },
+  {
+   "sql": "SELECT DISTINCT ON (a) a, b FROM x ORDER BY c DESC",
+   "output_dialect": "drill",
+   "output_sql": "SELECT a, b FROM (SELECT a AS a, b AS b, ROW_NUMBER() OVER (PARTITION BY a ORDER BY c DESC NULLS FIRST) AS _row_number FROM x) AS _t WHERE _row_number = 1"
+  },
+  {
+   "sql": "SELECT DISTINCT ON (a) a, b FROM x ORDER BY c DESC",
+   "output_dialect": "hive",
+   "output_sql": "SELECT a, b FROM (SELECT a AS a, b AS b, ROW_NUMBER() OVER (PARTITION BY a ORDER BY c DESC NULLS FIRST) AS _row_number FROM x) AS _t WHERE _row_number = 1"
+  },
+  {
+   "sql": "SELECT DISTINCT ON (a) a, b FROM x ORDER BY c DESC",
+   "output_dialect": "mysql",
+   "output_sql": "SELECT a, b FROM (SELECT a AS a, b AS b, ROW_NUMBER() OVER (PARTITION BY a ORDER BY CASE WHEN c IS NULL THEN 1 ELSE 0 END DESC, c DESC) AS _row_number FROM x) AS _t WHERE _row_number = 1"
+  },
+  {
+   "sql": "SELECT DISTINCT ON (a) a, b FROM x ORDER BY c DESC",
+   "output_dialect": "oracle",
+   "output_sql": "SELECT a, b FROM (SELECT a AS a, b AS b, ROW_NUMBER() OVER (PARTITION BY a ORDER BY c DESC) AS _row_number FROM x) _t WHERE _row_number = 1"
+  },
+  {
+   "sql": "SELECT DISTINCT ON (a) a, b FROM x ORDER BY c DESC",
+   "output_dialect": "presto",
+   "output_sql": "SELECT a, b FROM (SELECT a AS a, b AS b, ROW_NUMBER() OVER (PARTITION BY a ORDER BY c DESC NULLS FIRST) AS _row_number FROM x) AS _t WHERE _row_number = 1"
+  },
+  {
+   "sql": "SELECT DISTINCT ON (a) a, b FROM x ORDER BY c DESC",
+   "output_dialect": "redshift",
+   "output_sql": "SELECT a, b FROM (SELECT a AS a, b AS b, ROW_NUMBER() OVER (PARTITION BY a ORDER BY c DESC) AS _row_number FROM x) AS _t WHERE _row_number = 1"
+  },
+  {
+   "sql": "SELECT DISTINCT ON (a) a, b FROM x ORDER BY c DESC",
+   "output_dialect": "snowflake",
+   "output_sql": "SELECT a, b FROM (SELECT a AS a, b AS b, ROW_NUMBER() OVER (PARTITION BY a ORDER BY c DESC) AS _row_number FROM x) AS _t WHERE _row_number = 1"
+  },
+  {
+   "sql": "SELECT DISTINCT ON (a) a, b FROM x ORDER BY c DESC",
+   "output_dialect": "spark",
+   "output_sql": "SELECT a, b FROM (SELECT a AS a, b AS b, ROW_NUMBER() OVER (PARTITION BY a ORDER BY c DESC NULLS FIRST) AS _row_number FROM x) AS _t WHERE _row_number = 1"
+  },
+  {
+   "sql": "SELECT DISTINCT ON (a) a, b FROM x ORDER BY c DESC",
+   "output_dialect": "sqlite",
+   "output_sql": "SELECT a, b FROM (SELECT a AS a, b AS b, ROW_NUMBER() OVER (PARTITION BY a ORDER BY c DESC NULLS FIRST) AS _row_number FROM x) AS _t WHERE _row_number = 1"
+  },
+  {
+   "sql": "SELECT DISTINCT ON (a) a, b FROM x ORDER BY c DESC",
+   "output_dialect": "starrocks",
+   "output_sql": "SELECT a, b FROM (SELECT a AS a, b AS b, ROW_NUMBER() OVER (PARTITION BY a ORDER BY CASE WHEN c IS NULL THEN 1 ELSE 0 END DESC, c DESC) AS _row_number FROM x) AS _t WHERE _row_number = 1"
+  },
+  {
+   "sql": "SELECT DISTINCT ON (a) a, b FROM x ORDER BY c DESC",
+   "output_dialect": "tableau",
+   "output_sql": "SELECT a, b FROM (SELECT a AS a, b AS b, ROW_NUMBER() OVER (PARTITION BY a ORDER BY c DESC NULLS FIRST) AS _row_number FROM x) AS _t WHERE _row_number = 1"
+  },
+  {
+   "sql": "SELECT DISTINCT ON (a) a, b FROM x ORDER BY c DESC",
+   "output_dialect": "teradata",
+   "output_sql": "SELECT a, b FROM (SELECT a AS a, b AS b, ROW_NUMBER() OVER (PARTITION BY a ORDER BY c DESC NULLS FIRST) AS _row_number FROM x) AS _t WHERE _row_number = 1"
+  },
+  {
+   "sql": "SELECT DISTINCT ON (a) a, b FROM x ORDER BY c DESC",
+   "output_dialect": "trino",
+   "output_sql": "SELECT a, b FROM (SELECT a AS a, b AS b, ROW_NUMBER() OVER (PARTITION BY a ORDER BY c DESC NULLS FIRST) AS _row_number FROM x) AS _t WHERE _row_number = 1"
+  },
+  {
+   "sql": "SELECT DISTINCT ON (a) a, b FROM x ORDER BY c DESC",
+   "output_dialect": "tsql",
+   "output_sql": "SELECT a, b FROM (SELECT a AS a, b AS b, ROW_NUMBER() OVER (PARTITION BY a ORDER BY CASE WHEN c IS NULL THEN 1 ELSE 0 END DESC, c DESC) AS _row_number FROM x) AS _t WHERE _row_number = 1"
+  },
+  {
+   "sql": "DECODE(x, a, b, c, d)",
+   "output_dialect": "",
+   "output_sql": "DECODE(x, a, b, c, d)"
+  },
+  {
+   "sql": "DECODE(x, a, b, c, d)",
+   "output_dialect": "duckdb",
+   "output_sql": "CASE WHEN x = a OR (x IS NULL AND a IS NULL) THEN b WHEN x = c OR (x IS NULL AND c IS NULL) THEN d END"
+  },
+  {
+   "sql": "DECODE(x, a, b, c, d)",
+   "output_dialect": "oracle",
+   "output_sql": "DECODE(x, a, b, c, d)"
+  },
+  {
+   "sql": "DECODE(x, a, b, c, d)",
+   "output_dialect": "redshift",
+   "output_sql": "DECODE(x, a, b, c, d)"
+  },
+  {
+   "sql": "DECODE(x, a, b, c, d)",
+   "output_dialect": "snowflake",
+   "output_sql": "DECODE(x, a, b, c, d)"
+  },
+  {
+   "sql": "DECODE(x, a, b, c, d)",
+   "output_dialect": "spark",
+   "output_sql": "DECODE(x, a, b, c, d)"
+  },
+  {
+   "sql": "NVL(a, b, c, d)",
+   "output_dialect": "redshift",
+   "output_sql": "COALESCE(a, b, c, d)"
+  },
+  {
+   "sql": "NVL(a, b, c, d)",
+   "output_dialect": "mysql",
+   "output_sql": "COALESCE(a, b, c, d)"
+  },
+  {
+   "sql": "NVL(a, b, c, d)",
+   "output_dialect": "postgres",
+   "output_sql": "COALESCE(a, b, c, d)"
+  },
+  {
+   "sql": "DATEDIFF('day', a, b)",
+   "output_dialect": "bigquery",
+   "output_sql": "DATE_DIFF(CAST(b AS DATETIME), CAST(a AS DATETIME), DAY)"
+  },
+  {
+   "sql": "DATEDIFF('day', a, b)",
+   "output_dialect": "duckdb",
+   "output_sql": "DATE_DIFF('DAY', CAST(a AS TIMESTAMP), CAST(b AS TIMESTAMP))"
+  },
+  {
+   "sql": "DATEDIFF('day', a, b)",
+   "output_dialect": "hive",
+   "output_sql": "DATEDIFF(b, a)"
+  },
+  {
+   "sql": "DATEDIFF('day', a, b)",
+   "output_dialect": "redshift",
+   "output_sql": "DATEDIFF(DAY, a, b)"
+  },
+  {
+   "sql": "DATEDIFF('day', a, b)",
+   "output_dialect": "presto",
+   "output_sql": "DATE_DIFF('DAY', CAST(a AS TIMESTAMP), CAST(b AS TIMESTAMP))"
+  },
+  {
+   "sql": "SELECT DATEADD(month, 18, '2008-02-28')",
+   "output_dialect": "bigquery",
+   "output_sql": "SELECT DATE_ADD(CAST('2008-02-28' AS DATETIME), INTERVAL 18 MONTH)"
+  },
+  {
+   "sql": "SELECT DATEADD(month, 18, '2008-02-28')",
+   "output_dialect": "duckdb",
+   "output_sql": "SELECT CAST('2008-02-28' AS TIMESTAMP) + INTERVAL 18 MONTH"
+  },
+  {
+   "sql": "SELECT DATEADD(month, 18, '2008-02-28')",
+   "output_dialect": "hive",
+   "output_sql": "SELECT ADD_MONTHS('2008-02-28', 18)"
+  },
+  {
+   "sql": "SELECT DATEADD(month, 18, '2008-02-28')",
+   "output_dialect": "mysql",
+   "output_sql": "SELECT DATE_ADD('2008-02-28', INTERVAL 18 MONTH)"
+  },
+  {
+   "sql": "SELECT DATEADD(month, 18, '2008-02-28')",
+   "output_dialect": "postgres",
+   "output_sql": "SELECT CAST('2008-02-28' AS TIMESTAMP) + INTERVAL '18 MONTH'"
+  },
+  {
+   "sql": "SELECT DATEADD(month, 18, '2008-02-28')",
+   "output_dialect": "presto",
+   "output_sql": "SELECT DATE_ADD('MONTH', 18, CAST('2008-02-28' AS TIMESTAMP))"
+  },
+  {
+   "sql": "SELECT DATEADD(month, 18, '2008-02-28')",
+   "output_dialect": "redshift",
+   "output_sql": "SELECT DATEADD(MONTH, 18, '2008-02-28')"
+  },
+  {
+   "sql": "SELECT DATEADD(month, 18, '2008-02-28')",
+   "output_dialect": "snowflake",
+   "output_sql": "SELECT DATEADD(MONTH, 18, CAST('2008-02-28' AS TIMESTAMP))"
+  },
+  {
+   "sql": "SELECT DATEADD(month, 18, '2008-02-28')",
+   "output_dialect": "tsql",
+   "output_sql": "SELECT DATEADD(MONTH, 18, CAST('2008-02-28' AS DATETIME2))"
+  },
+  {
+   "sql": "SELECT DATEADD(month, 18, '2008-02-28')",
+   "output_dialect": "spark",
+   "output_sql": "SELECT DATE_ADD(MONTH, 18, '2008-02-28')"
+  },
+  {
+   "sql": "SELECT DATEADD(month, 18, '2008-02-28')",
+   "output_dialect": "spark2",
+   "output_sql": "SELECT ADD_MONTHS('2008-02-28', 18)"
+  },
+  {
+   "sql": "SELECT DATEADD(month, 18, '2008-02-28')",
+   "output_dialect": "databricks",
+   "output_sql": "SELECT DATE_ADD(MONTH, 18, '2008-02-28')"
+  },
+  {
+   "sql": "SELECT DATEDIFF(week, '2009-01-01', '2009-12-31')",
+   "output_dialect": "bigquery",
+   "output_sql": "SELECT DATE_DIFF(CAST('2009-12-31' AS DATETIME), CAST('2009-01-01' AS DATETIME), WEEK)"
+  },
+  {
+   "sql": "SELECT DATEDIFF(week, '2009-01-01', '2009-12-31')",
+   "output_dialect": "duckdb",
+   "output_sql": "SELECT DATE_DIFF('WEEK', CAST('2009-01-01' AS TIMESTAMP), CAST('2009-12-31' AS TIMESTAMP))"
+  },
+  {
+   "sql": "SELECT DATEDIFF(week, '2009-01-01', '2009-12-31')",
+   "output_dialect": "hive",
+   "output_sql": "SELECT CAST(DATEDIFF('2009-12-31', '2009-01-01') / 7 AS INT)"
+  },
+  {
+   "sql": "SELECT DATEDIFF(week, '2009-01-01', '2009-12-31')",
+   "output_dialect": "postgres",
+   "output_sql": "SELECT CAST(EXTRACT(days FROM (CAST('2009-12-31' AS TIMESTAMP) - CAST('2009-01-01' AS TIMESTAMP))) / 7 AS BIGINT)"
+  },
+  {
+   "sql": "SELECT DATEDIFF(week, '2009-01-01', '2009-12-31')",
+   "output_dialect": "presto",
+   "output_sql": "SELECT DATE_DIFF('WEEK', CAST('2009-01-01' AS TIMESTAMP), CAST('2009-12-31' AS TIMESTAMP))"
+  },
+  {
+   "sql": "SELECT DATEDIFF(week, '2009-01-01', '2009-12-31')",
+   "output_dialect": "redshift",
+   "output_sql": "SELECT DATEDIFF(WEEK, '2009-01-01', '2009-12-31')"
+  },
+  {
+   "sql": "SELECT DATEDIFF(week, '2009-01-01', '2009-12-31')",
+   "output_dialect": "snowflake",
+   "output_sql": "SELECT DATEDIFF(WEEK, '2009-01-01', '2009-12-31')"
+  },
+  {
+   "sql": "SELECT DATEDIFF(week, '2009-01-01', '2009-12-31')",
+   "output_dialect": "tsql",
+   "output_sql": "SELECT DATEDIFF(WEEK, '2009-01-01', '2009-12-31')"
+  },
+  {
+   "sql": "SELECT EXTRACT(EPOCH FROM CURRENT_DATE)",
+   "output_dialect": "snowflake",
+   "output_sql": "SELECT DATE_PART(EPOCH, CURRENT_DATE)"
+  },
+  {
+   "sql": "SELECT EXTRACT(EPOCH FROM CURRENT_DATE)",
+   "output_dialect": "redshift",
+   "output_sql": "SELECT EXTRACT(EPOCH FROM CURRENT_DATE)"
+  },
+  {
+   "sql": "SELECT REGEXP_SUBSTR(abc, 'pattern(group)', 2) FROM table",
+   "output_dialect": "redshift",
+   "output_sql": "SELECT REGEXP_SUBSTR(abc, 'pattern(group)', 2) FROM \"table\""
+  },
+  {
+   "sql": "SELECT REGEXP_SUBSTR(abc, 'pattern(group)', 2) FROM table",
+   "output_dialect": "duckdb",
+   "output_sql": "SELECT REGEXP_EXTRACT(SUBSTRING(abc, 2), 'pattern(group)') FROM \"table\""
+  },
+  {
+   "sql": "TIME_TO_STR(a, '%Y-%m-%d %H:%M:%S.%f')",
+   "output_dialect": "redshift",
+   "output_sql": "TO_CHAR(a, 'YYYY-MM-DD HH24:MI:SS.US')"
+  },
+  {
+   "sql": "SELECT * FROM (SELECT 1, 2) AS t",
+   "output_dialect": "mysql",
+   "output_sql": "SELECT * FROM (SELECT 1, 2) AS t"
+  },
+  {
+   "sql": "SELECT * FROM (SELECT 1, 2) AS t",
+   "output_dialect": "presto",
+   "output_sql": "SELECT * FROM (SELECT 1, 2) AS t"
+  },
+  {
+   "sql": "CREATE TABLE \"TEST\" (\"cola\" VARCHAR(MAX))",
+   "output_dialect": "redshift",
+   "identify": true,
+   "output_sql": "CREATE TABLE \"TEST\" (\"cola\" VARCHAR(MAX))"
+  }
+ ]
+}

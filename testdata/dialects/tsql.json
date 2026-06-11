@@ -1,0 +1,4115 @@
+{
+ "dialect": "tsql",
+ "identity": [
+  {
+   "sql": "SELECT DATEADD(YEAR, 1, '2017/08/25')"
+  },
+  {
+   "sql": "SELECT CAST(SUBSTRING('ABCD~1234', CHARINDEX('~', 'ABCD~1234') + 1, LEN('ABCD~1234')) AS BIGINT)"
+  },
+  {
+   "sql": "ALTER TABLE a ALTER COLUMN b CHAR(10) COLLATE abc"
+  },
+  {
+   "sql": "COMMIT TRANSACTION"
+  },
+  {
+   "sql": "COMMIT TRANSACTION transaction_name"
+  },
+  {
+   "sql": "COMMIT TRANSACTION @tran_name_variable"
+  },
+  {
+   "sql": "COMMIT TRANSACTION @tran_name_variable WITH (DELAYED_DURABILITY = ON)"
+  },
+  {
+   "sql": "COMMIT TRANSACTION transaction_name WITH (DELAYED_DURABILITY = OFF)"
+  },
+  {
+   "sql": "SELECT COUNT(1) FROM x"
+  },
+  {
+   "sql": "SELECT COUNT_BIG(1) FROM x"
+  },
+  {
+   "sql": "CREATE TRIGGER reminder ON customers AFTER INSERT AS BEGIN INSERT INTO audit_log (customer_id, action, created_at) SELECT id, 'INSERT', GETDATE() FROM inserted END",
+   "command_warning": true
+  },
+  {
+   "sql": "CREATE TRIGGER updview ON vw_employees INSTEAD OF UPDATE AS BEGIN UPDATE employees SET salary = inserted.salary FROM inserted WHERE employees.id = inserted.id END",
+   "command_warning": true
+  },
+  {
+   "sql": "CREATE TRIGGER ddl_trig ON DATABASE FOR CREATE_TABLE AS BEGIN INSERT INTO schema_changes (event_type, event_time, login_name) VALUES ('CREATE_TABLE', GETDATE(), SYSTEM_USER) END",
+   "command_warning": true
+  },
+  {
+   "sql": "SELECT DATEDIFF(HOUR, 1.5, '2021-01-01')"
+  },
+  {
+   "sql": "SELECT DATEDIFF_BIG(HOUR, 1.5, '2021-01-01')"
+  },
+  {
+   "sql": "SELECT DATEADD(DAY, DATEDIFF(DAY, -3, GETDATE()), '08:00:00')",
+   "write_sql": "SELECT DATEADD(DAY, DATEDIFF(DAY, CAST('1899-12-29' AS DATETIME2), CAST(GETDATE() AS DATETIME2)), '08:00:00')"
+  },
+  {
+   "sql": "SELECT DATEADD(DAY, DATEDIFF_BIG(DAY, -3, GETDATE()), '08:00:00')",
+   "write_sql": "SELECT DATEADD(DAY, DATEDIFF_BIG(DAY, CAST('1899-12-29' AS DATETIME2), CAST(GETDATE() AS DATETIME2)), '08:00:00')"
+  },
+  {
+   "sql": "DATEPART(QUARTER, x)"
+  },
+  {
+   "sql": "DATEPART(qq, x)",
+   "write_sql": "DATEPART(QUARTER, x)"
+  },
+  {
+   "sql": "DATEPART(q, x)",
+   "write_sql": "DATEPART(QUARTER, x)"
+  },
+  {
+   "sql": "DATEPART(YEAR, x)"
+  },
+  {
+   "sql": "DATEPART(yy, x)",
+   "write_sql": "DATEPART(YEAR, x)"
+  },
+  {
+   "sql": "DATEPART(yyyy, x)",
+   "write_sql": "DATEPART(YEAR, x)"
+  },
+  {
+   "sql": "DATEPART(HOUR, x)"
+  },
+  {
+   "sql": "DATEPART(hh, x)",
+   "write_sql": "DATEPART(HOUR, x)"
+  },
+  {
+   "sql": "DATEPART(MINUTE, x)"
+  },
+  {
+   "sql": "DATEPART(mi, x)",
+   "write_sql": "DATEPART(MINUTE, x)"
+  },
+  {
+   "sql": "DATEPART(n, x)",
+   "write_sql": "DATEPART(MINUTE, x)"
+  },
+  {
+   "sql": "DATEPART(SECOND, x)"
+  },
+  {
+   "sql": "DATEPART(ss, x)",
+   "write_sql": "DATEPART(SECOND, x)"
+  },
+  {
+   "sql": "DATEPART(s, x)",
+   "write_sql": "DATEPART(SECOND, x)"
+  },
+  {
+   "sql": "DATEPART(MILLISECOND, x)"
+  },
+  {
+   "sql": "DATEPART(ms, x)",
+   "write_sql": "DATEPART(MILLISECOND, x)"
+  },
+  {
+   "sql": "DATEPART(MICROSECOND, x)"
+  },
+  {
+   "sql": "DATEPART(mcs, x)",
+   "write_sql": "DATEPART(MICROSECOND, x)"
+  },
+  {
+   "sql": "DATEPART(NANOSECOND, x)"
+  },
+  {
+   "sql": "DATEPART(ns, x)",
+   "write_sql": "DATEPART(NANOSECOND, x)"
+  },
+  {
+   "sql": "DATEPART(WEEKDAY, x)"
+  },
+  {
+   "sql": "DATEPART(dw, x)",
+   "write_sql": "DATEPART(WEEKDAY, x)"
+  },
+  {
+   "sql": "DATEPART(TZOFFSET, x)"
+  },
+  {
+   "sql": "DATEPART(tz, x)",
+   "write_sql": "DATEPART(TZOFFSET, x)"
+  },
+  {
+   "sql": "DATEPART(MONTH, x)"
+  },
+  {
+   "sql": "DATEPART(mm, x)",
+   "write_sql": "DATEPART(MONTH, x)"
+  },
+  {
+   "sql": "DATEPART(m, x)",
+   "write_sql": "DATEPART(MONTH, x)"
+  },
+  {
+   "sql": "DATEPART(DAYOFYEAR, x)"
+  },
+  {
+   "sql": "DATEPART(dy, x)",
+   "write_sql": "DATEPART(DAYOFYEAR, x)"
+  },
+  {
+   "sql": "DATEPART(y, x)",
+   "write_sql": "DATEPART(DAYOFYEAR, x)"
+  },
+  {
+   "sql": "DATEPART(DAY, x)"
+  },
+  {
+   "sql": "DATEPART(dd, x)",
+   "write_sql": "DATEPART(DAY, x)"
+  },
+  {
+   "sql": "DATEPART(d, x)",
+   "write_sql": "DATEPART(DAY, x)"
+  },
+  {
+   "sql": "SELECT DATEPART(WEEK, '2024-11-21')"
+  },
+  {
+   "sql": "SELECT DATEPART(WW, '2024-11-21')",
+   "write_sql": "SELECT DATEPART(WEEK, '2024-11-21')"
+  },
+  {
+   "sql": "SELECT DATEPART(WK, '2024-11-21')",
+   "write_sql": "SELECT DATEPART(WEEK, '2024-11-21')"
+  },
+  {
+   "sql": "SELECT DATEPART(ISOWK, '2024-11-21')",
+   "write_sql": "SELECT DATEPART(ISO_WEEK, '2024-11-21')"
+  },
+  {
+   "sql": "SELECT DATEPART(ISOWW, '2024-11-21')",
+   "write_sql": "SELECT DATEPART(ISO_WEEK, '2024-11-21')"
+  },
+  {
+   "sql": "SELECT DATEPART(ISO_WEEK, '2024-11-21')"
+  },
+  {
+   "sql": "SELECT DATEPART(\"dd\", x)",
+   "write_sql": "SELECT DATEPART(DAY, x)"
+  },
+  {
+   "sql": "CREATE NONCLUSTERED COLUMNSTORE INDEX index_name ON foo.bar"
+  },
+  {
+   "sql": "CREATE CLUSTERED COLUMNSTORE INDEX index_name ON foo.bar"
+  },
+  {
+   "sql": "CREATE VIEW a.b WITH ENCRYPTION AS SELECT * FROM x"
+  },
+  {
+   "sql": "CREATE VIEW a.b WITH SCHEMABINDING AS SELECT * FROM x"
+  },
+  {
+   "sql": "CREATE VIEW a.b WITH VIEW_METADATA AS SELECT * FROM x"
+  },
+  {
+   "sql": "ALTER TABLE dbo.DocExe DROP CONSTRAINT FK_Column_B"
+  },
+  {
+   "sql": "CREATE TABLE \"dbo\".\"benchmark\" (\"name\" CHAR(7) NOT NULL, \"internal_id\" VARCHAR(10) NOT NULL, UNIQUE CLUSTERED (\"internal_id\" ASC))",
+   "write_sql": "CREATE TABLE [dbo].[benchmark] ([name] CHAR(7) NOT NULL, [internal_id] VARCHAR(10) NOT NULL, UNIQUE CLUSTERED ([internal_id] ASC))"
+  },
+  {
+   "sql": "CREATE TABLE \"dbo\".\"benchmark\" (\"name\" CHAR(7) NOT NULL, \"internal_id\" VARCHAR(10) NOT NULL, UNIQUE NONCLUSTERED (\"internal_id\" ASC))",
+   "write_sql": "CREATE TABLE [dbo].[benchmark] ([name] CHAR(7) NOT NULL, [internal_id] VARCHAR(10) NOT NULL, UNIQUE NONCLUSTERED ([internal_id] ASC))"
+  },
+  {
+   "sql": "CREATE SCHEMA testSchema"
+  },
+  {
+   "sql": "CREATE VIEW t AS WITH cte AS (SELECT 1 AS c) SELECT c FROM cte"
+  },
+  {
+   "sql": "ALTER TABLE tbl SET (SYSTEM_VERSIONING=OFF)"
+  },
+  {
+   "sql": "ALTER TABLE tbl SET (FILESTREAM_ON = 'test')"
+  },
+  {
+   "sql": "ALTER TABLE tbl SET (DATA_DELETION=ON)"
+  },
+  {
+   "sql": "ALTER TABLE tbl SET (DATA_DELETION=OFF)"
+  },
+  {
+   "sql": "ALTER TABLE t1 WITH CHECK ADD CONSTRAINT ctr FOREIGN KEY (c1) REFERENCES t2 (c2)"
+  },
+  {
+   "sql": "ALTER TABLE tbl SET (SYSTEM_VERSIONING=ON(HISTORY_TABLE=db.tbl, DATA_CONSISTENCY_CHECK=OFF, HISTORY_RETENTION_PERIOD=5 DAYS))"
+  },
+  {
+   "sql": "ALTER TABLE tbl SET (SYSTEM_VERSIONING=ON(HISTORY_TABLE=db.tbl, HISTORY_RETENTION_PERIOD=INFINITE))"
+  },
+  {
+   "sql": "ALTER TABLE tbl SET (DATA_DELETION=ON(FILTER_COLUMN=col, RETENTION_PERIOD=5 MONTHS))"
+  },
+  {
+   "sql": "ALTER VIEW v AS SELECT a, b, c, d FROM foo"
+  },
+  {
+   "sql": "ALTER VIEW v AS SELECT * FROM foo WHERE c > 100"
+  },
+  {
+   "sql": "ALTER VIEW v WITH SCHEMABINDING AS SELECT * FROM foo WHERE c > 100",
+   "command_warning": true
+  },
+  {
+   "sql": "ALTER VIEW v WITH ENCRYPTION AS SELECT * FROM foo WHERE c > 100",
+   "command_warning": true
+  },
+  {
+   "sql": "ALTER VIEW v WITH VIEW_METADATA AS SELECT * FROM foo WHERE c > 100",
+   "command_warning": true
+  },
+  {
+   "sql": "CREATE COLUMNSTORE INDEX index_name ON foo.bar",
+   "write_sql": "CREATE NONCLUSTERED COLUMNSTORE INDEX index_name ON foo.bar"
+  },
+  {
+   "sql": "CREATE PROCEDURE foo AS BEGIN DELETE FROM bla WHERE foo < CURRENT_TIMESTAMP - 7; END",
+   "write_sql": "CREATE PROCEDURE foo AS BEGIN DELETE FROM bla WHERE foo < GETDATE() - 7; END"
+  },
+  {
+   "sql": "INSERT INTO Production.UpdatedInventory SELECT ProductID, LocationID, NewQty, PreviousQty FROM (MERGE INTO Production.ProductInventory AS pi USING (SELECT ProductID, SUM(OrderQty) FROM Sales.SalesOrderDetail AS sod INNER JOIN Sales.SalesOrderHeader AS soh ON sod.SalesOrderID = soh.SalesOrderID AND soh.OrderDate BETWEEN '20030701' AND '20030731' GROUP BY ProductID) AS src(ProductID, OrderQty) ON pi.ProductID = src.ProductID WHEN MATCHED AND pi.Quantity - src.OrderQty >= 0 THEN UPDATE SET pi.Quantity = pi.Quantity - src.OrderQty WHEN MATCHED AND pi.Quantity - src.OrderQty <= 0 THEN DELETE OUTPUT $action, Inserted.ProductID, Inserted.LocationID, Inserted.Quantity AS NewQty, Deleted.Quantity AS PreviousQty) AS Changes(Action, ProductID, LocationID, NewQty, PreviousQty) WHERE Action = 'UPDATE'",
+   "pretty": true,
+   "write_sql": "INSERT INTO Production.UpdatedInventory\nSELECT\n  ProductID,\n  LocationID,\n  NewQty,\n  PreviousQty\nFROM (\n  MERGE INTO Production.ProductInventory AS pi\n  USING (\n    SELECT\n      ProductID,\n      SUM(OrderQty)\n    FROM Sales.SalesOrderDetail AS sod\n    INNER JOIN Sales.SalesOrderHeader AS soh\n      ON sod.SalesOrderID = soh.SalesOrderID\n      AND soh.OrderDate BETWEEN '20030701' AND '20030731'\n    GROUP BY\n      ProductID\n  ) AS src(ProductID, OrderQty)\n  ON pi.ProductID = src.ProductID\n  WHEN MATCHED AND pi.Quantity - src.OrderQty >= 0 THEN UPDATE SET\n    pi.Quantity = pi.Quantity - src.OrderQty\n  WHEN MATCHED AND pi.Quantity - src.OrderQty <= 0 THEN DELETE\n  OUTPUT $action, Inserted.ProductID, Inserted.LocationID, Inserted.Quantity AS NewQty, Deleted.Quantity AS PreviousQty\n) AS Changes(Action, ProductID, LocationID, NewQty, PreviousQty)\nWHERE\n  Action = 'UPDATE'"
+  },
+  {
+   "sql": "ALTER TABLE tbl ADD CONSTRAINT cnstr PRIMARY KEY CLUSTERED (ID), CONSTRAINT cnstr2 UNIQUE CLUSTERED (ID)"
+  },
+  {
+   "sql": "DECLARE @X INT",
+   "write_sql": "DECLARE @X INTEGER"
+  },
+  {
+   "sql": "DECLARE @X INT = 1",
+   "write_sql": "DECLARE @X INTEGER = 1"
+  },
+  {
+   "sql": "DECLARE @X INT, @Y VARCHAR(10)",
+   "write_sql": "DECLARE @X INTEGER, @Y VARCHAR(10)"
+  },
+  {
+   "sql": "declare @X int = (select col from table where id = 1)",
+   "write_sql": "DECLARE @X INTEGER = (SELECT col FROM table WHERE id = 1)"
+  },
+  {
+   "sql": "declare @X TABLE (Id INT NOT NULL, Name VARCHAR(100) NOT NULL)",
+   "write_sql": "DECLARE @X TABLE (Id INTEGER NOT NULL, Name VARCHAR(100) NOT NULL)"
+  },
+  {
+   "sql": "declare @X TABLE (Id INT NOT NULL, constraint PK_Id primary key (Id))",
+   "write_sql": "DECLARE @X TABLE (Id INTEGER NOT NULL, CONSTRAINT PK_Id PRIMARY KEY (Id))"
+  },
+  {
+   "sql": "declare @X UserDefinedTableType",
+   "write_sql": "DECLARE @X UserDefinedTableType"
+  },
+  {
+   "sql": "DECLARE @MyTableVar TABLE (EmpID INT NOT NULL, PRIMARY KEY CLUSTERED (EmpID), UNIQUE NONCLUSTERED (EmpID), INDEX CustomNonClusteredIndex NONCLUSTERED (EmpID))",
+   "command_warning": true
+  },
+  {
+   "sql": "DECLARE vendor_cursor CURSOR FOR SELECT VendorID, Name FROM Purchasing.Vendor WHERE PreferredVendorStatus = 1 ORDER BY VendorID",
+   "command_warning": true
+  },
+  {
+   "sql": "SELECT * FROM t FOR JSON AUTO"
+  },
+  {
+   "sql": "SELECT * FROM t FOR JSON PATH"
+  },
+  {
+   "sql": "SELECT * FROM t FOR JSON AUTO, ROOT('RootName')"
+  },
+  {
+   "sql": "SELECT * FROM t FOR JSON PATH, ROOT('RootName')"
+  },
+  {
+   "sql": "SELECT * FROM t FOR JSON AUTO, INCLUDE_NULL_VALUES"
+  },
+  {
+   "sql": "SELECT * FROM t FOR JSON PATH, INCLUDE_NULL_VALUES"
+  },
+  {
+   "sql": "SELECT * FROM t FOR JSON AUTO, WITHOUT_ARRAY_WRAPPER"
+  },
+  {
+   "sql": "SELECT * FROM t FOR JSON PATH, WITHOUT_ARRAY_WRAPPER"
+  },
+  {
+   "sql": "SELECT * FROM t FOR JSON PATH, ROOT('RootName'), INCLUDE_NULL_VALUES"
+  },
+  {
+   "sql": "SELECT * FROM t FOR JSON PATH, ROOT('RootName'), WITHOUT_ARRAY_WRAPPER"
+  },
+  {
+   "sql": "SELECT * FROM t FOR JSON PATH, INCLUDE_NULL_VALUES, WITHOUT_ARRAY_WRAPPER"
+  },
+  {
+   "sql": "SELECT * FROM t FOR JSON PATH, ROOT('RootName'), INCLUDE_NULL_VALUES, WITHOUT_ARRAY_WRAPPER"
+  },
+  {
+   "sql": "SELECT * FROM t FOR JSON PATH, WITHOUT_ARRAY_WRAPPER, ROOT('Root'), INCLUDE_NULL_VALUES"
+  },
+  {
+   "sql": "SELECT (SELECT TOP 5 a, b FROM t ORDER BY b DESC FOR JSON PATH) AS j FROM x"
+  },
+  {
+   "sql": "SELECT j FROM (SELECT a AS j FROM t FOR JSON PATH) AS x"
+  },
+  {
+   "sql": "SELECT * FROM t FOR JSON PATH, ROOT('Root'), INCLUDE_NULL_VALUES",
+   "pretty": true,
+   "write_sql": "SELECT\n  *\nFROM t\nFOR JSON\n  PATH,\n  ROOT('Root'),\n  INCLUDE_NULL_VALUES"
+  },
+  {
+   "sql": "SELECT * FROM t FOR BROWSE"
+  },
+  {
+   "sql": "SELECT * FROM t FOR XML RAW('ElementName')"
+  },
+  {
+   "sql": "SELECT * FROM t FOR XML RAW('ElementName'), BINARY BASE64"
+  },
+  {
+   "sql": "SELECT * FROM t FOR XML RAW('ElementName'), TYPE"
+  },
+  {
+   "sql": "SELECT * FROM t FOR XML RAW('ElementName'), ROOT('RootName')"
+  },
+  {
+   "sql": "SELECT * FROM t FOR XML RAW('ElementName'), BINARY BASE64, TYPE"
+  },
+  {
+   "sql": "SELECT * FROM t FOR XML RAW('ElementName'), BINARY BASE64, ROOT('RootName')"
+  },
+  {
+   "sql": "SELECT * FROM t FOR XML RAW('ElementName'), TYPE, ROOT('RootName')"
+  },
+  {
+   "sql": "SELECT * FROM t FOR XML RAW('ElementName'), BINARY BASE64, TYPE, ROOT('RootName')"
+  },
+  {
+   "sql": "SELECT * FROM t FOR XML RAW('ElementName'), XMLDATA"
+  },
+  {
+   "sql": "SELECT * FROM t FOR XML RAW('ElementName'), XMLSCHEMA('TargetNameSpaceURI')"
+  },
+  {
+   "sql": "SELECT * FROM t FOR XML RAW('ElementName'), XMLDATA, ELEMENTS XSINIL"
+  },
+  {
+   "sql": "SELECT * FROM t FOR XML RAW('ElementName'), XMLSCHEMA('TargetNameSpaceURI'), ELEMENTS ABSENT"
+  },
+  {
+   "sql": "SELECT * FROM t FOR XML RAW('ElementName'), XMLDATA, ELEMENTS ABSENT"
+  },
+  {
+   "sql": "SELECT * FROM t FOR XML RAW('ElementName'), XMLSCHEMA('TargetNameSpaceURI'), ELEMENTS XSINIL"
+  },
+  {
+   "sql": "SELECT * FROM t FOR XML AUTO"
+  },
+  {
+   "sql": "SELECT * FROM t FOR XML AUTO, BINARY BASE64"
+  },
+  {
+   "sql": "SELECT * FROM t FOR XML AUTO, TYPE"
+  },
+  {
+   "sql": "SELECT * FROM t FOR XML AUTO, ROOT('RootName')"
+  },
+  {
+   "sql": "SELECT * FROM t FOR XML AUTO, BINARY BASE64, TYPE"
+  },
+  {
+   "sql": "SELECT * FROM t FOR XML AUTO, TYPE, ROOT('RootName')"
+  },
+  {
+   "sql": "SELECT * FROM t FOR XML AUTO, BINARY BASE64, TYPE, ROOT('RootName')"
+  },
+  {
+   "sql": "SELECT * FROM t FOR XML AUTO, XMLDATA"
+  },
+  {
+   "sql": "SELECT * FROM t FOR XML AUTO, XMLSCHEMA('TargetNameSpaceURI')"
+  },
+  {
+   "sql": "SELECT * FROM t FOR XML AUTO, XMLDATA, ELEMENTS XSINIL"
+  },
+  {
+   "sql": "SELECT * FROM t FOR XML AUTO, XMLSCHEMA('TargetNameSpaceURI'), ELEMENTS ABSENT"
+  },
+  {
+   "sql": "SELECT * FROM t FOR XML AUTO, XMLDATA, ELEMENTS ABSENT"
+  },
+  {
+   "sql": "SELECT * FROM t FOR XML AUTO, XMLSCHEMA('TargetNameSpaceURI'), ELEMENTS XSINIL"
+  },
+  {
+   "sql": "SELECT * FROM t FOR XML EXPLICIT"
+  },
+  {
+   "sql": "SELECT * FROM t FOR XML EXPLICIT, BINARY BASE64"
+  },
+  {
+   "sql": "SELECT * FROM t FOR XML EXPLICIT, TYPE"
+  },
+  {
+   "sql": "SELECT * FROM t FOR XML EXPLICIT, ROOT('RootName')"
+  },
+  {
+   "sql": "SELECT * FROM t FOR XML EXPLICIT, BINARY BASE64, TYPE"
+  },
+  {
+   "sql": "SELECT * FROM t FOR XML EXPLICIT, TYPE, ROOT('RootName')"
+  },
+  {
+   "sql": "SELECT * FROM t FOR XML EXPLICIT, BINARY BASE64, TYPE, ROOT('RootName')"
+  },
+  {
+   "sql": "SELECT * FROM t FOR XML EXPLICIT, XMLDATA"
+  },
+  {
+   "sql": "SELECT * FROM t FOR XML EXPLICIT, XMLDATA, BINARY BASE64"
+  },
+  {
+   "sql": "SELECT * FROM t FOR XML EXPLICIT, XMLDATA, TYPE"
+  },
+  {
+   "sql": "SELECT * FROM t FOR XML EXPLICIT, XMLDATA, ROOT('RootName')"
+  },
+  {
+   "sql": "SELECT * FROM t FOR XML EXPLICIT, XMLDATA, BINARY BASE64, TYPE"
+  },
+  {
+   "sql": "SELECT * FROM t FOR XML EXPLICIT, XMLDATA, BINARY BASE64, TYPE, ROOT('RootName')"
+  },
+  {
+   "sql": "SELECT * FROM t FOR XML PATH('ElementName')"
+  },
+  {
+   "sql": "SELECT * FROM t FOR XML PATH('ElementName'), BINARY BASE64"
+  },
+  {
+   "sql": "SELECT * FROM t FOR XML PATH('ElementName'), TYPE"
+  },
+  {
+   "sql": "SELECT * FROM t FOR XML PATH('ElementName'), ROOT('RootName')"
+  },
+  {
+   "sql": "SELECT * FROM t FOR XML PATH('ElementName'), BINARY BASE64, TYPE"
+  },
+  {
+   "sql": "SELECT * FROM t FOR XML PATH('ElementName'), TYPE, ROOT('RootName')"
+  },
+  {
+   "sql": "SELECT * FROM t FOR XML PATH('ElementName'), BINARY BASE64, TYPE, ROOT('RootName')"
+  },
+  {
+   "sql": "SELECT * FROM t FOR XML PATH('ElementName'), ELEMENTS XSINIL"
+  },
+  {
+   "sql": "SELECT * FROM t FOR XML PATH('ElementName'), ELEMENTS ABSENT"
+  },
+  {
+   "sql": "SELECT * FROM t FOR XML PATH('ElementName'), BINARY BASE64, ELEMENTS XSINIL"
+  },
+  {
+   "sql": "SELECT * FROM t FOR XML PATH('ElementName'), TYPE, ELEMENTS ABSENT"
+  },
+  {
+   "sql": "SELECT * FROM t FOR XML PATH('ElementName'), ROOT('RootName'), ELEMENTS XSINIL"
+  },
+  {
+   "sql": "SELECT * FROM t FOR XML PATH('ElementName'), BINARY BASE64, TYPE, ROOT('RootName'), ELEMENTS ABSENT"
+  },
+  {
+   "sql": "SELECT * FROM t FOR XML PATH, BINARY BASE64, ELEMENTS XSINIL",
+   "pretty": true,
+   "write_sql": "SELECT\n  *\nFROM t\nFOR XML\n  PATH,\n  BINARY BASE64,\n  ELEMENTS XSINIL"
+  },
+  {
+   "sql": "SELECT FORMAT(foo, 'dddd', 'de-CH')"
+  },
+  {
+   "sql": "SELECT FORMAT(EndOfDayRate, 'N', 'en-us')"
+  },
+  {
+   "sql": "SELECT FORMAT('01-01-1991', 'd.mm.yyyy')"
+  },
+  {
+   "sql": "SELECT FORMAT(12345, '###.###.###')"
+  },
+  {
+   "sql": "SELECT FORMAT(1234567, 'f')"
+  },
+  {
+   "sql": "GRANT EXECUTE ON TestProc TO User2"
+  },
+  {
+   "sql": "GRANT EXECUTE ON TestProc TO TesterRole WITH GRANT OPTION"
+  },
+  {
+   "sql": "GRANT EXECUTE ON TestProc TO User2 AS TesterRole",
+   "command_warning": true
+  },
+  {
+   "sql": "SELECT x FROM a INNER LOOP JOIN b ON b.id = a.id"
+  },
+  {
+   "sql": "#x"
+  },
+  {
+   "sql": "##x"
+  },
+  {
+   "sql": "SELECT * FROM [#temp_table]"
+  },
+  {
+   "sql": "SELECT * FROM [##temp_table]"
+  },
+  {
+   "sql": "@x"
+  },
+  {
+   "sql": "SELECT * FROM @x"
+  },
+  {
+   "sql": "ISNULL(x, y)"
+  },
+  {
+   "sql": "JSON_QUERY(REPLACE(REPLACE(x , '''', '\"'), '\"\"', '\"'))",
+   "write_sql": "ISNULL(JSON_QUERY(REPLACE(REPLACE(x, '''', '\"'), '\"\"', '\"'), '$'), JSON_VALUE(REPLACE(REPLACE(x, '''', '\"'), '\"\"', '\"'), '$'))"
+  },
+  {
+   "sql": "SELECT NEXT VALUE FOR db.schema.sequence_name OVER (ORDER BY foo), col"
+  },
+  {
+   "sql": "SELECT * FROM OPENJSON(@json)"
+  },
+  {
+   "sql": "SELECT * FROM Table1 OPTION(HASH GROUP)"
+  },
+  {
+   "sql": "SELECT * FROM Table1 OPTION(ORDER GROUP)"
+  },
+  {
+   "sql": "SELECT * FROM Table1 OPTION(CONCAT UNION)"
+  },
+  {
+   "sql": "SELECT * FROM Table1 OPTION(HASH UNION)"
+  },
+  {
+   "sql": "SELECT * FROM Table1 OPTION(MERGE UNION)"
+  },
+  {
+   "sql": "SELECT * FROM Table1 OPTION(LOOP JOIN)"
+  },
+  {
+   "sql": "SELECT * FROM Table1 OPTION(MERGE JOIN)"
+  },
+  {
+   "sql": "SELECT * FROM Table1 OPTION(HASH JOIN)"
+  },
+  {
+   "sql": "SELECT * FROM Table1 OPTION(DISABLE_OPTIMIZED_PLAN_FORCING)"
+  },
+  {
+   "sql": "SELECT * FROM Table1 OPTION(EXPAND VIEWS)"
+  },
+  {
+   "sql": "SELECT * FROM Table1 OPTION(FAST 15)"
+  },
+  {
+   "sql": "SELECT * FROM Table1 OPTION(FORCE ORDER)"
+  },
+  {
+   "sql": "SELECT * FROM Table1 OPTION(FORCE EXTERNALPUSHDOWN)"
+  },
+  {
+   "sql": "SELECT * FROM Table1 OPTION(DISABLE EXTERNALPUSHDOWN)"
+  },
+  {
+   "sql": "SELECT * FROM Table1 OPTION(FORCE SCALEOUTEXECUTION)"
+  },
+  {
+   "sql": "SELECT * FROM Table1 OPTION(DISABLE SCALEOUTEXECUTION)"
+  },
+  {
+   "sql": "SELECT * FROM Table1 OPTION(IGNORE_NONCLUSTERED_COLUMNSTORE_INDEX)"
+  },
+  {
+   "sql": "SELECT * FROM Table1 OPTION(KEEP PLAN)"
+  },
+  {
+   "sql": "SELECT * FROM Table1 OPTION(KEEPFIXED PLAN)"
+  },
+  {
+   "sql": "SELECT * FROM Table1 OPTION(MAX_GRANT_PERCENT = 5)"
+  },
+  {
+   "sql": "SELECT * FROM Table1 OPTION(MIN_GRANT_PERCENT = 10)"
+  },
+  {
+   "sql": "SELECT * FROM Table1 OPTION(MAXDOP 13)"
+  },
+  {
+   "sql": "SELECT * FROM Table1 OPTION(MAXRECURSION 8)"
+  },
+  {
+   "sql": "SELECT * FROM Table1 OPTION(NO_PERFORMANCE_SPOOL)"
+  },
+  {
+   "sql": "SELECT * FROM Table1 OPTION(OPTIMIZE FOR UNKNOWN)"
+  },
+  {
+   "sql": "SELECT * FROM Table1 OPTION(PARAMETERIZATION SIMPLE)"
+  },
+  {
+   "sql": "SELECT * FROM Table1 OPTION(PARAMETERIZATION FORCED)"
+  },
+  {
+   "sql": "SELECT * FROM Table1 OPTION(QUERYTRACEON 99)"
+  },
+  {
+   "sql": "SELECT * FROM Table1 OPTION(RECOMPILE)"
+  },
+  {
+   "sql": "SELECT * FROM Table1 OPTION(ROBUST PLAN)"
+  },
+  {
+   "sql": "SELECT * FROM Table1 OPTION(USE PLAN N'<xml_plan>')"
+  },
+  {
+   "sql": "SELECT * FROM Table1 OPTION(LABEL = 'MyLabel')"
+  },
+  {
+   "sql": "SELECT * FROM Table1 OPTION(RECOMPILE, USE PLAN N'<xml_plan>', MAX_GRANT_PERCENT = 5)"
+  },
+  {
+   "sql": "SELECT * FROM Table1 WHERE id = 2 OPTION(HASH GROUP)"
+  },
+  {
+   "sql": "SELECT * FROM Table1 WHERE id = 2 OPTION(ORDER GROUP)"
+  },
+  {
+   "sql": "SELECT * FROM Table1 WHERE id = 2 OPTION(CONCAT UNION)"
+  },
+  {
+   "sql": "SELECT * FROM Table1 WHERE id = 2 OPTION(HASH UNION)"
+  },
+  {
+   "sql": "SELECT * FROM Table1 WHERE id = 2 OPTION(MERGE UNION)"
+  },
+  {
+   "sql": "SELECT * FROM Table1 WHERE id = 2 OPTION(LOOP JOIN)"
+  },
+  {
+   "sql": "SELECT * FROM Table1 WHERE id = 2 OPTION(MERGE JOIN)"
+  },
+  {
+   "sql": "SELECT * FROM Table1 WHERE id = 2 OPTION(HASH JOIN)"
+  },
+  {
+   "sql": "SELECT * FROM Table1 WHERE id = 2 OPTION(DISABLE_OPTIMIZED_PLAN_FORCING)"
+  },
+  {
+   "sql": "SELECT * FROM Table1 WHERE id = 2 OPTION(EXPAND VIEWS)"
+  },
+  {
+   "sql": "SELECT * FROM Table1 WHERE id = 2 OPTION(FAST 15)"
+  },
+  {
+   "sql": "SELECT * FROM Table1 WHERE id = 2 OPTION(FORCE ORDER)"
+  },
+  {
+   "sql": "SELECT * FROM Table1 WHERE id = 2 OPTION(FORCE EXTERNALPUSHDOWN)"
+  },
+  {
+   "sql": "SELECT * FROM Table1 WHERE id = 2 OPTION(DISABLE EXTERNALPUSHDOWN)"
+  },
+  {
+   "sql": "SELECT * FROM Table1 WHERE id = 2 OPTION(FORCE SCALEOUTEXECUTION)"
+  },
+  {
+   "sql": "SELECT * FROM Table1 WHERE id = 2 OPTION(DISABLE SCALEOUTEXECUTION)"
+  },
+  {
+   "sql": "SELECT * FROM Table1 WHERE id = 2 OPTION(IGNORE_NONCLUSTERED_COLUMNSTORE_INDEX)"
+  },
+  {
+   "sql": "SELECT * FROM Table1 WHERE id = 2 OPTION(KEEP PLAN)"
+  },
+  {
+   "sql": "SELECT * FROM Table1 WHERE id = 2 OPTION(KEEPFIXED PLAN)"
+  },
+  {
+   "sql": "SELECT * FROM Table1 WHERE id = 2 OPTION(MAX_GRANT_PERCENT = 5)"
+  },
+  {
+   "sql": "SELECT * FROM Table1 WHERE id = 2 OPTION(MIN_GRANT_PERCENT = 10)"
+  },
+  {
+   "sql": "SELECT * FROM Table1 WHERE id = 2 OPTION(MAXDOP 13)"
+  },
+  {
+   "sql": "SELECT * FROM Table1 WHERE id = 2 OPTION(MAXRECURSION 8)"
+  },
+  {
+   "sql": "SELECT * FROM Table1 WHERE id = 2 OPTION(NO_PERFORMANCE_SPOOL)"
+  },
+  {
+   "sql": "SELECT * FROM Table1 WHERE id = 2 OPTION(OPTIMIZE FOR UNKNOWN)"
+  },
+  {
+   "sql": "SELECT * FROM Table1 WHERE id = 2 OPTION(PARAMETERIZATION SIMPLE)"
+  },
+  {
+   "sql": "SELECT * FROM Table1 WHERE id = 2 OPTION(PARAMETERIZATION FORCED)"
+  },
+  {
+   "sql": "SELECT * FROM Table1 WHERE id = 2 OPTION(QUERYTRACEON 99)"
+  },
+  {
+   "sql": "SELECT * FROM Table1 WHERE id = 2 OPTION(RECOMPILE)"
+  },
+  {
+   "sql": "SELECT * FROM Table1 WHERE id = 2 OPTION(ROBUST PLAN)"
+  },
+  {
+   "sql": "SELECT * FROM Table1 WHERE id = 2 OPTION(USE PLAN N'<xml_plan>')"
+  },
+  {
+   "sql": "SELECT * FROM Table1 WHERE id = 2 OPTION(LABEL = 'MyLabel')"
+  },
+  {
+   "sql": "SELECT * FROM Table1 WHERE id = 2 OPTION(RECOMPILE, USE PLAN N'<xml_plan>', MAX_GRANT_PERCENT = 5)"
+  },
+  {
+   "sql": "UPDATE t1 SET k = t2.k FROM t2 OPTION(HASH GROUP)"
+  },
+  {
+   "sql": "UPDATE t1 SET k = t2.k FROM t2 OPTION(ORDER GROUP)"
+  },
+  {
+   "sql": "UPDATE t1 SET k = t2.k FROM t2 OPTION(CONCAT UNION)"
+  },
+  {
+   "sql": "UPDATE t1 SET k = t2.k FROM t2 OPTION(HASH UNION)"
+  },
+  {
+   "sql": "UPDATE t1 SET k = t2.k FROM t2 OPTION(MERGE UNION)"
+  },
+  {
+   "sql": "UPDATE t1 SET k = t2.k FROM t2 OPTION(LOOP JOIN)"
+  },
+  {
+   "sql": "UPDATE t1 SET k = t2.k FROM t2 OPTION(MERGE JOIN)"
+  },
+  {
+   "sql": "UPDATE t1 SET k = t2.k FROM t2 OPTION(HASH JOIN)"
+  },
+  {
+   "sql": "UPDATE t1 SET k = t2.k FROM t2 OPTION(DISABLE_OPTIMIZED_PLAN_FORCING)"
+  },
+  {
+   "sql": "UPDATE t1 SET k = t2.k FROM t2 OPTION(EXPAND VIEWS)"
+  },
+  {
+   "sql": "UPDATE t1 SET k = t2.k FROM t2 OPTION(FAST 15)"
+  },
+  {
+   "sql": "UPDATE t1 SET k = t2.k FROM t2 OPTION(FORCE ORDER)"
+  },
+  {
+   "sql": "UPDATE t1 SET k = t2.k FROM t2 OPTION(FORCE EXTERNALPUSHDOWN)"
+  },
+  {
+   "sql": "UPDATE t1 SET k = t2.k FROM t2 OPTION(DISABLE EXTERNALPUSHDOWN)"
+  },
+  {
+   "sql": "UPDATE t1 SET k = t2.k FROM t2 OPTION(FORCE SCALEOUTEXECUTION)"
+  },
+  {
+   "sql": "UPDATE t1 SET k = t2.k FROM t2 OPTION(DISABLE SCALEOUTEXECUTION)"
+  },
+  {
+   "sql": "UPDATE t1 SET k = t2.k FROM t2 OPTION(IGNORE_NONCLUSTERED_COLUMNSTORE_INDEX)"
+  },
+  {
+   "sql": "UPDATE t1 SET k = t2.k FROM t2 OPTION(KEEP PLAN)"
+  },
+  {
+   "sql": "UPDATE t1 SET k = t2.k FROM t2 OPTION(KEEPFIXED PLAN)"
+  },
+  {
+   "sql": "UPDATE t1 SET k = t2.k FROM t2 OPTION(MAX_GRANT_PERCENT = 5)"
+  },
+  {
+   "sql": "UPDATE t1 SET k = t2.k FROM t2 OPTION(MIN_GRANT_PERCENT = 10)"
+  },
+  {
+   "sql": "UPDATE t1 SET k = t2.k FROM t2 OPTION(MAXDOP 13)"
+  },
+  {
+   "sql": "UPDATE t1 SET k = t2.k FROM t2 OPTION(MAXRECURSION 8)"
+  },
+  {
+   "sql": "UPDATE t1 SET k = t2.k FROM t2 OPTION(NO_PERFORMANCE_SPOOL)"
+  },
+  {
+   "sql": "UPDATE t1 SET k = t2.k FROM t2 OPTION(OPTIMIZE FOR UNKNOWN)"
+  },
+  {
+   "sql": "UPDATE t1 SET k = t2.k FROM t2 OPTION(PARAMETERIZATION SIMPLE)"
+  },
+  {
+   "sql": "UPDATE t1 SET k = t2.k FROM t2 OPTION(PARAMETERIZATION FORCED)"
+  },
+  {
+   "sql": "UPDATE t1 SET k = t2.k FROM t2 OPTION(QUERYTRACEON 99)"
+  },
+  {
+   "sql": "UPDATE t1 SET k = t2.k FROM t2 OPTION(RECOMPILE)"
+  },
+  {
+   "sql": "UPDATE t1 SET k = t2.k FROM t2 OPTION(ROBUST PLAN)"
+  },
+  {
+   "sql": "UPDATE t1 SET k = t2.k FROM t2 OPTION(USE PLAN N'<xml_plan>')"
+  },
+  {
+   "sql": "UPDATE t1 SET k = t2.k FROM t2 OPTION(LABEL = 'MyLabel')"
+  },
+  {
+   "sql": "UPDATE t1 SET k = t2.k FROM t2 OPTION(RECOMPILE, USE PLAN N'<xml_plan>', MAX_GRANT_PERCENT = 5)"
+  },
+  {
+   "sql": "BEGIN"
+  },
+  {
+   "sql": "END"
+  },
+  {
+   "sql": "SET XACT_ABORT ON"
+  },
+  {
+   "sql": "SELECT 1; SELECT 2"
+  },
+  {
+   "sql": "EXEC sp_executesql @payload",
+   "write_sql": "EXECUTE sp_executesql @payload"
+  },
+  {
+   "sql": "IF ((@x = @y AND GETDATE() = GETDATE()) OR (GETDATE() = @t)) BEGIN SET @query_result = (SELECT MAX(id) + 1 FROM t); END",
+   "write_sql": "IF (@x = @y AND GETDATE() = GETDATE()) OR (GETDATE() = @t) BEGIN SET @query_result = (SELECT MAX(id) + 1 FROM t); END"
+  },
+  {
+   "sql": "WITH t AS (SELECT 1) SELECT * FROM t",
+   "write_sql": "WITH t AS (SELECT 1 AS [1]) SELECT * FROM t"
+  },
+  {
+   "sql": "WITH t AS (SELECT \"c\") SELECT * FROM t",
+   "write_sql": "WITH t AS (SELECT [c] AS [c]) SELECT * FROM t"
+  },
+  {
+   "sql": "SELECT * FROM (SELECT 1) AS subq",
+   "write_sql": "SELECT * FROM (SELECT 1 AS [1]) AS subq"
+  },
+  {
+   "sql": "SELECT * FROM (SELECT \"c\") AS subq",
+   "write_sql": "SELECT * FROM (SELECT [c] AS [c]) AS subq"
+  },
+  {
+   "sql": "REVOKE EXECUTE ON TestProc FROM User2"
+  },
+  {
+   "sql": "REVOKE EXECUTE ON TestProc FROM TesterRole"
+  },
+  {
+   "sql": "ROLLBACK TRANSACTION"
+  },
+  {
+   "sql": "ROLLBACK TRANSACTION transaction_name"
+  },
+  {
+   "sql": "ROLLBACK TRANSACTION @tran_name_variable"
+  },
+  {
+   "sql": "x::int",
+   "write_sql": "CAST(x AS INTEGER)"
+  },
+  {
+   "sql": "x::varchar",
+   "write_sql": "CAST(x AS VARCHAR)"
+  },
+  {
+   "sql": "x::varchar(MAX)",
+   "write_sql": "CAST(x AS VARCHAR(MAX))"
+  },
+  {
+   "sql": "::FOO(a, b)"
+  },
+  {
+   "sql": "bar::baZ(1, 2)"
+  },
+  {
+   "sql": "LOGIN::EricKurjan"
+  },
+  {
+   "sql": "GEOGRAPHY::Point(latitude, longitude, 4326)"
+  },
+  {
+   "sql": "GEOGRAPHY::STGeomFromText('POLYGON((-122.358 47.653 , -122.348 47.649, -122.348 47.658, -122.358 47.658, -122.358 47.653))', 4326)"
+  },
+  {
+   "sql": "SELECT [x] FROM [a].[b] FOR SYSTEM_TIME AS OF 'foo'"
+  },
+  {
+   "sql": "SELECT [x] FROM [a].[b] FOR SYSTEM_TIME AS OF 'foo' AS alias"
+  },
+  {
+   "sql": "SELECT [x] FROM [a].[b] FOR SYSTEM_TIME FROM c TO d"
+  },
+  {
+   "sql": "SELECT [x] FROM [a].[b] FOR SYSTEM_TIME BETWEEN c AND d"
+  },
+  {
+   "sql": "SELECT [x] FROM [a].[b] FOR SYSTEM_TIME CONTAINED IN (c, d)"
+  },
+  {
+   "sql": "SELECT [x] FROM [a].[b] FOR SYSTEM_TIME ALL AS alias"
+  },
+  {
+   "sql": "CREATE TABLE test (\"data\" CHAR(7), \"valid_from\" DATETIME2(2) GENERATED ALWAYS AS ROW START NOT NULL, \"valid_to\" DATETIME2(2) GENERATED ALWAYS AS ROW END NOT NULL, PERIOD FOR SYSTEM_TIME (\"valid_from\", \"valid_to\")) WITH(SYSTEM_VERSIONING=ON)",
+   "write_sql": "CREATE TABLE test ([data] CHAR(7), [valid_from] DATETIME2(2) GENERATED ALWAYS AS ROW START NOT NULL, [valid_to] DATETIME2(2) GENERATED ALWAYS AS ROW END NOT NULL, PERIOD FOR SYSTEM_TIME ([valid_from], [valid_to])) WITH(SYSTEM_VERSIONING=ON)"
+  },
+  {
+   "sql": "CREATE TABLE test ([data] CHAR(7), [valid_from] DATETIME2(2) GENERATED ALWAYS AS ROW START HIDDEN NOT NULL, [valid_to] DATETIME2(2) GENERATED ALWAYS AS ROW END HIDDEN NOT NULL, PERIOD FOR SYSTEM_TIME ([valid_from], [valid_to])) WITH(SYSTEM_VERSIONING=ON(HISTORY_TABLE=[dbo].[benchmark_history], DATA_CONSISTENCY_CHECK=ON))"
+  },
+  {
+   "sql": "CREATE TABLE test ([data] CHAR(7), [valid_from] DATETIME2(2) GENERATED ALWAYS AS ROW START NOT NULL, [valid_to] DATETIME2(2) GENERATED ALWAYS AS ROW END NOT NULL, PERIOD FOR SYSTEM_TIME ([valid_from], [valid_to])) WITH(SYSTEM_VERSIONING=ON(HISTORY_TABLE=[dbo].[benchmark_history], DATA_CONSISTENCY_CHECK=ON))"
+  },
+  {
+   "sql": "CREATE TABLE test ([data] CHAR(7), [valid_from] DATETIME2(2) GENERATED ALWAYS AS ROW START NOT NULL, [valid_to] DATETIME2(2) GENERATED ALWAYS AS ROW END NOT NULL, PERIOD FOR SYSTEM_TIME ([valid_from], [valid_to])) WITH(SYSTEM_VERSIONING=ON(HISTORY_TABLE=[dbo].[benchmark_history], DATA_CONSISTENCY_CHECK=OFF))"
+  },
+  {
+   "sql": "CREATE TABLE test ([data] CHAR(7), [valid_from] DATETIME2(2) GENERATED ALWAYS AS ROW START NOT NULL, [valid_to] DATETIME2(2) GENERATED ALWAYS AS ROW END NOT NULL, PERIOD FOR SYSTEM_TIME ([valid_from], [valid_to])) WITH(SYSTEM_VERSIONING=ON(HISTORY_TABLE=[dbo].[benchmark_history]))"
+  },
+  {
+   "sql": "CREATE TABLE test ([data] CHAR(7), [valid_from] DATETIME2(2) GENERATED ALWAYS AS ROW START NOT NULL, [valid_to] DATETIME2(2) GENERATED ALWAYS AS ROW END NOT NULL, PERIOD FOR SYSTEM_TIME ([valid_from], [valid_to])) WITH(SYSTEM_VERSIONING=ON(HISTORY_TABLE=[dbo].[benchmark_history]))"
+  },
+  {
+   "sql": "CREATE TABLE schema.table AS SELECT a, id FROM (SELECT a, (SELECT id FROM tb ORDER BY t DESC LIMIT 1) as id FROM tbl) AS _subquery",
+   "write_sql": "SELECT * INTO schema.table FROM (SELECT a AS a, id AS id FROM (SELECT a AS a, (SELECT TOP 1 id FROM tb ORDER BY t DESC) AS id FROM tbl) AS _subquery) AS temp"
+  },
+  {
+   "sql": "SELECT TOP 10 PERCENT"
+  },
+  {
+   "sql": "SELECT TOP 10 PERCENT WITH TIES"
+  },
+  {
+   "sql": "BEGIN TRANSACTION"
+  },
+  {
+   "sql": "BEGIN TRANSACTION transaction_name"
+  },
+  {
+   "sql": "BEGIN TRANSACTION @tran_name_variable"
+  },
+  {
+   "sql": "BEGIN TRANSACTION transaction_name WITH MARK 'description'"
+  },
+  {
+   "sql": "SELECT * FROM a..b"
+  },
+  {
+   "sql": "SELECT TOP (SELECT 1) * FROM t"
+  },
+  {
+   "sql": "SELECT ATN2(x, y)"
+  },
+  {
+   "sql": "SELECT EXP(1)"
+  },
+  {
+   "sql": "SELECT SYSDATETIMEOFFSET()"
+  },
+  {
+   "sql": "SELECT COMPRESS('Hello World')"
+  },
+  {
+   "sql": "GO"
+  },
+  {
+   "sql": "SELECT go"
+  },
+  {
+   "sql": "CREATE view a.b.c",
+   "write_sql": "CREATE VIEW b.c"
+  },
+  {
+   "sql": "DROP view a.b.c",
+   "write_sql": "DROP VIEW b.c"
+  },
+  {
+   "sql": "ROUND(x, 1, 0)"
+  },
+  {
+   "sql": "EXEC MyProc @id = 7, @name = 'Lochristi'",
+   "write_sql": "EXECUTE MyProc @id = 7, @name = 'Lochristi'"
+  },
+  {
+   "sql": "SELECT TRIM('     test    ') AS Result"
+  },
+  {
+   "sql": "SELECT TRIM('.,! ' FROM '     #     test    .') AS Result"
+  },
+  {
+   "sql": "SELECT * FROM t TABLESAMPLE (10 PERCENT)"
+  },
+  {
+   "sql": "SELECT * FROM t TABLESAMPLE (20 ROWS)"
+  },
+  {
+   "sql": "SELECT * FROM t TABLESAMPLE (10 PERCENT) REPEATABLE (123)"
+  },
+  {
+   "sql": "SELECT CONCAT(column1, column2)"
+  },
+  {
+   "sql": "SELECT TestSpecialChar.Test# FROM TestSpecialChar"
+  },
+  {
+   "sql": "SELECT TestSpecialChar.Test@ FROM TestSpecialChar"
+  },
+  {
+   "sql": "SELECT TestSpecialChar.Test$ FROM TestSpecialChar"
+  },
+  {
+   "sql": "SELECT TestSpecialChar.Test_ FROM TestSpecialChar"
+  },
+  {
+   "sql": "SELECT TOP (2 + 1) 1"
+  },
+  {
+   "sql": "SELECT * FROM t WHERE NOT c",
+   "write_sql": "SELECT * FROM t WHERE NOT c <> 0"
+  },
+  {
+   "sql": "1 AND true",
+   "write_sql": "1 <> 0 AND (1 = 1)"
+  },
+  {
+   "sql": "CAST(x AS int) OR y",
+   "write_sql": "CAST(x AS INTEGER) <> 0 OR y <> 0"
+  },
+  {
+   "sql": "TRUNCATE TABLE t1 WITH (PARTITIONS(1, 2 TO 5, 10 TO 20, 84))"
+  },
+  {
+   "sql": "WITH t1 AS (SELECT 1 AS a), t2 AS (SELECT 1 AS a) SELECT TOP 10 a FROM t1 UNION ALL SELECT TOP 10 a FROM t2"
+  },
+  {
+   "sql": "SELECT TOP 10 s.RECORDID, n.c.VALUE('(/*:FORM_ROOT/*:SOME_TAG)[1]', 'float') AS SOME_TAG_VALUE FROM source_table.dbo.source_data AS s(nolock) CROSS APPLY FormContent.nodes('/*:FORM_ROOT') AS N(C)"
+  },
+  {
+   "sql": "CREATE CLUSTERED INDEX [IX_OfficeTagDetail_TagDetailID] ON [dbo].[OfficeTagDetail]([TagDetailID] ASC)"
+  },
+  {
+   "sql": "CREATE INDEX [x] ON [y]([z] ASC) WITH (allow_page_locks=on) ON X([y])"
+  },
+  {
+   "sql": "CREATE INDEX [x] ON [y]([z] ASC) WITH (allow_page_locks=on) ON PRIMARY"
+  },
+  {
+   "sql": "COPY INTO test_1 FROM 'path' WITH (FORMAT_NAME = test, FILE_TYPE = 'CSV', CREDENTIAL = (IDENTITY='Shared Access Signature', SECRET='token'), FIELDTERMINATOR = ';', ROWTERMINATOR = '0X0A', ENCODING = 'UTF8', DATEFORMAT = 'ymd', MAXERRORS = 10, ERRORFILE = 'errorsfolder', IDENTITY_INSERT = 'ON')"
+  },
+  {
+   "sql": "WITH t1 AS (SELECT 1 AS a), t2 AS (SELECT 1 AS a) SELECT TOP 10 a FROM t1 UNION ALL SELECT TOP 10 a FROM t2 ORDER BY a DESC"
+  },
+  {
+   "sql": "WITH t1 AS (SELECT 1 AS a), t2 AS (SELECT 1 AS a) SELECT COUNT(*) FROM (SELECT TOP 10 a FROM t1 UNION ALL SELECT TOP 10 a FROM t2 ORDER BY a DESC) AS t"
+  },
+  {
+   "sql": "SELECT 1 AS \"[x]\"",
+   "write_sql": "SELECT 1 AS [[x]]]"
+  },
+  {
+   "sql": "INSERT INTO foo.bar WITH cte AS (SELECT 1 AS one) SELECT * FROM cte",
+   "write_sql": "WITH cte AS (SELECT 1 AS one) INSERT INTO foo.bar SELECT * FROM cte"
+  },
+  {
+   "sql": "SELECT 1 WHERE EXISTS(SELECT 1)"
+  },
+  {
+   "sql": "CREATE TABLE x (CONSTRAINT \"pk_mytable\" UNIQUE NONCLUSTERED (a DESC)) ON b (c)",
+   "write_sql": "CREATE TABLE x (CONSTRAINT [pk_mytable] UNIQUE NONCLUSTERED (a DESC)) ON b (c)"
+  },
+  {
+   "sql": "CREATE TABLE x (A INTEGER NOT NULL, B INTEGER NULL)"
+  },
+  {
+   "sql": "CREATE TABLE tbl (a AS (x + 1) PERSISTED, b AS (y + 2), c AS (y / 3) PERSISTED NOT NULL)"
+  },
+  {
+   "sql": "CREATE TABLE [db].[tbl]([a] [int])",
+   "write_sql": "CREATE TABLE [db].[tbl] ([a] INTEGER)"
+  },
+  {
+   "sql": "SELECT a = 1",
+   "write_sql": "SELECT 1 AS a"
+  },
+  {
+   "sql": "MERGE INTO mytable WITH (HOLDLOCK) AS T USING mytable_merge AS S ON (T.user_id = S.user_id) WHEN NOT MATCHED THEN INSERT (c1, c2) VALUES (S.c1, S.c2)"
+  },
+  {
+   "sql": "UPDATE STATISTICS x",
+   "command_warning": true
+  },
+  {
+   "sql": "UPDATE x SET y = 1 OUTPUT x.a, x.b INTO @y FROM y"
+  },
+  {
+   "sql": "UPDATE x SET y = 1 OUTPUT x.a, x.b FROM y"
+  },
+  {
+   "sql": "INSERT INTO x (y) OUTPUT x.a, x.b INTO l SELECT * FROM z"
+  },
+  {
+   "sql": "INSERT INTO x (y) OUTPUT x.a, x.b SELECT * FROM z"
+  },
+  {
+   "sql": "DELETE x OUTPUT x.a FROM z"
+  },
+  {
+   "sql": "SELECT * FROM t WITH (TABLOCK, INDEX(myindex))"
+  },
+  {
+   "sql": "SELECT * FROM t WITH (NOWAIT)"
+  },
+  {
+   "sql": "SELECT CASE WHEN a > 1 THEN b END"
+  },
+  {
+   "sql": "SELECT * FROM taxi ORDER BY 1 OFFSET 0 ROWS FETCH NEXT 3 ROWS ONLY"
+  },
+  {
+   "sql": "END"
+  },
+  {
+   "sql": "@x"
+  },
+  {
+   "sql": "#x"
+  },
+  {
+   "sql": "PRINT @TestVariable",
+   "command_warning": true
+  },
+  {
+   "sql": "SELECT Employee_ID, Department_ID FROM @MyTableVar"
+  },
+  {
+   "sql": "INSERT INTO @TestTable VALUES (1, 'Value1', 12, 20)"
+  },
+  {
+   "sql": "SELECT * FROM #foo"
+  },
+  {
+   "sql": "SELECT * FROM ##foo"
+  },
+  {
+   "sql": "SELECT a = 1",
+   "write_sql": "SELECT 1 AS a"
+  },
+  {
+   "sql": "DECLARE @TestVariable AS VARCHAR(100) = 'Save Our Planet'",
+   "write_sql": "DECLARE @TestVariable VARCHAR(100) = 'Save Our Planet'"
+  },
+  {
+   "sql": "SELECT a = 1 UNION ALL SELECT a = b",
+   "write_sql": "SELECT 1 AS a UNION ALL SELECT b AS a"
+  },
+  {
+   "sql": "SELECT x FROM @MyTableVar AS m JOIN Employee ON m.EmployeeID = Employee.EmployeeID"
+  },
+  {
+   "sql": "SELECT DISTINCT DepartmentName, PERCENTILE_CONT(0.5) WITHIN GROUP (ORDER BY BaseRate) OVER (PARTITION BY DepartmentName) AS MedianCont FROM dbo.DimEmployee"
+  },
+  {
+   "sql": "SELECT \"x\".\"y\" FROM foo",
+   "write_sql": "SELECT [x].[y] FROM foo"
+  },
+  {
+   "sql": "HASHBYTES('MD2', 'x')"
+  },
+  {
+   "sql": "LOG(n)"
+  },
+  {
+   "sql": "LOG(n, b)"
+  },
+  {
+   "sql": "SELECT val FROM (VALUES ((TRUE), (FALSE), (NULL))) AS t(val)",
+   "write_sql": "SELECT val FROM (VALUES ((1), (0), (NULL))) AS t(val)"
+  },
+  {
+   "sql": "'a' + 'b'"
+  },
+  {
+   "sql": "'a' || 'b'",
+   "write_sql": "'a' + 'b'"
+  },
+  {
+   "sql": "CREATE TABLE db.t1 (a INTEGER, b VARCHAR(50), CONSTRAINT c PRIMARY KEY (a DESC))"
+  },
+  {
+   "sql": "CREATE TABLE db.t1 (a INTEGER, b INTEGER, CONSTRAINT c PRIMARY KEY (a DESC, b))"
+  },
+  {
+   "sql": "CREATE PROCEDURE test(@v1 INTEGER = 1, @v2 CHAR(1) = 'c')"
+  },
+  {
+   "sql": "DECLARE @v1 AS INTEGER = 1, @v2 AS CHAR(1) = 'c'",
+   "write_sql": "DECLARE @v1 INTEGER = 1, @v2 CHAR(1) = 'c'"
+  },
+  {
+   "sql": "CREATE PROCEDURE test(@v1 INTEGER = 1 OUT, @v2 CHAR(1) OUT)"
+  },
+  {
+   "sql": "CREATE PROCEDURE test(@v1 INTEGER = 1 OUTPUT, @v2 CHAR(1) OUTPUT)"
+  },
+  {
+   "sql": "CREATE PROCEDURE test(@v1 INTEGER = 1 READONLY, @v2 CHAR(1) READONLY)"
+  },
+  {
+   "sql": "CREATE PROCEDURE test(@v1 AS INTEGER = 1, @v2 AS CHAR(1) = 'c')",
+   "write_sql": "CREATE PROCEDURE test(@v1 INTEGER = 1, @v2 CHAR(1) = 'c')"
+  },
+  {
+   "sql": "JSON_ARRAYAGG(c)"
+  },
+  {
+   "sql": "JSON_ARRAYAGG(c NULL ON NULL)"
+  },
+  {
+   "sql": "JSON_ARRAYAGG(c ABSENT ON NULL)"
+  },
+  {
+   "sql": "JSON_ARRAYAGG(c ORDER BY c)"
+  },
+  {
+   "sql": "JSON_ARRAYAGG(c ORDER BY c NULL ON NULL)"
+  },
+  {
+   "sql": "JSON_ARRAYAGG(c ORDER BY c ABSENT ON NULL)"
+  },
+  {
+   "sql": "CEILING(2)"
+  },
+  {
+   "sql": "OBJECT_ID('foo')"
+  },
+  {
+   "sql": "OBJECT_ID('foo', 'U')"
+  },
+  {
+   "sql": "CAST(x AS XML)"
+  },
+  {
+   "sql": "CAST(x AS UNIQUEIDENTIFIER)"
+  },
+  {
+   "sql": "CAST(x AS MONEY)"
+  },
+  {
+   "sql": "CAST(x AS SMALLMONEY)"
+  },
+  {
+   "sql": "CAST(x AS IMAGE)"
+  },
+  {
+   "sql": "CAST(x AS SQL_VARIANT)"
+  },
+  {
+   "sql": "CAST(x AS BIT)"
+  },
+  {
+   "sql": "DECLARE @DWH_DateCreated AS DATETIME2 = CONVERT(DATETIME2, GETDATE(), 104)",
+   "write_sql": "DECLARE @DWH_DateCreated DATETIME2 = CONVERT(DATETIME2, GETDATE(), 104)"
+  },
+  {
+   "sql": "CREATE PROCEDURE foo @a INTEGER, @b INTEGER AS SELECT @a = SUM(bla) FROM baz AS bar"
+  },
+  {
+   "sql": "CREATE PROC foo @ID INTEGER, @AGE INTEGER AS SELECT DB_NAME(@ID) AS ThatDB"
+  },
+  {
+   "sql": "CREATE PROC foo AS SELECT BAR() AS baz"
+  },
+  {
+   "sql": "CREATE PROCEDURE foo AS SELECT BAR() AS baz"
+  },
+  {
+   "sql": "CREATE PROCEDURE foo WITH ENCRYPTION AS SELECT 1"
+  },
+  {
+   "sql": "CREATE PROCEDURE foo WITH RECOMPILE AS SELECT 1"
+  },
+  {
+   "sql": "CREATE PROCEDURE foo WITH SCHEMABINDING AS SELECT 1"
+  },
+  {
+   "sql": "CREATE PROCEDURE foo WITH NATIVE_COMPILATION AS SELECT 1"
+  },
+  {
+   "sql": "CREATE PROCEDURE foo WITH EXECUTE AS OWNER AS SELECT 1"
+  },
+  {
+   "sql": "CREATE PROCEDURE foo WITH EXECUTE AS 'username' AS SELECT 1"
+  },
+  {
+   "sql": "CREATE PROCEDURE foo WITH EXECUTE AS OWNER, SCHEMABINDING, NATIVE_COMPILATION AS SELECT 1"
+  },
+  {
+   "sql": "CREATE FUNCTION foo(@bar INTEGER) RETURNS TABLE AS RETURN SELECT 1"
+  },
+  {
+   "sql": "CREATE FUNCTION dbo.ISOweek(@DATE DATETIME2) RETURNS INTEGER"
+  },
+  {
+   "sql": "CREATE FUNCTION dbo.f() RETURNS TABLE AS RETURN (WITH subquery AS (SELECT id AS id FROM subtable) SELECT other_id FROM main_table AS mt INNER JOIN subquery ON subquery.id = mt.other_id)"
+  },
+  {
+   "sql": "CREATE FUNCTION foo(@bar INTEGER) RETURNS @foo TABLE (x INTEGER, y NUMERIC) AS RETURN SELECT 1"
+  },
+  {
+   "sql": "CREATE FUNCTION foo() RETURNS @contacts TABLE (first_name VARCHAR(50), phone VARCHAR(25)) AS SELECT @fname, @phone"
+  }
+ ],
+ "read": [
+  {
+   "sql": "CHARINDEX(x, y, 9)",
+   "input_dialect": "spark",
+   "input_sql": "LOCATE(x, y, 9)"
+  },
+  {
+   "sql": "CHARINDEX(x, y)",
+   "input_dialect": "spark",
+   "input_sql": "LOCATE(x, y)"
+  },
+  {
+   "sql": "CHARINDEX('sub', 'testsubstring', 3)",
+   "input_dialect": "spark",
+   "input_sql": "LOCATE('sub', 'testsubstring', 3)"
+  },
+  {
+   "sql": "CHARINDEX('sub', 'testsubstring')",
+   "input_dialect": "spark",
+   "input_sql": "LOCATE('sub', 'testsubstring')"
+  },
+  {
+   "sql": "SELECT COUNT_BIG(1) FROM x",
+   "input_dialect": "duckdb",
+   "input_sql": "SELECT COUNT(1) FROM x"
+  },
+  {
+   "sql": "SELECT COUNT_BIG(1) FROM x",
+   "input_dialect": "spark",
+   "input_sql": "SELECT COUNT(1) FROM x"
+  },
+  {
+   "sql": "SELECT DATEPART(YEAR, CAST('2017-01-01' AS DATE))",
+   "input_dialect": "postgres",
+   "input_sql": "SELECT DATE_PART('YEAR', '2017-01-01'::DATE)"
+  },
+  {
+   "sql": "SELECT DATEPART(month, CAST('2017-03-01' AS DATE))",
+   "input_dialect": "postgres",
+   "input_sql": "SELECT DATE_PART('month', '2017-03-01'::DATE)"
+  },
+  {
+   "sql": "SELECT DATEPART(day, CAST('2017-01-02' AS DATE))",
+   "input_dialect": "postgres",
+   "input_sql": "SELECT DATE_PART('day', '2017-01-02'::DATE)"
+  },
+  {
+   "sql": "CREATE TABLE [#temptest] (name INTEGER)",
+   "input_dialect": "duckdb",
+   "input_sql": "CREATE TEMPORARY TABLE 'temptest' (name INTEGER)"
+  },
+  {
+   "sql": "CREATE TABLE [#temptest] (name INTEGER)",
+   "input_dialect": "tsql",
+   "input_sql": "CREATE TABLE [#temptest] (name INTEGER)"
+  },
+  {
+   "sql": "CREATE TABLE tbl (id INTEGER IDENTITY PRIMARY KEY)",
+   "input_dialect": "mysql",
+   "input_sql": "CREATE TABLE tbl (id INT AUTO_INCREMENT PRIMARY KEY)"
+  },
+  {
+   "sql": "CREATE TABLE tbl (id INTEGER IDENTITY PRIMARY KEY)",
+   "input_dialect": "tsql",
+   "input_sql": "CREATE TABLE tbl (id INTEGER IDENTITY PRIMARY KEY)"
+  },
+  {
+   "sql": "CREATE TABLE tbl (id INTEGER NOT NULL IDENTITY(10, 1) PRIMARY KEY)",
+   "input_dialect": "postgres",
+   "input_sql": "CREATE TABLE tbl (id INT NOT NULL GENERATED ALWAYS AS IDENTITY (START WITH 10) PRIMARY KEY)"
+  },
+  {
+   "sql": "CREATE TABLE tbl (id INTEGER NOT NULL IDENTITY(10, 1) PRIMARY KEY)",
+   "input_dialect": "tsql",
+   "input_sql": "CREATE TABLE tbl (id INTEGER NOT NULL IDENTITY(10, 1) PRIMARY KEY)"
+  },
+  {
+   "sql": "SELECT * INTO foo.bar.baz FROM (SELECT * FROM a.b.c) AS temp",
+   "input_dialect": "",
+   "input_sql": "CREATE TABLE foo.bar.baz AS SELECT * FROM a.b.c"
+  },
+  {
+   "sql": "SELECT * INTO foo.bar.baz FROM (SELECT * FROM a.b.c) AS temp",
+   "input_dialect": "duckdb",
+   "input_sql": "CREATE TABLE foo.bar.baz AS (SELECT * FROM a.b.c)"
+  },
+  {
+   "sql": "IF NOT EXISTS (SELECT * FROM sys.indexes WHERE object_id = object_id('db.tbl') AND name = 'idx') EXEC('CREATE INDEX idx ON db.tbl')",
+   "input_dialect": "",
+   "input_sql": "CREATE INDEX IF NOT EXISTS idx ON db.tbl"
+  },
+  {
+   "sql": "IF NOT EXISTS (SELECT * FROM INFORMATION_SCHEMA.SCHEMATA WHERE SCHEMA_NAME = 'foo') EXEC('CREATE SCHEMA foo')",
+   "input_dialect": "",
+   "input_sql": "CREATE SCHEMA IF NOT EXISTS foo"
+  },
+  {
+   "sql": "IF NOT EXISTS (SELECT * FROM INFORMATION_SCHEMA.TABLES WHERE TABLE_NAME = 'baz' AND TABLE_SCHEMA = 'bar' AND TABLE_CATALOG = 'foo') EXEC('CREATE TABLE foo.bar.baz (a INTEGER)')",
+   "input_dialect": "",
+   "input_sql": "CREATE TABLE IF NOT EXISTS foo.bar.baz (a INTEGER)"
+  },
+  {
+   "sql": "IF NOT EXISTS (SELECT * FROM INFORMATION_SCHEMA.TABLES WHERE TABLE_NAME = 'baz' AND TABLE_SCHEMA = 'bar' AND TABLE_CATALOG = 'foo') EXEC('SELECT * INTO foo.bar.baz FROM (SELECT ''2020'' AS z FROM a.b.c) AS temp')",
+   "input_dialect": "",
+   "input_sql": "CREATE TABLE IF NOT EXISTS foo.bar.baz AS SELECT '2020' AS z FROM a.b.c"
+  },
+  {
+   "sql": "IF NOT EXISTS (SELECT * FROM INFORMATION_SCHEMA.TABLES WHERE TABLE_NAME = 'baz' AND TABLE_SCHEMA = 'bar' AND TABLE_CATALOG = 'foo') EXEC('WITH cte1 AS (SELECT 1 AS col_a), cte2 AS (SELECT 1 AS col_b) SELECT * INTO foo.bar.baz FROM (SELECT col_a FROM cte1 UNION ALL SELECT col_b FROM cte2) AS temp')",
+   "input_dialect": "",
+   "input_sql": "CREATE TABLE IF NOT EXISTS foo.bar.baz AS WITH cte1 AS (SELECT 1 AS col_a), cte2 AS (SELECT 1 AS col_b) SELECT col_a FROM cte1 UNION ALL SELECT col_b FROM cte2"
+  },
+  {
+   "sql": "CREATE OR ALTER VIEW a.b AS SELECT 1",
+   "input_dialect": "",
+   "input_sql": "CREATE OR REPLACE VIEW a.b AS SELECT 1"
+  },
+  {
+   "sql": "ALTER TABLE a ADD b INTEGER, c INTEGER",
+   "input_dialect": "",
+   "input_sql": "ALTER TABLE a ADD COLUMN b INT, ADD COLUMN c INT"
+  },
+  {
+   "sql": "ALTER TABLE a ALTER COLUMN b INTEGER",
+   "input_dialect": "",
+   "input_sql": "ALTER TABLE a ALTER COLUMN b INT"
+  },
+  {
+   "sql": "EOMONTH(GETDATE())",
+   "input_dialect": "spark",
+   "input_sql": "LAST_DAY(CURRENT_TIMESTAMP())"
+  },
+  {
+   "sql": "SELECT * FROM t FOR JSON AUTO",
+   "input_dialect": "tsql",
+   "input_sql": "SELECT * FROM t FOR JSON AUTO"
+  },
+  {
+   "sql": "CREATE TABLE [#temptest] (name INTEGER)",
+   "input_dialect": "duckdb",
+   "input_sql": "CREATE TEMPORARY TABLE 'temptest' (name INTEGER)"
+  },
+  {
+   "sql": "LEN(x)",
+   "input_dialect": "",
+   "input_sql": "LENGTH(x)"
+  },
+  {
+   "sql": "RIGHT(x, 1)",
+   "input_dialect": "",
+   "input_sql": "RIGHT(CAST(x AS STRING), 1)"
+  },
+  {
+   "sql": "LEFT(x, 1)",
+   "input_dialect": "",
+   "input_sql": "LEFT(CAST(x AS STRING), 1)"
+  },
+  {
+   "sql": "SELECT NEXT VALUE FOR db.schema.sequence_name",
+   "input_dialect": "oracle",
+   "input_sql": "SELECT NEXT VALUE FOR db.schema.sequence_name"
+  },
+  {
+   "sql": "SELECT NEXT VALUE FOR db.schema.sequence_name",
+   "input_dialect": "tsql",
+   "input_sql": "SELECT NEXT VALUE FOR db.schema.sequence_name"
+  },
+  {
+   "sql": "SELECT e.employee_id FROM employees AS e LEFT JOIN employee_positions AS ep ON e.employee_id = ep.employee_id ORDER BY CASE WHEN e.employee_id IS NULL THEN 1 ELSE 0 END, e.employee_id",
+   "input_dialect": "duckdb",
+   "input_sql": "SELECT e.employee_id FROM employees e LEFT JOIN employee_positions ep ON e.employee_id = ep.employee_id ORDER BY employee_id"
+  },
+  {
+   "sql": "SELECT (-1) * col AS col FROM t1 LEFT JOIN t2 USING (id) ORDER BY CASE WHEN (-1) * col IS NULL THEN 1 ELSE 0 END, (-1) * col",
+   "input_dialect": "duckdb",
+   "input_sql": "SELECT (-1) * col AS col FROM t1 LEFT JOIN t2 USING(id) ORDER BY col"
+  },
+  {
+   "sql": "SELECT t1.x + t2.y AS s FROM t1 JOIN t2 ON t1.id = t2.id ORDER BY CASE WHEN t1.x + t2.y IS NULL THEN 1 ELSE 0 END, t1.x + t2.y",
+   "input_dialect": "duckdb",
+   "input_sql": "SELECT t1.x + t2.y AS s FROM t1 JOIN t2 ON t1.id = t2.id ORDER BY s"
+  },
+  {
+   "sql": "ROUND(3.14159, 2, 1)",
+   "input_dialect": "oracle",
+   "input_sql": "TRUNC(3.14159, 2)"
+  },
+  {
+   "sql": "ROUND(3.14159, 2, 1)",
+   "input_dialect": "postgres",
+   "input_sql": "TRUNC(3.14159, 2)"
+  },
+  {
+   "sql": "ROUND(3.14159, 2, 1)",
+   "input_dialect": "mysql",
+   "input_sql": "TRUNCATE(3.14159, 2)"
+  },
+  {
+   "sql": "SELECT PARSENAME('1.2.3', 0)",
+   "input_dialect": "spark",
+   "input_sql": "SELECT SPLIT_PART('1.2.3', '.', 4)"
+  },
+  {
+   "sql": "SELECT PARSENAME('1.2.3', 0)",
+   "input_dialect": "databricks",
+   "input_sql": "SELECT SPLIT_PART('1.2.3', '.', 4)"
+  },
+  {
+   "sql": "SELECT PARSENAME('1.2.3', 1)",
+   "input_dialect": "spark",
+   "input_sql": "SELECT SPLIT_PART('1.2.3', '.', 3)"
+  },
+  {
+   "sql": "SELECT PARSENAME('1.2.3', 1)",
+   "input_dialect": "databricks",
+   "input_sql": "SELECT SPLIT_PART('1.2.3', '.', 3)"
+  },
+  {
+   "sql": "SELECT PARSENAME('1.2.3', 2)",
+   "input_dialect": "spark",
+   "input_sql": "SELECT SPLIT_PART('1.2.3', '.', 2)"
+  },
+  {
+   "sql": "SELECT PARSENAME('1.2.3', 2)",
+   "input_dialect": "databricks",
+   "input_sql": "SELECT SPLIT_PART('1.2.3', '.', 2)"
+  },
+  {
+   "sql": "SELECT PARSENAME('1.2.3', 3)",
+   "input_dialect": "spark",
+   "input_sql": "SELECT SPLIT_PART('1.2.3', '.', 1)"
+  },
+  {
+   "sql": "SELECT PARSENAME('1.2.3', 3)",
+   "input_dialect": "databricks",
+   "input_sql": "SELECT SPLIT_PART('1.2.3', '.', 1)"
+  },
+  {
+   "sql": "WITH t1(c) AS (SELECT 1), t2 AS (SELECT CAST(c AS INTEGER) AS c FROM t1) SELECT * FROM t2",
+   "input_dialect": "duckdb",
+   "input_sql": "WITH t1(c) AS (SELECT 1), t2 AS (SELECT CAST(c AS INTEGER) FROM t1) SELECT * FROM t2"
+  },
+  {
+   "sql": "SELECT DISTINCT TOP 3 * FROM A",
+   "input_dialect": "spark",
+   "input_sql": "SELECT DISTINCT * FROM A LIMIT 3"
+  },
+  {
+   "sql": "WITH x AS (SELECT 1 AS [1]) SELECT TOP 0 * FROM (SELECT * FROM x UNION SELECT * FROM x) AS _l_0 ORDER BY 1",
+   "input_dialect": "",
+   "input_sql": "WITH x AS (SELECT 1) SELECT * FROM x UNION SELECT * FROM x ORDER BY 1 LIMIT 0"
+  },
+  {
+   "sql": "WITH A AS (SELECT 2 AS value), C AS (SELECT * FROM A) SELECT * INTO TEMP_NESTED_WITH FROM (SELECT * FROM C) AS temp",
+   "input_dialect": "snowflake",
+   "input_sql": "CREATE TABLE TEMP_NESTED_WITH AS WITH C AS (WITH A AS (SELECT 2 AS value) SELECT * FROM A) SELECT * FROM C"
+  },
+  {
+   "sql": "WITH A AS (SELECT 2 AS value), C AS (SELECT * FROM A) SELECT * INTO TEMP_NESTED_WITH FROM (SELECT * FROM C) AS temp",
+   "input_dialect": "tsql",
+   "input_sql": "WITH A AS (SELECT 2 AS value), C AS (SELECT * FROM A) SELECT * INTO TEMP_NESTED_WITH FROM (SELECT * FROM C) AS temp"
+  },
+  {
+   "sql": "SELECT IIF(cond <> 0, 'True', 'False')",
+   "input_dialect": "spark",
+   "input_sql": "SELECT IF(cond, 'True', 'False')"
+  },
+  {
+   "sql": "SELECT IIF(cond <> 0, 'True', 'False')",
+   "input_dialect": "sqlite",
+   "input_sql": "SELECT IIF(cond, 'True', 'False')"
+  },
+  {
+   "sql": "SELECT IIF(cond <> 0, 'True', 'False')",
+   "input_dialect": "tsql",
+   "input_sql": "SELECT IIF(cond <> 0, 'True', 'False')"
+  },
+  {
+   "sql": "SELECT TRIM(BOTH 'a' FROM a)",
+   "input_dialect": "mysql",
+   "input_sql": "SELECT TRIM(BOTH 'a' FROM a)"
+  },
+  {
+   "sql": "SELECT TIMEFROMPARTS(23, 59, 59, 0, 0)",
+   "input_dialect": "duckdb",
+   "input_sql": "SELECT MAKE_TIME(23, 59, 59)"
+  },
+  {
+   "sql": "SELECT TIMEFROMPARTS(23, 59, 59, 0, 0)",
+   "input_dialect": "mysql",
+   "input_sql": "SELECT MAKETIME(23, 59, 59)"
+  },
+  {
+   "sql": "SELECT TIMEFROMPARTS(23, 59, 59, 0, 0)",
+   "input_dialect": "postgres",
+   "input_sql": "SELECT MAKE_TIME(23, 59, 59)"
+  },
+  {
+   "sql": "SELECT TIMEFROMPARTS(23, 59, 59, 0, 0)",
+   "input_dialect": "snowflake",
+   "input_sql": "SELECT TIME_FROM_PARTS(23, 59, 59)"
+  },
+  {
+   "sql": "SELECT DATETIMEFROMPARTS(2013, 4, 5, 12, 00, 00, 0)",
+   "input_dialect": "snowflake",
+   "input_sql": "SELECT TIMESTAMP_FROM_PARTS(2013, 4, 5, 12, 00, 00, 987654321)"
+  },
+  {
+   "sql": "SELECT TOP 1 * FROM (SELECT x FROM t1 UNION ALL SELECT x FROM t2) AS _l_0",
+   "input_dialect": "",
+   "input_sql": "SELECT x FROM t1 UNION ALL SELECT x FROM t2 LIMIT 1"
+  },
+  {
+   "sql": "WITH t(c) AS (SELECT 1) SELECT * INTO foo FROM (SELECT c AS c FROM t) AS temp",
+   "input_dialect": "duckdb",
+   "input_sql": "CREATE TABLE foo AS WITH t(c) AS (SELECT 1) SELECT c FROM t"
+  },
+  {
+   "sql": "WITH t(c) AS (SELECT 1) SELECT c INTO #foo FROM t",
+   "input_dialect": "tsql",
+   "input_sql": "WITH t(c) AS (SELECT 1) SELECT c INTO #foo FROM t"
+  },
+  {
+   "sql": "WITH t(c) AS (SELECT 1) SELECT c INTO #foo FROM t",
+   "input_dialect": "postgres",
+   "input_sql": "WITH t(c) AS (SELECT 1) SELECT c INTO TEMPORARY foo FROM t"
+  },
+  {
+   "sql": "WITH y AS (SELECT 2 AS c) INSERT INTO t SELECT * FROM y",
+   "input_dialect": "duckdb",
+   "input_sql": "WITH y AS (SELECT 2 AS c) INSERT INTO t SELECT * FROM y"
+  },
+  {
+   "sql": "WITH t(c) AS (SELECT 1) SELECT 1 AS c UNION (SELECT c FROM t)",
+   "input_dialect": "duckdb",
+   "input_sql": "SELECT 1 AS c UNION (WITH t(c) AS (SELECT 1) SELECT c FROM t)"
+  },
+  {
+   "sql": "WITH t(c) AS (SELECT 1) MERGE INTO x AS z USING (SELECT c AS c FROM t) AS y ON a = b WHEN MATCHED THEN UPDATE SET a = y.b",
+   "input_dialect": "postgres",
+   "input_sql": "MERGE INTO x AS z USING (WITH t(c) AS (SELECT 1) SELECT c FROM t) AS y ON a = b WHEN MATCHED THEN UPDATE SET a = y.b"
+  },
+  {
+   "sql": "WITH t(n) AS (SELECT 1 AS n UNION ALL SELECT n + 1 AS n FROM t WHERE n < 4) SELECT * FROM (SELECT SUM(n) AS s4 FROM t) AS subq",
+   "input_dialect": "duckdb",
+   "input_sql": "SELECT * FROM (WITH RECURSIVE t(n) AS (SELECT 1 AS n UNION ALL SELECT n + 1 AS n FROM t WHERE n < 4) SELECT SUM(n) AS s4 FROM t) AS subq"
+  },
+  {
+   "sql": "CREATE TABLE #mytemptable (a INTEGER)",
+   "input_dialect": "duckdb",
+   "input_sql": "CREATE TEMPORARY TABLE mytemptable (a INT)"
+  },
+  {
+   "sql": "SELECT * FROM t ORDER BY (SELECT NULL) OFFSET 2 ROWS",
+   "input_dialect": "postgres",
+   "input_sql": "SELECT * FROM t OFFSET 2"
+  },
+  {
+   "sql": "SELECT * FROM t ORDER BY (SELECT NULL) OFFSET 5 ROWS FETCH FIRST 10 ROWS ONLY",
+   "input_dialect": "duckdb",
+   "input_sql": "SELECT * FROM t LIMIT 10 OFFSET 5"
+  },
+  {
+   "sql": "SELECT * FROM t ORDER BY (SELECT NULL) OFFSET 5 ROWS FETCH FIRST 10 ROWS ONLY",
+   "input_dialect": "sqlite",
+   "input_sql": "SELECT * FROM t LIMIT 5, 10"
+  },
+  {
+   "sql": "SELECT * FROM t ORDER BY (SELECT NULL) OFFSET 5 ROWS FETCH FIRST 10 ROWS ONLY",
+   "input_dialect": "tsql",
+   "input_sql": "SELECT * FROM t ORDER BY (SELECT NULL) OFFSET 5 ROWS FETCH FIRST 10 ROWS ONLY"
+  },
+  {
+   "sql": "HASHBYTES('SHA1', x)",
+   "input_dialect": "snowflake",
+   "input_sql": "SHA1(x)"
+  },
+  {
+   "sql": "HASHBYTES('SHA1', x)",
+   "input_dialect": "spark",
+   "input_sql": "SHA(x)"
+  },
+  {
+   "sql": "HASHBYTES('SHA2_256', x)",
+   "input_dialect": "spark",
+   "input_sql": "SHA2(x, 256)"
+  },
+  {
+   "sql": "HASHBYTES('SHA2_512', x)",
+   "input_dialect": "spark",
+   "input_sql": "SHA2(x, 512)"
+  },
+  {
+   "sql": "HASHBYTES('MD5', 'x')",
+   "input_dialect": "spark",
+   "input_sql": "MD5('x')"
+  },
+  {
+   "sql": "STDEV(x)",
+   "input_dialect": "",
+   "input_sql": "STDDEV(x)"
+  },
+  {
+   "sql": "CAST(x AS ROWVERSION)",
+   "input_dialect": "tsql",
+   "input_sql": "CAST(x AS TIMESTAMP)"
+  },
+  {
+   "sql": "CAST(x AS SMALLDATETIME)",
+   "input_dialect": "",
+   "input_sql": "CAST(x AS SMALLDATETIME)"
+  },
+  {
+   "sql": "CAST(x AS DATETIME)",
+   "input_dialect": "",
+   "input_sql": "CAST(x AS DATETIME)"
+  },
+  {
+   "sql": "CAST(x AS DATETIME2)",
+   "input_dialect": "",
+   "input_sql": "CAST(x AS DATETIME2)"
+  },
+  {
+   "sql": "CREATE TABLE t (col1 DATETIME2(2))",
+   "input_dialect": "snowflake",
+   "input_sql": "CREATE TABLE t (col1 TIMESTAMP_NTZ(2))"
+  },
+  {
+   "sql": "CAST(X AS TINYINT)",
+   "input_dialect": "duckdb",
+   "input_sql": "CAST(X AS UTINYINT)"
+  }
+ ],
+ "write": [
+  {
+   "sql": "DATEADD(year, 50, '2006-07-31')",
+   "output_dialect": "bigquery",
+   "output_sql": "DATE_ADD('2006-07-31', INTERVAL 50 YEAR)"
+  },
+  {
+   "sql": "SELECT DATEADD(year, 1, '2017/08/25')",
+   "output_dialect": "spark",
+   "output_sql": "SELECT ADD_MONTHS('2017/08/25', 12)"
+  },
+  {
+   "sql": "SELECT DATEADD(qq, 1, '2017/08/25')",
+   "output_dialect": "spark",
+   "output_sql": "SELECT ADD_MONTHS('2017/08/25', 3)"
+  },
+  {
+   "sql": "SELECT DATEADD(wk, 1, '2017/08/25')",
+   "output_dialect": "spark",
+   "output_sql": "SELECT DATE_ADD('2017/08/25', 7)"
+  },
+  {
+   "sql": "SELECT DATEADD(wk, 1, '2017/08/25')",
+   "output_dialect": "databricks",
+   "output_sql": "SELECT DATEADD(WEEK, 1, '2017/08/25')"
+  },
+  {
+   "sql": "CHARINDEX(x, y, 9)",
+   "output_dialect": "spark",
+   "output_sql": "LOCATE(x, y, 9)"
+  },
+  {
+   "sql": "CHARINDEX(x, y, 9)",
+   "output_dialect": "tsql",
+   "output_sql": "CHARINDEX(x, y, 9)"
+  },
+  {
+   "sql": "CHARINDEX(x, y)",
+   "output_dialect": "spark",
+   "output_sql": "LOCATE(x, y)"
+  },
+  {
+   "sql": "CHARINDEX(x, y)",
+   "output_dialect": "tsql",
+   "output_sql": "CHARINDEX(x, y)"
+  },
+  {
+   "sql": "CHARINDEX('sub', 'testsubstring', 3)",
+   "output_dialect": "spark",
+   "output_sql": "LOCATE('sub', 'testsubstring', 3)"
+  },
+  {
+   "sql": "CHARINDEX('sub', 'testsubstring', 3)",
+   "output_dialect": "tsql",
+   "output_sql": "CHARINDEX('sub', 'testsubstring', 3)"
+  },
+  {
+   "sql": "CHARINDEX('sub', 'testsubstring')",
+   "output_dialect": "spark",
+   "output_sql": "LOCATE('sub', 'testsubstring')"
+  },
+  {
+   "sql": "CHARINDEX('sub', 'testsubstring')",
+   "output_dialect": "tsql",
+   "output_sql": "CHARINDEX('sub', 'testsubstring')"
+  },
+  {
+   "sql": "COMMIT",
+   "output_dialect": "tsql",
+   "output_sql": "COMMIT TRANSACTION"
+  },
+  {
+   "sql": "COMMIT TRAN",
+   "output_dialect": "tsql",
+   "output_sql": "COMMIT TRANSACTION"
+  },
+  {
+   "sql": "CONVERT(NVARCHAR(200), x)",
+   "output_dialect": "spark",
+   "output_sql": "CAST(x AS VARCHAR(200))"
+  },
+  {
+   "sql": "CONVERT(NVARCHAR(200), x)",
+   "output_dialect": "tsql",
+   "output_sql": "CONVERT(NVARCHAR(200), x)"
+  },
+  {
+   "sql": "CONVERT(NVARCHAR, x)",
+   "output_dialect": "spark",
+   "output_sql": "CAST(x AS VARCHAR(30))"
+  },
+  {
+   "sql": "CONVERT(NVARCHAR, x)",
+   "output_dialect": "tsql",
+   "output_sql": "CONVERT(NVARCHAR, x)"
+  },
+  {
+   "sql": "CONVERT(NVARCHAR(MAX), x)",
+   "output_dialect": "spark",
+   "output_sql": "CAST(x AS STRING)"
+  },
+  {
+   "sql": "CONVERT(NVARCHAR(MAX), x)",
+   "output_dialect": "tsql",
+   "output_sql": "CONVERT(NVARCHAR(MAX), x)"
+  },
+  {
+   "sql": "CONVERT(VARCHAR(200), x)",
+   "output_dialect": "spark",
+   "output_sql": "CAST(x AS VARCHAR(200))"
+  },
+  {
+   "sql": "CONVERT(VARCHAR(200), x)",
+   "output_dialect": "tsql",
+   "output_sql": "CONVERT(VARCHAR(200), x)"
+  },
+  {
+   "sql": "CONVERT(VARCHAR, x)",
+   "output_dialect": "spark",
+   "output_sql": "CAST(x AS VARCHAR(30))"
+  },
+  {
+   "sql": "CONVERT(VARCHAR, x)",
+   "output_dialect": "tsql",
+   "output_sql": "CONVERT(VARCHAR, x)"
+  },
+  {
+   "sql": "CONVERT(VARCHAR(MAX), x)",
+   "output_dialect": "spark",
+   "output_sql": "CAST(x AS STRING)"
+  },
+  {
+   "sql": "CONVERT(VARCHAR(MAX), x)",
+   "output_dialect": "tsql",
+   "output_sql": "CONVERT(VARCHAR(MAX), x)"
+  },
+  {
+   "sql": "CONVERT(CHAR(40), x)",
+   "output_dialect": "spark",
+   "output_sql": "CAST(x AS CHAR(40))"
+  },
+  {
+   "sql": "CONVERT(CHAR(40), x)",
+   "output_dialect": "tsql",
+   "output_sql": "CONVERT(CHAR(40), x)"
+  },
+  {
+   "sql": "CONVERT(CHAR, x)",
+   "output_dialect": "spark",
+   "output_sql": "CAST(x AS CHAR(30))"
+  },
+  {
+   "sql": "CONVERT(CHAR, x)",
+   "output_dialect": "tsql",
+   "output_sql": "CONVERT(CHAR, x)"
+  },
+  {
+   "sql": "CONVERT(NCHAR(40), x)",
+   "output_dialect": "spark",
+   "output_sql": "CAST(x AS CHAR(40))"
+  },
+  {
+   "sql": "CONVERT(NCHAR(40), x)",
+   "output_dialect": "tsql",
+   "output_sql": "CONVERT(NCHAR(40), x)"
+  },
+  {
+   "sql": "CONVERT(NCHAR, x)",
+   "output_dialect": "spark",
+   "output_sql": "CAST(x AS CHAR(30))"
+  },
+  {
+   "sql": "CONVERT(NCHAR, x)",
+   "output_dialect": "tsql",
+   "output_sql": "CONVERT(NCHAR, x)"
+  },
+  {
+   "sql": "CONVERT(VARCHAR, x, 121)",
+   "output_dialect": "spark",
+   "output_sql": "CAST(DATE_FORMAT(x, 'yyyy-MM-dd HH:mm:ss.SSSSSS') AS VARCHAR(30))"
+  },
+  {
+   "sql": "CONVERT(VARCHAR, x, 121)",
+   "output_dialect": "tsql",
+   "output_sql": "CONVERT(VARCHAR, x, 121)"
+  },
+  {
+   "sql": "CONVERT(VARCHAR(40), x, 121)",
+   "output_dialect": "spark",
+   "output_sql": "CAST(DATE_FORMAT(x, 'yyyy-MM-dd HH:mm:ss.SSSSSS') AS VARCHAR(40))"
+  },
+  {
+   "sql": "CONVERT(VARCHAR(40), x, 121)",
+   "output_dialect": "tsql",
+   "output_sql": "CONVERT(VARCHAR(40), x, 121)"
+  },
+  {
+   "sql": "CONVERT(VARCHAR(MAX), x, 121)",
+   "output_dialect": "spark",
+   "output_sql": "CAST(DATE_FORMAT(x, 'yyyy-MM-dd HH:mm:ss.SSSSSS') AS STRING)"
+  },
+  {
+   "sql": "CONVERT(VARCHAR(MAX), x, 121)",
+   "output_dialect": "tsql",
+   "output_sql": "CONVERT(VARCHAR(MAX), x, 121)"
+  },
+  {
+   "sql": "CONVERT(NVARCHAR, x, 121)",
+   "output_dialect": "spark",
+   "output_sql": "CAST(DATE_FORMAT(x, 'yyyy-MM-dd HH:mm:ss.SSSSSS') AS VARCHAR(30))"
+  },
+  {
+   "sql": "CONVERT(NVARCHAR, x, 121)",
+   "output_dialect": "tsql",
+   "output_sql": "CONVERT(NVARCHAR, x, 121)"
+  },
+  {
+   "sql": "CONVERT(NVARCHAR(40), x, 121)",
+   "output_dialect": "spark",
+   "output_sql": "CAST(DATE_FORMAT(x, 'yyyy-MM-dd HH:mm:ss.SSSSSS') AS VARCHAR(40))"
+  },
+  {
+   "sql": "CONVERT(NVARCHAR(40), x, 121)",
+   "output_dialect": "tsql",
+   "output_sql": "CONVERT(NVARCHAR(40), x, 121)"
+  },
+  {
+   "sql": "CONVERT(NVARCHAR(MAX), x, 121)",
+   "output_dialect": "spark",
+   "output_sql": "CAST(DATE_FORMAT(x, 'yyyy-MM-dd HH:mm:ss.SSSSSS') AS STRING)"
+  },
+  {
+   "sql": "CONVERT(NVARCHAR(MAX), x, 121)",
+   "output_dialect": "tsql",
+   "output_sql": "CONVERT(NVARCHAR(MAX), x, 121)"
+  },
+  {
+   "sql": "CONVERT(DATE, x, 121)",
+   "output_dialect": "spark",
+   "output_sql": "TO_DATE(x, 'yyyy-MM-dd HH:mm:ss.SSSSSS')"
+  },
+  {
+   "sql": "CONVERT(DATE, x, 121)",
+   "output_dialect": "tsql",
+   "output_sql": "CONVERT(DATE, x, 121)"
+  },
+  {
+   "sql": "CONVERT(DATETIME, x, 121)",
+   "output_dialect": "spark",
+   "output_sql": "TO_TIMESTAMP(x, 'yyyy-MM-dd HH:mm:ss.SSSSSS')"
+  },
+  {
+   "sql": "CONVERT(DATETIME, x, 121)",
+   "output_dialect": "tsql",
+   "output_sql": "CONVERT(DATETIME, x, 121)"
+  },
+  {
+   "sql": "CONVERT(DATETIME2, x, 121)",
+   "output_dialect": "spark",
+   "output_sql": "TO_TIMESTAMP(x, 'yyyy-MM-dd HH:mm:ss.SSSSSS')"
+  },
+  {
+   "sql": "CONVERT(DATETIME2, x, 121)",
+   "output_dialect": "tsql",
+   "output_sql": "CONVERT(DATETIME2, x, 121)"
+  },
+  {
+   "sql": "CONVERT(INT, x)",
+   "output_dialect": "spark",
+   "output_sql": "CAST(x AS INT)"
+  },
+  {
+   "sql": "CONVERT(INT, x)",
+   "output_dialect": "tsql",
+   "output_sql": "CONVERT(INTEGER, x)"
+  },
+  {
+   "sql": "CONVERT(INT, x, 121)",
+   "output_dialect": "spark",
+   "output_sql": "CAST(x AS INT)"
+  },
+  {
+   "sql": "CONVERT(INT, x, 121)",
+   "output_dialect": "tsql",
+   "output_sql": "CONVERT(INTEGER, x, 121)"
+  },
+  {
+   "sql": "TRY_CONVERT(NVARCHAR, x, 121)",
+   "output_dialect": "spark",
+   "output_sql": "TRY_CAST(DATE_FORMAT(x, 'yyyy-MM-dd HH:mm:ss.SSSSSS') AS VARCHAR(30))"
+  },
+  {
+   "sql": "TRY_CONVERT(NVARCHAR, x, 121)",
+   "output_dialect": "tsql",
+   "output_sql": "TRY_CONVERT(NVARCHAR, x, 121)"
+  },
+  {
+   "sql": "TRY_CONVERT(INT, x)",
+   "output_dialect": "spark",
+   "output_sql": "TRY_CAST(x AS INT)"
+  },
+  {
+   "sql": "TRY_CONVERT(INT, x)",
+   "output_dialect": "tsql",
+   "output_sql": "TRY_CONVERT(INTEGER, x)"
+  },
+  {
+   "sql": "TRY_CAST(x AS INT)",
+   "output_dialect": "spark",
+   "output_sql": "TRY_CAST(x AS INT)"
+  },
+  {
+   "sql": "TRY_CAST(x AS INT)",
+   "output_dialect": "tsql",
+   "output_sql": "TRY_CAST(x AS INTEGER)"
+  },
+  {
+   "sql": "SELECT CONVERT(VARCHAR(10), testdb.dbo.test.x, 120) y FROM testdb.dbo.test",
+   "output_dialect": "mysql",
+   "output_sql": "SELECT CAST(DATE_FORMAT(testdb.dbo.test.x, '%Y-%m-%d %T') AS CHAR(10)) AS y FROM testdb.dbo.test"
+  },
+  {
+   "sql": "SELECT CONVERT(VARCHAR(10), testdb.dbo.test.x, 120) y FROM testdb.dbo.test",
+   "output_dialect": "spark",
+   "output_sql": "SELECT CAST(DATE_FORMAT(testdb.dbo.test.x, 'yyyy-MM-dd HH:mm:ss') AS VARCHAR(10)) AS y FROM testdb.dbo.test"
+  },
+  {
+   "sql": "SELECT CONVERT(VARCHAR(10), testdb.dbo.test.x, 120) y FROM testdb.dbo.test",
+   "output_dialect": "tsql",
+   "output_sql": "SELECT CONVERT(VARCHAR(10), testdb.dbo.test.x, 120) AS y FROM testdb.dbo.test"
+  },
+  {
+   "sql": "SELECT CONVERT(VARCHAR(10), y.x) z FROM testdb.dbo.test y",
+   "output_dialect": "mysql",
+   "output_sql": "SELECT CAST(y.x AS CHAR(10)) AS z FROM testdb.dbo.test AS y"
+  },
+  {
+   "sql": "SELECT CONVERT(VARCHAR(10), y.x) z FROM testdb.dbo.test y",
+   "output_dialect": "spark",
+   "output_sql": "SELECT CAST(y.x AS VARCHAR(10)) AS z FROM testdb.dbo.test AS y"
+  },
+  {
+   "sql": "SELECT CONVERT(VARCHAR(10), y.x) z FROM testdb.dbo.test y",
+   "output_dialect": "tsql",
+   "output_sql": "SELECT CONVERT(VARCHAR(10), y.x) AS z FROM testdb.dbo.test AS y"
+  },
+  {
+   "sql": "SELECT CAST((SELECT x FROM y) AS VARCHAR) AS test",
+   "output_dialect": "spark",
+   "output_sql": "SELECT CAST((SELECT x FROM y) AS STRING) AS test"
+  },
+  {
+   "sql": "SELECT CAST((SELECT x FROM y) AS VARCHAR) AS test",
+   "output_dialect": "tsql",
+   "output_sql": "SELECT CAST((SELECT x FROM y) AS VARCHAR) AS test"
+  },
+  {
+   "sql": "SELECT COUNT_BIG(1) FROM x",
+   "output_dialect": "duckdb",
+   "output_sql": "SELECT COUNT(1) FROM x"
+  },
+  {
+   "sql": "SELECT COUNT_BIG(1) FROM x",
+   "output_dialect": "spark",
+   "output_sql": "SELECT COUNT(1) FROM x"
+  },
+  {
+   "sql": "SELECT COUNT_BIG(1) FROM x",
+   "output_dialect": "tsql",
+   "output_sql": "SELECT COUNT_BIG(1) FROM x"
+  },
+  {
+   "sql": "SELECT COUNT(1) FROM x",
+   "output_dialect": "duckdb",
+   "output_sql": "SELECT COUNT(1) FROM x"
+  },
+  {
+   "sql": "SELECT COUNT(1) FROM x",
+   "output_dialect": "spark",
+   "output_sql": "SELECT COUNT(1) FROM x"
+  },
+  {
+   "sql": "SELECT COUNT(1) FROM x",
+   "output_dialect": "tsql",
+   "output_sql": "SELECT COUNT(1) FROM x"
+  },
+  {
+   "sql": "SUSER_NAME()",
+   "output_dialect": "spark",
+   "output_sql": "CURRENT_USER()"
+  },
+  {
+   "sql": "SUSER_SNAME()",
+   "output_dialect": "spark",
+   "output_sql": "CURRENT_USER()"
+  },
+  {
+   "sql": "SYSTEM_USER()",
+   "output_dialect": "spark",
+   "output_sql": "CURRENT_USER()"
+  },
+  {
+   "sql": "SYSTEM_USER",
+   "output_dialect": "spark",
+   "output_sql": "CURRENT_USER()"
+  },
+  {
+   "sql": "SELECT DATEDIFF(quarter, 0, '2021-01-01')",
+   "output_dialect": "tsql",
+   "output_sql": "SELECT DATEDIFF(QUARTER, CAST('1900-01-01' AS DATETIME2), CAST('2021-01-01' AS DATETIME2))"
+  },
+  {
+   "sql": "SELECT DATEDIFF(quarter, 0, '2021-01-01')",
+   "output_dialect": "spark",
+   "output_sql": "SELECT DATEDIFF(QUARTER, CAST('1900-01-01' AS TIMESTAMP), CAST('2021-01-01' AS TIMESTAMP))"
+  },
+  {
+   "sql": "SELECT DATEDIFF(quarter, 0, '2021-01-01')",
+   "output_dialect": "duckdb",
+   "output_sql": "SELECT DATE_DIFF('QUARTER', CAST('1900-01-01' AS TIMESTAMP), CAST('2021-01-01' AS TIMESTAMP))"
+  },
+  {
+   "sql": "SELECT DATEDIFF(day, 1, '2021-01-01')",
+   "output_dialect": "tsql",
+   "output_sql": "SELECT DATEDIFF(DAY, CAST('1900-01-02' AS DATETIME2), CAST('2021-01-01' AS DATETIME2))"
+  },
+  {
+   "sql": "SELECT DATEDIFF(day, 1, '2021-01-01')",
+   "output_dialect": "spark",
+   "output_sql": "SELECT DATEDIFF(DAY, CAST('1900-01-02' AS TIMESTAMP), CAST('2021-01-01' AS TIMESTAMP))"
+  },
+  {
+   "sql": "SELECT DATEDIFF(day, 1, '2021-01-01')",
+   "output_dialect": "duckdb",
+   "output_sql": "SELECT DATE_DIFF('DAY', CAST('1900-01-02' AS TIMESTAMP), CAST('2021-01-01' AS TIMESTAMP))"
+  },
+  {
+   "sql": "SELECT DATEDIFF(year, '2020-01-01', '2021-01-01')",
+   "output_dialect": "tsql",
+   "output_sql": "SELECT DATEDIFF(YEAR, CAST('2020-01-01' AS DATETIME2), CAST('2021-01-01' AS DATETIME2))"
+  },
+  {
+   "sql": "SELECT DATEDIFF(year, '2020-01-01', '2021-01-01')",
+   "output_dialect": "spark",
+   "output_sql": "SELECT DATEDIFF(YEAR, CAST('2020-01-01' AS TIMESTAMP), CAST('2021-01-01' AS TIMESTAMP))"
+  },
+  {
+   "sql": "SELECT DATEDIFF(year, '2020-01-01', '2021-01-01')",
+   "output_dialect": "spark2",
+   "output_sql": "SELECT CAST(MONTHS_BETWEEN(CAST('2021-01-01' AS TIMESTAMP), CAST('2020-01-01' AS TIMESTAMP)) / 12 AS INT)"
+  },
+  {
+   "sql": "SELECT DATEDIFF(mm, 'start', 'end')",
+   "output_dialect": "databricks",
+   "output_sql": "SELECT DATEDIFF(MONTH, CAST('start' AS TIMESTAMP), CAST('end' AS TIMESTAMP))"
+  },
+  {
+   "sql": "SELECT DATEDIFF(mm, 'start', 'end')",
+   "output_dialect": "spark2",
+   "output_sql": "SELECT CAST(MONTHS_BETWEEN(CAST('end' AS TIMESTAMP), CAST('start' AS TIMESTAMP)) AS INT)"
+  },
+  {
+   "sql": "SELECT DATEDIFF(mm, 'start', 'end')",
+   "output_dialect": "tsql",
+   "output_sql": "SELECT DATEDIFF(MONTH, CAST('start' AS DATETIME2), CAST('end' AS DATETIME2))"
+  },
+  {
+   "sql": "SELECT DATEDIFF(quarter, 'start', 'end')",
+   "output_dialect": "databricks",
+   "output_sql": "SELECT DATEDIFF(QUARTER, CAST('start' AS TIMESTAMP), CAST('end' AS TIMESTAMP))"
+  },
+  {
+   "sql": "SELECT DATEDIFF(quarter, 'start', 'end')",
+   "output_dialect": "spark",
+   "output_sql": "SELECT DATEDIFF(QUARTER, CAST('start' AS TIMESTAMP), CAST('end' AS TIMESTAMP))"
+  },
+  {
+   "sql": "SELECT DATEDIFF(quarter, 'start', 'end')",
+   "output_dialect": "spark2",
+   "output_sql": "SELECT CAST(MONTHS_BETWEEN(CAST('end' AS TIMESTAMP), CAST('start' AS TIMESTAMP)) / 3 AS INT)"
+  },
+  {
+   "sql": "SELECT DATEDIFF(quarter, 'start', 'end')",
+   "output_dialect": "tsql",
+   "output_sql": "SELECT DATEDIFF(QUARTER, CAST('start' AS DATETIME2), CAST('end' AS DATETIME2))"
+  },
+  {
+   "sql": "SELECT DATEDIFF(DAY, CAST(a AS DATETIME2), CAST(b AS DATETIME2)) AS x FROM foo",
+   "output_dialect": "tsql",
+   "output_sql": "SELECT DATEDIFF(DAY, CAST(a AS DATETIME2), CAST(b AS DATETIME2)) AS x FROM foo"
+  },
+  {
+   "sql": "SELECT DATEDIFF(DAY, CAST(a AS DATETIME2), CAST(b AS DATETIME2)) AS x FROM foo",
+   "output_dialect": "clickhouse",
+   "output_sql": "SELECT DATE_DIFF(DAY, CAST(CAST(a AS Nullable(DateTime)) AS DateTime64(6)), CAST(CAST(b AS Nullable(DateTime)) AS DateTime64(6))) AS x FROM foo"
+  },
+  {
+   "sql": "SELECT DATEDIFF_BIG(quarter, 0, '2021-01-01')",
+   "output_dialect": "tsql",
+   "output_sql": "SELECT DATEDIFF_BIG(QUARTER, CAST('1900-01-01' AS DATETIME2), CAST('2021-01-01' AS DATETIME2))"
+  },
+  {
+   "sql": "SELECT DATEDIFF_BIG(quarter, 0, '2021-01-01')",
+   "output_dialect": "spark",
+   "output_sql": "SELECT DATEDIFF(QUARTER, CAST('1900-01-01' AS TIMESTAMP), CAST('2021-01-01' AS TIMESTAMP))"
+  },
+  {
+   "sql": "SELECT DATEDIFF_BIG(quarter, 0, '2021-01-01')",
+   "output_dialect": "duckdb",
+   "output_sql": "SELECT DATE_DIFF('QUARTER', CAST('1900-01-01' AS TIMESTAMP), CAST('2021-01-01' AS TIMESTAMP))"
+  },
+  {
+   "sql": "SELECT DATEDIFF_BIG(day, 1, '2021-01-01')",
+   "output_dialect": "tsql",
+   "output_sql": "SELECT DATEDIFF_BIG(DAY, CAST('1900-01-02' AS DATETIME2), CAST('2021-01-01' AS DATETIME2))"
+  },
+  {
+   "sql": "SELECT DATEDIFF_BIG(day, 1, '2021-01-01')",
+   "output_dialect": "spark",
+   "output_sql": "SELECT DATEDIFF(DAY, CAST('1900-01-02' AS TIMESTAMP), CAST('2021-01-01' AS TIMESTAMP))"
+  },
+  {
+   "sql": "SELECT DATEDIFF_BIG(day, 1, '2021-01-01')",
+   "output_dialect": "duckdb",
+   "output_sql": "SELECT DATE_DIFF('DAY', CAST('1900-01-02' AS TIMESTAMP), CAST('2021-01-01' AS TIMESTAMP))"
+  },
+  {
+   "sql": "SELECT DATEDIFF_BIG(year, '2020-01-01', '2021-01-01')",
+   "output_dialect": "tsql",
+   "output_sql": "SELECT DATEDIFF_BIG(YEAR, CAST('2020-01-01' AS DATETIME2), CAST('2021-01-01' AS DATETIME2))"
+  },
+  {
+   "sql": "SELECT DATEDIFF_BIG(year, '2020-01-01', '2021-01-01')",
+   "output_dialect": "spark",
+   "output_sql": "SELECT DATEDIFF(YEAR, CAST('2020-01-01' AS TIMESTAMP), CAST('2021-01-01' AS TIMESTAMP))"
+  },
+  {
+   "sql": "SELECT DATEDIFF_BIG(year, '2020-01-01', '2021-01-01')",
+   "output_dialect": "spark2",
+   "output_sql": "SELECT CAST(MONTHS_BETWEEN(CAST('2021-01-01' AS TIMESTAMP), CAST('2020-01-01' AS TIMESTAMP)) / 12 AS INT)"
+  },
+  {
+   "sql": "SELECT DATEDIFF_BIG(mm, 'start', 'end')",
+   "output_dialect": "databricks",
+   "output_sql": "SELECT DATEDIFF(MONTH, CAST('start' AS TIMESTAMP), CAST('end' AS TIMESTAMP))"
+  },
+  {
+   "sql": "SELECT DATEDIFF_BIG(mm, 'start', 'end')",
+   "output_dialect": "spark2",
+   "output_sql": "SELECT CAST(MONTHS_BETWEEN(CAST('end' AS TIMESTAMP), CAST('start' AS TIMESTAMP)) AS INT)"
+  },
+  {
+   "sql": "SELECT DATEDIFF_BIG(mm, 'start', 'end')",
+   "output_dialect": "tsql",
+   "output_sql": "SELECT DATEDIFF_BIG(MONTH, CAST('start' AS DATETIME2), CAST('end' AS DATETIME2))"
+  },
+  {
+   "sql": "SELECT DATEDIFF_BIG(quarter, 'start', 'end')",
+   "output_dialect": "databricks",
+   "output_sql": "SELECT DATEDIFF(QUARTER, CAST('start' AS TIMESTAMP), CAST('end' AS TIMESTAMP))"
+  },
+  {
+   "sql": "SELECT DATEDIFF_BIG(quarter, 'start', 'end')",
+   "output_dialect": "spark",
+   "output_sql": "SELECT DATEDIFF(QUARTER, CAST('start' AS TIMESTAMP), CAST('end' AS TIMESTAMP))"
+  },
+  {
+   "sql": "SELECT DATEDIFF_BIG(quarter, 'start', 'end')",
+   "output_dialect": "spark2",
+   "output_sql": "SELECT CAST(MONTHS_BETWEEN(CAST('end' AS TIMESTAMP), CAST('start' AS TIMESTAMP)) / 3 AS INT)"
+  },
+  {
+   "sql": "SELECT DATEDIFF_BIG(quarter, 'start', 'end')",
+   "output_dialect": "tsql",
+   "output_sql": "SELECT DATEDIFF_BIG(QUARTER, CAST('start' AS DATETIME2), CAST('end' AS DATETIME2))"
+  },
+  {
+   "sql": "SELECT DATEDIFF_BIG(DAY, CAST(a AS DATETIME2), CAST(b AS DATETIME2)) AS x FROM foo",
+   "output_dialect": "tsql",
+   "output_sql": "SELECT DATEDIFF_BIG(DAY, CAST(a AS DATETIME2), CAST(b AS DATETIME2)) AS x FROM foo"
+  },
+  {
+   "sql": "SELECT DATEDIFF_BIG(DAY, CAST(a AS DATETIME2), CAST(b AS DATETIME2)) AS x FROM foo",
+   "output_dialect": "clickhouse",
+   "output_sql": "SELECT DATE_DIFF(DAY, CAST(CAST(a AS Nullable(DateTime)) AS DateTime64(6)), CAST(CAST(b AS Nullable(DateTime)) AS DateTime64(6))) AS x FROM foo"
+  },
+  {
+   "sql": "SELECT DATEFROMPARTS('2020', 10, 01)",
+   "output_dialect": "spark",
+   "output_sql": "SELECT MAKE_DATE('2020', 10, 01)"
+  },
+  {
+   "sql": "SELECT DATEFROMPARTS('2020', 10, 01)",
+   "output_dialect": "tsql",
+   "output_sql": "SELECT DATEFROMPARTS('2020', 10, 01)"
+  },
+  {
+   "sql": "SELECT DATENAME(mm, '1970-01-01')",
+   "output_dialect": "spark",
+   "output_sql": "SELECT DATE_FORMAT(CAST('1970-01-01' AS TIMESTAMP), 'MMMM')"
+  },
+  {
+   "sql": "SELECT DATENAME(mm, '1970-01-01')",
+   "output_dialect": "tsql",
+   "output_sql": "SELECT FORMAT(CAST('1970-01-01' AS DATETIME2), 'MMMM')"
+  },
+  {
+   "sql": "SELECT DATENAME(dw, '1970-01-01')",
+   "output_dialect": "spark",
+   "output_sql": "SELECT DATE_FORMAT(CAST('1970-01-01' AS TIMESTAMP), 'EEEE')"
+  },
+  {
+   "sql": "SELECT DATENAME(dw, '1970-01-01')",
+   "output_dialect": "tsql",
+   "output_sql": "SELECT FORMAT(CAST('1970-01-01' AS DATETIME2), 'dddd')"
+  },
+  {
+   "sql": "SELECT DATEPART(month,'1970-01-01')",
+   "output_dialect": "spark",
+   "output_sql": "SELECT EXTRACT(month FROM '1970-01-01')"
+  },
+  {
+   "sql": "SELECT DATEPART(month,'1970-01-01')",
+   "output_dialect": "tsql",
+   "output_sql": "SELECT DATEPART(month, '1970-01-01')"
+  },
+  {
+   "sql": "SELECT DATEPART(YEAR, CAST('2017-01-01' AS DATE))",
+   "output_dialect": "postgres",
+   "output_sql": "SELECT EXTRACT(YEAR FROM CAST('2017-01-01' AS DATE))"
+  },
+  {
+   "sql": "SELECT DATEPART(YEAR, CAST('2017-01-01' AS DATE))",
+   "output_dialect": "spark",
+   "output_sql": "SELECT EXTRACT(YEAR FROM CAST('2017-01-01' AS DATE))"
+  },
+  {
+   "sql": "SELECT DATEPART(YEAR, CAST('2017-01-01' AS DATE))",
+   "output_dialect": "tsql",
+   "output_sql": "SELECT DATEPART(YEAR, CAST('2017-01-01' AS DATE))"
+  },
+  {
+   "sql": "SELECT DATEPART(month, CAST('2017-03-01' AS DATE))",
+   "output_dialect": "postgres",
+   "output_sql": "SELECT EXTRACT(month FROM CAST('2017-03-01' AS DATE))"
+  },
+  {
+   "sql": "SELECT DATEPART(month, CAST('2017-03-01' AS DATE))",
+   "output_dialect": "spark",
+   "output_sql": "SELECT EXTRACT(month FROM CAST('2017-03-01' AS DATE))"
+  },
+  {
+   "sql": "SELECT DATEPART(month, CAST('2017-03-01' AS DATE))",
+   "output_dialect": "tsql",
+   "output_sql": "SELECT DATEPART(month, CAST('2017-03-01' AS DATE))"
+  },
+  {
+   "sql": "SELECT DATEPART(day, CAST('2017-01-02' AS DATE))",
+   "output_dialect": "postgres",
+   "output_sql": "SELECT EXTRACT(day FROM CAST('2017-01-02' AS DATE))"
+  },
+  {
+   "sql": "SELECT DATEPART(day, CAST('2017-01-02' AS DATE))",
+   "output_dialect": "spark",
+   "output_sql": "SELECT EXTRACT(day FROM CAST('2017-01-02' AS DATE))"
+  },
+  {
+   "sql": "SELECT DATEPART(day, CAST('2017-01-02' AS DATE))",
+   "output_dialect": "tsql",
+   "output_sql": "SELECT DATEPART(day, CAST('2017-01-02' AS DATE))"
+  },
+  {
+   "sql": "SELECT DATETRUNC(month, 'foo')",
+   "output_dialect": "duckdb",
+   "output_sql": "SELECT DATE_TRUNC('MONTH', CAST('foo' AS TIMESTAMP))"
+  },
+  {
+   "sql": "SELECT DATETRUNC(month, 'foo')",
+   "output_dialect": "tsql",
+   "output_sql": "SELECT DATETRUNC(MONTH, CAST('foo' AS DATETIME2))"
+  },
+  {
+   "sql": "SELECT DATETRUNC(month, foo)",
+   "output_dialect": "duckdb",
+   "output_sql": "SELECT DATE_TRUNC('MONTH', foo)"
+  },
+  {
+   "sql": "SELECT DATETRUNC(month, foo)",
+   "output_dialect": "tsql",
+   "output_sql": "SELECT DATETRUNC(MONTH, foo)"
+  },
+  {
+   "sql": "SELECT DATETRUNC(year, CAST('foo1' AS date))",
+   "output_dialect": "duckdb",
+   "output_sql": "SELECT DATE_TRUNC('YEAR', CAST('foo1' AS DATE))"
+  },
+  {
+   "sql": "SELECT DATETRUNC(year, CAST('foo1' AS date))",
+   "output_dialect": "tsql",
+   "output_sql": "SELECT DATETRUNC(YEAR, CAST('foo1' AS DATE))"
+  },
+  {
+   "sql": "CREATE TABLE tbl (id INTEGER NOT NULL IDENTITY(10, 1) PRIMARY KEY)",
+   "output_dialect": "databricks",
+   "output_sql": "CREATE TABLE tbl (id BIGINT NOT NULL GENERATED BY DEFAULT AS IDENTITY (START WITH 10 INCREMENT BY 1) PRIMARY KEY)"
+  },
+  {
+   "sql": "CREATE TABLE tbl (id INTEGER NOT NULL IDENTITY(10, 1) PRIMARY KEY)",
+   "output_dialect": "postgres",
+   "output_sql": "CREATE TABLE tbl (id INT NOT NULL GENERATED BY DEFAULT AS IDENTITY (START WITH 10 INCREMENT BY 1) PRIMARY KEY)"
+  },
+  {
+   "sql": "CREATE TABLE x (a UNIQUEIDENTIFIER, b VARBINARY)",
+   "output_dialect": "duckdb",
+   "output_sql": "CREATE TABLE x (a UUID, b BLOB)"
+  },
+  {
+   "sql": "CREATE TABLE x (a UNIQUEIDENTIFIER, b VARBINARY)",
+   "output_dialect": "presto",
+   "output_sql": "CREATE TABLE x (a UUID, b VARBINARY)"
+  },
+  {
+   "sql": "CREATE TABLE x (a UNIQUEIDENTIFIER, b VARBINARY)",
+   "output_dialect": "spark",
+   "output_sql": "CREATE TABLE x (a STRING, b BINARY)"
+  },
+  {
+   "sql": "CREATE TABLE x (a UNIQUEIDENTIFIER, b VARBINARY)",
+   "output_dialect": "postgres",
+   "output_sql": "CREATE TABLE x (a UUID, b BYTEA)"
+  },
+  {
+   "sql": "CREATE OR ALTER VIEW a.b AS SELECT 1",
+   "output_dialect": "tsql",
+   "output_sql": "CREATE OR ALTER VIEW a.b AS SELECT 1"
+  },
+  {
+   "sql": "ALTER TABLE a ADD b INTEGER, c INTEGER",
+   "output_dialect": "",
+   "output_sql": "ALTER TABLE a ADD COLUMN b INT, ADD COLUMN c INT"
+  },
+  {
+   "sql": "ALTER TABLE a ADD b INTEGER, c INTEGER",
+   "output_dialect": "tsql",
+   "output_sql": "ALTER TABLE a ADD b INTEGER, c INTEGER"
+  },
+  {
+   "sql": "ALTER TABLE a ALTER COLUMN b INTEGER",
+   "output_dialect": "",
+   "output_sql": "ALTER TABLE a ALTER COLUMN b SET DATA TYPE INT"
+  },
+  {
+   "sql": "ALTER TABLE a ALTER COLUMN b INTEGER",
+   "output_dialect": "tsql",
+   "output_sql": "ALTER TABLE a ALTER COLUMN b INTEGER"
+  },
+  {
+   "sql": "CREATE TABLE #mytemp (a INTEGER, b CHAR(2), c TIME(4), d FLOAT(24))",
+   "output_dialect": "spark",
+   "output_sql": "CREATE TEMPORARY TABLE mytemp (a INT, b CHAR(2), c TIMESTAMP, d FLOAT) USING PARQUET"
+  },
+  {
+   "sql": "CREATE TABLE #mytemp (a INTEGER, b CHAR(2), c TIME(4), d FLOAT(24))",
+   "output_dialect": "tsql",
+   "output_sql": "CREATE TABLE #mytemp (a INTEGER, b CHAR(2), c TIME(4), d FLOAT(24))"
+  },
+  {
+   "sql": "EOMONTH(GETDATE())",
+   "output_dialect": "bigquery",
+   "output_sql": "LAST_DAY(CAST(CURRENT_TIMESTAMP() AS DATE))"
+  },
+  {
+   "sql": "EOMONTH(GETDATE())",
+   "output_dialect": "clickhouse",
+   "output_sql": "LAST_DAY(CAST(CURRENT_TIMESTAMP() AS Nullable(DATE)))"
+  },
+  {
+   "sql": "EOMONTH(GETDATE())",
+   "output_dialect": "duckdb",
+   "output_sql": "LAST_DAY(CAST(CURRENT_TIMESTAMP AS DATE))"
+  },
+  {
+   "sql": "EOMONTH(GETDATE())",
+   "output_dialect": "mysql",
+   "output_sql": "LAST_DAY(DATE(CURRENT_TIMESTAMP()))"
+  },
+  {
+   "sql": "EOMONTH(GETDATE())",
+   "output_dialect": "postgres",
+   "output_sql": "CAST(DATE_TRUNC('MONTH', CAST(CURRENT_TIMESTAMP AS DATE)) + INTERVAL '1 MONTH' - INTERVAL '1 DAY' AS DATE)"
+  },
+  {
+   "sql": "EOMONTH(GETDATE())",
+   "output_dialect": "presto",
+   "output_sql": "LAST_DAY_OF_MONTH(CAST(CAST(CURRENT_TIMESTAMP AS TIMESTAMP) AS DATE))"
+  },
+  {
+   "sql": "EOMONTH(GETDATE())",
+   "output_dialect": "redshift",
+   "output_sql": "LAST_DAY(CAST(GETDATE() AS DATE))"
+  },
+  {
+   "sql": "EOMONTH(GETDATE())",
+   "output_dialect": "snowflake",
+   "output_sql": "LAST_DAY(TO_DATE(CURRENT_TIMESTAMP()))"
+  },
+  {
+   "sql": "EOMONTH(GETDATE())",
+   "output_dialect": "spark",
+   "output_sql": "LAST_DAY(TO_DATE(CURRENT_TIMESTAMP()))"
+  },
+  {
+   "sql": "EOMONTH(GETDATE())",
+   "output_dialect": "tsql",
+   "output_sql": "EOMONTH(CAST(GETDATE() AS DATE))"
+  },
+  {
+   "sql": "EOMONTH(GETDATE(), -1)",
+   "output_dialect": "bigquery",
+   "output_sql": "LAST_DAY(DATE_ADD(CAST(CURRENT_TIMESTAMP() AS DATE), INTERVAL -1 MONTH))"
+  },
+  {
+   "sql": "EOMONTH(GETDATE(), -1)",
+   "output_dialect": "clickhouse",
+   "output_sql": "LAST_DAY(DATE_ADD(MONTH, -1, CAST(CURRENT_TIMESTAMP() AS Nullable(DATE))))"
+  },
+  {
+   "sql": "EOMONTH(GETDATE(), -1)",
+   "output_dialect": "duckdb",
+   "output_sql": "LAST_DAY(CAST(CURRENT_TIMESTAMP AS DATE) + INTERVAL (-1) MONTH)"
+  },
+  {
+   "sql": "EOMONTH(GETDATE(), -1)",
+   "output_dialect": "mysql",
+   "output_sql": "LAST_DAY(DATE_ADD(CURRENT_TIMESTAMP(), INTERVAL -1 MONTH))"
+  },
+  {
+   "sql": "EOMONTH(GETDATE(), -1)",
+   "output_dialect": "postgres",
+   "output_sql": "CAST(DATE_TRUNC('MONTH', CAST(CURRENT_TIMESTAMP AS DATE) + INTERVAL '-1 MONTH') + INTERVAL '1 MONTH' - INTERVAL '1 DAY' AS DATE)"
+  },
+  {
+   "sql": "EOMONTH(GETDATE(), -1)",
+   "output_dialect": "presto",
+   "output_sql": "LAST_DAY_OF_MONTH(DATE_ADD('MONTH', -1, CAST(CAST(CURRENT_TIMESTAMP AS TIMESTAMP) AS DATE)))"
+  },
+  {
+   "sql": "EOMONTH(GETDATE(), -1)",
+   "output_dialect": "redshift",
+   "output_sql": "LAST_DAY(DATEADD(MONTH, -1, CAST(GETDATE() AS DATE)))"
+  },
+  {
+   "sql": "EOMONTH(GETDATE(), -1)",
+   "output_dialect": "snowflake",
+   "output_sql": "LAST_DAY(DATEADD(MONTH, -1, TO_DATE(CURRENT_TIMESTAMP())))"
+  },
+  {
+   "sql": "EOMONTH(GETDATE(), -1)",
+   "output_dialect": "spark",
+   "output_sql": "LAST_DAY(ADD_MONTHS(TO_DATE(CURRENT_TIMESTAMP()), -1))"
+  },
+  {
+   "sql": "EOMONTH(GETDATE(), -1)",
+   "output_dialect": "tsql",
+   "output_sql": "EOMONTH(DATEADD(MONTH, -1, CAST(GETDATE() AS DATE)))"
+  },
+  {
+   "sql": "SELECT * FROM t FOR JSON AUTO",
+   "output_dialect": "tsql",
+   "output_sql": "SELECT * FROM t FOR JSON AUTO"
+  },
+  {
+   "sql": "SELECT * FROM t FOR JSON AUTO",
+   "output_dialect": "postgres",
+   "output_sql": "SELECT * FROM t"
+  },
+  {
+   "sql": "SELECT * FROM t FOR JSON AUTO",
+   "output_dialect": "duckdb",
+   "output_sql": "SELECT * FROM t"
+  },
+  {
+   "sql": "SELECT FORMAT(1000000.01,'###,###.###')",
+   "output_dialect": "spark",
+   "output_sql": "SELECT FORMAT_NUMBER(1000000.01, '###,###.###')"
+  },
+  {
+   "sql": "SELECT FORMAT(1000000.01,'###,###.###')",
+   "output_dialect": "tsql",
+   "output_sql": "SELECT FORMAT(1000000.01, '###,###.###')"
+  },
+  {
+   "sql": "SELECT FORMAT(1234567, 'f')",
+   "output_dialect": "spark",
+   "output_sql": "SELECT FORMAT_NUMBER(1234567, 'f')"
+  },
+  {
+   "sql": "SELECT FORMAT(1234567, 'f')",
+   "output_dialect": "tsql",
+   "output_sql": "SELECT FORMAT(1234567, 'f')"
+  },
+  {
+   "sql": "SELECT FORMAT('01-01-1991', 'dd.mm.yyyy')",
+   "output_dialect": "spark",
+   "output_sql": "SELECT DATE_FORMAT('01-01-1991', 'dd.mm.yyyy')"
+  },
+  {
+   "sql": "SELECT FORMAT('01-01-1991', 'dd.mm.yyyy')",
+   "output_dialect": "tsql",
+   "output_sql": "SELECT FORMAT('01-01-1991', 'dd.mm.yyyy')"
+  },
+  {
+   "sql": "SELECT FORMAT(date_col, 'dd.mm.yyyy')",
+   "output_dialect": "spark",
+   "output_sql": "SELECT DATE_FORMAT(date_col, 'dd.mm.yyyy')"
+  },
+  {
+   "sql": "SELECT FORMAT(date_col, 'dd.mm.yyyy')",
+   "output_dialect": "tsql",
+   "output_sql": "SELECT FORMAT(date_col, 'dd.mm.yyyy')"
+  },
+  {
+   "sql": "SELECT FORMAT(date_col, 'm')",
+   "output_dialect": "spark",
+   "output_sql": "SELECT DATE_FORMAT(date_col, 'MMMM d')"
+  },
+  {
+   "sql": "SELECT FORMAT(date_col, 'm')",
+   "output_dialect": "tsql",
+   "output_sql": "SELECT FORMAT(date_col, 'MMMM d')"
+  },
+  {
+   "sql": "SELECT FORMAT(num_col, 'c')",
+   "output_dialect": "spark",
+   "output_sql": "SELECT FORMAT_NUMBER(num_col, 'c')"
+  },
+  {
+   "sql": "SELECT FORMAT(num_col, 'c')",
+   "output_dialect": "tsql",
+   "output_sql": "SELECT FORMAT(num_col, 'c')"
+  },
+  {
+   "sql": "SELECT x FROM a INNER HASH JOIN b ON b.id = a.id",
+   "output_dialect": "spark",
+   "output_sql": "SELECT x FROM a INNER JOIN b ON b.id = a.id"
+  },
+  {
+   "sql": "SELECT x FROM a INNER LOOP JOIN b ON b.id = a.id",
+   "output_dialect": "spark",
+   "output_sql": "SELECT x FROM a INNER JOIN b ON b.id = a.id"
+  },
+  {
+   "sql": "SELECT x FROM a INNER REMOTE JOIN b ON b.id = a.id",
+   "output_dialect": "spark",
+   "output_sql": "SELECT x FROM a INNER JOIN b ON b.id = a.id"
+  },
+  {
+   "sql": "SELECT x FROM a INNER MERGE JOIN b ON b.id = a.id",
+   "output_dialect": "spark",
+   "output_sql": "SELECT x FROM a INNER JOIN b ON b.id = a.id"
+  },
+  {
+   "sql": "SELECT x FROM a WITH (NOLOCK)",
+   "output_dialect": "spark",
+   "output_sql": "SELECT x FROM a"
+  },
+  {
+   "sql": "SELECT x FROM a WITH (NOLOCK)",
+   "output_dialect": "tsql",
+   "output_sql": "SELECT x FROM a WITH (NOLOCK)"
+  },
+  {
+   "sql": "SELECT x FROM a WITH (NOLOCK)",
+   "output_dialect": "",
+   "output_sql": "SELECT x FROM a WITH (NOLOCK)"
+  },
+  {
+   "sql": "CREATE TABLE [#temptest] (name INTEGER)",
+   "output_dialect": "tsql",
+   "output_sql": "CREATE TABLE [#temptest] (name INTEGER)"
+  },
+  {
+   "sql": "CREATE TABLE [#temptest] (name INTEGER)",
+   "output_dialect": "duckdb",
+   "output_sql": "CREATE TEMPORARY TABLE \"temptest\" (name INT)"
+  },
+  {
+   "sql": "SELECT @x",
+   "output_dialect": "databricks",
+   "output_sql": "SELECT ${x}"
+  },
+  {
+   "sql": "SELECT @x",
+   "output_dialect": "hive",
+   "output_sql": "SELECT ${x}"
+  },
+  {
+   "sql": "SELECT @x",
+   "output_dialect": "spark",
+   "output_sql": "SELECT ${x}"
+  },
+  {
+   "sql": "SELECT @x",
+   "output_dialect": "tsql",
+   "output_sql": "SELECT @x"
+  },
+  {
+   "sql": "SELECT * FROM #mytemptable",
+   "output_dialect": "duckdb",
+   "output_sql": "SELECT * FROM mytemptable"
+  },
+  {
+   "sql": "SELECT * FROM #mytemptable",
+   "output_dialect": "spark",
+   "output_sql": "SELECT * FROM mytemptable"
+  },
+  {
+   "sql": "SELECT * FROM #mytemptable",
+   "output_dialect": "tsql",
+   "output_sql": "SELECT * FROM #mytemptable"
+  },
+  {
+   "sql": "SELECT * FROM ##mytemptable",
+   "output_dialect": "duckdb",
+   "output_sql": "SELECT * FROM mytemptable"
+  },
+  {
+   "sql": "SELECT * FROM ##mytemptable",
+   "output_dialect": "spark",
+   "output_sql": "SELECT * FROM mytemptable"
+  },
+  {
+   "sql": "SELECT * FROM ##mytemptable",
+   "output_dialect": "tsql",
+   "output_sql": "SELECT * FROM ##mytemptable"
+  },
+  {
+   "sql": "ISNULL(x, y)",
+   "output_dialect": "spark",
+   "output_sql": "COALESCE(x, y)"
+  },
+  {
+   "sql": "JSON_QUERY(r.JSON, '$.Attr_INT')",
+   "output_dialect": "spark",
+   "output_sql": "GET_JSON_OBJECT(r.JSON, '$.Attr_INT')"
+  },
+  {
+   "sql": "JSON_QUERY(r.JSON, '$.Attr_INT')",
+   "output_dialect": "tsql",
+   "output_sql": "ISNULL(JSON_QUERY(r.JSON, '$.Attr_INT'), JSON_VALUE(r.JSON, '$.Attr_INT'))"
+  },
+  {
+   "sql": "JSON_VALUE(r.JSON, '$.Attr_INT')",
+   "output_dialect": "spark",
+   "output_sql": "GET_JSON_OBJECT(r.JSON, '$.Attr_INT')"
+  },
+  {
+   "sql": "JSON_VALUE(r.JSON, '$.Attr_INT')",
+   "output_dialect": "tsql",
+   "output_sql": "ISNULL(JSON_QUERY(r.JSON, '$.Attr_INT'), JSON_VALUE(r.JSON, '$.Attr_INT'))"
+  },
+  {
+   "sql": "SELECT x.a, x.b, t.v, t.y FROM x CROSS APPLY (SELECT v, y FROM t) t(v, y)",
+   "output_dialect": "spark",
+   "output_sql": "SELECT x.a, x.b, t.v, t.y FROM x INNER JOIN LATERAL (SELECT v, y FROM t) AS t(v, y)"
+  },
+  {
+   "sql": "SELECT x.a, x.b, t.v, t.y FROM x CROSS APPLY (SELECT v, y FROM t) t(v, y)",
+   "output_dialect": "postgres",
+   "output_sql": "SELECT x.a, x.b, t.v, t.y FROM x INNER JOIN LATERAL (SELECT v, y FROM t) AS t(v, y) ON TRUE"
+  },
+  {
+   "sql": "SELECT x.a, x.b, t.v, t.y FROM x CROSS APPLY (SELECT v, y FROM t) t(v, y)",
+   "output_dialect": "tsql",
+   "output_sql": "SELECT x.a, x.b, t.v, t.y FROM x CROSS APPLY (SELECT v, y FROM t) AS t(v, y)"
+  },
+  {
+   "sql": "SELECT x.a, x.b, t.v, t.y FROM x OUTER APPLY (SELECT v, y FROM t) t(v, y)",
+   "output_dialect": "spark",
+   "output_sql": "SELECT x.a, x.b, t.v, t.y FROM x LEFT JOIN LATERAL (SELECT v, y FROM t) AS t(v, y)"
+  },
+  {
+   "sql": "SELECT x.a, x.b, t.v, t.y FROM x OUTER APPLY (SELECT v, y FROM t) t(v, y)",
+   "output_dialect": "postgres",
+   "output_sql": "SELECT x.a, x.b, t.v, t.y FROM x LEFT JOIN LATERAL (SELECT v, y FROM t) AS t(v, y) ON TRUE"
+  },
+  {
+   "sql": "SELECT x.a, x.b, t.v, t.y FROM x OUTER APPLY (SELECT v, y FROM t) t(v, y)",
+   "output_dialect": "tsql",
+   "output_sql": "SELECT x.a, x.b, t.v, t.y FROM x OUTER APPLY (SELECT v, y FROM t) AS t(v, y)"
+  },
+  {
+   "sql": "SELECT x.a, x.b, t.v, t.y, s.v, s.y FROM x OUTER APPLY (SELECT v, y FROM t) t(v, y) OUTER APPLY (SELECT v, y FROM t) s(v, y) LEFT JOIN z ON z.id = s.id",
+   "output_dialect": "spark",
+   "output_sql": "SELECT x.a, x.b, t.v, t.y, s.v, s.y FROM x LEFT JOIN LATERAL (SELECT v, y FROM t) AS t(v, y) LEFT JOIN LATERAL (SELECT v, y FROM t) AS s(v, y) LEFT JOIN z ON z.id = s.id"
+  },
+  {
+   "sql": "SELECT x.a, x.b, t.v, t.y, s.v, s.y FROM x OUTER APPLY (SELECT v, y FROM t) t(v, y) OUTER APPLY (SELECT v, y FROM t) s(v, y) LEFT JOIN z ON z.id = s.id",
+   "output_dialect": "postgres",
+   "output_sql": "SELECT x.a, x.b, t.v, t.y, s.v, s.y FROM x LEFT JOIN LATERAL (SELECT v, y FROM t) AS t(v, y) ON TRUE LEFT JOIN LATERAL (SELECT v, y FROM t) AS s(v, y) ON TRUE LEFT JOIN z ON z.id = s.id"
+  },
+  {
+   "sql": "SELECT x.a, x.b, t.v, t.y, s.v, s.y FROM x OUTER APPLY (SELECT v, y FROM t) t(v, y) OUTER APPLY (SELECT v, y FROM t) s(v, y) LEFT JOIN z ON z.id = s.id",
+   "output_dialect": "tsql",
+   "output_sql": "SELECT x.a, x.b, t.v, t.y, s.v, s.y FROM x OUTER APPLY (SELECT v, y FROM t) AS t(v, y) OUTER APPLY (SELECT v, y FROM t) AS s(v, y) LEFT JOIN z ON z.id = s.id"
+  },
+  {
+   "sql": "SELECT t.x, y.z FROM x CROSS APPLY tvfTest(t.x) y(z)",
+   "output_dialect": "spark",
+   "output_sql": "SELECT t.x, y.z FROM x INNER JOIN LATERAL TVFTEST(t.x) AS y(z)"
+  },
+  {
+   "sql": "SELECT t.x, y.z FROM x CROSS APPLY tvfTest(t.x) y(z)",
+   "output_dialect": "postgres",
+   "output_sql": "SELECT t.x, y.z FROM x INNER JOIN LATERAL TVFTEST(t.x) AS y(z) ON TRUE"
+  },
+  {
+   "sql": "SELECT t.x, y.z FROM x CROSS APPLY tvfTest(t.x) y(z)",
+   "output_dialect": "tsql",
+   "output_sql": "SELECT t.x, y.z FROM x CROSS APPLY TVFTEST(t.x) AS y(z)"
+  },
+  {
+   "sql": "SELECT t.x, y.z FROM x OUTER APPLY tvfTest(t.x)y(z)",
+   "output_dialect": "spark",
+   "output_sql": "SELECT t.x, y.z FROM x LEFT JOIN LATERAL TVFTEST(t.x) AS y(z)"
+  },
+  {
+   "sql": "SELECT t.x, y.z FROM x OUTER APPLY tvfTest(t.x)y(z)",
+   "output_dialect": "postgres",
+   "output_sql": "SELECT t.x, y.z FROM x LEFT JOIN LATERAL TVFTEST(t.x) AS y(z) ON TRUE"
+  },
+  {
+   "sql": "SELECT t.x, y.z FROM x OUTER APPLY tvfTest(t.x)y(z)",
+   "output_dialect": "tsql",
+   "output_sql": "SELECT t.x, y.z FROM x OUTER APPLY TVFTEST(t.x) AS y(z)"
+  },
+  {
+   "sql": "SELECT t.x, y.z FROM x OUTER APPLY a.b.tvfTest(t.x)y(z)",
+   "output_dialect": "spark",
+   "output_sql": "SELECT t.x, y.z FROM x LEFT JOIN LATERAL a.b.tvfTest(t.x) AS y(z)"
+  },
+  {
+   "sql": "SELECT t.x, y.z FROM x OUTER APPLY a.b.tvfTest(t.x)y(z)",
+   "output_dialect": "postgres",
+   "output_sql": "SELECT t.x, y.z FROM x LEFT JOIN LATERAL a.b.tvfTest(t.x) AS y(z) ON TRUE"
+  },
+  {
+   "sql": "SELECT t.x, y.z FROM x OUTER APPLY a.b.tvfTest(t.x)y(z)",
+   "output_dialect": "tsql",
+   "output_sql": "SELECT t.x, y.z FROM x OUTER APPLY a.b.tvfTest(t.x) AS y(z)"
+  },
+  {
+   "sql": "LEN(x)",
+   "output_dialect": "spark",
+   "output_sql": "LENGTH(CAST(x AS STRING))"
+  },
+  {
+   "sql": "RIGHT(x, 1)",
+   "output_dialect": "spark",
+   "output_sql": "RIGHT(CAST(x AS STRING), 1)"
+  },
+  {
+   "sql": "LEFT(x, 1)",
+   "output_dialect": "spark",
+   "output_sql": "LEFT(CAST(x AS STRING), 1)"
+  },
+  {
+   "sql": "LEN(1)",
+   "output_dialect": "tsql",
+   "output_sql": "LEN(1)"
+  },
+  {
+   "sql": "LEN(1)",
+   "output_dialect": "spark",
+   "output_sql": "LENGTH(CAST(1 AS STRING))"
+  },
+  {
+   "sql": "LEN('x')",
+   "output_dialect": "tsql",
+   "output_sql": "LEN('x')"
+  },
+  {
+   "sql": "LEN('x')",
+   "output_dialect": "spark",
+   "output_sql": "LENGTH('x')"
+  },
+  {
+   "sql": "SELECT NEXT VALUE FOR db.schema.sequence_name",
+   "output_dialect": "oracle",
+   "output_sql": "SELECT NEXT VALUE FOR db.schema.sequence_name"
+  },
+  {
+   "sql": "ROUND(3.14159, 2, 1)",
+   "output_dialect": "tsql",
+   "output_sql": "ROUND(3.14159, 2, 1)"
+  },
+  {
+   "sql": "SELECT [key], value FROM OPENJSON(@json,'$.path.to.\"sub-object\"')",
+   "output_dialect": "tsql",
+   "output_sql": "SELECT [key], value FROM OPENJSON(@json, '$.path.to.\"sub-object\"')"
+  },
+  {
+   "sql": "SELECT * FROM OPENJSON(@array) WITH (month VARCHAR(3), temp int, month_id tinyint '$.sql:identity()') as months",
+   "output_dialect": "tsql",
+   "output_sql": "SELECT * FROM OPENJSON(@array) WITH (month VARCHAR(3), temp INTEGER, month_id TINYINT '$.sql:identity()') AS months"
+  },
+  {
+   "sql": "\n            SELECT *\n            FROM OPENJSON ( @json )\n            WITH (\n                          Number   VARCHAR(200)   '$.Order.Number',\n                          Date     DATETIME       '$.Order.Date',\n                          Customer VARCHAR(200)   '$.AccountNumber',\n                          Quantity INT            '$.Item.Quantity',\n                          [Order]  NVARCHAR(MAX)  AS JSON\n             )\n            ",
+   "output_dialect": "tsql",
+   "pretty": true,
+   "output_sql": "SELECT\n  *\nFROM OPENJSON(@json) WITH (\n    Number VARCHAR(200) '$.Order.Number',\n    Date DATETIME '$.Order.Date',\n    Customer VARCHAR(200) '$.AccountNumber',\n    Quantity INTEGER '$.Item.Quantity',\n    [Order] NVARCHAR(MAX) AS JSON\n)"
+  },
+  {
+   "sql": "SELECT col FROM t OPTION(LABEL = 'foo')",
+   "output_dialect": "tsql",
+   "output_sql": "SELECT col FROM t OPTION(LABEL = 'foo')"
+  },
+  {
+   "sql": "SELECT col FROM t OPTION(LABEL = 'foo')",
+   "output_dialect": "databricks",
+   "unsupported": true
+  },
+  {
+   "sql": "SELECT PARSENAME('1.2.3', 0)",
+   "output_dialect": "spark",
+   "output_sql": "SELECT SPLIT_PART('1.2.3', '.', 4)"
+  },
+  {
+   "sql": "SELECT PARSENAME('1.2.3', 0)",
+   "output_dialect": "databricks",
+   "output_sql": "SELECT SPLIT_PART('1.2.3', '.', 4)"
+  },
+  {
+   "sql": "SELECT PARSENAME('1.2.3', 0)",
+   "output_dialect": "tsql",
+   "output_sql": "SELECT PARSENAME('1.2.3', 0)"
+  },
+  {
+   "sql": "SELECT PARSENAME('1.2.3', 1)",
+   "output_dialect": "spark",
+   "output_sql": "SELECT SPLIT_PART('1.2.3', '.', 3)"
+  },
+  {
+   "sql": "SELECT PARSENAME('1.2.3', 1)",
+   "output_dialect": "databricks",
+   "output_sql": "SELECT SPLIT_PART('1.2.3', '.', 3)"
+  },
+  {
+   "sql": "SELECT PARSENAME('1.2.3', 1)",
+   "output_dialect": "tsql",
+   "output_sql": "SELECT PARSENAME('1.2.3', 1)"
+  },
+  {
+   "sql": "SELECT PARSENAME('1.2.3', 2)",
+   "output_dialect": "spark",
+   "output_sql": "SELECT SPLIT_PART('1.2.3', '.', 2)"
+  },
+  {
+   "sql": "SELECT PARSENAME('1.2.3', 2)",
+   "output_dialect": "databricks",
+   "output_sql": "SELECT SPLIT_PART('1.2.3', '.', 2)"
+  },
+  {
+   "sql": "SELECT PARSENAME('1.2.3', 2)",
+   "output_dialect": "tsql",
+   "output_sql": "SELECT PARSENAME('1.2.3', 2)"
+  },
+  {
+   "sql": "SELECT PARSENAME('1.2.3', 3)",
+   "output_dialect": "spark",
+   "output_sql": "SELECT SPLIT_PART('1.2.3', '.', 1)"
+  },
+  {
+   "sql": "SELECT PARSENAME('1.2.3', 3)",
+   "output_dialect": "databricks",
+   "output_sql": "SELECT SPLIT_PART('1.2.3', '.', 1)"
+  },
+  {
+   "sql": "SELECT PARSENAME('1.2.3', 3)",
+   "output_dialect": "tsql",
+   "output_sql": "SELECT PARSENAME('1.2.3', 3)"
+  },
+  {
+   "sql": "SELECT SPLIT_PART('1,2,3', ',', 1)",
+   "output_dialect": "spark",
+   "output_sql": "SELECT SPLIT_PART('1,2,3', ',', 1)"
+  },
+  {
+   "sql": "SELECT SPLIT_PART('1,2,3', ',', 1)",
+   "output_dialect": "databricks",
+   "output_sql": "SELECT SPLIT_PART('1,2,3', ',', 1)"
+  },
+  {
+   "sql": "SELECT SPLIT_PART('1,2,3', ',', 1)",
+   "output_dialect": "tsql",
+   "unsupported": true
+  },
+  {
+   "sql": "WITH t AS (SELECT 'a.b.c' AS value, 1 AS idx) SELECT SPLIT_PART(value, '.', idx) FROM t",
+   "output_dialect": "spark",
+   "output_sql": "WITH t AS (SELECT 'a.b.c' AS value, 1 AS idx) SELECT SPLIT_PART(value, '.', idx) FROM t"
+  },
+  {
+   "sql": "WITH t AS (SELECT 'a.b.c' AS value, 1 AS idx) SELECT SPLIT_PART(value, '.', idx) FROM t",
+   "output_dialect": "databricks",
+   "output_sql": "WITH t AS (SELECT 'a.b.c' AS value, 1 AS idx) SELECT SPLIT_PART(value, '.', idx) FROM t"
+  },
+  {
+   "sql": "WITH t AS (SELECT 'a.b.c' AS value, 1 AS idx) SELECT SPLIT_PART(value, '.', idx) FROM t",
+   "output_dialect": "tsql",
+   "unsupported": true
+  },
+  {
+   "sql": "REPLICATE('x', 2)",
+   "output_dialect": "spark",
+   "output_sql": "REPEAT('x', 2)"
+  },
+  {
+   "sql": "REPLICATE('x', 2)",
+   "output_dialect": "tsql",
+   "output_sql": "REPLICATE('x', 2)"
+  },
+  {
+   "sql": "ROLLBACK",
+   "output_dialect": "tsql",
+   "output_sql": "ROLLBACK TRANSACTION"
+  },
+  {
+   "sql": "ROLLBACK TRAN",
+   "output_dialect": "tsql",
+   "output_sql": "ROLLBACK TRANSACTION"
+  },
+  {
+   "sql": "SET KEY VALUE",
+   "output_dialect": "tsql",
+   "output_sql": "SET KEY VALUE"
+  },
+  {
+   "sql": "SET KEY VALUE",
+   "output_dialect": "duckdb",
+   "output_sql": "SET KEY = VALUE"
+  },
+  {
+   "sql": "SET KEY VALUE",
+   "output_dialect": "spark",
+   "output_sql": "SET KEY = VALUE"
+  },
+  {
+   "sql": "SET @count = (SELECT COUNT(1) FROM x)",
+   "output_dialect": "databricks",
+   "output_sql": "SET count = (SELECT COUNT(1) FROM x)"
+  },
+  {
+   "sql": "SET @count = (SELECT COUNT(1) FROM x)",
+   "output_dialect": "tsql",
+   "output_sql": "SET @count = (SELECT COUNT(1) FROM x)"
+  },
+  {
+   "sql": "SET @count = (SELECT COUNT(1) FROM x)",
+   "output_dialect": "spark",
+   "output_sql": "SET count = (SELECT COUNT(1) FROM x)"
+  },
+  {
+   "sql": "SELECT N'test'",
+   "output_dialect": "spark",
+   "output_sql": "SELECT 'test'"
+  },
+  {
+   "sql": "SELECT n'test'",
+   "output_dialect": "spark",
+   "output_sql": "SELECT 'test'"
+  },
+  {
+   "sql": "SELECT '''test'''",
+   "output_dialect": "spark",
+   "output_sql": "SELECT '\\'test\\''"
+  },
+  {
+   "sql": "SELECT DISTINCT TOP 3 * FROM A",
+   "output_dialect": "spark",
+   "output_sql": "SELECT DISTINCT * FROM A LIMIT 3"
+  },
+  {
+   "sql": "SELECT DISTINCT TOP 3 * FROM A",
+   "output_dialect": "teradata",
+   "output_sql": "SELECT DISTINCT TOP 3 * FROM A"
+  },
+  {
+   "sql": "SELECT DISTINCT TOP 3 * FROM A",
+   "output_dialect": "tsql",
+   "output_sql": "SELECT DISTINCT TOP 3 * FROM A"
+  },
+  {
+   "sql": "SELECT TOP (3) * FROM A",
+   "output_dialect": "spark",
+   "output_sql": "SELECT * FROM A LIMIT 3"
+  },
+  {
+   "sql": "BEGIN TRAN",
+   "output_dialect": "tsql",
+   "output_sql": "BEGIN TRANSACTION"
+  },
+  {
+   "sql": "CREATE TABLE test_table([ID] [BIGINT] NOT NULL,[EffectiveFrom] [DATETIME2] (3) NOT NULL)",
+   "output_dialect": "spark",
+   "output_sql": "CREATE TABLE test_table (`ID` BIGINT NOT NULL, `EffectiveFrom` TIMESTAMP NOT NULL)"
+  },
+  {
+   "sql": "CREATE TABLE test_table([ID] [BIGINT] NOT NULL,[EffectiveFrom] [DATETIME2] (3) NOT NULL)",
+   "output_dialect": "tsql",
+   "output_sql": "CREATE TABLE test_table ([ID] BIGINT NOT NULL, [EffectiveFrom] DATETIME2(3) NOT NULL)"
+  },
+  {
+   "sql": "SELECT CONVERT(DATETIME, '2006-04-25T15:50:59.997', 126)",
+   "output_dialect": "duckdb",
+   "output_sql": "SELECT STRPTIME('2006-04-25T15:50:59.997', '%Y-%m-%dT%H:%M:%S.%f')"
+  },
+  {
+   "sql": "SELECT CONVERT(DATETIME, '2006-04-25T15:50:59.997', 126)",
+   "output_dialect": "tsql",
+   "output_sql": "SELECT CONVERT(DATETIME, '2006-04-25T15:50:59.997', 126)"
+  },
+  {
+   "sql": "WITH A AS (SELECT 2 AS value), C AS (SELECT * FROM A) SELECT * INTO TEMP_NESTED_WITH FROM (SELECT * FROM C) AS temp",
+   "output_dialect": "snowflake",
+   "output_sql": "CREATE TABLE TEMP_NESTED_WITH AS WITH A AS (SELECT 2 AS value), C AS (SELECT * FROM A) SELECT * FROM (SELECT * FROM C) AS temp"
+  },
+  {
+   "sql": "SELECT TRIM(BOTH 'a' FROM a)",
+   "output_dialect": "mysql",
+   "output_sql": "SELECT TRIM(BOTH 'a' FROM a)"
+  },
+  {
+   "sql": "SELECT TRIM(BOTH 'a' FROM a)",
+   "output_dialect": "tsql",
+   "output_sql": "SELECT TRIM(BOTH 'a' FROM a)"
+  },
+  {
+   "sql": "SELECT TIMEFROMPARTS(23, 59, 59, 0, 0)",
+   "output_dialect": "tsql",
+   "output_sql": "SELECT TIMEFROMPARTS(23, 59, 59, 0, 0)"
+  },
+  {
+   "sql": "SELECT DATETIMEFROMPARTS(2013, 4, 5, 12, 00, 00, 0)",
+   "output_dialect": "duckdb",
+   "output_sql": "SELECT MAKE_TIMESTAMP(2013, 4, 5, 12, 00, 00 + (0 / 1000.0))"
+  },
+  {
+   "sql": "SELECT DATETIMEFROMPARTS(2013, 4, 5, 12, 00, 00, 0)",
+   "output_dialect": "snowflake",
+   "output_sql": "SELECT TIMESTAMP_FROM_PARTS(2013, 4, 5, 12, 00, 00, 0 * 1000000)"
+  },
+  {
+   "sql": "SELECT DATETIMEFROMPARTS(2013, 4, 5, 12, 00, 00, 0)",
+   "output_dialect": "tsql",
+   "output_sql": "SELECT DATETIMEFROMPARTS(2013, 4, 5, 12, 00, 00, 0)"
+  },
+  {
+   "sql": "WITH t(c) AS (SELECT 1) SELECT * INTO foo FROM (SELECT c AS c FROM t) AS temp",
+   "output_dialect": "duckdb",
+   "output_sql": "CREATE TABLE foo AS WITH t(c) AS (SELECT 1) SELECT * FROM (SELECT c AS c FROM t) AS temp"
+  },
+  {
+   "sql": "WITH t(c) AS (SELECT 1) SELECT * INTO foo FROM (SELECT c AS c FROM t) AS temp",
+   "output_dialect": "postgres",
+   "output_sql": "WITH t(c) AS (SELECT 1) SELECT * INTO foo FROM (SELECT c AS c FROM t) AS temp"
+  },
+  {
+   "sql": "WITH t(c) AS (SELECT 1) SELECT * INTO foo FROM (SELECT c AS c FROM t) AS temp",
+   "output_dialect": "oracle",
+   "output_sql": "WITH t(c) AS (SELECT 1) SELECT * INTO foo FROM (SELECT c AS c FROM t) temp"
+  },
+  {
+   "sql": "WITH t(c) AS (SELECT 1) SELECT * INTO UNLOGGED #foo FROM (SELECT c AS c FROM t) AS temp",
+   "output_dialect": "duckdb",
+   "output_sql": "CREATE TEMPORARY TABLE foo AS WITH t(c) AS (SELECT 1) SELECT * FROM (SELECT c AS c FROM t) AS temp"
+  },
+  {
+   "sql": "WITH t(c) AS (SELECT 1) SELECT * INTO UNLOGGED #foo FROM (SELECT c AS c FROM t) AS temp",
+   "output_dialect": "postgres",
+   "output_sql": "WITH t(c) AS (SELECT 1) SELECT * INTO TEMPORARY foo FROM (SELECT c AS c FROM t) AS temp"
+  },
+  {
+   "sql": "WITH t(c) AS (SELECT 1) SELECT c INTO #foo FROM t",
+   "output_dialect": "tsql",
+   "output_sql": "WITH t(c) AS (SELECT 1) SELECT c INTO #foo FROM t"
+  },
+  {
+   "sql": "WITH t(c) AS (SELECT 1) SELECT c INTO #foo FROM t",
+   "output_dialect": "postgres",
+   "output_sql": "WITH t(c) AS (SELECT 1) SELECT c INTO TEMPORARY foo FROM t"
+  },
+  {
+   "sql": "WITH t(c) AS (SELECT 1) SELECT c INTO #foo FROM t",
+   "output_dialect": "duckdb",
+   "output_sql": "CREATE TEMPORARY TABLE foo AS WITH t(c) AS (SELECT 1) SELECT c FROM t"
+  },
+  {
+   "sql": "WITH t(c) AS (SELECT 1) SELECT c INTO #foo FROM t",
+   "output_dialect": "snowflake",
+   "output_sql": "CREATE TEMPORARY TABLE foo AS WITH t(c) AS (SELECT 1) SELECT c FROM t"
+  },
+  {
+   "sql": "WITH t(c) AS (SELECT 1) SELECT * INTO UNLOGGED foo FROM (SELECT c AS c FROM t) AS temp",
+   "output_dialect": "duckdb",
+   "output_sql": "CREATE TABLE foo AS WITH t(c) AS (SELECT 1) SELECT * FROM (SELECT c AS c FROM t) AS temp"
+  },
+  {
+   "sql": "WITH t(c) AS (SELECT 1) SELECT * INTO UNLOGGED foo FROM (SELECT c AS c FROM t) AS temp",
+   "output_dialect": "duckdb",
+   "output_sql": "CREATE TABLE foo AS WITH t(c) AS (SELECT 1) SELECT * FROM (SELECT c AS c FROM t) AS temp"
+  },
+  {
+   "sql": "WITH y AS (SELECT 2 AS c) INSERT INTO #t SELECT * FROM y",
+   "output_dialect": "duckdb",
+   "output_sql": "WITH y AS (SELECT 2 AS c) INSERT INTO t SELECT * FROM y"
+  },
+  {
+   "sql": "WITH y AS (SELECT 2 AS c) INSERT INTO #t SELECT * FROM y",
+   "output_dialect": "postgres",
+   "output_sql": "WITH y AS (SELECT 2 AS c) INSERT INTO t SELECT * FROM y"
+  },
+  {
+   "sql": "CREATE TABLE #mytemptable (a INTEGER)",
+   "output_dialect": "tsql",
+   "output_sql": "CREATE TABLE #mytemptable (a INTEGER)"
+  },
+  {
+   "sql": "CREATE TABLE #mytemptable (a INTEGER)",
+   "output_dialect": "snowflake",
+   "output_sql": "CREATE TEMPORARY TABLE mytemptable (a INT)"
+  },
+  {
+   "sql": "CREATE TABLE #mytemptable (a INTEGER)",
+   "output_dialect": "duckdb",
+   "output_sql": "CREATE TEMPORARY TABLE mytemptable (a INT)"
+  },
+  {
+   "sql": "CREATE TABLE #mytemptable (a INTEGER)",
+   "output_dialect": "oracle",
+   "output_sql": "CREATE GLOBAL TEMPORARY TABLE mytemptable (a INT)"
+  },
+  {
+   "sql": "CREATE TABLE #mytemptable (a INTEGER)",
+   "output_dialect": "hive",
+   "output_sql": "CREATE TEMPORARY TABLE mytemptable (a INT)"
+  },
+  {
+   "sql": "CREATE TABLE #mytemptable (a INTEGER)",
+   "output_dialect": "spark2",
+   "output_sql": "CREATE TEMPORARY TABLE mytemptable (a INT) USING PARQUET"
+  },
+  {
+   "sql": "CREATE TABLE #mytemptable (a INTEGER)",
+   "output_dialect": "spark",
+   "output_sql": "CREATE TEMPORARY TABLE mytemptable (a INT) USING PARQUET"
+  },
+  {
+   "sql": "CREATE TABLE #mytemptable (a INTEGER)",
+   "output_dialect": "databricks",
+   "output_sql": "CREATE TEMPORARY TABLE mytemptable (a INT) USING PARQUET"
+  },
+  {
+   "sql": "CREATE TABLE #mytemp (a INTEGER, b CHAR(2), c TIME(4), d FLOAT(24))",
+   "output_dialect": "spark",
+   "output_sql": "CREATE TEMPORARY TABLE mytemp (a INT, b CHAR(2), c TIMESTAMP, d FLOAT) USING PARQUET"
+  },
+  {
+   "sql": "CREATE TABLE #mytemp (a INTEGER, b CHAR(2), c TIME(4), d FLOAT(24))",
+   "output_dialect": "tsql",
+   "output_sql": "CREATE TABLE #mytemp (a INTEGER, b CHAR(2), c TIME(4), d FLOAT(24))"
+  },
+  {
+   "sql": "CREATE TABLE [dbo].[mytable](\n                [email] [varchar](255) NOT NULL,\n                CONSTRAINT [UN_t_mytable] UNIQUE NONCLUSTERED\n                (\n                    [email] ASC\n                )\n                )",
+   "output_dialect": "hive",
+   "output_sql": "CREATE TABLE `dbo`.`mytable` (`email` VARCHAR(255) NOT NULL)"
+  },
+  {
+   "sql": "CREATE TABLE [dbo].[mytable](\n                [email] [varchar](255) NOT NULL,\n                CONSTRAINT [UN_t_mytable] UNIQUE NONCLUSTERED\n                (\n                    [email] ASC\n                )\n                )",
+   "output_dialect": "spark2",
+   "output_sql": "CREATE TABLE `dbo`.`mytable` (`email` VARCHAR(255) NOT NULL)"
+  },
+  {
+   "sql": "CREATE TABLE [dbo].[mytable](\n                [email] [varchar](255) NOT NULL,\n                CONSTRAINT [UN_t_mytable] UNIQUE NONCLUSTERED\n                (\n                    [email] ASC\n                )\n                )",
+   "output_dialect": "spark",
+   "output_sql": "CREATE TABLE `dbo`.`mytable` (`email` VARCHAR(255) NOT NULL)"
+  },
+  {
+   "sql": "CREATE TABLE [dbo].[mytable](\n                [email] [varchar](255) NOT NULL,\n                CONSTRAINT [UN_t_mytable] UNIQUE NONCLUSTERED\n                (\n                    [email] ASC\n                )\n                )",
+   "output_dialect": "databricks",
+   "output_sql": "CREATE TABLE `dbo`.`mytable` (`email` VARCHAR(255) NOT NULL)"
+  },
+  {
+   "sql": "CREATE TABLE x ( A INTEGER NOT NULL, B INTEGER NULL )",
+   "output_dialect": "tsql",
+   "output_sql": "CREATE TABLE x (A INTEGER NOT NULL, B INTEGER NULL)"
+  },
+  {
+   "sql": "CREATE TABLE x ( A INTEGER NOT NULL, B INTEGER NULL )",
+   "output_dialect": "hive",
+   "output_sql": "CREATE TABLE x (A INT NOT NULL, B INT)"
+  },
+  {
+   "sql": "CREATE TABLE x ([zip_cd] VARCHAR(5) NULL NOT FOR REPLICATION, [zip_cd_mkey] VARCHAR(5) NOT NULL, CONSTRAINT [pk_mytable] PRIMARY KEY CLUSTERED ([zip_cd_mkey] ASC) WITH (PAD_INDEX=ON, STATISTICS_NORECOMPUTE=OFF) ON [INDEX]) ON [SECONDARY]",
+   "output_dialect": "tsql",
+   "output_sql": "CREATE TABLE x ([zip_cd] VARCHAR(5) NULL NOT FOR REPLICATION, [zip_cd_mkey] VARCHAR(5) NOT NULL, CONSTRAINT [pk_mytable] PRIMARY KEY CLUSTERED ([zip_cd_mkey] ASC) WITH (PAD_INDEX=ON, STATISTICS_NORECOMPUTE=OFF) ON [INDEX]) ON [SECONDARY]"
+  },
+  {
+   "sql": "CREATE TABLE x ([zip_cd] VARCHAR(5) NULL NOT FOR REPLICATION, [zip_cd_mkey] VARCHAR(5) NOT NULL, CONSTRAINT [pk_mytable] PRIMARY KEY CLUSTERED ([zip_cd_mkey] ASC) WITH (PAD_INDEX=ON, STATISTICS_NORECOMPUTE=OFF) ON [INDEX]) ON [SECONDARY]",
+   "output_dialect": "spark2",
+   "output_sql": "CREATE TABLE x (`zip_cd` VARCHAR(5), `zip_cd_mkey` VARCHAR(5) NOT NULL, CONSTRAINT `pk_mytable` PRIMARY KEY (`zip_cd_mkey`))"
+  },
+  {
+   "sql": "CREATE TABLE x ( A INTEGER NOT NULL, B INTEGER NULL )",
+   "output_dialect": "hive",
+   "output_sql": "CREATE TABLE x (A INT NOT NULL, B INT)"
+  },
+  {
+   "sql": "IF OBJECT_ID('tempdb.dbo.#TempTableName', 'U') IS NOT NULL BEGIN DROP TABLE #TempTableName; END",
+   "output_dialect": "tsql",
+   "output_sql": "IF NOT OBJECT_ID('tempdb.dbo.#TempTableName', 'U') IS NULL BEGIN DROP TABLE #TempTableName; END"
+  },
+  {
+   "sql": "IF OBJECT_ID('tempdb.dbo.#TempTableName', 'U') IS NOT NULL BEGIN DROP TABLE #TempTableName; END",
+   "output_dialect": "spark",
+   "output_sql": "DROP TABLE IF EXISTS TempTableName"
+  },
+  {
+   "sql": "IF OBJECT_ID('tempdb.dbo.#TempTableName') IS NOT NULL BEGIN DROP TABLE #TempTableName; END",
+   "output_dialect": "tsql",
+   "output_sql": "IF NOT OBJECT_ID('tempdb.dbo.#TempTableName') IS NULL BEGIN DROP TABLE #TempTableName; END"
+  },
+  {
+   "sql": "IF OBJECT_ID('tempdb.dbo.#TempTableName') IS NOT NULL BEGIN DROP TABLE #TempTableName; END",
+   "output_dialect": "spark",
+   "output_sql": "DROP TABLE IF EXISTS TempTableName"
+  },
+  {
+   "sql": "SELECT * FROM t ORDER BY (SELECT NULL) OFFSET 2 ROWS",
+   "output_dialect": "postgres",
+   "output_sql": "SELECT * FROM t ORDER BY (SELECT NULL) NULLS FIRST OFFSET 2"
+  },
+  {
+   "sql": "SELECT * FROM t ORDER BY (SELECT NULL) OFFSET 2 ROWS",
+   "output_dialect": "tsql",
+   "output_sql": "SELECT * FROM t ORDER BY (SELECT NULL) OFFSET 2 ROWS"
+  },
+  {
+   "sql": "SELECT * FROM t ORDER BY (SELECT NULL) OFFSET 5 ROWS FETCH FIRST 10 ROWS ONLY",
+   "output_dialect": "duckdb",
+   "output_sql": "SELECT * FROM t ORDER BY (SELECT NULL) NULLS FIRST LIMIT 10 OFFSET 5"
+  },
+  {
+   "sql": "SELECT * FROM t ORDER BY (SELECT NULL) OFFSET 5 ROWS FETCH FIRST 10 ROWS ONLY",
+   "output_dialect": "sqlite",
+   "output_sql": "SELECT * FROM t ORDER BY (SELECT NULL) LIMIT 10 OFFSET 5"
+  },
+  {
+   "sql": "SELECT CAST([a].[b] AS SMALLINT) FROM foo",
+   "output_dialect": "tsql",
+   "output_sql": "SELECT CAST([a].[b] AS SMALLINT) FROM foo"
+  },
+  {
+   "sql": "SELECT CAST([a].[b] AS SMALLINT) FROM foo",
+   "output_dialect": "spark",
+   "output_sql": "SELECT CAST(`a`.`b` AS SMALLINT) FROM foo"
+  },
+  {
+   "sql": "CONVERT(INT, CONVERT(NUMERIC, '444.75'))",
+   "output_dialect": "mysql",
+   "output_sql": "CAST(CAST('444.75' AS DECIMAL) AS SIGNED)"
+  },
+  {
+   "sql": "CONVERT(INT, CONVERT(NUMERIC, '444.75'))",
+   "output_dialect": "tsql",
+   "output_sql": "CONVERT(INTEGER, CONVERT(NUMERIC, '444.75'))"
+  },
+  {
+   "sql": "STRING_AGG(x, y) WITHIN GROUP (ORDER BY z DESC)",
+   "output_dialect": "tsql",
+   "output_sql": "STRING_AGG(x, y) WITHIN GROUP (ORDER BY z DESC)"
+  },
+  {
+   "sql": "STRING_AGG(x, y) WITHIN GROUP (ORDER BY z DESC)",
+   "output_dialect": "mysql",
+   "output_sql": "GROUP_CONCAT(x ORDER BY z DESC SEPARATOR y)"
+  },
+  {
+   "sql": "STRING_AGG(x, y) WITHIN GROUP (ORDER BY z DESC)",
+   "output_dialect": "sqlite",
+   "output_sql": "GROUP_CONCAT(x, y)"
+  },
+  {
+   "sql": "STRING_AGG(x, y) WITHIN GROUP (ORDER BY z DESC)",
+   "output_dialect": "postgres",
+   "output_sql": "STRING_AGG(x, y ORDER BY z DESC NULLS LAST)"
+  },
+  {
+   "sql": "STRING_AGG(x, '|') WITHIN GROUP (ORDER BY z ASC)",
+   "output_dialect": "tsql",
+   "output_sql": "STRING_AGG(x, '|') WITHIN GROUP (ORDER BY z ASC)"
+  },
+  {
+   "sql": "STRING_AGG(x, '|') WITHIN GROUP (ORDER BY z ASC)",
+   "output_dialect": "mysql",
+   "output_sql": "GROUP_CONCAT(x ORDER BY z ASC SEPARATOR '|')"
+  },
+  {
+   "sql": "STRING_AGG(x, '|') WITHIN GROUP (ORDER BY z ASC)",
+   "output_dialect": "sqlite",
+   "output_sql": "GROUP_CONCAT(x, '|')"
+  },
+  {
+   "sql": "STRING_AGG(x, '|') WITHIN GROUP (ORDER BY z ASC)",
+   "output_dialect": "postgres",
+   "output_sql": "STRING_AGG(x, '|' ORDER BY z ASC NULLS FIRST)"
+  },
+  {
+   "sql": "STRING_AGG(x, '|')",
+   "output_dialect": "tsql",
+   "output_sql": "STRING_AGG(x, '|')"
+  },
+  {
+   "sql": "STRING_AGG(x, '|')",
+   "output_dialect": "mysql",
+   "output_sql": "GROUP_CONCAT(x SEPARATOR '|')"
+  },
+  {
+   "sql": "STRING_AGG(x, '|')",
+   "output_dialect": "sqlite",
+   "output_sql": "GROUP_CONCAT(x, '|')"
+  },
+  {
+   "sql": "STRING_AGG(x, '|')",
+   "output_dialect": "postgres",
+   "output_sql": "STRING_AGG(x, '|')"
+  },
+  {
+   "sql": "HASHBYTES('SHA1', x)",
+   "output_dialect": "snowflake",
+   "output_sql": "SHA1(x)"
+  },
+  {
+   "sql": "HASHBYTES('SHA1', x)",
+   "output_dialect": "spark",
+   "output_sql": "SHA(x)"
+  },
+  {
+   "sql": "HASHBYTES('SHA1', x)",
+   "output_dialect": "tsql",
+   "output_sql": "HASHBYTES('SHA1', x)"
+  },
+  {
+   "sql": "HASHBYTES('SHA2_256', x)",
+   "output_dialect": "tsql",
+   "output_sql": "HASHBYTES('SHA2_256', x)"
+  },
+  {
+   "sql": "HASHBYTES('SHA2_256', x)",
+   "output_dialect": "spark",
+   "output_sql": "SHA2(x, 256)"
+  },
+  {
+   "sql": "HASHBYTES('SHA2_512', x)",
+   "output_dialect": "tsql",
+   "output_sql": "HASHBYTES('SHA2_512', x)"
+  },
+  {
+   "sql": "HASHBYTES('SHA2_512', x)",
+   "output_dialect": "spark",
+   "output_sql": "SHA2(x, 512)"
+  },
+  {
+   "sql": "HASHBYTES('MD5', 'x')",
+   "output_dialect": "tsql",
+   "output_sql": "HASHBYTES('MD5', 'x')"
+  },
+  {
+   "sql": "HASHBYTES('MD5', 'x')",
+   "output_dialect": "spark",
+   "output_sql": "MD5('x')"
+  },
+  {
+   "sql": "STDEV(x)",
+   "output_dialect": "",
+   "output_sql": "STDDEV(x)"
+  },
+  {
+   "sql": "STDEV(x)",
+   "output_dialect": "tsql",
+   "output_sql": "STDEV(x)"
+  },
+  {
+   "sql": "SCHEMA_NAME(id)",
+   "output_dialect": "sqlite",
+   "output_sql": "'main'"
+  },
+  {
+   "sql": "SCHEMA_NAME(id)",
+   "output_dialect": "mysql",
+   "output_sql": "SCHEMA()"
+  },
+  {
+   "sql": "SCHEMA_NAME(id)",
+   "output_dialect": "postgres",
+   "output_sql": "CURRENT_SCHEMA"
+  },
+  {
+   "sql": "SCHEMA_NAME(id)",
+   "output_dialect": "tsql",
+   "output_sql": "SCHEMA_NAME(id)"
+  },
+  {
+   "sql": "JSON_ARRAYAGG(c1 ORDER BY c1)",
+   "output_dialect": "tsql",
+   "output_sql": "JSON_ARRAYAGG(c1 ORDER BY c1)"
+  },
+  {
+   "sql": "JSON_ARRAYAGG(c1 ORDER BY c1)",
+   "output_dialect": "postgres",
+   "output_sql": "JSON_AGG(c1 ORDER BY c1 NULLS FIRST)"
+  },
+  {
+   "sql": "CAST(x AS DATETIME2(6))",
+   "output_dialect": "hive",
+   "output_sql": "CAST(x AS TIMESTAMP)"
+  },
+  {
+   "sql": "CAST(x AS ROWVERSION)",
+   "output_dialect": "tsql",
+   "output_sql": "CAST(x AS ROWVERSION)"
+  },
+  {
+   "sql": "CAST(x AS ROWVERSION)",
+   "output_dialect": "hive",
+   "output_sql": "CAST(x AS BINARY)"
+  },
+  {
+   "sql": "CAST(x AS SMALLDATETIME)",
+   "output_dialect": "mysql",
+   "output_sql": "CAST(x AS DATETIME)"
+  },
+  {
+   "sql": "CAST(x AS SMALLDATETIME)",
+   "output_dialect": "duckdb",
+   "output_sql": "CAST(x AS TIMESTAMP)"
+  },
+  {
+   "sql": "CAST(x AS SMALLDATETIME)",
+   "output_dialect": "tsql",
+   "output_sql": "CAST(x AS SMALLDATETIME)"
+  },
+  {
+   "sql": "CAST(x AS DATETIME)",
+   "output_dialect": "mysql",
+   "output_sql": "CAST(x AS DATETIME)"
+  },
+  {
+   "sql": "CAST(x AS DATETIME)",
+   "output_dialect": "duckdb",
+   "output_sql": "CAST(x AS TIMESTAMP)"
+  },
+  {
+   "sql": "CAST(x AS DATETIME)",
+   "output_dialect": "tsql",
+   "output_sql": "CAST(x AS DATETIME)"
+  },
+  {
+   "sql": "CAST(x AS DATETIME2)",
+   "output_dialect": "mysql",
+   "output_sql": "CAST(x AS DATETIME)"
+  },
+  {
+   "sql": "CAST(x AS DATETIME2)",
+   "output_dialect": "duckdb",
+   "output_sql": "CAST(x AS TIMESTAMP)"
+  },
+  {
+   "sql": "CAST(x AS DATETIME2)",
+   "output_dialect": "tsql",
+   "output_sql": "CAST(x AS DATETIME2)"
+  },
+  {
+   "sql": "CAST(x as BIT)",
+   "output_dialect": "spark",
+   "output_sql": "CAST(x AS BOOLEAN)"
+  },
+  {
+   "sql": "CAST(x as BIT)",
+   "output_dialect": "tsql",
+   "output_sql": "CAST(x AS BIT)"
+  },
+  {
+   "sql": "CAST(x as VARBINARY)",
+   "output_dialect": "spark",
+   "output_sql": "CAST(x AS BINARY)"
+  },
+  {
+   "sql": "CAST(x as VARBINARY)",
+   "output_dialect": "tsql",
+   "output_sql": "CAST(x AS VARBINARY)"
+  },
+  {
+   "sql": "CAST(x AS BOOLEAN)",
+   "output_dialect": "tsql",
+   "output_sql": "CAST(x AS BIT)"
+  },
+  {
+   "sql": "a = TRUE",
+   "output_dialect": "tsql",
+   "output_sql": "a = 1"
+  },
+  {
+   "sql": "a != FALSE",
+   "output_dialect": "tsql",
+   "output_sql": "a <> 0"
+  },
+  {
+   "sql": "a IS TRUE",
+   "output_dialect": "tsql",
+   "output_sql": "a = 1"
+  },
+  {
+   "sql": "a IS NOT FALSE",
+   "output_dialect": "tsql",
+   "output_sql": "NOT a = 0"
+  },
+  {
+   "sql": "CASE WHEN a IN (TRUE) THEN 'y' ELSE 'n' END",
+   "output_dialect": "tsql",
+   "output_sql": "CASE WHEN a IN (1) THEN 'y' ELSE 'n' END"
+  },
+  {
+   "sql": "CASE WHEN a NOT IN (FALSE) THEN 'y' ELSE 'n' END",
+   "output_dialect": "tsql",
+   "output_sql": "CASE WHEN NOT a IN (0) THEN 'y' ELSE 'n' END"
+  },
+  {
+   "sql": "SELECT TRUE, FALSE",
+   "output_dialect": "tsql",
+   "output_sql": "SELECT 1, 0"
+  },
+  {
+   "sql": "SELECT TRUE AS a, FALSE AS b",
+   "output_dialect": "tsql",
+   "output_sql": "SELECT 1 AS a, 0 AS b"
+  },
+  {
+   "sql": "SELECT 1 FROM a WHERE TRUE",
+   "output_dialect": "tsql",
+   "output_sql": "SELECT 1 FROM a WHERE (1 = 1)"
+  },
+  {
+   "sql": "CASE WHEN TRUE THEN 'y' WHEN FALSE THEN 'n' ELSE NULL END",
+   "output_dialect": "tsql",
+   "output_sql": "CASE WHEN (1 = 1) THEN 'y' WHEN (1 = 0) THEN 'n' ELSE NULL END"
+  },
+  {
+   "sql": "CAST(x as DATE)",
+   "output_dialect": "spark",
+   "output_sql": "CAST(x AS DATE)"
+  },
+  {
+   "sql": "CAST(x as DATE)",
+   "output_dialect": "tsql",
+   "output_sql": "CAST(x AS DATE)"
+  },
+  {
+   "sql": "CAST(x as DATE)",
+   "output_dialect": "spark",
+   "output_sql": "CAST(x AS DATE)"
+  },
+  {
+   "sql": "CAST(x as DATE)",
+   "output_dialect": "tsql",
+   "output_sql": "CAST(x AS DATE)"
+  },
+  {
+   "sql": "CAST(x as TIME(4))",
+   "output_dialect": "spark",
+   "output_sql": "CAST(x AS TIMESTAMP)"
+  },
+  {
+   "sql": "CAST(x as TIME(4))",
+   "output_dialect": "tsql",
+   "output_sql": "CAST(x AS TIME(4))"
+  },
+  {
+   "sql": "CAST(x as DATETIME2)",
+   "output_dialect": "spark",
+   "output_sql": "CAST(x AS TIMESTAMP)"
+  },
+  {
+   "sql": "CAST(x as DATETIME2)",
+   "output_dialect": "tsql",
+   "output_sql": "CAST(x AS DATETIME2)"
+  },
+  {
+   "sql": "CAST(x as DATETIMEOFFSET)",
+   "output_dialect": "spark",
+   "output_sql": "CAST(x AS TIMESTAMP)"
+  },
+  {
+   "sql": "CAST(x as DATETIMEOFFSET)",
+   "output_dialect": "tsql",
+   "output_sql": "CAST(x AS DATETIMEOFFSET)"
+  },
+  {
+   "sql": "CREATE TABLE t (col1 DATETIME2(2))",
+   "output_dialect": "tsql",
+   "output_sql": "CREATE TABLE t (col1 DATETIME2(2))"
+  },
+  {
+   "sql": "CAST(x as FLOAT)",
+   "output_dialect": "spark",
+   "output_sql": "CAST(x AS FLOAT)"
+  },
+  {
+   "sql": "CAST(x as FLOAT)",
+   "output_dialect": "tsql",
+   "output_sql": "CAST(x AS FLOAT)"
+  },
+  {
+   "sql": "CAST(x as FLOAT(32))",
+   "output_dialect": "tsql",
+   "output_sql": "CAST(x AS FLOAT(32))"
+  },
+  {
+   "sql": "CAST(x as FLOAT(32))",
+   "output_dialect": "hive",
+   "output_sql": "CAST(x AS FLOAT)"
+  },
+  {
+   "sql": "CAST(x as FLOAT(64))",
+   "output_dialect": "tsql",
+   "output_sql": "CAST(x AS FLOAT(64))"
+  },
+  {
+   "sql": "CAST(x as FLOAT(64))",
+   "output_dialect": "spark",
+   "output_sql": "CAST(x AS DOUBLE)"
+  },
+  {
+   "sql": "CAST(x as FLOAT(6))",
+   "output_dialect": "tsql",
+   "output_sql": "CAST(x AS FLOAT(6))"
+  },
+  {
+   "sql": "CAST(x as FLOAT(6))",
+   "output_dialect": "hive",
+   "output_sql": "CAST(x AS FLOAT)"
+  },
+  {
+   "sql": "CAST(x as FLOAT(36))",
+   "output_dialect": "tsql",
+   "output_sql": "CAST(x AS FLOAT(36))"
+  },
+  {
+   "sql": "CAST(x as FLOAT(36))",
+   "output_dialect": "hive",
+   "output_sql": "CAST(x AS DOUBLE)"
+  },
+  {
+   "sql": "CAST(x as FLOAT(99))",
+   "output_dialect": "tsql",
+   "output_sql": "CAST(x AS FLOAT(99))"
+  },
+  {
+   "sql": "CAST(x as FLOAT(99))",
+   "output_dialect": "hive",
+   "output_sql": "CAST(x AS DOUBLE)"
+  },
+  {
+   "sql": "CAST(x as DOUBLE)",
+   "output_dialect": "spark",
+   "output_sql": "CAST(x AS DOUBLE)"
+  },
+  {
+   "sql": "CAST(x as DOUBLE)",
+   "output_dialect": "tsql",
+   "output_sql": "CAST(x AS FLOAT)"
+  },
+  {
+   "sql": "CAST(x as DECIMAL(15, 4))",
+   "output_dialect": "spark",
+   "output_sql": "CAST(x AS DECIMAL(15, 4))"
+  },
+  {
+   "sql": "CAST(x as DECIMAL(15, 4))",
+   "output_dialect": "tsql",
+   "output_sql": "CAST(x AS NUMERIC(15, 4))"
+  },
+  {
+   "sql": "CAST(x as NUMERIC(13,3))",
+   "output_dialect": "spark",
+   "output_sql": "CAST(x AS DECIMAL(13, 3))"
+  },
+  {
+   "sql": "CAST(x as NUMERIC(13,3))",
+   "output_dialect": "tsql",
+   "output_sql": "CAST(x AS NUMERIC(13, 3))"
+  },
+  {
+   "sql": "CAST(x as MONEY)",
+   "output_dialect": "spark",
+   "output_sql": "CAST(x AS DECIMAL(15, 4))"
+  },
+  {
+   "sql": "CAST(x as MONEY)",
+   "output_dialect": "tsql",
+   "output_sql": "CAST(x AS MONEY)"
+  },
+  {
+   "sql": "CAST(x as SMALLMONEY)",
+   "output_dialect": "spark",
+   "output_sql": "CAST(x AS DECIMAL(6, 4))"
+  },
+  {
+   "sql": "CAST(x as SMALLMONEY)",
+   "output_dialect": "tsql",
+   "output_sql": "CAST(x AS SMALLMONEY)"
+  },
+  {
+   "sql": "CAST(x as REAL)",
+   "output_dialect": "spark",
+   "output_sql": "CAST(x AS FLOAT)"
+  },
+  {
+   "sql": "CAST(x as REAL)",
+   "output_dialect": "tsql",
+   "output_sql": "CAST(x AS FLOAT)"
+  },
+  {
+   "sql": "CAST(X AS INT)",
+   "output_dialect": "hive",
+   "output_sql": "CAST(X AS INT)"
+  },
+  {
+   "sql": "CAST(X AS INT)",
+   "output_dialect": "spark2",
+   "output_sql": "CAST(X AS INT)"
+  },
+  {
+   "sql": "CAST(X AS INT)",
+   "output_dialect": "spark",
+   "output_sql": "CAST(X AS INT)"
+  },
+  {
+   "sql": "CAST(X AS INT)",
+   "output_dialect": "tsql",
+   "output_sql": "CAST(X AS INTEGER)"
+  },
+  {
+   "sql": "CAST(X AS BIGINT)",
+   "output_dialect": "hive",
+   "output_sql": "CAST(X AS BIGINT)"
+  },
+  {
+   "sql": "CAST(X AS BIGINT)",
+   "output_dialect": "spark2",
+   "output_sql": "CAST(X AS BIGINT)"
+  },
+  {
+   "sql": "CAST(X AS BIGINT)",
+   "output_dialect": "spark",
+   "output_sql": "CAST(X AS BIGINT)"
+  },
+  {
+   "sql": "CAST(X AS BIGINT)",
+   "output_dialect": "tsql",
+   "output_sql": "CAST(X AS BIGINT)"
+  },
+  {
+   "sql": "CAST(X AS SMALLINT)",
+   "output_dialect": "hive",
+   "output_sql": "CAST(X AS SMALLINT)"
+  },
+  {
+   "sql": "CAST(X AS SMALLINT)",
+   "output_dialect": "spark2",
+   "output_sql": "CAST(X AS SMALLINT)"
+  },
+  {
+   "sql": "CAST(X AS SMALLINT)",
+   "output_dialect": "spark",
+   "output_sql": "CAST(X AS SMALLINT)"
+  },
+  {
+   "sql": "CAST(X AS SMALLINT)",
+   "output_dialect": "tsql",
+   "output_sql": "CAST(X AS SMALLINT)"
+  },
+  {
+   "sql": "CAST(X AS TINYINT)",
+   "output_dialect": "duckdb",
+   "output_sql": "CAST(X AS UTINYINT)"
+  },
+  {
+   "sql": "CAST(X AS TINYINT)",
+   "output_dialect": "hive",
+   "output_sql": "CAST(X AS SMALLINT)"
+  },
+  {
+   "sql": "CAST(X AS TINYINT)",
+   "output_dialect": "spark2",
+   "output_sql": "CAST(X AS SMALLINT)"
+  },
+  {
+   "sql": "CAST(X AS TINYINT)",
+   "output_dialect": "spark",
+   "output_sql": "CAST(X AS SMALLINT)"
+  },
+  {
+   "sql": "CAST(X AS TINYINT)",
+   "output_dialect": "tsql",
+   "output_sql": "CAST(X AS TINYINT)"
+  },
+  {
+   "sql": "CAST(x as CHAR(1))",
+   "output_dialect": "spark",
+   "output_sql": "CAST(x AS CHAR(1))"
+  },
+  {
+   "sql": "CAST(x as CHAR(1))",
+   "output_dialect": "tsql",
+   "output_sql": "CAST(x AS CHAR(1))"
+  },
+  {
+   "sql": "CAST(x as VARCHAR(2))",
+   "output_dialect": "spark",
+   "output_sql": "CAST(x AS VARCHAR(2))"
+  },
+  {
+   "sql": "CAST(x as VARCHAR(2))",
+   "output_dialect": "tsql",
+   "output_sql": "CAST(x AS VARCHAR(2))"
+  },
+  {
+   "sql": "CAST(x as NCHAR(1))",
+   "output_dialect": "spark",
+   "output_sql": "CAST(x AS CHAR(1))"
+  },
+  {
+   "sql": "CAST(x as NCHAR(1))",
+   "output_dialect": "tsql",
+   "output_sql": "CAST(x AS NCHAR(1))"
+  },
+  {
+   "sql": "CAST(x as NVARCHAR(2))",
+   "output_dialect": "spark",
+   "output_sql": "CAST(x AS VARCHAR(2))"
+  },
+  {
+   "sql": "CAST(x as NVARCHAR(2))",
+   "output_dialect": "tsql",
+   "output_sql": "CAST(x AS NVARCHAR(2))"
+  },
+  {
+   "sql": "CAST(x as UNIQUEIDENTIFIER)",
+   "output_dialect": "spark",
+   "output_sql": "CAST(x AS STRING)"
+  },
+  {
+   "sql": "CAST(x as UNIQUEIDENTIFIER)",
+   "output_dialect": "tsql",
+   "output_sql": "CAST(x AS UNIQUEIDENTIFIER)"
+  },
+  {
+   "sql": "\n            CREATE FUNCTION udfProductInYear (\n                @model_year INT\n            )\n            RETURNS TABLE\n            AS\n            RETURN\n                SELECT\n                    product_name,\n                    model_year,\n                    list_price\n                FROM\n                    production.products\n                WHERE\n                    model_year = @model_year\n            ",
+   "output_dialect": "tsql",
+   "pretty": true,
+   "output_sql": "CREATE FUNCTION udfProductInYear(\n    @model_year INTEGER\n)\nRETURNS TABLE AS\nRETURN SELECT\n  product_name,\n  model_year,\n  list_price\nFROM production.products\nWHERE\n  model_year = @model_year"
+  }
+ ]
+}
