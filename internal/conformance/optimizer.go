@@ -22,6 +22,14 @@ type OptimizerRuleFunc func(e *exp.Expression, meta map[string]string, dialectNa
 // compare strings. The category is "optimizer/<fixture>".
 func RunOptimizerFixture(t *testing.T, fixture string, pretty bool, rule OptimizerRuleFunc) {
 	t.Helper()
+	RunOptimizerFixtureCategory(t, fixture, "optimizer/"+fixture, pretty, rule)
+}
+
+// RunOptimizerFixtureCategory is RunOptimizerFixture with an explicit
+// category name (used by the TPC suites, whose fixture files live in
+// subdirectories: fixture "tpc-h/tpc-h" reports as category "optimizer/tpc-h").
+func RunOptimizerFixtureCategory(t *testing.T, fixture, category string, pretty bool, rule OptimizerRuleFunc) {
+	t.Helper()
 	pairs, err := LoadSQLFixturePairs("optimizer/" + fixture + ".sql")
 	if err != nil {
 		t.Fatal(err)
@@ -57,7 +65,7 @@ func RunOptimizerFixture(t *testing.T, fixture string, pretty bool, rule Optimiz
 			return validateParentLinks(optimized)
 		}})
 	}
-	RunCategory(t, "optimizer/"+fixture, cases)
+	RunCategory(t, category, cases)
 }
 
 func parseOneWithDialect(sql, dialectName string) (*exp.Expression, error) {

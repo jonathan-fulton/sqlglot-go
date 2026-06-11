@@ -1376,6 +1376,14 @@ func outputName(e *exp.Expression) string {
 			return outputName(exprs[0])
 		}
 		return ""
+	case e.Is(exp.JSONPath):
+		// JSONPath.output_name: the last segment's key when it is a string.
+		if exprs := e.Expressions(); len(exprs) > 0 {
+			if s, ok := exprs[len(exprs)-1].Get("this").(string); ok {
+				return s
+			}
+		}
+		return ""
 	case e.Is(exp.JSONExtractScalar):
 		return outputName(e.Expr())
 	case e.Is(exp.JSONExtract):

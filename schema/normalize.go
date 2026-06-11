@@ -28,7 +28,7 @@ func NormalizeName(identifier any, dialectName string, isTable, normalize bool) 
 		return ident, nil
 	}
 
-	flags := dialect.FlagsFor(dialectName)
+	_, flags := dialect.Resolve(dialectName)
 	if flags == nil {
 		return nil, fmt.Errorf("schema: unknown dialect %q", dialectName)
 	}

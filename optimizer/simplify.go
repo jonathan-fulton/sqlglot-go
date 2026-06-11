@@ -34,7 +34,7 @@ type Simplifier struct {
 
 // NewSimplifier mirrors Simplifier(dialect, annotate_new_expressions).
 func NewSimplifier(dialectName string, annotateNewExpressions bool) (*Simplifier, error) {
-	flags := dialect.FlagsFor(dialectName)
+	_, flags := dialect.Resolve(dialectName)
 	if flags == nil {
 		return nil, fmt.Errorf("unknown dialect: %q", dialectName)
 	}
