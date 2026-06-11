@@ -324,7 +324,13 @@ func strpositionSQL(g *Generator, e *exp.Expression, funcName string, supportsPo
 			args = []any{str, substr}
 		}
 		if supportsPosition {
-			args = append(args, position)
+			// Python appends None when position is missing; keep an untyped
+			// nil so exp.New's parent wiring skips it like Python does.
+			if position != nil {
+				args = append(args, position)
+			} else {
+				args = append(args, nil)
+			}
 		}
 		if occurrence != nil {
 			if supportsOccurrence {
