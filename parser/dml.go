@@ -16,26 +16,6 @@ import (
 // package compiles; see the porting report). Implement each in its owning
 // family file and delete the local stub. ----
 
-// _parse_wrapped_properties — DDL family.
-func (p *Parser) parseWrappedProperties() []*exp.Expression {
-	notPorted("parseWrappedProperties")
-	return nil
-}
-
-// _parse_stored — DDL family.
-func (p *Parser) parseStored() *exp.Expression { return notPorted("parseStored") }
-
-// _parse_settings_property — DDL family.
-func (p *Parser) parseSettingsProperty() *exp.Expression {
-	return notPorted("parseSettingsProperty")
-}
-
-// _parse_partitioned_by — DDL family.
-func (p *Parser) parsePartitionedBy() *exp.Expression { return notPorted("parsePartitionedBy") }
-
-// _parse_on_property — DDL family.
-func (p *Parser) parseOnProperty() *exp.Expression { return notPorted("parseOnProperty") }
-
 // ---- Local helpers ----
 
 // stringsToAny converts a string slice into a list arg value.
@@ -444,7 +424,7 @@ func (p *Parser) parseSerdeProperties(with_ bool) *exp.Expression {
 		return nil
 	}
 	return p.expr(exp.New(exp.SerdeProperties,
-		"expressions", exp.ToList(p.parseWrappedProperties()),
+		"expressions", p.parseWrappedProperties(),
 		"with_", with_,
 	))
 }
@@ -508,7 +488,7 @@ func (p *Parser) parseLoad() *exp.Expression {
 		this := p.parseTable(true, false, nil, false, false, false, false)
 		var files any = false
 		if p.matchTextSeq("FROM", "FILES") {
-			files = exp.New(exp.Properties, "expressions", exp.ToList(p.parseWrappedProperties()))
+			files = exp.New(exp.Properties, "expressions", p.parseWrappedProperties())
 		}
 		partition := p.parsePartition()
 		var inputFormat any = false
