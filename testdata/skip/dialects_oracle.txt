@@ -19,7 +19,6 @@ NVL(NULL, 1) -> oracle
 SELECT (SYSTIMESTAMP - order_date) DAY(9) TO SECOND FROM orders
 SELECT (SYSTIMESTAMP - order_date) DAY(9) TO SECOND(3) FROM orders
 SELECT (TIMESTAMP '2025-12-30 20:00:00' - TIMESTAMP '2025-12-29 14:30:00') DAY TO SECOND
-SELECT * FROM JSON_TABLE(my_doc, '$.data[*]' COLUMNS(NAME VARCHAR2(200) PATH '$.name', DATA CLOB FORMAT JSON PATH '$.data')) j
 SELECT * FROM T ORDER BY I OFFSET NVL(:variable1, 10) ROWS FETCH NEXT NVL(:variable2, 10) ROWS ONLY
 SELECT * FROM t FETCH FIRST 10 ROWS ONLY -> tsql
 SELECT * FROM t WHERE JSON_EXISTS(name FORMAT JSON, '$[1].middle' DEFAULT 1 ON ERROR TRUE ON EMPTY)
@@ -38,17 +37,12 @@ SELECT * FROM t WHERE JSON_EXISTS(name, '$[1].middle' PASSING 'name1' AS "var1",
 SELECT * FROM t WHERE JSON_EXISTS(name, '$[1].middle' PASSING 'name1' AS "var1", 'name2' AS "var2")
 SELECT * FROM t WHERE JSON_EXISTS(name, '$[1].middle' TRUE ON ERROR)
 SELECT * FROM t WHERE JSON_EXISTS(name, '$[1].middle')
-SELECT * FROM table_name SAMPLE (25) s
 SELECT * FROM tbl WITH CHECK OPTION
 SELECT * FROM tbl WITH CHECK OPTION CONSTRAINT name
 SELECT * FROM tbl WITH READ ONLY
 SELECT * FROM tbl WITH READ ONLY CONSTRAINT name
 SELECT * FROM test WHERE MOD(col1, 4) = 3 -> oracle
 SELECT /*+ LEADING(departments employees) USE_NL(employees) */ * FROM employees JOIN departments ON employees.department_id = departments.department_id
-SELECT /*+ LEADING(e j) */ * FROM employees e, departments d, job_history j WHERE e.department_id = d.department_id AND e.hire_date = j.start_date
-SELECT /*+ NO_INDEX_FFS(items item_order_ix) */ order_id FROM order_items items
-SELECT /*+ USE_NL(A B C) */ A.COL_TEST FROM TABLE_A A, TABLE_B B, TABLE_C C
-SELECT /*+ USE_NL(A B) */ A.COL_TEST FROM TABLE_A A, TABLE_B B
 SELECT /*+ USE_NL(bbbbbbbbbbbbbbbbbbbbbbbb) LEADING(aaaaaaaaaaaaaaaaaaaaaaaa bbbbbbbbbbbbbbbbbbbbbbbb cccccccccccccccccccccccc dddddddddddddddddddddddd) INDEX(cccccccccccccccccccccccc) */ * FROM aaaaaaaaaaaaaaaaaaaaaaaa JOIN bbbbbbbbbbbbbbbbbbbbbbbb ON aaaaaaaaaaaaaaaaaaaaaaaa.id = bbbbbbbbbbbbbbbbbbbbbbbb.a_id JOIN cccccccccccccccccccccccc ON bbbbbbbbbbbbbbbbbbbbbbbb.id = cccccccccccccccccccccccc.b_id JOIN dddddddddddddddddddddddd ON cccccccccccccccccccccccc.id = dddddddddddddddddddddddd.c_id
 SELECT CAST('January 15, 1989, 11:00 A.M.' AS DATE DEFAULT NULL ON CONVERSION ERROR, 'Month dd, YYYY, HH:MI A.M.') FROM DUAL
 SELECT DBMS_RANDOM.VALUE() -> oracle
@@ -75,14 +69,8 @@ SELECT TRUNC(SYSDATE)
 SELECT department_id BULK COLLECT INTO v_department_ids FROM departments
 SELECT department_id, department_name BULK COLLECT INTO v_department_ids, v_department_names FROM departments
 SELECT department_id, department_name INTO v_department_id, v_department_name FROM departments FETCH FIRST 1 ROWS ONLY -> oracle
-SELECT e1.x, e2.x FROM e e1, e e2 WHERE e1.y (+) = e2.y
-SELECT e1.x, e2.x FROM e e1, e e2 WHERE e1.y = e2.y (+) -> oracle
 SELECT id, PRIOR name AS parent_name, name FROM tree CONNECT BY NOCYCLE PRIOR id = parent_id
 SELECT last_name, employee_id, manager_id, LEVEL FROM employees START WITH employee_id = 100 CONNECT BY PRIOR employee_id = manager_id ORDER SIBLINGS BY last_name
-SELECT warehouse_name warehouse,\n   warehouse2."Water", warehouse2."Rail"\n   FROM warehouses,\n   XMLTABLE('/Warehouse'\n      PASSING warehouses.warehouse_spec\n      COLUMNS\n         "Water" varchar2(6) PATH 'WaterAccess',\n         "Rail" varchar2(6) PATH 'RailAccess')\n      warehouse2 -> oracle
-SELECT x.* FROM example t, XMLTABLE(XMLNAMESPACES(DEFAULT 'http://example.com/default', 'http://example.com/ns1' AS "ns1"), '/root/data' PASSING t.xml COLUMNS id NUMBER PATH '@id', value VARCHAR2(100) PATH 'ns1:value/text()') x
-SELECT\n  *\nFROM JSON_TABLE(res, '$.info[*]' COLUMNS(\n  tempid NUMBER PATH '$.tempid',\n  NESTED PATH '$.calid[*]' COLUMNS(last_dt PATH '$.last_dt ')\n)) src
-SELECT\n  CASE WHEN DBMS_LOB.GETLENGTH(info) < 32000 THEN DBMS_LOB.SUBSTR(info) END AS info_txt,\n  info AS info_clob\nFROM schemaname.tablename ar\nINNER JOIN JSON_TABLE(:emps, '$[*]' COLUMNS(empno NUMBER PATH '$')) jt\n  ON ar.empno = jt.empno
 SYSDATE
 SYSTIMESTAMP
 TO_CHAR(x) -> doris

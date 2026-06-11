@@ -36,6 +36,12 @@ func sqlOf(t *testing.T, e *exp.Expression) string {
 	return out
 }
 
+func sortedSourceNames(sm *SourceMap) []string {
+	names := append([]string(nil), sm.Names()...)
+	sort.Strings(names)
+	return names
+}
+
 func sortedNames[V any](m map[string]V) []string {
 	names := make([]string, 0, len(m))
 	for name := range m {
@@ -132,7 +138,7 @@ func TestScope(t *testing.T) {
 			}
 		}
 
-		assertStrings(t, sortedNames(scopes[6].Sources), []string{"q", "r", "s", "z"},
+		assertStrings(t, sortedSourceNames(scopes[6].Sources), []string{"q", "r", "s", "z"},
 			"scopes[6].sources")
 		if len(scopes[6].Columns()) != 6 {
 			t.Errorf("run %d: len(scopes[6].columns) = %d, want 6", run, len(scopes[6].Columns()))
@@ -199,7 +205,7 @@ func TestScope(t *testing.T) {
 			{6, "q", 0}, {6, "r", 1}, {6, "s", 1}, {6, "z", 0},
 			{5, "x", 1}, {3, "tab", 1}, {0, "x", 1}, {4, "y", 1},
 		} {
-			source, ok := scopes[c.scope].Sources[c.name]
+			source, ok := scopes[c.scope].Sources.Get(c.name)
 			if !ok {
 				t.Errorf("run %d: scopes[%d] has no source %q", run, c.scope, c.name)
 				continue
@@ -232,23 +238,23 @@ func TestScope(t *testing.T) {
 		if got := sqlOf(t, scopes[0].Expression); got != "t1, t2" {
 			t.Errorf("parens run %d: scopes[0].sql() = %q, want %q", run, got, "t1, t2")
 		}
-		assertStrings(t, sortedNames(scopes[0].Sources), []string{"t1", "t2"}, "parens scopes[0].sources")
+		assertStrings(t, sortedSourceNames(scopes[0].Sources), []string{"t1", "t2"}, "parens scopes[0].sources")
 
 		if got := sqlOf(t, scopes[1].Expression); got != "SELECT * FROM (t1, t2) AS t3" {
 			t.Errorf("parens run %d: scopes[1].sql() = %q", run, got)
 		}
-		assertStrings(t, sortedNames(scopes[1].Sources), []string{"t3"}, "parens scopes[1].sources")
+		assertStrings(t, sortedSourceNames(scopes[1].Sources), []string{"t3"}, "parens scopes[1].sources")
 
 		if got := sqlOf(t, scopes[2].Expression); got != "SELECT * FROM t4" {
 			t.Errorf("parens run %d: scopes[2].sql() = %q", run, got)
 		}
-		assertStrings(t, sortedNames(scopes[2].Sources), []string{"t4"}, "parens scopes[2].sources")
+		assertStrings(t, sortedSourceNames(scopes[2].Sources), []string{"t4"}, "parens scopes[2].sources")
 
 		want := "SELECT * FROM (((SELECT * FROM (t1, t2) AS t3), (SELECT * FROM t4)))"
 		if got := sqlOf(t, scopes[3].Expression); got != want {
 			t.Errorf("parens run %d: scopes[3].sql() = %q, want %q", run, got, want)
 		}
-		assertStrings(t, sortedNames(scopes[3].Sources), []string{""}, "parens scopes[3].sources")
+		assertStrings(t, sortedSourceNames(scopes[3].Sources), []string{""}, "parens scopes[3].sources")
 	}
 
 	innerQuery := "SELECT bar FROM baz"
@@ -264,18 +270,18 @@ func TestScope(t *testing.T) {
 			if got := sqlOf(t, scopes[0].Expression); got != innerQuery {
 				t.Errorf("udtf %q run %d: scopes[0].sql() = %q, want %q", udtf, run, got, innerQuery)
 			}
-			assertStrings(t, sortedNames(scopes[0].Sources), []string{"baz"}, "udtf scopes[0].sources")
+			assertStrings(t, sortedSourceNames(scopes[0].Sources), []string{"baz"}, "udtf scopes[0].sources")
 
 			if got := sqlOf(t, scopes[1].Expression); got != udtf {
 				t.Errorf("udtf %q run %d: scopes[1].sql() = %q, want %q", udtf, run, got, udtf)
 			}
 			// foo is a lateral source
-			assertStrings(t, sortedNames(scopes[1].Sources), []string{"", "foo"}, "udtf scopes[1].sources")
+			assertStrings(t, sortedSourceNames(scopes[1].Sources), []string{"", "foo"}, "udtf scopes[1].sources")
 
 			if got := sqlOf(t, scopes[2].Expression); got != sql {
 				t.Errorf("udtf %q run %d: scopes[2].sql() = %q, want %q", udtf, run, got, sql)
 			}
-			assertStrings(t, sortedNames(scopes[2].Sources), []string{"", "foo"}, "udtf scopes[2].sources")
+			assertStrings(t, sortedSourceNames(scopes[2].Sources), []string{"", "foo"}, "udtf scopes[2].sources")
 		}
 	}
 

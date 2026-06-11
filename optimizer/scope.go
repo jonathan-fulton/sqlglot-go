@@ -76,6 +76,88 @@ func (s Source) Key() any {
 	return s.Table
 }
 
+// SourceMap is an insertion-ordered map of source name -> Source, standing in
+// for the (insertion-ordered) Python dicts that scope.py keeps its sources
+// in. Source order is observable: qualification rules iterate sources to
+// allocate aliases and resolve `SELECT *`, so it must match Python's.
+type SourceMap struct {
+	names []string
+	m     map[string]Source
+}
+
+// NewSourceMap returns an empty source map.
+func NewSourceMap() *SourceMap { return &SourceMap{m: map[string]Source{}} }
+
+// Len returns the number of sources (0 for nil).
+func (sm *SourceMap) Len() int {
+	if sm == nil {
+		return 0
+	}
+	return len(sm.names)
+}
+
+// Get returns the source for name and whether it is present.
+func (sm *SourceMap) Get(name string) (Source, bool) {
+	if sm == nil {
+		return Source{}, false
+	}
+	source, ok := sm.m[name]
+	return source, ok
+}
+
+// Has reports whether name is present.
+func (sm *SourceMap) Has(name string) bool {
+	_, ok := sm.Get(name)
+	return ok
+}
+
+// Set inserts or updates name; like Python dicts, updating an existing key
+// keeps its original position.
+func (sm *SourceMap) Set(name string, source Source) {
+	if _, ok := sm.m[name]; !ok {
+		sm.names = append(sm.names, name)
+	}
+	sm.m[name] = source
+}
+
+// Delete removes name if present.
+func (sm *SourceMap) Delete(name string) {
+	if sm == nil {
+		return
+	}
+	if _, ok := sm.m[name]; !ok {
+		return
+	}
+	delete(sm.m, name)
+	for i, n := range sm.names {
+		if n == name {
+			sm.names = append(sm.names[:i], sm.names[i+1:]...)
+			break
+		}
+	}
+}
+
+// Names returns the source names in insertion order. The returned slice must
+// not be mutated.
+func (sm *SourceMap) Names() []string {
+	if sm == nil {
+		return nil
+	}
+	return sm.names
+}
+
+// Copy returns a shallow copy (Python dict.copy()).
+func (sm *SourceMap) Copy() *SourceMap {
+	out := NewSourceMap()
+	if sm == nil {
+		return out
+	}
+	for _, name := range sm.names {
+		out.Set(name, sm.m[name])
+	}
+	return out
+}
+
 // Reference mirrors the (name, node) tuples of Scope.references.
 type Reference struct {
 	Name string
@@ -96,9 +178,9 @@ type SelectedSource struct {
 // the column list the outer query defines for this derived table/CTE alias.
 type Scope struct {
 	Expression      *exp.Expression
-	Sources         map[string]Source
-	LateralSources  map[string]Source
-	CTESources      map[string]Source
+	Sources         *SourceMap
+	LateralSources  *SourceMap
+	CTESources      *SourceMap
 	OuterColumns    []string
 	Parent          *Scope
 	ScopeType       ScopeType
@@ -127,6 +209,7 @@ type Scope struct {
 	semiAntiJoinTables      map[string]bool
 	columnIndex             map[*exp.Expression]bool
 	selectedSources         map[string]SelectedSource
+	selectedSourceNames     []string
 	selectedSourcesValid    bool
 	columns                 []*exp.Expression
 	columnsValid            bool
@@ -142,12 +225,12 @@ type Scope struct {
 
 // ScopeParams mirrors the keyword arguments of Scope.__init__.
 type ScopeParams struct {
-	Sources         map[string]Source
+	Sources         *SourceMap
 	OuterColumns    []string
 	Parent          *Scope
 	ScopeType       ScopeType
-	LateralSources  map[string]Source
-	CTESources      map[string]Source
+	LateralSources  *SourceMap
+	CTESources      *SourceMap
 	CanBeCorrelated bool
 }
 
@@ -170,19 +253,21 @@ func NewScope(expression *exp.Expression, params *ScopeParams) *Scope {
 		CanBeCorrelated: params.CanBeCorrelated,
 	}
 	if s.Sources == nil {
-		s.Sources = map[string]Source{}
+		s.Sources = NewSourceMap()
 	}
 	if s.LateralSources == nil {
-		s.LateralSources = map[string]Source{}
+		s.LateralSources = NewSourceMap()
 	}
 	if s.CTESources == nil {
-		s.CTESources = map[string]Source{}
+		s.CTESources = NewSourceMap()
 	}
-	for name, source := range s.LateralSources {
-		s.Sources[name] = source
+	for _, name := range s.LateralSources.Names() {
+		source, _ := s.LateralSources.Get(name)
+		s.Sources.Set(name, source)
 	}
-	for name, source := range s.CTESources {
-		s.Sources[name] = source
+	for _, name := range s.CTESources.Names() {
+		source, _ := s.CTESources.Get(name)
+		s.Sources.Set(name, source)
 	}
 	s.ClearCache()
 	return s
@@ -219,21 +304,19 @@ func (s *Scope) ClearCache() {
 
 // BranchOptions mirrors the optional keyword arguments of Scope.branch.
 type BranchOptions struct {
-	Sources        map[string]Source
-	CTESources     map[string]Source
-	LateralSources map[string]Source
+	Sources        *SourceMap
+	CTESources     *SourceMap
+	LateralSources *SourceMap
 	OuterColumns   []string
 }
 
 // Branch mirrors Scope.branch: branch from the current scope to a new, inner
 // scope.
 func (s *Scope) Branch(expression *exp.Expression, scopeType ScopeType, opts BranchOptions) *Scope {
-	cteSources := make(map[string]Source, len(s.CTESources)+len(opts.CTESources))
-	for name, source := range s.CTESources {
-		cteSources[name] = source
-	}
-	for name, source := range opts.CTESources {
-		cteSources[name] = source
+	cteSources := s.CTESources.Copy()
+	for _, name := range opts.CTESources.Names() {
+		source, _ := opts.CTESources.Get(name)
+		cteSources.Set(name, source)
 	}
 	return NewScope(unnestNode(expression), &ScopeParams{
 		Sources:        copySources(opts.Sources),
@@ -458,6 +541,7 @@ func (s *Scope) TableColumns() []*exp.Expression {
 func (s *Scope) SelectedSources() map[string]SelectedSource {
 	if !s.selectedSourcesValid {
 		result := map[string]SelectedSource{}
+		var order []string
 
 		for _, ref := range s.References() {
 			if s.semiAntiJoinTables[ref.Name] {
@@ -469,15 +553,24 @@ func (s *Scope) SelectedSources() map[string]SelectedSource {
 			if _, ok := result[ref.Name]; ok {
 				panic(&OptimizeError{Message: fmt.Sprintf("Alias already used: %s", ref.Name)})
 			}
-			if source, ok := s.Sources[ref.Name]; ok {
+			if source, ok := s.Sources.Get(ref.Name); ok {
 				result[ref.Name] = SelectedSource{Node: ref.Node, Source: source}
+				order = append(order, ref.Name)
 			}
 		}
 
 		s.selectedSources = result
+		s.selectedSourceNames = order
 		s.selectedSourcesValid = true
 	}
 	return s.selectedSources
+}
+
+// SelectedSourceNames returns the selected source names in Python's dict
+// insertion order (the order SelectedSources was built in).
+func (s *Scope) SelectedSourceNames() []string {
+	s.SelectedSources()
+	return s.selectedSourceNames
 }
 
 // References mirrors Scope.references.
@@ -626,23 +719,24 @@ func (s *Scope) IsCorrelatedSubquery() bool {
 	return s.CanBeCorrelated && len(s.ExternalColumns()) > 0
 }
 
-// RenameSource mirrors Scope.rename_source.
+// RenameSource mirrors Scope.rename_source. Like Python's pop + assign, the
+// renamed source moves to the end of the source order.
 func (s *Scope) RenameSource(oldName, newName string) {
-	if source, ok := s.Sources[oldName]; ok {
-		delete(s.Sources, oldName)
-		s.Sources[newName] = source
+	if source, ok := s.Sources.Get(oldName); ok {
+		s.Sources.Delete(oldName)
+		s.Sources.Set(newName, source)
 	}
 }
 
 // AddSource mirrors Scope.add_source.
 func (s *Scope) AddSource(name string, source Source) {
-	s.Sources[name] = source
+	s.Sources.Set(name, source)
 	s.ClearCache()
 }
 
 // RemoveSource mirrors Scope.remove_source.
 func (s *Scope) RemoveSource(name string) {
-	delete(s.Sources, name)
+	s.Sources.Delete(name)
 	s.ClearCache()
 }
 
@@ -681,7 +775,7 @@ func (s *Scope) RefCount() map[any]int {
 		for name := range scope.semiAntiJoinTables {
 			// semi/anti join sources are not actually selected but we still need to
 			// increment their ref count to avoid them being optimized away
-			if source, ok := scope.Sources[name]; ok {
+			if source, ok := scope.Sources.Get(name); ok {
 				scopeRefCount[source.Key()]++
 			}
 		}
@@ -813,7 +907,7 @@ func traverseUnion(scope *Scope, acc *[]*Scope) {
 
 // traverseCTEs mirrors scope._traverse_ctes.
 func traverseCTEs(scope *Scope, acc *[]*Scope) {
-	sources := map[string]Source{}
+	sources := NewSourceMap()
 
 	for _, cte := range scope.CTEs() {
 		cteName := cte.Alias()
@@ -825,7 +919,7 @@ func traverseCTEs(scope *Scope, acc *[]*Scope) {
 			union := cte.This()
 
 			if union.Is(exp.SetOperation) {
-				sources[cteName] = ScopeSource(scope.Branch(union.This(), ScopeTypeCTE, BranchOptions{}))
+				sources.Set(cteName, ScopeSource(scope.Branch(union.This(), ScopeTypeCTE, BranchOptions{})))
 			}
 		}
 
@@ -842,14 +936,15 @@ func traverseCTEs(scope *Scope, acc *[]*Scope) {
 
 		// append the final child_scope yielded
 		if childScope != nil {
-			sources[cteName] = ScopeSource(childScope)
+			sources.Set(cteName, ScopeSource(childScope))
 			scope.CTEScopes = append(scope.CTEScopes, childScope)
 		}
 	}
 
-	for name, source := range sources {
-		scope.Sources[name] = source
-		scope.CTESources[name] = source
+	for _, name := range sources.Names() {
+		source, _ := sources.Get(name)
+		scope.Sources.Set(name, source)
+		scope.CTESources.Set(name, source)
 	}
 }
 
@@ -877,7 +972,7 @@ func isFromOrJoin(expression *exp.Expression) bool {
 
 // traverseTables mirrors scope._traverse_tables.
 func traverseTables(scope *Scope, acc *[]*Scope) {
-	sources := map[string]Source{}
+	sources := NewSourceMap()
 
 	// Traverse FROMs, JOINs, and LATERALs in the order they are defined
 	var expressions []*exp.Expression
@@ -905,20 +1000,20 @@ func traverseTables(scope *Scope, acc *[]*Scope) {
 			tableName := expression.Name()
 			sourceName := expression.AliasOrName()
 
-			if parentSource, ok := scope.Sources[tableName]; ok && expression.Text("db") == "" {
+			if parentSource, ok := scope.Sources.Get(tableName); ok && expression.Text("db") == "" {
 				// This is a reference to a parent source (e.g. a CTE), not an actual table,
 				// unless it is pivoted, because then we get back a new table and hence a new
 				// source.
 				pivots := exp.ExprList(expression.GetList("pivots"))
 				if len(pivots) > 0 {
-					sources[pivots[0].Alias()] = TableSource(expression)
+					sources.Set(pivots[0].Alias(), TableSource(expression))
 				} else {
-					sources[sourceName] = parentSource
+					sources.Set(sourceName, parentSource)
 				}
-			} else if _, ok := sources[sourceName]; ok {
-				sources[findNewName(sources, tableName)] = TableSource(expression)
+			} else if sources.Has(sourceName) {
+				sources.Set(findNewName(sources, tableName), TableSource(expression))
 			} else {
-				sources[sourceName] = TableSource(expression)
+				sources.Set(sourceName, TableSource(expression))
 			}
 
 			// Make sure to not include the joins twice
@@ -935,7 +1030,7 @@ func traverseTables(scope *Scope, acc *[]*Scope) {
 			continue
 		}
 
-		var lateralSources map[string]Source
+		var lateralSources *SourceMap
 		var scopeType ScopeType
 		var scopes *[]*Scope
 		if expression.Is(exp.UDTF) {
@@ -972,7 +1067,7 @@ func traverseTables(scope *Scope, acc *[]*Scope) {
 			// This shouldn't be a problem once qualify_columns runs, as it adds aliases on
 			// everything. Until then, this means that only a single, unaliased derived
 			// table is allowed (rather, the latest one wins.
-			sources[getSourceAlias(expression)] = ScopeSource(cs)
+			sources.Set(getSourceAlias(expression), ScopeSource(cs))
 		}
 
 		// append the final child_scope yielded
@@ -982,8 +1077,9 @@ func traverseTables(scope *Scope, acc *[]*Scope) {
 		}
 	}
 
-	for name, source := range sources {
-		scope.Sources[name] = source
+	for _, name := range sources.Names() {
+		source, _ := sources.Get(name)
+		scope.Sources.Set(name, source)
 	}
 }
 
@@ -1011,7 +1107,7 @@ func traverseUDTFs(scope *Scope, acc *[]*Scope) {
 		udtfExpressions = []*exp.Expression{scope.Expression.This()}
 	}
 
-	sources := map[string]Source{}
+	sources := NewSourceMap()
 	for _, expression := range udtfExpressions {
 		if expression.Is(exp.Subquery) {
 			var top *Scope
@@ -1021,7 +1117,7 @@ func traverseUDTFs(scope *Scope, acc *[]*Scope) {
 			}), acc)
 			for _, cs := range (*acc)[before:] {
 				top = cs
-				sources[getSourceAlias(expression)] = ScopeSource(cs)
+				sources.Set(getSourceAlias(expression), ScopeSource(cs))
 			}
 
 			if top != nil {
@@ -1030,8 +1126,9 @@ func traverseUDTFs(scope *Scope, acc *[]*Scope) {
 		}
 	}
 
-	for name, source := range sources {
-		scope.Sources[name] = source
+	for _, name := range sources.Names() {
+		source, _ := sources.Get(name)
+		scope.Sources.Set(name, source)
 	}
 }
 
@@ -1163,25 +1260,21 @@ func truthy(v any) bool {
 	return true
 }
 
-func copySources(m map[string]Source) map[string]Source {
+func copySources(m *SourceMap) *SourceMap {
 	if m == nil {
 		return nil
 	}
-	out := make(map[string]Source, len(m))
-	for name, source := range m {
-		out[name] = source
-	}
-	return out
+	return m.Copy()
 }
 
 // findNewName mirrors helper.find_new_name.
-func findNewName(taken map[string]Source, base string) string {
-	if _, ok := taken[base]; !ok {
+func findNewName(taken *SourceMap, base string) string {
+	if !taken.Has(base) {
 		return base
 	}
 	i := 2
 	name := fmt.Sprintf("%s_%d", base, i)
-	for _, ok := taken[name]; ok; _, ok = taken[name] {
+	for taken.Has(name) {
 		i++
 		name = fmt.Sprintf("%s_%d", base, i)
 	}
@@ -1242,6 +1335,9 @@ func exprName(e *exp.Expression) string {
 	case e.Is(exp.Dot):
 		return exprName(e.Expr())
 	case e.Is(exp.From):
+		return exprName(e.This())
+	case e.Kind().IsCast():
+		// Cast.name returns this.name
 		return exprName(e.This())
 	case e.Is(exp.Placeholder):
 		if s := e.Text("this"); s != "" {
