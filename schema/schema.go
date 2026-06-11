@@ -7,10 +7,8 @@ import (
 	"fmt"
 	"strings"
 
-	sqlglot "github.com/jonathanfulton/sqlglot-go"
 	"github.com/jonathanfulton/sqlglot-go/dialect"
 	"github.com/jonathanfulton/sqlglot-go/exp"
-	"github.com/jonathanfulton/sqlglot-go/generator"
 	"github.com/jonathanfulton/sqlglot-go/parser"
 	"github.com/jonathanfulton/sqlglot-go/tokens"
 )
@@ -706,7 +704,7 @@ func (s *MappingSchema) normalizeUDF(udf any, dialectName string, normalize *boo
 		if !isStr {
 			return nil, fmt.Errorf("schema: udf must be a string or expression, got %T", udf)
 		}
-		parsed, err := sqlglot.ParseOne(udfStr, sqlglot.Options{Read: dialectName})
+		parsed, err := schemaParseOne(udfStr, dialectName)
 		if err != nil {
 			return nil, err
 		}
@@ -841,13 +839,42 @@ func (s *MappingSchema) toDataType(schemaType, dialectName string) (*exp.Express
 	return expression, nil
 }
 
+// RenderTableSQL is wired by the top-level sqlglot package to the generator
+// (schema cannot import generator without a cycle); it renders tables for
+// error messages (Python: table.sql(dialect=...)).
+var RenderTableSQL func(dialectName string, table *exp.Expression) (string, error)
+
 // tableSQL renders a table for error messages (table.sql(dialect=...)).
 func (s *MappingSchema) tableSQL(table *exp.Expression) string {
-	g, err := generator.New(s.dialectName, generator.Options{})
-	if err == nil {
-		if sql, gerr := g.Generate(table, false); gerr == nil {
+	if RenderTableSQL != nil {
+		if sql, err := RenderTableSQL(s.dialectName, table); err == nil {
 			return sql
 		}
 	}
 	return strings.Join(reverseStrings(s.TableParts(table)), ".")
+}
+
+// schemaParseOne parses one statement directly via the parser (schema cannot
+// import the root package without a cycle).
+func schemaParseOne(sql, dialectName string) (*exp.Expression, error) {
+	settings := tokens.SettingsFor(dialectName)
+	if settings == nil {
+		return nil, fmt.Errorf("schema: unknown dialect %q", dialectName)
+	}
+	toks, err := tokens.NewTokenizer(settings).Tokenize(sql)
+	if err != nil {
+		return nil, err
+	}
+	p, err := parser.New(dialectName)
+	if err != nil {
+		return nil, err
+	}
+	statements, err := p.Parse(toks, sql)
+	if err != nil {
+		return nil, err
+	}
+	if len(statements) == 0 || statements[0] == nil {
+		return nil, fmt.Errorf("schema: no statement parsed from %q", sql)
+	}
+	return statements[0], nil
 }

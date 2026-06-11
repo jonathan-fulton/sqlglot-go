@@ -9,7 +9,6 @@ import (
 	"strings"
 
 	"github.com/jonathanfulton/sqlglot-go/exp"
-	"github.com/jonathanfulton/sqlglot-go/generator"
 	"github.com/jonathanfulton/sqlglot-go/tokens"
 )
 
@@ -445,9 +444,8 @@ func duckdbPivotColumnNames(aggregations []*exp.Expression, dialectName string) 
 			}, true)
 
 			name := ""
-			if g, err := generator.New(dialectName, generator.Options{}); err == nil {
-				g.NormalizeFunctions = "lower"
-				name, _ = g.Generate(aggAllUnquoted, true)
+			if RenderSQL != nil {
+				name, _ = RenderSQL(dialectName, aggAllUnquoted, "lower")
 			}
 			names = append(names, name)
 		}

@@ -1515,29 +1515,6 @@ func exprIndex(list []*exp.Expression, target *exp.Expression) int {
 	return -1
 }
 
-// exprEqual mirrors Expression.__eq__: structural equality over kind + args.
-func exprEqual(a, b *exp.Expression) bool {
-	if a == b {
-		return true
-	}
-	if a == nil || b == nil || a.Kind() != b.Kind() {
-		return false
-	}
-	keys := map[string]bool{}
-	for _, k := range a.ArgKeys() {
-		keys[k] = true
-	}
-	for _, k := range b.ArgKeys() {
-		keys[k] = true
-	}
-	for k := range keys {
-		if !argValueEqual(a.Get(k), b.Get(k)) {
-			return false
-		}
-	}
-	return true
-}
-
 func argValueEqual(a, b any) bool {
 	switch x := a.(type) {
 	case *exp.Expression:

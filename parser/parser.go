@@ -37,6 +37,12 @@ type Parser struct {
 	chunkIndex     int
 }
 
+// RenderSQL is wired by the top-level sqlglot package to the generator
+// (parser cannot import generator without a cycle). It is used by the few
+// dialect overrides that render SQL while parsing, mirroring Python's
+// self.dialect.generate(...).
+var RenderSQL func(dialectName string, e *exp.Expression, normalizeFunctions string) (string, error)
+
 // New creates a parser for the given dialect name ("" = base sqlglot).
 func New(dialectName string) (*Parser, error) {
 	settings := SettingsFor(dialectName)

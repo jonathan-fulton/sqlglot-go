@@ -6,8 +6,31 @@ import (
 	"github.com/jonathanfulton/sqlglot-go/exp"
 	"github.com/jonathanfulton/sqlglot-go/generator"
 	"github.com/jonathanfulton/sqlglot-go/parser"
+	"github.com/jonathanfulton/sqlglot-go/schema"
 	"github.com/jonathanfulton/sqlglot-go/tokens"
 )
+
+func init() {
+	// Wire the parser's SQL-rendering hook (avoids a parser->generator
+	// import cycle; see parser.RenderSQL).
+	schema.RenderTableSQL = func(dialectName string, table *exp.Expression) (string, error) {
+		g, err := generator.New(dialectName, generator.Options{})
+		if err != nil {
+			return "", err
+		}
+		return g.Generate(table, false)
+	}
+	parser.RenderSQL = func(dialectName string, e *exp.Expression, normalizeFunctions string) (string, error) {
+		g, err := generator.New(dialectName, generator.Options{})
+		if err != nil {
+			return "", err
+		}
+		if normalizeFunctions != "" {
+			g.NormalizeFunctions = normalizeFunctions
+		}
+		return g.Generate(e, true)
+	}
+}
 
 // Options configures parsing/generation, mirroring the common kwargs of the
 // Python API (read/write dialects, pretty printing, identifier quoting).
