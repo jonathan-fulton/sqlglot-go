@@ -16,11 +16,6 @@ import (
 // package compiles; see the porting report). Implement each in its owning
 // family file and delete the local stub. ----
 
-// _parse_user_defined_function(kind=None) — DDL family.
-func (p *Parser) parseUserDefinedFunction(kind tokens.TokenType) *exp.Expression {
-	return notPorted("parseUserDefinedFunction")
-}
-
 // _parse_wrapped_properties — DDL family.
 func (p *Parser) parseWrappedProperties() []*exp.Expression {
 	notPorted("parseWrappedProperties")

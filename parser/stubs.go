@@ -79,19 +79,6 @@ func (p *Parser) parseField(anyToken bool, tokenSet map[tokens.TokenType]bool, a
 	return notPorted("parseField")
 }
 
-// _parse_function(functions=None, anonymous=False, optional_parens=True, any_token=False)
-func (p *Parser) parseFunction(anonymous, optionalParens, anyToken bool) *exp.Expression {
-	return notPorted("parseFunction")
-}
-
-// _parse_lambda(alias=False)
-func (p *Parser) parseLambda(alias bool) *exp.Expression { return notPorted("parseLambda") }
-
-// _parse_bracket(this=None)
-func (p *Parser) parseBracket(this *exp.Expression) *exp.Expression {
-	return notPorted("parseBracket")
-}
-
 // _parse_between(this)
 func (p *Parser) parseBetween(this *exp.Expression) *exp.Expression {
 	return notPorted("parseBetween")
@@ -129,11 +116,6 @@ func (p *Parser) parseAlias(this *exp.Expression) *exp.Expression { return notPo
 // _parse_alias(this, explicit=True)
 func (p *Parser) parseAliasExplicit(this *exp.Expression) *exp.Expression {
 	return notPorted("parseAliasExplicit")
-}
-
-// _parse_window(this, alias=False)
-func (p *Parser) parseWindow(this *exp.Expression, alias bool) *exp.Expression {
-	return notPorted("parseWindow")
 }
 
 // _parse_paren
