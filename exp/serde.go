@@ -53,8 +53,10 @@ func Dump(expression *Expression) []map[string]any {
 		case *Expression:
 			payload[serdeClass] = serdeClasses[node.kind]
 
-			if node.typ != nil && node.typ != node {
-				payload[serdeType] = Dump(node.typ)
+			// Python dumps node.type (the property), which falls back to
+			// args["to"] for cast nodes; mirror that via Type().
+			if typ := node.Type(); typ != nil && typ != node {
+				payload[serdeType] = Dump(typ)
 			}
 			if len(node.comments) > 0 {
 				payload[serdeComments] = node.comments
