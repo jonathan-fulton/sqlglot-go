@@ -3110,6 +3110,10 @@ func (g *Generator) f1AfterLimitModifiers(e *exp.Expression) []string {
 
 // Dialect.can_quote (dialects/dialect.py ~1062)
 func (g *Generator) f1CanQuote(identifier *exp.Expression, identify string) bool {
+	if f := g.virtual.CanQuote; f != nil {
+		return f(g, identifier, identify)
+	}
+
 	if truthyValue(identifier.Get("quoted")) {
 		return true
 	}

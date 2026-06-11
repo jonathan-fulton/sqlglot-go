@@ -185,6 +185,10 @@ func (p *Parser) parseOneIntoDataType(dtype string) (result *exp.Expression, per
 
 // Dialect.to_json_path (dialects/dialect.py:1108)
 func (p *Parser) toJSONPath(path *exp.Expression) *exp.Expression {
+	if p.over != nil && p.over.ToJSONPath != nil {
+		return p.over.ToJSONPath(p, path)
+	}
+
 	if path.Is(exp.Literal) {
 		pathText := path.Name()
 		if path.IsNumber() {

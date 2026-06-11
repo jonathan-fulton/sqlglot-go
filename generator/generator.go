@@ -57,6 +57,9 @@ type GenVirtual struct {
 	ScopeResolution      func(g *Generator, rhs, scopeName string) string
 	TableParts           func(g *Generator, e *exp.Expression) string
 	WithProperties       func(g *Generator, properties *exp.Expression) string
+
+	// Dialect-level overrides (Python Dialect subclass methods).
+	CanQuote func(g *Generator, identifier *exp.Expression, identify string) bool
 }
 
 // dialectConfig customizes a Generator for one dialect: extra/overriding
