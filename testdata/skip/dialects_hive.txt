@@ -1,252 +1,46 @@
 # pending: known-failing cases for dialects/hive (one key per line; shrink only)
- -> ADD_MONTHS('2020-01-01', -2)
- -> DATE_ADD('2020-01-01', -1)
- -> DATE_ADD(a, b * -1)
- -> MAP(a, b, c, d)
-1.0bd -> hive
-1.0bd -> spark
-1L -> hive
-1L -> spark
-1S -> hive
-1S -> spark
-1Y -> hive
-1Y -> spark
-1s -> hive
-1s -> spark
-ALTER TABLE x CHANGE COLUMN a a VARCHAR(10) -> hive
-ALTER TABLE x CHANGE COLUMN a a VARCHAR(10) -> spark
-ALTER TABLE x CHANGE COLUMN a a VARCHAR(10) CASCADE -> hive
-ALTER TABLE x CHANGE COLUMN a a VARCHAR(10) CASCADE -> spark
-ALTER TABLE x CHANGE COLUMN a a VARCHAR(10) COMMENT 'comment' -> hive
-ALTER TABLE x CHANGE COLUMN a a VARCHAR(10) COMMENT 'comment' -> spark
-ALTER TABLE x CHANGE COLUMN a b VARCHAR(10) -> hive
-ALTER TABLE x CHANGE COLUMN a b VARCHAR(10) -> spark
-ALTER TABLE x CHANGE a a VARCHAR(10)
-ALTER VIEW v1 SET TBLPROPERTIES ('tblp1'='1', 'tblp2'='2')
-APPROX_COUNT_DISTINCT(a) -> hive
-APPROX_COUNT_DISTINCT(a) -> spark
 ARRAY_CONTAINS(x, 1) -> presto
-CAST(1 AS INT) -> hive
-CAST(1 AS INT) -> spark
-CAST(a AS BIT) -> hive
-COLLECT_LIST(x) -> duckdb
-COLLECT_LIST(x) -> hive
-COLLECT_LIST(x) -> presto
-COLLECT_LIST(x) -> spark
 COLLECT_SET(x) -> doris
-COLLECT_SET(x) -> hive
 COLLECT_SET(x) -> presto
-COLLECT_SET(x) -> spark
 COLLECT_SET(x) -> trino
-CREATE EXTERNAL TABLE X (y INT) STORED BY 'x'
-CREATE EXTERNAL TABLE `my_table` (`a7` ARRAY<DATE>) ROW FORMAT SERDE 'a' STORED AS INPUTFORMAT 'b' OUTPUTFORMAT 'c' LOCATION 'd' TBLPROPERTIES ('e'='f')
-CREATE EXTERNAL TABLE x (y INT) ROW FORMAT SERDE 'serde' ROW FORMAT DELIMITED FIELDS TERMINATED BY '1' WITH SERDEPROPERTIES ('input.regex'='')
-CREATE TABLE db.example_table (col_a struct<struct_col_a:int, struct_col_b:string>) -> hive
-CREATE TABLE db.example_table (col_a struct<struct_col_a:int, struct_col_b:string>) -> spark
-CREATE TABLE db.example_table (col_a struct<struct_col_a:int, struct_col_b:struct<nested_col_a:string, nested_col_b:string>>) -> hive
-CREATE TABLE db.example_table (col_a struct<struct_col_a:int, struct_col_b:struct<nested_col_a:string, nested_col_b:string>>) -> spark
-CREATE TABLE foo (col STRUCT<struct_col_a: VARCHAR((50))>)
-CREATE TABLE test STORED AS INPUTFORMAT 'foo1' OUTPUTFORMAT 'foo2' -> databricks
-CREATE TABLE test STORED AS INPUTFORMAT 'foo1' OUTPUTFORMAT 'foo2' -> hive
-CREATE TABLE test STORED AS INPUTFORMAT 'foo1' OUTPUTFORMAT 'foo2' -> spark
-CREATE TABLE test STORED AS parquet TBLPROPERTIES ('x'='1', 'Z'='2') AS SELECT 1 -> hive
 CREATE TABLE test STORED AS parquet TBLPROPERTIES ('x'='1', 'Z'='2') AS SELECT 1 -> presto
-CREATE TABLE test STORED AS parquet TBLPROPERTIES ('x'='1', 'Z'='2') AS SELECT 1 -> spark
-CREATE TABLE x (w STRING) PARTITIONED BY (y INT, z INT) -> hive
 CREATE TABLE x (w STRING) PARTITIONED BY (y INT, z INT) -> presto
-CREATE TABLE x (w STRING) PARTITIONED BY (y INT, z INT) -> spark
-DATEDIFF(TO_DATE(y), x) ->
-DATEDIFF(TO_DATE(y), x) -> duckdb
-DATEDIFF(TO_DATE(y), x) -> hive
 DATEDIFF(TO_DATE(y), x) -> presto
-DATEDIFF(TO_DATE(y), x) -> spark
-DATEDIFF(a, b) ->
-DATEDIFF(a, b) -> duckdb
-DATEDIFF(a, b) -> hive
 DATEDIFF(a, b) -> presto
-DATEDIFF(a, b) -> spark
-DATE_ADD('2020-01-01', 1) ->
-DATE_ADD('2020-01-01', 1) -> bigquery
-DATE_ADD('2020-01-01', 1) -> duckdb
-DATE_ADD('2020-01-01', 1) -> hive
 DATE_ADD('2020-01-01', 1) -> presto
 DATE_ADD('2020-01-01', 1) -> redshift
-DATE_ADD('2020-01-01', 1) -> snowflake
-DATE_ADD('2020-01-01', 1) -> spark
 DATE_ADD('2020-01-01', 1) -> tsql
-DATE_FORMAT('2020-01-01', 'yyyy-MM-dd HH:mm:ss') -> bigquery
-DATE_FORMAT('2020-01-01', 'yyyy-MM-dd HH:mm:ss') -> duckdb
-DATE_FORMAT('2020-01-01', 'yyyy-MM-dd HH:mm:ss') -> hive
 DATE_FORMAT('2020-01-01', 'yyyy-MM-dd HH:mm:ss') -> presto
-DATE_FORMAT('2020-01-01', 'yyyy-MM-dd HH:mm:ss') -> spark
-DATE_SUB('2020-01-01', 1) ->
-DATE_SUB('2020-01-01', 1) -> bigquery
-DATE_SUB('2020-01-01', 1) -> duckdb
-DATE_SUB('2020-01-01', 1) -> hive
 DATE_SUB('2020-01-01', 1) -> presto
 DATE_SUB('2020-01-01', 1) -> redshift
-DATE_SUB('2020-01-01', 1) -> snowflake
-DATE_SUB('2020-01-01', 1) -> spark
 DATE_SUB('2020-01-01', 1) -> tsql
-DATE_SUB(CURRENT_DATE, 1 + 1)
-DAY(TO_DATE(x))
-DAY(x) -> duckdb
-DAY(x) -> hive
 DAY(x) -> presto
-DAY(x) -> spark
-EXISTS(col, x -> x % 2 = 0)
-GET_JSON_OBJECT(x, '$.name') -> hive
-GET_JSON_OBJECT(x, '$.name') -> presto
-GET_JSON_OBJECT(x, '$.name') -> spark
-INSERT OVERWRITE DIRECTORY 'x' ROW FORMAT DELIMITED FIELDS TERMINATED BY '' COLLECTION ITEMS TERMINATED BY ',' MAP KEYS TERMINATED BY ':' LINES TERMINATED BY '' STORED AS TEXTFILE SELECT * FROM `a`.`b`
-LOCATE('a', x) -> hive
 LOCATE('a', x) -> presto
-LOCATE('a', x) -> spark
-LOCATE('a', x, 3) -> hive
 LOCATE('a', x, 3) -> presto
-LOCATE('a', x, 3) -> spark
-MAP(a, b) -> duckdb
-MAP(a, b) -> hive
 MAP(a, b) -> presto
-MAP(a, b) -> snowflake
-MAP(a, b) -> spark
-MAP(a, b, c, d) ->
 MAP(a, b, c, d) -> clickhouse
-MAP(a, b, c, d) -> duckdb
-MAP(a, b, c, d) -> hive
 MAP(a, b, c, d) -> presto
-MAP(a, b, c, d) -> snowflake
-MAP(a, b, c, d) -> spark
-MONTH(x) -> duckdb
-MONTH(x) -> hive
 MONTH(x) -> presto
-MONTH(x) -> spark
-PERCENTILE(ALL x, 0.5)
-PERCENTILE(DISTINCT x, 0.5)
-PERCENTILE(DISTINCT x, 0.5) -> databricks
-PERCENTILE(DISTINCT x, 0.5) -> spark
-PERCENTILE(x, 0.5) -> databricks
-PERCENTILE(x, 0.5) -> duckdb
-PERCENTILE(x, 0.5) -> hive
 PERCENTILE(x, 0.5) -> presto
-PERCENTILE(x, 0.5) -> spark
-PERCENTILE(x, 0.5) -> spark2
-PERCENTILE_APPROX(x, 0.5) -> duckdb
-PERCENTILE_APPROX(x, 0.5) -> hive
 PERCENTILE_APPROX(x, 0.5) -> presto
-PERCENTILE_APPROX(x, 0.5) -> spark
-REGEXP_EXTRACT('abc', '(a)(b)(c)') -> databricks
-REGEXP_EXTRACT('abc', '(a)(b)(c)') -> duckdb
-REGEXP_EXTRACT('abc', '(a)(b)(c)') -> hive
-REGEXP_EXTRACT('abc', '(a)(b)(c)') -> presto
-REGEXP_EXTRACT('abc', '(a)(b)(c)') -> spark
-REGEXP_EXTRACT('abc', '(a)(b)(c)') -> spark2
-REGEXP_EXTRACT('abc', '(a)(b)(c)') -> trino
-SELECT ${hiveconf:some_var} -> hive
-SELECT ${hiveconf:some_var} -> spark
-SELECT * FROM my_table TIMESTAMP AS OF DATE_ADD(CURRENT_DATE, -1)
-SELECT * FROM my_table VERSION AS OF DATE_ADD(CURRENT_DATE, -1)
-SELECT * FROM x LATERAL VIEW POSEXPLODE(MAP(col, 'val')) t AS pos, key, value -> hive
 SELECT * FROM x LATERAL VIEW POSEXPLODE(MAP(col, 'val')) t AS pos, key, value -> presto
-SELECT * FROM x LATERAL VIEW POSEXPLODE(MAP(col, 'val')) t AS pos, key, value -> spark
 SELECT * FROM x LATERAL VIEW POSEXPLODE(MAP(col, 'val')) t AS pos, key, value -> trino
-SELECT EXISTS(ARRAY(2, 3), x -> x % 2 = 0) -> databricks
-SELECT EXISTS(ARRAY(2, 3), x -> x % 2 = 0) -> spark
-SELECT EXISTS(ARRAY(2, 3), x -> x % 2 = 0) -> spark2
-SELECT FIRST(sample_col, TRUE) -> databricks
-SELECT FIRST(sample_col, TRUE) -> duckdb
-SELECT FIRST(sample_col, TRUE) -> hive
-SELECT FIRST(sample_col, TRUE) -> spark
-SELECT FIRST(sample_col, TRUE) -> spark2
-SELECT FIRST_VALUE(sample_col, TRUE) -> databricks
-SELECT FIRST_VALUE(sample_col, TRUE) -> duckdb
-SELECT FIRST_VALUE(sample_col, TRUE) -> hive
-SELECT FIRST_VALUE(sample_col, TRUE) -> spark
-SELECT FIRST_VALUE(sample_col, TRUE) -> spark2
-SELECT LAST(sample_col, TRUE) -> databricks
-SELECT LAST(sample_col, TRUE) -> hive
-SELECT LAST(sample_col, TRUE) -> spark
-SELECT LAST(sample_col, TRUE) -> spark2
-SELECT LAST_VALUE(sample_col, TRUE) -> databricks
-SELECT LAST_VALUE(sample_col, TRUE) -> duckdb
-SELECT LAST_VALUE(sample_col, TRUE) -> hive
-SELECT LAST_VALUE(sample_col, TRUE) -> spark
-SELECT LAST_VALUE(sample_col, TRUE) -> spark2
-SELECT MAP(*), STRUCT(*) FROM t -> databricks
-SELECT MAP(*), STRUCT(*) FROM t -> spark
-SELECT MAP(*), STRUCT(*) FROM t -> spark2
-SELECT ROW() OVER (DISTRIBUTE BY x SORT BY y)
 SELECT SORT_ARRAY(x, FALSE) -> presto
 SELECT TRUNC(CAST(ds AS TIMESTAMP), 'MONTH') -> presto
-SELECT WEEKOFYEAR('2024-05-22'), DAYOFMONTH('2024-05-22'), DAYOFWEEK('2024-05-22')
 SELECT a FROM x LATERAL VIEW EXPLODE(ARRAY(y)) t AS a -> presto
 SELECT a FROM x LATERAL VIEW EXPLODE(y) t AS a -> presto
 SELECT a FROM x LATERAL VIEW POSEXPLODE(y) t AS pos, col -> presto
 SELECT a FROM x LATERAL VIEW POSEXPLODE(y) t AS pos, col -> trino
-SELECT a, SUM(c) FROM t GROUP BY a, DATE_FORMAT(b, 'yyyy'), GROUPING SETS ((a, DATE_FORMAT(b, 'yyyy')), a) -> hive
 SELECT a, b FROM x LATERAL VIEW EXPLODE(y) t AS a LATERAL VIEW EXPLODE(z) u AS b -> presto
-SELECT transform
-TO_DATE(TO_DATE(x))
-TRUNC(date_col, 'MM')
-UNIX_TIMESTAMP(x) ->
-UNIX_TIMESTAMP(x) -> duckdb
-UNIX_TIMESTAMP(x) -> hive
 UNIX_TIMESTAMP(x) -> presto
-UNIX_TIMESTAMP(x) -> spark
-WITH t AS (SELECT '{"x-y": "z"}' AS c) SELECT GET_JSON_OBJECT(c, '$.x-y') FROM t -> databricks
-WITH t AS (SELECT '{"x-y": "z"}' AS c) SELECT GET_JSON_OBJECT(c, '$.x-y') FROM t -> hive
-WITH t AS (SELECT '{"x-y": "z"}' AS c) SELECT GET_JSON_OBJECT(c, '$.x-y') FROM t -> spark
-WITH t AS (SELECT '{"x-y": "z"}' AS c) SELECT GET_JSON_OBJECT(c, '$.x-y') FROM t -> spark2
-YEAR(x) -> duckdb
-YEAR(x) -> hive
 YEAR(x) -> presto
-YEAR(x) -> spark
 a REGEXP 'x' -> exasol
-a REGEXP 'x' -> hive
-a REGEXP 'x' -> spark
 a RLIKE 'x' -> exasol
-a RLIKE 'x' -> hive
-a RLIKE 'x' -> spark
 clickhouse -> MAP(a, b, c, d)
-databricks -> PERCENTILE(DISTINCT x, 0.5)
-databricks -> PERCENTILE(x, 0.5)
-databricks -> PERCENTILE_APPROX(x, 0.5)
-databricks -> PERCENTILE_APPROX(x, 0.5, 200)
-databricks -> REGEXP_EXTRACT('abc', '(a)(b)(c)')
-databricks -> SELECT EXISTS(ARRAY(2, 3), x -> x % 2 = 0)
-databricks -> SELECT FIRST(sample_col, TRUE)
-databricks -> SELECT FIRST_VALUE(sample_col, TRUE)
-databricks -> SELECT LAST(sample_col, TRUE)
-databricks -> SELECT LAST_VALUE(sample_col, TRUE)
-databricks -> SELECT MAP(*), STRUCT(*) FROM t
-databricks -> x DIV y
-doris -> COLLECT_SET(x)
-duckdb -> MAP(a, b, c, d)
-duckdb -> PERCENTILE_APPROX(x, 0.5)
-duckdb -> x DIV y
-from_unixtime(x, "yyyy-MM-dd'T'HH") -> duckdb
-from_unixtime(x, "yyyy-MM-dd'T'HH") -> hive
 from_unixtime(x, "yyyy-MM-dd'T'HH") -> presto
-from_unixtime(x, "yyyy-MM-dd'T'HH") -> spark
-hive -> MAP(a, b, c, d)
-hive -> PERCENTILE(DISTINCT x, 0.5)
-hive -> PERCENTILE(x, 0.5)
-hive -> PERCENTILE_APPROX(x, 0.5)
-hive -> PERCENTILE_APPROX(x, 0.5)
-hive -> PERCENTILE_APPROX(x, 0.5, 200)
-hive -> REGEXP_EXTRACT('abc', '(a)(b)(c)')
-hive -> SELECT EXISTS(ARRAY(2, 3), x -> x % 2 = 0)
-hive -> SELECT MAP(*), STRUCT(*) FROM t
-hive -> SELECT TRUNC(CAST(ds AS TIMESTAMP), 'MONTH')
-hive -> x DIV y
-postgres -> CAST(3.14159 AS BIGINT)
 presto -> (UNIX_TIMESTAMP(y) - UNIX_TIMESTAMP(x)) * 1000
 presto -> (UNIX_TIMESTAMP(y) - UNIX_TIMESTAMP(x)) / 3600
 presto -> (UNIX_TIMESTAMP(y) - UNIX_TIMESTAMP(x)) / 60
-presto -> CAST(1 AS INT)
-presto -> COLLECT_LIST(x)
-presto -> COLLECT_SET(x)
-presto -> MAP(a, b, c, d)
 presto -> PERCENTILE_APPROX(x, 0.5)
 presto -> SELECT TRUNC(CAST(ds AS TIMESTAMP), 'MONTH')
 presto -> UNIX_TIMESTAMP(y) - UNIX_TIMESTAMP(x)
@@ -254,38 +48,9 @@ presto -> x & 1
 presto -> x & 1 > 0
 presto -> x | 1
 presto -> ~x
-snowflake -> COLLECT_SET(x)
-spark -> MAP(a, b, c, d)
-spark -> PERCENTILE(DISTINCT x, 0.5)
-spark -> PERCENTILE(x, 0.5)
-spark -> PERCENTILE_APPROX(x, 0.5)
-spark -> PERCENTILE_APPROX(x, 0.5)
-spark -> PERCENTILE_APPROX(x, 0.5, 200)
-spark -> REGEXP_EXTRACT('abc', '(a)(b)(c)')
-spark -> SELECT EXISTS(ARRAY(2, 3), x -> x % 2 = 0)
-spark -> SELECT FIRST(sample_col, TRUE)
-spark -> SELECT FIRST_VALUE(sample_col, TRUE)
-spark -> SELECT LAST(sample_col, TRUE)
-spark -> SELECT LAST_VALUE(sample_col, TRUE)
-spark -> SELECT MAP(*), STRUCT(*) FROM t
-spark -> x << 1
-spark -> x >> 1
-spark -> x DIV y
-spark2 -> PERCENTILE(x, 0.5)
-spark2 -> PERCENTILE_APPROX(x, 0.5)
-spark2 -> PERCENTILE_APPROX(x, 0.5, 200)
-spark2 -> REGEXP_EXTRACT('abc', '(a)(b)(c)')
-spark2 -> SELECT EXISTS(ARRAY(2, 3), x -> x % 2 = 0)
-spark2 -> SELECT MAP(*), STRUCT(*) FROM t
-spark2 -> x DIV y
 x & 1 -> presto
 x & 1 > 0 -> presto
 x << 1 -> presto
-x << 1 -> spark
 x >> 1 -> presto
-x >> 1 -> spark
-x DIV y -> databricks
-x DIV y -> spark
-x DIV y -> spark2
 x | 1 -> presto
 ~x -> presto

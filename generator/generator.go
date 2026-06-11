@@ -9,6 +9,7 @@ import (
 	"github.com/jonathanfulton/sqlglot-go/dialect"
 	"github.com/jonathanfulton/sqlglot-go/exp"
 	"github.com/jonathanfulton/sqlglot-go/tokens"
+	"github.com/jonathanfulton/sqlglot-go/transforms"
 )
 
 // ErrorLevel mirrors Python sqlglot.errors.ErrorLevel for generation.
@@ -362,8 +363,18 @@ func (g *Generator) preprocess(expression *exp.Expression) *exp.Expression {
 }
 
 func (g *Generator) moveCTEsToTopLevel(expression *exp.Expression) *exp.Expression {
-	// Ported with the transforms package; base dialect has no
-	// EXPRESSIONS_WITHOUT_NESTED_CTES entries, so this is a no-op for now.
+	// Python checks `type(expression) in EXPRESSIONS_WITHOUT_NESTED_CTES`
+	// (exact type) on the root expression only. Create roots are excluded
+	// until the dialects whose sets include exp.Create (the tsql family)
+	// port their create_sql overrides, which re-attach the hoisted WITH.
+	if expression.Parent() == nil && !expression.IsExactly(exp.Create) &&
+		g.settings.ExpressionsWithoutNestedCtes[expression.Kind()] {
+		for _, node := range expression.FindAll(exp.With) {
+			if node.Parent() != expression {
+				return transforms.MoveCtesToTopLevel(expression)
+			}
+		}
+	}
 	return expression
 }
 
