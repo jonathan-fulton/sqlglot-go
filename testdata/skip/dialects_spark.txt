@@ -5,7 +5,6 @@ ALTER TABLE db.example ALTER COLUMN col_a TYPE BIGINT -> hive
 ALTER TABLE db.example CHANGE COLUMN col_a col_a BIGINT -> hive
 ALTER TABLE db.example CHANGE COLUMN col_a col_a BIGINT -> spark
 ALTER VIEW StudentInfoView SET TBLPROPERTIES ('key1'='val1', 'key2'='val2')
-ARRAY(0, 1, 2) -> bigquery
 ARRAY(0, 1, 2) -> duckdb
 ARRAY(0, 1, 2) -> presto
 ARRAY_SORT(x, (left, right) -> -1) -> duckdb
@@ -138,12 +137,9 @@ SELECT DATE_FORMAT(DATE '2020-01-01', 'EEEE') AS weekday -> presto
 SELECT DATE_FORMAT(DATE '2020-01-01', 'EEEE') AS weekday -> spark
 SELECT ELEMENT_AT(ARRAY(1, 2, 3), 1) -> databricks
 SELECT ELEMENT_AT(ARRAY(1, 2, 3), 1) -> spark2
-SELECT EXPLODE(ARRAY(1, 2)) -> bigquery
 SELECT EXPLODE(ARRAY(1, 2)) -> presto
 SELECT EXPLODE(col) AS exploded FROM schema.tbl -> presto
-SELECT EXPLODE(col) FROM _u -> bigquery
 SELECT EXPLODE(col) FROM _u -> presto
-SELECT EXPLODE(x) FROM tbl -> bigquery
 SELECT EXPLODE(x) FROM tbl -> presto
 SELECT FROM_UTC_TIMESTAMP('2016-08-31', 'Asia/Seoul') -> presto
 SELECT FROM_UTC_TIMESTAMP('2016-08-31', 'Asia/Seoul') -> spark
@@ -154,15 +150,11 @@ SELECT MONTHS_BETWEEN('1997-02-28 10:30:00', '1996-10-30') -> duckdb
 SELECT MONTHS_BETWEEN('1997-02-28 10:30:00', '1996-10-30', FALSE) -> duckdb
 SELECT MONTHS_BETWEEN('1997-02-28 10:30:00', '1996-10-30', FALSE) -> hive
 SELECT POSEXPLODE(ARRAY('a')) -> duckdb
-SELECT POSEXPLODE(ARRAY(2, 3)) AS x -> bigquery
 SELECT POSEXPLODE(ARRAY(2, 3)) AS x -> presto
-SELECT POSEXPLODE(ARRAY(2, 3)), EXPLODE(ARRAY(4, 5, 6)) FROM tbl -> bigquery
 SELECT POSEXPLODE(ARRAY(2, 3)), EXPLODE(ARRAY(4, 5, 6)) FROM tbl -> presto
 SELECT POSEXPLODE(x) AS (a, b) -> duckdb
 SELECT POSEXPLODE(x) AS (a, b) -> presto
-SELECT RLIKE('John Doe', 'John.*') -> bigquery
 SELECT RLIKE('John Doe', 'John.*') -> hive
-SELECT RLIKE('John Doe', 'John.*') -> postgres
 SELECT RLIKE('John Doe', 'John.*') -> spark
 SELECT SPLIT('123|789', '\\|') -> duckdb
 SELECT SPLIT('123|789', '\\|') -> spark
@@ -268,7 +260,6 @@ TRIM(BOTH 'SL' FROM 'SSparkSQLS')
 TRIM(LEADING 'SL' FROM 'SSparkSQLS')
 TRIM(TRAILING 'SL' FROM 'SSparkSQLS')
 TRUNC(date_col, 'MM')
-UNHEX(MD5(x)) -> bigquery
 WEEKOFYEAR(TO_DATE(x))
 YEAR('2021-03-01') -> duckdb
 YEAR('2021-03-01') -> hive

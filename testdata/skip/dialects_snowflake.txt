@@ -1,12 +1,8 @@
 # pending: known-failing cases for dialects/snowflake (one key per line; shrink only)
  -> OBJECT_CONSTRUCT('a', b, 'c', d)
  -> TO_CHAR(x, y)
-'foo' NOT REGEXP 'bar' -> bigquery
 'foo' NOT REGEXP 'bar' -> duckdb
-'foo' NOT REGEXP 'bar' -> postgres
-'foo' REGEXP 'bar' -> bigquery
 'foo' REGEXP 'bar' -> duckdb
-'foo' REGEXP 'bar' -> postgres
 ALTER SESSION SET autocommit = FALSE, QUERY_TAG = 'qtag', JSON_INDENT = 1
 ALTER SESSION UNSET autocommit, QUERY_TAG
 ALTER TABLE IF EXISTS foo SET TAG a = 'a', b = 'b', c = 'c'
@@ -581,9 +577,7 @@ SELECT BOOLAND(1, -2)
 SELECT BOOLAND(1, -2) -> duckdb
 SELECT BOOLAND(1, -2) -> snowflake
 SELECT BOOLAND_AGG(c1), BOOLAND_AGG(c2) FROM test -> duckdb
-SELECT BOOLAND_AGG(c1), BOOLAND_AGG(c2) FROM test -> mysql
 SELECT BOOLAND_AGG(c1), BOOLAND_AGG(c2) FROM test -> oracle
-SELECT BOOLAND_AGG(c1), BOOLAND_AGG(c2) FROM test -> postgres
 SELECT BOOLAND_AGG(c1), BOOLAND_AGG(c2) FROM test -> snowflake
 SELECT BOOLAND_AGG(c1), BOOLAND_AGG(c2) FROM test -> spark
 SELECT BOOLAND_AGG(c1), BOOLAND_AGG(c2) FROM test -> sqlite
@@ -594,7 +588,6 @@ SELECT BOOLOR(1, 0) -> duckdb
 SELECT BOOLOR(1, 0) -> snowflake
 SELECT BOOLOR_AGG(c1), BOOLOR_AGG(c2) FROM test -> duckdb
 SELECT BOOLOR_AGG(c1), BOOLOR_AGG(c2) FROM test -> oracle
-SELECT BOOLOR_AGG(c1), BOOLOR_AGG(c2) FROM test -> postgres
 SELECT BOOLOR_AGG(c1), BOOLOR_AGG(c2) FROM test -> snowflake
 SELECT BOOLOR_AGG(c1), BOOLOR_AGG(c2) FROM test -> spark
 SELECT BOOLOR_AGG(c1), BOOLOR_AGG(c2) FROM test -> sqlite
@@ -616,7 +609,6 @@ SELECT CHARINDEX('sub', 'testsubstring', -1) -> snowflake
 SELECT CHARINDEX('sub', 'testsubstring', p) -> duckdb
 SELECT CHARINDEX('sub', 'testsubstring', p) -> snowflake
 SELECT CHECK_JSON(x) -> duckdb
-SELECT CONVERT_TIMEZONE('America/Los_Angeles', 'America/New_York', '2024-08-06 09:10:00.000') -> mysql
 SELECT CORR(a, b) -> duckdb
 SELECT CORR(a, b) -> postgres
 SELECT CORR(a, b) -> snowflake
@@ -630,8 +622,6 @@ SELECT CURRENT_TIME(4) -> duckdb
 SELECT CURRENT_TIME(4) -> snowflake
 SELECT CURRENT_VERSION() -> clickhouse
 SELECT CURRENT_VERSION() -> duckdb
-SELECT CURRENT_VERSION() -> mysql
-SELECT CURRENT_VERSION() -> postgres
 SELECT CURRENT_VERSION() -> redshift
 SELECT CURRENT_VERSION() -> singlestore
 SELECT CURRENT_VERSION() -> spark
@@ -764,7 +754,6 @@ SELECT GREATEST(1, 2) -> duckdb
 SELECT GREATEST_IGNORE_NULLS(1, 2) -> duckdb
 SELECT GREATEST_IGNORE_NULLS(1, 2) -> snowflake
 SELECT GREATEST_IGNORE_NULLS(1, 2, 3, NULL)
-SELECT HEX_DECODE_BINARY('65') -> bigquery
 SELECT HEX_DECODE_BINARY('65') -> snowflake
 SELECT HEX_ENCODE('Hello World')
 SELECT HEX_ENCODE('Hello World', 0)
@@ -776,7 +765,6 @@ SELECT IFF(x > 5, 10, 20) -> snowflake
 SELECT ILIKE(col, 'pattern')
 SELECT ILIKE(col, 'pattern', '!')
 SELECT ILIKE(col, 'pattern', '\\')
-SELECT INSERT(a, 0, 0, 'b') -> mysql
 SELECT INSERT(a, 0, 0, 'b') -> snowflake
 SELECT IS_ARRAY(PARSE_JSON('[1,2,3]')) -> duckdb
 SELECT IS_NULL_VALUE(GET_PATH(payload, 'field'))
@@ -1050,8 +1038,6 @@ SELECT To_BOOLEAN('T') -> duckdb
 SELECT UNICODE(column_name)
 SELECT UUID_STRING(), UUID_STRING('fe971b24-9572-4005-b22f-351e9c09274d', 'foo')
 SELECT VAR_POP(x) -> duckdb
-SELECT VAR_POP(x) -> postgres
-SELECT VAR_SAMP(x) -> postgres
 SELECT VECTOR_COSINE_SIMILARITY(a, b)
 SELECT VECTOR_INNER_PRODUCT(a, b)
 SELECT VECTOR_L1_DISTANCE(a, b)
@@ -1373,11 +1359,9 @@ UNIFORM(1, 10, RANDOM(5)) -> snowflake
 USE SECONDARY ROLES ALL
 USE SECONDARY ROLES NONE
 USE SECONDARY ROLES a, b, c
-UUID_STRING('fe971b24-9572-4005-b22f-351e9c09274d', 'foo') -> bigquery
 UUID_STRING('fe971b24-9572-4005-b22f-351e9c09274d', 'foo') -> databricks
 UUID_STRING('fe971b24-9572-4005-b22f-351e9c09274d', 'foo') -> duckdb
 UUID_STRING('fe971b24-9572-4005-b22f-351e9c09274d', 'foo') -> hive
-UUID_STRING('fe971b24-9572-4005-b22f-351e9c09274d', 'foo') -> postgres
 UUID_STRING('fe971b24-9572-4005-b22f-351e9c09274d', 'foo') -> spark
 UUID_STRING('fe971b24-9572-4005-b22f-351e9c09274d', 'foo') -> spark2
 WITH t AS (SELECT PARSE_JSON('{"a": [1, 2]}') AS v), s AS (SELECT 1 AS x) SELECT t.v:a[s.x] FROM t, s -> duckdb
@@ -1417,7 +1401,6 @@ ZEROIFNULL(foo) -> presto
 ZEROIFNULL(foo) -> snowflake
 ZEROIFNULL(foo) -> spark
 ZEROIFNULL(foo) -> sqlite
-\n            SELECT col:"customer's department"\n             -> postgres
 \n            SELECT col:"customer's department"\n             -> snowflake
 \n            SELECT id as "ID",\n              f.value AS "Contact",\n              f1.value:type AS "Type",\n              f1.value:content AS "Details"\n            FROM persons p,\n              lateral flatten(input => p.c, path => 'contact') f,\n              lateral flatten(input => f.value:business) f1\n             -> snowflake
 \n            SELECT id as "ID",\n              value AS "Contact"\n            FROM persons p,\n              lateral flatten(input => p.c, path => 'contact')\n             -> snowflake
@@ -1523,7 +1506,6 @@ spark -> REGEXP_SUBSTR(subject, pattern, 1, 1, 'c', group)
 spark -> SELECT SKEW(a)
 spark2 -> REGEXP_SUBSTR(subject, pattern, 1, 1, 'c', 1)
 transform(x, a int -> a + a + 1)
-trim(date_column, 'UTC') -> postgres
 trino -> DAYOFWEEKISO(foo)
 trino -> DAYOFWEEKISO(foo)
 trino -> DAYOFYEAR(foo)

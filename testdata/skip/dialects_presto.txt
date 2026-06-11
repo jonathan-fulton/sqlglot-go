@@ -1,11 +1,9 @@
 # pending: known-failing cases for dialects/presto (one key per line; shrink only)
 ARRAY_JOIN(x, '-', 'a') -> hive
 ARRAY_JOIN(x, '-', 'a') -> spark
-CAST(ARRAY[1, 2] AS ARRAY(BIGINT)) -> bigquery
 CAST(ARRAY[1, 2] AS ARRAY(BIGINT)) -> duckdb
 CAST(ARRAY[1, 2] AS ARRAY(BIGINT)) -> presto
 CAST(ARRAY[1, 2] AS ARRAY(BIGINT)) -> snowflake
-CAST(MAP(ARRAY['a','b','c'], ARRAY[ARRAY[1], ARRAY[2], ARRAY[3]]) AS MAP(VARCHAR, ARRAY(INT))) -> bigquery
 CAST(MAP(ARRAY['a','b','c'], ARRAY[ARRAY[1], ARRAY[2], ARRAY[3]]) AS MAP(VARCHAR, ARRAY(INT))) -> duckdb
 CAST(MAP(ARRAY['a','b','c'], ARRAY[ARRAY[1], ARRAY[2], ARRAY[3]]) AS MAP(VARCHAR, ARRAY(INT))) -> hive
 CAST(MAP(ARRAY['a','b','c'], ARRAY[ARRAY[1], ARRAY[2], ARRAY[3]]) AS MAP(VARCHAR, ARRAY(INT))) -> presto
@@ -19,7 +17,6 @@ CAST(MAP(ARRAY['key'], ARRAY[1]) AS MAP(VARCHAR, INT)) -> spark
 CAST(a AS ARRAY(INT)) -> duckdb
 CAST(a AS VARCHAR) -> spark
 CAST(x AS TIME(5) WITH TIME ZONE) -> duckdb
-CAST(x AS TIMESTAMP(9) WITH TIME ZONE) -> bigquery
 CAST(x AS TIMESTAMP(9) WITH TIME ZONE) -> duckdb
 CAST(x AS TIMESTAMP(9) WITH TIME ZONE) -> hive
 CAST(x AS TIMESTAMP(9) WITH TIME ZONE) -> spark
@@ -135,7 +132,6 @@ SELECT FROM_ISO8601_TIMESTAMP('2020-05-11T11:15:05') -> duckdb
 SELECT FROM_UNIXTIME(col) FROM tbl -> presto
 SELECT FROM_UNIXTIME(col) FROM tbl -> spark
 SELECT FROM_UNIXTIME(col) FROM tbl -> trino
-SELECT JSON_EXTRACT_SCALAR(TRY(FILTER(CAST(JSON_EXTRACT('{"k1": [{"k2": "{\"k3\": 1}", "k4": "v"}]}', '$.k1') AS ARRAY(MAP(VARCHAR, VARCHAR))), x -> x['k4'] = 'v')[1]['k2']), '$.k3') -> presto
 SELECT JSON_EXTRACT_SCALAR(TRY(FILTER(CAST(JSON_EXTRACT('{"k1": [{"k2": "{\"k3\": 1}", "k4": "v"}]}', '$.k1') AS ARRAY(MAP(VARCHAR, VARCHAR))), x -> x['k4'] = 'v')[1]['k2']), '$.k3') -> spark
 SELECT WEEK_OF_YEAR(y) -> spark
 SELECT a FROM x CROSS JOIN UNNEST(ARRAY(y)) AS t (a) -> hive

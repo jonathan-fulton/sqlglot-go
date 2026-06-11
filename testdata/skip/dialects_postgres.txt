@@ -1,6 +1,5 @@
 # pending: known-failing cases for dialects/postgres (one key per line; shrink only)
 '{"a":1,"b":2}'::json->'b' -> redshift
-1 / DIV(4, 2) -> bigquery
 1 / DIV(4, 2) -> duckdb
 BEGIN -> presto
 BEGIN -> trino
@@ -37,7 +36,6 @@ SELECT * FROM t CROSS JOIN GENERATE_SERIES(2, 4) AS s -> presto
 SELECT * FROM t CROSS JOIN GENERATE_SERIES(2, 4) AS s -> trino
 SELECT ARRAY[1, 2, 3] @> ARRAY[1, 2] -> duckdb
 SELECT ARRAY[]::INT[] AS foo -> duckdb
-SELECT CAST('2025-02-01 00:00:00' AS TIMESTAMP) - MAKE_INTERVAL(years => 1) -> mysql
 SELECT DATE_BIN('30 days', timestamp_col, (SELECT MIN(TIMESTAMP) from table)) FROM table -> duckdb
 SELECT DATE_PART('minute', timestamp '2023-01-04 04:05:06.789') -> snowflake
 SELECT DATE_PART('month', date '20220502') -> snowflake
@@ -46,8 +44,6 @@ SELECT JSONB_OBJECT_AGG(k, v) FROM t -> duckdb
 SELECT JSON_EXTRACT_PATH_TEXT(x, k1, k2, k3) FROM t -> clickhouse
 SELECT JSON_EXTRACT_PATH_TEXT(x, k1, k2, k3) FROM t -> redshift
 SELECT JSON_OBJECT_AGG(k, v) FROM t -> duckdb
-SELECT NOW() + MAKE_INTERVAL(years => 1, months => 2, days => 3) -> mysql
-SELECT NOW() - MAKE_INTERVAL(years => 1, months => 2, days => 3) -> mysql
 SELECT PERCENTILE_CONT(0.5) WITHIN GROUP (ORDER BY amount) -> databricks
 SELECT PERCENTILE_CONT(0.5) WITHIN GROUP (ORDER BY amount) -> presto
 SELECT PERCENTILE_CONT(0.5) WITHIN GROUP (ORDER BY amount) -> spark
@@ -72,7 +68,6 @@ duckdb -> CAST(DIV(4, 2) AS DECIMAL(5, 3))
 duckdb -> ROUND(CAST(x AS DECIMAL(18, 3)), 4)
 duckdb -> SELECT REGEXP_REPLACE('aaa', 'a', 'b')
 merge into x as x using (select id) as y on a = b WHEN matched then update set X."A" = y.b -> trino
-mysql -> SELECT CURRENT_TIMESTAMP + INTERVAL '-3 MONTH'
 redshift -> JSON_EXTRACT_PATH_TEXT('{"farm": ["a", "b", "c"]}', 'farm', '0')
 redshift -> SELECT JSON_EXTRACT_PATH_TEXT(x, k1, k2, k3) FROM t
 redshift -> SELECT TO_CHAR(foo, bar)

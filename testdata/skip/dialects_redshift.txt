@@ -77,14 +77,11 @@ SELECT DATE_PART(minute, timestamp '2023-01-04 04:05:06.789') -> snowflake
 SELECT DATE_PART(month, date '20220502') -> postgres
 SELECT DATE_PART(month, date '20220502') -> redshift
 SELECT DATE_PART(month, date '20220502') -> snowflake
-SELECT DISTINCT ON (a) a, b FROM x ORDER BY c DESC -> bigquery
 SELECT DISTINCT ON (a) a, b FROM x ORDER BY c DESC -> databricks
 SELECT DISTINCT ON (a) a, b FROM x ORDER BY c DESC -> drill
 SELECT DISTINCT ON (a) a, b FROM x ORDER BY c DESC -> hive
-SELECT DISTINCT ON (a) a, b FROM x ORDER BY c DESC -> mysql
 SELECT DISTINCT ON (a) a, b FROM x ORDER BY c DESC -> oracle
 SELECT DISTINCT ON (a) a, b FROM x ORDER BY c DESC -> presto
-SELECT DISTINCT ON (a) a, b FROM x ORDER BY c DESC -> redshift
 SELECT DISTINCT ON (a) a, b FROM x ORDER BY c DESC -> snowflake
 SELECT DISTINCT ON (a) a, b FROM x ORDER BY c DESC -> spark
 SELECT DISTINCT ON (a) a, b FROM x ORDER BY c DESC -> sqlite
@@ -114,8 +111,6 @@ SELECT SYSDATE -> redshift
 SELECT VERSION()
 SELECT attr AS attr, JSON_TYPEOF(val) AS value_type FROM customer_orders_lineitem AS c, UNPIVOT c.c_orders AS val AT attr WHERE c_custkey = 9451
 SELECT attr AS attr, JSON_TYPEOF(val) AS value_type FROM customer_orders_lineitem AS c, UNPIVOT c.c_orders[0] WHERE c_custkey = 9451
-SELECT c.*, o FROM bloo AS c, c.c_orders AS o
-SELECT c.*, o, l FROM bloo AS c, c.c_orders AS o, o.o_lineitems AS l
 SELECT col1, *, col2 EXCLUDE(col3) FROM (SELECT 1 AS col1, 2 AS col2, 3 AS col3) -> duckdb
 SELECT col1, *, col2 EXCLUDE(col3) FROM (SELECT 1 AS col1, 2 AS col2, 3 AS col3) -> redshift
 SELECT col1, *, col2 EXCLUDE(col3) FROM (SELECT 1 AS col1, 2 AS col2, 3 AS col3) -> snowflake

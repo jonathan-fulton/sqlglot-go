@@ -79,7 +79,6 @@ SELECT c1:item[1].price -> spark
 SELECT c1:item[1].price FROM VALUES ('{ "item": [ { "model" : "basic", "price" : 6.12 }, { "model" : "medium", "price" : 9.24 } ] }') AS T(c1)
 SELECT c1:price, c1:price.foo, c1:price.bar[1]
 SELECT col:`fr'uit` -> databricks
-SELECT col:`fr'uit` -> postgres
 SELECT raw:`zip code`, raw:`fb:testid`, raw:store['bicycle'], raw:store["zip code"]
 SELECT test, LISTAGG(email, '') AS Email FROM organizations GROUP BY test
 SET VAR v = 5

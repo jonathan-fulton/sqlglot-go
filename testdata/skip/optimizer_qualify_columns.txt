@@ -1,0 +1,14 @@
+# pending: known-failing cases for optimizer/qualify_columns (one key per line; shrink only)
+# All six are parser gaps, not optimizer gaps (the qualification rules never
+# see the Python-equivalent AST):
+# - 134: clickhouse parser doesn't split VALUES (1, 2, 3) into single-column rows
+# - 49: starrocks parser lacks the DATE_TRUNC custom function builder
+# - 57: clickhouse parser parses ARRAY JOIN operands as Tables instead of Columns
+# - 58/59: parser lacks the PRIOR no-paren function parser (CONNECT BY)
+# - 61: clickhouse parser doesn't move the GenerateSeries table alias into alias columns
+134, SELECT * FROM VALUES (1, 2, 3)
+49, SELECT DATE_TRUNC('week', a) AS a FROM x
+57, SELECT s, arr1, arr2 FROM arrays_test LEFT ARRAY JOIN arr1, arrays_test.arr2
+58, WITH employees AS (\n    SELECT *\n    FROM (VALUES ('President', 1, NULL),\n                 ('Vice President Engineering', 10, 1),\n                 ('Programmer', 100, 10),\n                 ('QA Engineer', 101, 10),\n                 ('Vice President HR', 20, 1),\n                 ('Health Insurance Analyst', 200, 20)\n    ) AS t(title, employee_ID, manager_ID)\n)\nSELECT\n  employee_ID,\n  manager_ID,\n  title,\n  level\nFROM employees\nSTART WITH title = 'President'\nCONNECT BY manager_ID = PRIOR employee_id\nORDER BY\n  employee_ID NULLS LAST
+59, WITH\nt1 AS (\n  SELECT\n    1 AS c1,\n    1 AS c2,\n    'Y' AS TOP_PARENT_INDICATOR,\n    1 AS id\n  FROM DUAL\n),\nt2 AS (\n  SELECT\n    1 AS c2,\n    2 AS id\n  FROM DUAL\n)\nSELECT t1.c1\nFROM t1\nLEFT JOIN t2 ON t1.c2 = t2.c2\nWHERE (t1.TOP_PARENT_INDICATOR = 'Y' OR LEVEL = 1)\nSTART WITH (t1.id IS NOT NULL)\nCONNECT BY PRIOR t1.id = t2.id
+61, SELECT generate_series FROM generate_series(0, 10) AS g

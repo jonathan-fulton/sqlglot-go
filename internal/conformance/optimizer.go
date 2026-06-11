@@ -61,11 +61,15 @@ func RunOptimizerFixture(t *testing.T, fixture string, pretty bool, rule Optimiz
 }
 
 func parseOneWithDialect(sql, dialectName string) (*exp.Expression, error) {
-	toks, err := sqlglot.Tokenize(sql, sqlglot.Options{Read: dialectName})
+	// Strip Python's "name, key=value" dialect settings for the tokenizer and
+	// parser (the generator and optimizer rules handle them on their own).
+	baseDialect, _, _ := strings.Cut(dialectName, ",")
+	baseDialect = strings.TrimSpace(baseDialect)
+	toks, err := sqlglot.Tokenize(sql, sqlglot.Options{Read: baseDialect})
 	if err != nil {
 		return nil, err
 	}
-	p, err := parser.New(dialectName)
+	p, err := parser.New(baseDialect)
 	if err != nil {
 		return nil, err
 	}
