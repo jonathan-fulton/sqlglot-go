@@ -250,9 +250,9 @@ func init() {
 			"WARNINGS":          mysqlShowParser("WARNINGS", false, nil, nil),
 		},
 
-		PropertyParsers: map[string]func(p *Parser) *exp.Expression{
-			"LOCK":         func(p *Parser) *exp.Expression { return p.propertyAssignment(exp.LockProperty) },
-			"PARTITION BY": func(p *Parser) *exp.Expression { return p.mysqlParsePartitionProperty() },
+		PropertyParsers: map[string]func(p *Parser) any{
+			"LOCK":         func(p *Parser) any { return p.propertyAssignment(exp.LockProperty) },
+			"PARTITION BY": func(p *Parser) any { return p.mysqlParsePartitionProperty() },
 		},
 
 		SetParsers: map[string]func(p *Parser) *exp.Expression{

@@ -219,8 +219,8 @@ func postgresParseJsonbExists(p *Parser) *exp.Expression {
 func init() {
 	RegisterDialect("postgres", &Overrides{
 		// PROPERTY_PARSERS
-		PropertyParsers: map[string]func(p *Parser) *exp.Expression{
-			"SET": func(p *Parser) *exp.Expression {
+		PropertyParsers: map[string]func(p *Parser) any{
+			"SET": func(p *Parser) any {
 				return p.expr(exp.New(exp.SetConfigProperty, "this", p.parseSetFull(false, false)))
 			},
 		},
