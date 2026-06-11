@@ -383,10 +383,18 @@ def gen_dialect_flags() -> None:
             opt_scalars.append(name)
         elif isinstance(v, (set, frozenset)) and (not v or all(isinstance(x, str) for x in v)):
             strsets.append(name)
-        elif isinstance(v, dict) and v and all(
-            isinstance(k, str) and isinstance(x, str) for k, x in v.items()
-        ):
-            strdicts.append(name)
+        elif isinstance(v, dict):
+            sample = v
+            if not sample:
+                for dn in sorted(set(Dialect.classes) | {""}):
+                    dv = getattr(Dialect.get_or_raise(dn or None), name, None)
+                    if isinstance(dv, dict) and dv:
+                        sample = dv
+                        break
+            if sample and all(
+                isinstance(k, str) and isinstance(x, str) for k, x in sample.items()
+            ):
+                strdicts.append(name)
 
     lines = [HEADER, "package dialect\n"]
     lines.append("// Flags holds per-dialect feature flags, mirroring Python Dialect class attrs.")
