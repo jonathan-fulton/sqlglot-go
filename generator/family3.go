@@ -7,7 +7,6 @@ package generator
 
 import (
 	"fmt"
-	"sort"
 	"strconv"
 	"strings"
 
@@ -1870,28 +1869,6 @@ func (g *Generator) arrayAnySQL(e *exp.Expression) string {
 	return g.functionFallbackSQL(e)
 }
 
-// struct_sql
-func (g *Generator) structSQL(e *exp.Expression) string {
-	items := e.GetList("expressions")
-	newItems := make([]any, 0, len(items))
-	for _, raw := range items {
-		if pe, ok := raw.(*exp.Expression); ok && pe.Is(exp.PropertyEQ) {
-			var alias any
-			if pe.This().IsString() {
-				alias = pe.Name()
-			} else {
-				alias = pe.ThisValue()
-			}
-			newItems = append(newItems, f3Alias(pe.Expr(), alias))
-		} else {
-			newItems = append(newItems, raw)
-		}
-	}
-	e.Set("expressions", newItems)
-
-	return g.functionFallbackSQL(e)
-}
-
 // partitionrange_sql
 func (g *Generator) partitionRangeSQL(e *exp.Expression) string {
 	low := g.sql(e, "this")
@@ -1933,104 +1910,6 @@ func (g *Generator) truncateTableSQL(e *exp.Expression) string {
 	}
 
 	return "TRUNCATE " + target + exists + tables + onCluster + identity + option + partition
-}
-
-// convert_sql
-// This transpiles T-SQL's CONVERT function
-// https://learn.microsoft.com/en-us/sql/t-sql/functions/cast-and-convert-transact-sql?view=sql-server-ver16
-func (g *Generator) convertSQL(e *exp.Expression) string {
-	to := e.This()
-	value := e.Expr()
-	style := e.GetExpr("style")
-	safe := e.Get("safe")
-	strict := e.Get("strict")
-
-	if to == nil || value == nil {
-		return ""
-	}
-
-	// Retrieve length of datatype and override to default if not specified
-	toThis, _ := to.Get("this").(exp.DType)
-	toExprs := to.GetList("expressions")
-	if (len(toExprs) == 0 || toExprs[0] == nil) && g.settings.ParameterizableTextTypes[toThis] {
-		to = exp.New(exp.DataType, "this", toThis, "expressions", exp.NewList(f3LiteralNumber(30)), "nested", false)
-	}
-
-	var transformed *exp.Expression
-	castKind := exp.TryCast
-	if truthyValue(strict) {
-		castKind = exp.Cast
-	}
-
-	// Check whether a conversion with format (T-SQL calls this 'style') is applicable
-	if style.IsExactly(exp.Literal) && f3LiteralIsInt(style) {
-		styleValue := style.Name()
-		convertedStyle, ok := f3TSQLConvertFormatMapping[styleValue]
-		if !ok {
-			g.unsupported("Unsupported T-SQL 'style' value: " + styleValue)
-		}
-
-		fmtLit := f3LiteralString(convertedStyle)
-		toThis, _ := to.Get("this").(exp.DType)
-
-		switch {
-		case toThis == exp.DTypeDATE:
-			transformed = exp.New(exp.StrToDate, "this", value, "format", fmtLit)
-		case toThis == exp.DTypeDATETIME || toThis == exp.DTypeDATETIME2:
-			transformed = exp.New(exp.StrToTime, "this", value, "format", fmtLit)
-		case g.settings.ParameterizableTextTypes[toThis]:
-			transformed = exp.New(castKind, "this", exp.New(exp.TimeToStr, "this", value, "format", fmtLit), "to", to, "safe", safe)
-		case toThis == exp.DTypeTEXT:
-			transformed = exp.New(exp.TimeToStr, "this", value, "format", fmtLit)
-		}
-	}
-
-	if transformed == nil {
-		transformed = exp.New(castKind, "this", value, "to", to, "safe", safe)
-	}
-
-	return g.sql(transformed)
-}
-
-// _embed_ignore_nulls
-func (g *Generator) embedIgnoreNulls(expression *exp.Expression, text string) string {
-	this := expression.This()
-	if f3KindInSet(this, g.settings.RespectIgnoreNullsUnsupportedExpressions) {
-		g.unsupported(fmt.Sprintf("RESPECT/IGNORE NULLS is not supported for %s in %s",
-			this.Kind().Key(), g.f3DialectClassName()))
-		return g.sql(this)
-	}
-
-	if g.settings.IgnoreNullsInFunc && !truthyValue(expression.MetaGet("inline")) {
-		if g.settings.IgnoreNullsBeforeOrder {
-			// The first modifier here will be the one closest to the AggFunc's arg
-			mods := expression.FindAll(exp.HavingMax, exp.Order, exp.Limit)
-			sort.SliceStable(mods, func(i, j int) bool {
-				return f3ModPriority(mods[i]) < f3ModPriority(mods[j])
-			})
-
-			if len(mods) > 0 {
-				mod := mods[0]
-				newThis := exp.New(expression.Kind(), "this", mod.This().Copy())
-				newThis.Meta()["inline"] = true
-				mod.This().Replace(newThis)
-				return g.sql(expression, "this")
-			}
-		}
-
-		aggFunc := expression.Find(exp.AggFunc)
-
-		if aggFunc != nil {
-			s := g.sqlNoComment(aggFunc)
-			if s != "" {
-				s = s[:len(s)-1]
-			}
-			aggFuncSQL := s + " " + text + ")"
-			return g.maybeComment(aggFuncSQL, nil, aggFunc.Comments(), false)
-		}
-	}
-
-	return g.sql(expression, "this") + " " + text
 }
 
 func f3ModPriority(e *exp.Expression) int {
@@ -2080,120 +1959,6 @@ func (g *Generator) copyParameterSQL(e *exp.Expression) string {
 	return option + op + value
 }
 
-// credentials_sql
-func (g *Generator) credentialsSQL(e *exp.Expression) string {
-	credExpr := e.Get("credentials")
-	var credentials string
-	if ce, ok := credExpr.(*exp.Expression); ok && ce.Is(exp.Literal) {
-		// Redshift case: CREDENTIALS <string>
-		credentials = g.sql(e, "credentials")
-		if credentials != "" {
-			credentials = "CREDENTIALS " + credentials
-		}
-	} else {
-		// Snowflake case: CREDENTIALS = (...)
-		credentials = g.expressions(e, exprsOpts{Key: "credentials", Flat: true, Sep: " "})
-		if credExpr != nil {
-			credentials = "CREDENTIALS = (" + credentials + ")"
-		} else {
-			credentials = ""
-		}
-	}
-
-	storage := g.sql(e, "storage")
-	if storage != "" {
-		storage = "STORAGE_INTEGRATION = " + storage
-	}
-
-	encryption := g.expressions(e, exprsOpts{Key: "encryption", Flat: true, Sep: " "})
-	if encryption != "" {
-		encryption = " ENCRYPTION = (" + encryption + ")"
-	}
-
-	iamRole := g.sql(e, "iam_role")
-	if iamRole != "" {
-		iamRole = "IAM_ROLE " + iamRole
-	}
-
-	region := g.sql(e, "region")
-	if region != "" {
-		region = " REGION " + region
-	}
-
-	return credentials + storage + encryption + iamRole + region
-}
-
-// copy_sql
-func (g *Generator) copySQL(e *exp.Expression) string {
-	this := g.sql(e, "this")
-	if g.settings.CopyHasIntoKeyword {
-		this = " INTO " + this
-	} else {
-		this = " " + this
-	}
-
-	credentials := g.sql(e, "credentials")
-	if credentials != "" {
-		credentials = g.seg(credentials, " ")
-	}
-	files := g.expressions(e, exprsOpts{Key: "files", Flat: true})
-	kind := ""
-	if files != "" {
-		if truthyValue(e.Get("kind")) {
-			kind = g.seg("FROM", " ")
-		} else {
-			kind = g.seg("TO", " ")
-		}
-	}
-
-	sep := " "
-	if g.flags.CopyParamsAreCsv {
-		sep = ", "
-	}
-	params := g.expressions(e, exprsOpts{
-		Key:       "params",
-		Sep:       sep,
-		NewLine:   true,
-		SkipLast:  true,
-		SkipFirst: true,
-		NoIndent:  !g.settings.CopyParamsAreWrapped,
-	})
-
-	if params != "" {
-		if g.settings.CopyParamsAreWrapped {
-			params = " WITH (" + params + ")"
-		} else if !g.Pretty && (files != "" || credentials != "") {
-			params = " " + params
-		}
-	}
-
-	return "COPY" + this + kind + " " + files + credentials + params
-}
-
-// semicolon_sql
-func (g *Generator) semicolonSQL(e *exp.Expression) string { return "" }
-
-// datadeletionproperty_sql
-func (g *Generator) dataDeletionPropertySQL(e *exp.Expression) string {
-	onSQL := "OFF"
-	if truthyValue(e.Get("on")) {
-		onSQL = "ON"
-	}
-	var filterCol, retentionPeriod any
-	if s := g.sql(e, "filter_column"); s != "" {
-		filterCol = "FILTER_COLUMN=" + s
-	}
-	if s := g.sql(e, "retention_period"); s != "" {
-		retentionPeriod = "RETENTION_PERIOD=" + s
-	}
-
-	if filterCol != nil || retentionPeriod != nil {
-		onSQL = g.funcSQL("ON", filterCol, retentionPeriod)
-	}
-
-	return "DATA_DELETION=" + onSQL
-}
-
 // maskingpolicycolumnconstraint_sql
 func (g *Generator) maskingPolicyColumnConstraintSQL(e *exp.Expression) string {
 	this := g.sql(e, "this")
@@ -2214,15 +1979,6 @@ func (g *Generator) gapFillSQL(e *exp.Expression) string {
 		}
 	}
 	return g.funcSQL("GAP_FILL", args...)
-}
-
-// scope_resolution
-func (g *Generator) scopeResolution(rhs string, scopeName string) string {
-	var scopeArg any
-	if scopeName != "" {
-		scopeArg = scopeName
-	}
-	return g.funcSQL("SCOPE_RESOLUTION", scopeArg, rhs)
 }
 
 // scoperesolution_sql
@@ -2248,59 +2004,6 @@ func (g *Generator) parseJSONSQL(e *exp.Expression) string {
 	}
 
 	return g.funcSQL(g.settings.ParseJsonName, e.This(), e.Expr())
-}
-
-// rand_sql
-func (g *Generator) randSQL(e *exp.Expression) string {
-	lower := g.sql(e, "lower")
-	upper := g.sql(e, "upper")
-
-	if lower != "" && upper != "" {
-		return "(" + upper + " - " + lower + ") * " + g.funcSQL("RAND", e.This()) + " + " + lower
-	}
-	return g.funcSQL("RAND", e.This())
-}
-
-// changes_sql
-func (g *Generator) changesSQL(e *exp.Expression) string {
-	information := "INFORMATION => " + g.sql(e, "information")
-	atBefore := g.sql(e, "at_before")
-	if atBefore != "" {
-		atBefore = g.seg("", " ") + atBefore
-	}
-	end := g.sql(e, "end")
-	if end != "" {
-		end = g.seg("", " ") + end
-	}
-
-	return "CHANGES (" + information + ")" + atBefore + end
-}
-
-// pad_sql
-func (g *Generator) padSQL(e *exp.Expression) string {
-	prefix := "R"
-	if truthyValue(e.Get("is_left")) {
-		prefix = "L"
-	}
-
-	var fillPattern any
-	if s := g.sql(e, "fill_pattern"); s != "" {
-		fillPattern = s
-	}
-	if fillPattern == nil && g.settings.PadFillPatternIsRequired {
-		fillPattern = "' '"
-	}
-
-	return g.funcSQL(prefix+"PAD", e.This(), e.Expr(), fillPattern)
-}
-
-// summarize_sql
-func (g *Generator) summarizeSQL(e *exp.Expression) string {
-	table := ""
-	if truthyValue(e.Get("table")) {
-		table = " TABLE"
-	}
-	return "SUMMARIZE" + table + " " + g.sql(e.This())
 }
 
 // explodinggenerateseries_sql
@@ -2345,32 +2048,6 @@ func (g *Generator) convertTimezoneSQL(e *exp.Expression) string {
 	}
 
 	return g.sql(exp.New(exp.AtTimeZone, "this", timestamp, "zone", targetTz))
-}
-
-// json_sql
-func (g *Generator) jsonSQL(e *exp.Expression) string {
-	this := g.sql(e, "this")
-	if this != "" {
-		this = " " + this
-	}
-
-	with_ := e.Get("with_")
-
-	withSQL := ""
-	if with_ != nil {
-		if truthyValue(with_) {
-			withSQL = " WITH"
-		} else {
-			withSQL = " WITHOUT"
-		}
-	}
-
-	uniqueSQL := ""
-	if truthyValue(e.Get("unique")) {
-		uniqueSQL = " UNIQUE KEYS"
-	}
-
-	return "JSON" + this + withSQL + uniqueSQL
 }
 
 // jsonvalue_sql
@@ -2578,67 +2255,37 @@ func init() {
 		exp.UniqueKeyProperty: func(g *Generator, e *exp.Expression) string {
 			return g.uniqueKeyPropertySQL(e, "UNIQUE KEY")
 		},
-		exp.DistributedByProperty:         (*Generator).distributedByPropertySQL,
-		exp.OnCluster:                     (*Generator).onClusterSQL,
-		exp.ClusteredByProperty:           (*Generator).clusteredByPropertySQL,
-		exp.AnyValue:                      (*Generator).anyValueSQL,
-		exp.QueryTransform:                (*Generator).queryTransformSQL,
-		exp.IndexConstraintOption:         (*Generator).indexConstraintOptionSQL,
-		exp.CheckColumnConstraint:         (*Generator).checkColumnConstraintSQL,
-		exp.IndexColumnConstraint:         (*Generator).indexColumnConstraintSQL,
-		exp.Nvl2:                          (*Generator).nvl2SQL,
-		exp.Comprehension:                 (*Generator).comprehensionSQL,
-		exp.ColumnPrefix:                  (*Generator).columnPrefixSQL,
-		exp.Opclass:                       (*Generator).opclassSQL,
-		exp.Predict:                       (*Generator).predictSQL,
-		exp.GenerateEmbedding:             (*Generator).generateEmbeddingSQL,
-		exp.GenerateText:                  (*Generator).generateTextSQL,
-		exp.GenerateTable:                 (*Generator).generateTableSQL,
-		exp.GenerateBool:                  (*Generator).generateBoolSQL,
-		exp.GenerateInt:                   (*Generator).generateIntSQL,
-		exp.GenerateDouble:                (*Generator).generateDoubleSQL,
-		exp.MLTranslate:                   (*Generator).mlTranslateSQL,
-		exp.MLForecast:                    (*Generator).mlForecastSQL,
-		exp.AIForecast:                    (*Generator).aiForecastSQL,
-		exp.FeaturesAtTime:                (*Generator).featuresAtTimeSQL,
-		exp.VectorSearch:                  (*Generator).vectorSearchSQL,
-		exp.ForIn:                         (*Generator).forInSQL,
-		exp.Refresh:                       (*Generator).refreshSQL,
-		exp.ToArray:                       (*Generator).toArraySQL,
-		exp.TsOrDsToTime:                  (*Generator).tsOrDsToTimeSQL,
-		exp.TsOrDsToTimestamp:             (*Generator).tsOrDsToTimestampSQL,
-		exp.TsOrDsToDatetime:              (*Generator).tsOrDsToDatetimeSQL,
-		exp.TsOrDsToDate:                  (*Generator).tsOrDsToDateSQL,
-		exp.UnixDate:                      (*Generator).unixDateSQL,
-		exp.LastDay:                       (*Generator).lastDaySQL,
-		exp.DateAdd:                       (*Generator).dateAddSQL,
-		exp.ArrayAny:                      (*Generator).arrayAnySQL,
-		exp.Struct:                        (*Generator).structSQL,
-		exp.PartitionRange:                (*Generator).partitionRangeSQL,
-		exp.TruncateTable:                 (*Generator).truncateTableSQL,
-		exp.Convert:                       (*Generator).convertSQL,
-		exp.CopyParameter:                 (*Generator).copyParameterSQL,
-		exp.Credentials:                   (*Generator).credentialsSQL,
-		exp.Copy:                          (*Generator).copySQL,
-		exp.Semicolon:                     (*Generator).semicolonSQL,
-		exp.DataDeletionProperty:          (*Generator).dataDeletionPropertySQL,
-		exp.MaskingPolicyColumnConstraint: (*Generator).maskingPolicyColumnConstraintSQL,
-		exp.GapFill:                       (*Generator).gapFillSQL,
-		exp.ScopeResolution:               (*Generator).scopeResolutionSQL,
-		exp.ParseJSON:                     (*Generator).parseJSONSQL,
-		exp.Rand:                          (*Generator).randSQL,
-		exp.Changes:                       (*Generator).changesSQL,
-		exp.Pad:                           (*Generator).padSQL,
-		exp.Summarize:                     (*Generator).summarizeSQL,
-		exp.ExplodingGenerateSeries:       (*Generator).explodingGenerateSeriesSQL,
-		exp.ConvertTimezone:               (*Generator).convertTimezoneSQL,
-		exp.JSON:                          (*Generator).jsonSQL,
-		exp.JSONValue:                     (*Generator).jsonValueSQL,
-		exp.SkipJSONColumn:                (*Generator).skipJSONColumnSQL,
-		exp.ConditionalInsert:             (*Generator).conditionalInsertSQL,
-		exp.MultitableInserts:             (*Generator).multitableInsertsSQL,
-		exp.OnCondition:                   (*Generator).onConditionSQL,
-		exp.JSONExtractQuote:              (*Generator).jsonExtractQuoteSQL,
-		exp.JSONExists:                    (*Generator).jsonExistsSQL,
+		exp.DistributedByProperty: (*Generator).distributedByPropertySQL,
+		exp.OnCluster:             (*Generator).onClusterSQL,
+		exp.ClusteredByProperty:   (*Generator).clusteredByPropertySQL,
+		exp.AnyValue:              (*Generator).anyValueSQL,
+		exp.QueryTransform:        (*Generator).queryTransformSQL,
+		exp.IndexConstraintOption: (*Generator).indexConstraintOptionSQL,
+		exp.CheckColumnConstraint: (*Generator).checkColumnConstraintSQL,
+		exp.IndexColumnConstraint: (*Generator).indexColumnConstraintSQL,
+		exp.Nvl2:                  (*Generator).nvl2SQL,
+		exp.Comprehension:         (*Generator).comprehensionSQL,
+		exp.ColumnPrefix:          (*Generator).columnPrefixSQL,
+		exp.Opclass:               (*Generator).opclassSQL,
+		exp.Predict:               (*Generator).predictSQL,
+		exp.GenerateEmbedding:     (*Generator).generateEmbeddingSQL,
+		exp.GenerateText:          (*Generator).generateTextSQL,
+		exp.GenerateTable:         (*Generator).generateTableSQL,
+		exp.GenerateBool:          (*Generator).generateBoolSQL,
+		exp.GenerateInt:           (*Generator).generateIntSQL,
+		exp.GenerateDouble:        (*Generator).generateDoubleSQL,
+		exp.MLTranslate:           (*Generator).mlTranslateSQL,
+		exp.MLForecast:            (*Generator).mlForecastSQL,
+		exp.AIForecast:            (*Generator).aiForecastSQL,
+		exp.FeaturesAtTime:        (*Generator).featuresAtTimeSQL,
+		exp.VectorSearch:          (*Generator).vectorSearchSQL,
+		exp.ForIn:                 (*Generator).forInSQL,
+		exp.Refresh:               (*Generator).refreshSQL,
+		exp.ToArray:               (*Generator).toArraySQL,
+		exp.TsOrDsToTime:          (*Generator).tsOrDsToTimeSQL,
+		exp.TsOrDsToTimestamp:     (*Generator).tsOrDsToTimestampSQL,
+		exp.TsOrDsToDatetime:      (*Generator).tsOrDsToDatetimeSQL,
+		exp.TsOrDsToDate:          (*Generator).tsOrDsToDateSQL,
+		exp.UnixDate:              (*Generator).unixDateSQL,
 	})
 }
