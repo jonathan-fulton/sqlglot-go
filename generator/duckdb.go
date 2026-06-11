@@ -270,31 +270,6 @@ func duckdbScaleIs(scale *exp.Expression, n string) bool {
 	return scale != nil && scale.IsExactly(exp.Literal) && !scale.IsString() && scale.Name() == n
 }
 
-// preprocessThen mirrors transforms.preprocess: apply the AST transforms
-// (routing UnsupportedError through unsupported), then dispatch through the
-// given base generator (Python's `generator=` kwarg / `<key>_sql` lookup).
-func preprocessThen(base handler, fns ...transforms.Transform) handler {
-	return func(g *Generator, e *exp.Expression) string {
-		kind := e.Kind()
-		func() {
-			defer func() {
-				if r := recover(); r != nil {
-					if uerr, ok := r.(*transforms.UnsupportedError); ok {
-						g.unsupported(uerr.Message)
-						return
-					}
-					panic(r)
-				}
-			}()
-			e = transforms.Preprocess(fns...)(e)
-		}()
-		if e.Kind() == kind {
-			return base(g, e)
-		}
-		return g.sql(e)
-	}
-}
-
 // ---- module-level helpers, in generators/duckdb.py source order ----
 
 // _apply_base64_alphabet_replacements
