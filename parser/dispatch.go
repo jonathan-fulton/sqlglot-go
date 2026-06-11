@@ -47,6 +47,11 @@ type Overrides struct {
 	StringParsers              map[tokens.TokenType]func(p *Parser, token tokens.Token) *exp.Expression
 	NumericParsers             map[tokens.TokenType]func(p *Parser, token tokens.Token) *exp.Expression
 
+	// Parse mirrors a Python dialect parser overriding parse() itself
+	// (Athena routes whole token streams to other dialects' parsers).
+	// Implementations panic with *ParseError like the internal parse path.
+	Parse func(p *Parser, rawTokens []tokens.Token, sql string) []*exp.Expression
+
 	NegateRange                        func(p *Parser, this *exp.Expression) *exp.Expression
 	ParseAliasInternal                 func(p *Parser, this *exp.Expression, explicit bool) *exp.Expression
 	ParseAlterDropAction               func(p *Parser) *exp.Expression

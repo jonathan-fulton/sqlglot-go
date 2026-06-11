@@ -333,6 +333,9 @@ func (p *Parser) Parse(rawTokens []tokens.Token, sql string) (result []*exp.Expr
 			panic(r)
 		}
 	}()
+	if p.over != nil && p.over.Parse != nil {
+		return p.over.Parse(p, rawTokens, sql), nil
+	}
 	return p.parseInternal((*Parser).parseStatement, rawTokens, sql), nil
 }
 

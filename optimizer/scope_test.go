@@ -1,8 +1,5 @@
 // Port of the scope assertions in Python tests/test_optimizer.py
 // (TestOptimizer.test_scope and test_scope_warning).
-//
-// This is an external test package (dot-importing optimizer for brevity)
-// because it depends on the generator package, which imports optimizer.
 package optimizer_test
 
 import (
@@ -13,7 +10,7 @@ import (
 	sqlglot "github.com/jonathanfulton/sqlglot-go"
 	"github.com/jonathanfulton/sqlglot-go/exp"
 	"github.com/jonathanfulton/sqlglot-go/generator"
-	. "github.com/jonathanfulton/sqlglot-go/optimizer"
+	"github.com/jonathanfulton/sqlglot-go/optimizer"
 )
 
 func parseOne(t *testing.T, sql, dialect string) *exp.Expression {
@@ -67,14 +64,14 @@ func sortedSQLSet(t *testing.T, nodes []*exp.Expression) []string {
 func TestScope(t *testing.T) {
 	ast := parseOne(t, "SELECT IF(a IN UNNEST(b), 1, 0) AS c FROM t", "bigquery")
 	// Python: build_scope(ast).columns == [exp.column("a"), exp.column("b")]
-	columns := BuildScope(ast).Columns()
+	columns := optimizer.BuildScope(ast).Columns()
 	if len(columns) != 2 || sqlOf(t, columns[0]) != "a" || sqlOf(t, columns[1]) != "b" {
 		t.Errorf("bigquery IN UNNEST columns: got %v", sortedSQLSet(t, columns))
 	}
 
 	manyUnions := parseOne(t, strings.Join(repeated("SELECT x FROM t", 10000), " UNION ALL "), "")
-	scopesUsingTraverse := BuildScope(manyUnions).Traverse()
-	scopesUsingTraverseScope := TraverseScope(manyUnions)
+	scopesUsingTraverse := optimizer.BuildScope(manyUnions).Traverse()
+	scopesUsingTraverseScope := optimizer.TraverseScope(manyUnions)
 	if len(scopesUsingTraverse) != len(scopesUsingTraverseScope) {
 		t.Errorf("many unions: traverse len %d != traverse_scope len %d",
 			len(scopesUsingTraverse), len(scopesUsingTraverseScope))
@@ -104,7 +101,7 @@ func TestScope(t *testing.T) {
         WHERE s.b > (SELECT MAX(x.a) FROM x WHERE x.b = s.b)
         `
 	expression := parseOne(t, sql, "")
-	for run, scopes := range [][]*Scope{TraverseScope(expression), BuildScope(expression).Traverse()} {
+	for run, scopes := range [][]*optimizer.Scope{optimizer.TraverseScope(expression), optimizer.BuildScope(expression).Traverse()} {
 		if len(scopes) != 7 {
 			t.Fatalf("run %d: got %d scopes, want 7", run, len(scopes))
 		}
@@ -125,9 +122,9 @@ func TestScope(t *testing.T) {
 
 		// Scope types, from the equivalent Python run:
 		//   [s.scope_type for s in traverse_scope(parse_one(sql))]
-		wantTypes := []ScopeType{
-			ScopeTypeCTE, ScopeTypeCTE, ScopeTypeUDTF, ScopeTypeCTE,
-			ScopeTypeDerivedTable, ScopeTypeSubquery, ScopeTypeRoot,
+		wantTypes := []optimizer.ScopeType{
+			optimizer.ScopeTypeCTE, optimizer.ScopeTypeCTE, optimizer.ScopeTypeUDTF, optimizer.ScopeTypeCTE,
+			optimizer.ScopeTypeDerivedTable, optimizer.ScopeTypeSubquery, optimizer.ScopeTypeRoot,
 		}
 		for i, want := range wantTypes {
 			if scopes[i].ScopeType != want {
@@ -216,7 +213,7 @@ func TestScope(t *testing.T) {
 
 	// Check that we can walk in scope from an arbitrary node
 	whereColumns := map[string]bool{}
-	WalkInScope(expression.Find(exp.Where), nil, func(node *exp.Expression) bool {
+	optimizer.WalkInScope(expression.Find(exp.Where), nil, func(node *exp.Expression) bool {
 		if node.Is(exp.Column) {
 			whereColumns[sqlOf(t, node)] = true
 		}
@@ -227,7 +224,7 @@ func TestScope(t *testing.T) {
 	// Check that parentheses don't introduce a new scope unless an alias is attached
 	sql = "SELECT * FROM (((SELECT * FROM (t1 JOIN t2) AS t3) JOIN (SELECT * FROM t4)))"
 	expression = parseOne(t, sql, "")
-	for run, scopes := range [][]*Scope{TraverseScope(expression), BuildScope(expression).Traverse()} {
+	for run, scopes := range [][]*optimizer.Scope{optimizer.TraverseScope(expression), optimizer.BuildScope(expression).Traverse()} {
 		if len(scopes) != 4 {
 			t.Fatalf("parens run %d: got %d scopes, want 4", run, len(scopes))
 		}
@@ -259,7 +256,7 @@ func TestScope(t *testing.T) {
 		sql := "SELECT a FROM foo CROSS JOIN " + udtf
 		expression := parseOne(t, sql, "")
 
-		for run, scopes := range [][]*Scope{TraverseScope(expression), BuildScope(expression).Traverse()} {
+		for run, scopes := range [][]*optimizer.Scope{optimizer.TraverseScope(expression), optimizer.BuildScope(expression).Traverse()} {
 			if len(scopes) != 3 {
 				t.Fatalf("udtf %q run %d: got %d scopes, want 3", udtf, run, len(scopes))
 			}
@@ -291,12 +288,12 @@ func TestScope(t *testing.T) {
 		{"UPDATE tbl1 SET col = 1 WHERE EXISTS (SELECT 1 FROM tbl2 WHERE tbl1.id = tbl2.id)", 1},
 		{"UPDATE tbl1 SET col = 0", 0},
 	} {
-		if got := len(TraverseScope(parseOne(t, c.sql, ""))); got != c.want {
+		if got := len(optimizer.TraverseScope(parseOne(t, c.sql, ""))); got != c.want {
 			t.Errorf("DML %q: got %d scopes, want %d", c.sql, got, c.want)
 		}
 	}
 
-	scope := BuildScope(parseOne(t, "SELECT * FROM t LEFT JOIN UNNEST(a) AS a1 LEFT JOIN UNNEST(a1.a) AS a2", "bigquery"))
+	scope := optimizer.BuildScope(parseOne(t, "SELECT * FROM t LEFT JOIN UNNEST(a) AS a1 LEFT JOIN UNNEST(a1.a) AS a2", "bigquery"))
 	assertStrings(t, sortedNames(scope.SelectedSources()), []string{"a1", "a2", "t"},
 		"bigquery unnest joins selected_sources")
 
@@ -311,8 +308,8 @@ func TestScope(t *testing.T) {
 		"WITH x AS (SELECT 1 AS id) SELECT (SELECT x.id FROM (SELECT * FROM x) AS sub) FROM x",
 	}
 	for _, sql := range correlated {
-		scopes := TraverseScope(parseOne(t, sql, ""))
-		var subqueryScope *Scope
+		scopes := optimizer.TraverseScope(parseOne(t, sql, ""))
+		var subqueryScope *optimizer.Scope
 		for _, s := range scopes {
 			if s.IsSubquery() {
 				subqueryScope = s
@@ -342,7 +339,7 @@ func TestScope(t *testing.T) {
 // Port of TestOptimizer.test_scope_warning (the Go port doesn't log, but the
 // untraversable CTE body must still be skipped without yielding a scope).
 func TestScopeWarning(t *testing.T) {
-	if got := len(TraverseScope(parseOne(t, "WITH q AS (@y) SELECT * FROM q", ""))); got != 1 {
+	if got := len(optimizer.TraverseScope(parseOne(t, "WITH q AS (@y) SELECT * FROM q", ""))); got != 1 {
 		t.Errorf("got %d scopes, want 1", got)
 	}
 }
@@ -350,12 +347,12 @@ func TestScopeWarning(t *testing.T) {
 func TestFindInScope(t *testing.T) {
 	expression := parseOne(t, "SELECT a FROM x WHERE b IN (SELECT c FROM y)", "")
 	// find_in_scope does not traverse into the IN subquery's scope.
-	assertStrings(t, sortedSQLSet(t, FindAllInScope(expression, exp.Column)),
+	assertStrings(t, sortedSQLSet(t, optimizer.FindAllInScope(expression, exp.Column)),
 		[]string{"a", "b"}, "find_all_in_scope columns")
-	if got := FindInScope(expression, exp.Table); got == nil || sqlOf(t, got) != "x" {
+	if got := optimizer.FindInScope(expression, exp.Table); got == nil || sqlOf(t, got) != "x" {
 		t.Errorf("find_in_scope(Table) = %v, want x", got)
 	}
-	if got := FindInScope(expression, exp.Lateral); got != nil {
+	if got := optimizer.FindInScope(expression, exp.Lateral); got != nil {
 		t.Errorf("find_in_scope(Lateral) = %v, want nil", got)
 	}
 }

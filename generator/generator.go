@@ -66,6 +66,10 @@ type GenVirtual struct {
 	// (nil = base exp.SAFE_IDENTIFIER_RE behavior).
 	SafeJSONPathKey func(name string) bool
 
+	// Generate mirrors a dialect generator overriding generate() itself
+	// (Athena routes each expression to a Hive or a Trino generator).
+	Generate func(g *Generator, expression *exp.Expression, copy bool) (string, error)
+
 	// Dialect-level overrides (Python Dialect subclass methods).
 	CanQuote func(g *Generator, identifier *exp.Expression, identify string) bool
 
@@ -318,6 +322,9 @@ func (g *Generator) Flags() *dialect.Flags { return g.flags }
 
 // Generate produces the SQL string for an expression tree.
 func (g *Generator) Generate(expression *exp.Expression, copy bool) (result string, err error) {
+	if f := g.virtual.Generate; f != nil {
+		return f(g, expression, copy)
+	}
 	if copy {
 		expression = expression.Copy()
 	}
