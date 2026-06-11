@@ -1,6 +1,9 @@
 // Port of the scope assertions in Python tests/test_optimizer.py
 // (TestOptimizer.test_scope and test_scope_warning).
-package optimizer
+//
+// This is an external test package (dot-importing optimizer for brevity)
+// because it depends on the generator package, which imports optimizer.
+package optimizer_test
 
 import (
 	"sort"
@@ -10,6 +13,7 @@ import (
 	sqlglot "github.com/jonathanfulton/sqlglot-go"
 	"github.com/jonathanfulton/sqlglot-go/exp"
 	"github.com/jonathanfulton/sqlglot-go/generator"
+	. "github.com/jonathanfulton/sqlglot-go/optimizer"
 )
 
 func parseOne(t *testing.T, sql, dialect string) *exp.Expression {
