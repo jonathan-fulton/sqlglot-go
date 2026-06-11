@@ -240,7 +240,7 @@ func (g *Generator) maybeComment(sql string, expression *exp.Expression, comment
 	if comments == nil && expression != nil {
 		comments = expression.Comments()
 	}
-	if len(comments) == 0 || (expression != nil && g.settings.ExcludeComments[expression.Kind()]) {
+	if len(comments) == 0 || kindInSet(expression, g.settings.ExcludeComments) {
 		return sql
 	}
 
@@ -256,7 +256,7 @@ func (g *Generator) maybeComment(sql string, expression *exp.Expression, comment
 	}
 	commentsSQL = g.replaceLineBreaks(commentsSQL)
 
-	if separated || (expression != nil && g.settings.WithSeparatedComments[expression.Kind()]) {
+	if separated || kindInSet(expression, g.settings.WithSeparatedComments) {
 		if sql == "" || isSpaceByte(sql[0]) {
 			return g.sep(" ") + commentsSQL + sql
 		}
