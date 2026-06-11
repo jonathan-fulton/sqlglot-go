@@ -50,6 +50,10 @@ type Parser struct {
 // self.dialect.generate(...).
 var RenderSQL func(dialectName string, e *exp.Expression, normalizeFunctions string) (string, error)
 
+// GeneratorTypeMapping exposes the generator's per-dialect TYPE_MAPPING to
+// parser-side cast elision checks; wired by the top-level package.
+var GeneratorTypeMapping func(dialectName string) map[exp.DType]string
+
 // New creates a parser for the given dialect name ("" = base sqlglot).
 func New(dialectName string) (*Parser, error) {
 	settings := SettingsFor(dialectName)

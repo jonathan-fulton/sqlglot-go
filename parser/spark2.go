@@ -7,8 +7,6 @@ package parser
 import (
 	"strings"
 
-	"github.com/jonathanfulton/sqlglot-go/generator"
-
 	"github.com/jonathanfulton/sqlglot-go/exp"
 )
 
@@ -36,8 +34,8 @@ func spark2DataTypeFromStr(dtype string) *exp.Expression {
 func spark2CastToTimestamp(p *Parser, this *exp.Expression) *exp.Expression {
 	if this.Is(exp.Cast) {
 		var typeMapping map[exp.DType]string
-		if s := generator.SettingsFor(p.DialectName); s != nil {
-			typeMapping = s.TypeMapping
+		if GeneratorTypeMapping != nil {
+			typeMapping = GeneratorTypeMapping(p.DialectName)
 		}
 		existing, _ := this.GetExpr("to").Get("this").(exp.DType)
 		exMapped, ok := typeMapping[existing]

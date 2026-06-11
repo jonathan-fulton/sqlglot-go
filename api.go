@@ -20,6 +20,12 @@ func init() {
 		}
 		return g.Generate(table, false)
 	}
+	parser.GeneratorTypeMapping = func(dialectName string) map[exp.DType]string {
+		if s := generator.SettingsFor(dialectName); s != nil {
+			return s.TypeMapping
+		}
+		return nil
+	}
 	parser.RenderSQL = func(dialectName string, e *exp.Expression, normalizeFunctions string) (string, error) {
 		g, err := generator.New(dialectName, generator.Options{})
 		if err != nil {
