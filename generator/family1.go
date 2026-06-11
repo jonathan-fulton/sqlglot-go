@@ -1527,7 +1527,7 @@ func (g *Generator) setOperation(e *exp.Expression) string {
 		g.unsupported(fmt.Sprintf("%s ALL is not supported", opName))
 	}
 
-	defaultDistinct := f1SetOpDistinctByDefault(e.Kind())
+	defaultDistinct := g.f1SetOpDistinctByDefault(e.Kind())
 
 	if distinct == nil {
 		distinct = defaultDistinct
@@ -2976,9 +2976,15 @@ func (g *Generator) f1JSONPathKeySQL(e *exp.Expression) string {
 		return ""
 	}
 
-	thisStr, _ := thisVal.(string)
-	if f1SafeIdentifier(thisStr) {
-		return "." + thisStr
+	thisStr, isStr := thisVal.(string)
+	if isStr {
+		safe := f1SafeIdentifier(thisStr)
+		if f := g.virtual.SafeJSONPathKey; f != nil {
+			safe = f(thisStr)
+		}
+		if safe {
+			return "." + thisStr
+		}
 	}
 
 	thisSQL := g.f1JSONPathPart(thisVal)
@@ -3059,14 +3065,8 @@ func (g *Generator) f1QueryModifiers(e *exp.Expression, sqls ...string) string {
 		g.sql(e, "group"),
 		g.sql(e, "having"),
 	)
-	// AFTER_HAVING_MODIFIER_TRANSFORMS: cluster, distribute, sort, windows, qualify.
-	parts = append(parts, g.sql(e, "cluster"), g.sql(e, "distribute"), g.sql(e, "sort"))
-	if truthyValue(e.Get("windows")) {
-		parts = append(parts, g.seg("WINDOW ", " ")+g.expressions(e, exprsOpts{Key: "windows", Flat: true}))
-	} else {
-		parts = append(parts, "")
-	}
-	parts = append(parts, g.sql(e, "qualify"))
+	// AFTER_HAVING_MODIFIER_TRANSFORMS (dialect-overridable).
+	parts = append(parts, g.afterHavingModifiers(e)...)
 	parts = append(parts, g.sql(e, "order"))
 	parts = append(parts, g.f1OffsetLimitModifiers(e, fetch, limit)...)
 	parts = append(parts, g.f1AfterLimitModifiers(e)...)
@@ -3260,8 +3260,19 @@ func f1IntString(s string, base int) string {
 
 // f1SetOpDistinctByDefault mirrors Dialect.SET_OP_DISTINCT_BY_DEFAULT. The
 // per-dialect overrides aren't part of the generated flags tables yet, so
-// this returns the base mapping (DISTINCT by default for all set ops).
-func f1SetOpDistinctByDefault(kind exp.Kind) *bool {
+// the dialect mapping is hand-maintained here (matching the parser's
+// setOpDistinctByDefault).
+func (g *Generator) f1SetOpDistinctByDefault(kind exp.Kind) *bool {
+	switch g.DialectName {
+	case "bigquery":
+		return nil
+	case "clickhouse":
+		if kind == exp.Union {
+			return nil
+		}
+		b := false
+		return &b
+	}
 	b := true
 	return &b
 }

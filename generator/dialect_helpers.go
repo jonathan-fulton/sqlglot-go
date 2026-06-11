@@ -22,6 +22,14 @@ import (
 
 // ---- local helpers (dlh = dialect helpers) ----
 
+// dlhAnyOrNil converts a typed-nil expression to an untyped nil any.
+func dlhAnyOrNil(e *exp.Expression) any {
+	if e == nil {
+		return nil
+	}
+	return e
+}
+
 // dlhStr mirrors exp.Literal.string.
 func dlhStr(s string) *exp.Expression {
 	return exp.New(exp.Literal, "this", s, "is_string", true)
@@ -324,7 +332,7 @@ func strpositionSQL(g *Generator, e *exp.Expression, funcName string, supportsPo
 			args = []any{str, substr}
 		}
 		if supportsPosition {
-			args = append(args, position)
+			args = append(args, dlhAnyOrNil(position))
 		}
 		if occurrence != nil {
 			if supportsOccurrence {

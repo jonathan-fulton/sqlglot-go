@@ -19,10 +19,25 @@ type ParseError struct {
 
 func (e *ParseError) Error() string { return e.Message }
 
-// varTokens mirrors JSONPathTokenizer.VAR_TOKENS for the base dialect.
-// Dialect-specific overrides (bigquery, hive/spark, snowflake, databricks)
+// baseVarTokens mirrors JSONPathTokenizer.VAR_TOKENS for the base dialect.
+var baseVarTokens = map[tokens.TokenType]bool{tokens.VAR: true}
+
+// bigqueryVarTokens mirrors BigQuery.JSONPathTokenizer.VAR_TOKENS (adds DASH
+// and NUMBER). Other dialect overrides (hive/spark, snowflake, databricks)
 // are not ported yet.
-var varTokens = map[tokens.TokenType]bool{tokens.VAR: true}
+var bigqueryVarTokens = map[tokens.TokenType]bool{
+	tokens.VAR:    true,
+	tokens.DASH:   true,
+	tokens.NUMBER: true,
+}
+
+// varTokensFor returns the dialect's JSONPathTokenizer VAR_TOKENS.
+func varTokensFor(dialectName string) map[tokens.TokenType]bool {
+	if dialectName == "bigquery" {
+		return bigqueryVarTokens
+	}
+	return baseVarTokens
+}
 
 // newSettings hand-writes the resolved tokenizer configuration of Python
 // jsonpath.JSONPathTokenizer (class JSONPathTokenizer(Tokenizer) plus the
@@ -122,6 +137,8 @@ func Parse(path string, dialectName string) (result *exp.Expression, err error) 
 	if flags == nil {
 		return nil, fmt.Errorf("jsonpath: unknown dialect %q", dialectName)
 	}
+
+	varTokens := varTokensFor(dialectName)
 
 	toks, terr := tokens.NewTokenizer(settingsFor(dialectName)).Tokenize(path)
 	if terr != nil {
