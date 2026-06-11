@@ -1,9 +1,7 @@
 # pending: known-failing cases for dialects/materialize (one key per line; shrink only)
 CREATE TABLE example (id INT AUTO_INCREMENT, name TEXT) -> materialize
-CREATE TABLE example (id INT AUTO_INCREMENT, name TEXT) -> postgres
 CREATE TABLE example (id INT PRIMARY KEY, name TEXT) -> materialize
 CREATE TABLE example (id SERIAL, name TEXT) -> materialize
-CREATE TABLE example (id SERIAL, name TEXT) -> postgres
 CURRENT_TIMESTAMP
 INSERT INTO example (id, name) VALUES (1, 'Alice') ON CONFLICT(id) DO NOTHING -> materialize
 NOW()

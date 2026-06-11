@@ -260,8 +260,6 @@ ROLLBACK TRAN -> tsql
 ROLLBACK TRANSACTION
 ROLLBACK TRANSACTION @tran_name_variable
 ROLLBACK TRANSACTION transaction_name
-SCHEMA_NAME(id) -> mysql
-SCHEMA_NAME(id) -> postgres
 SCHEMA_NAME(id) -> sqlite
 SCHEMA_NAME(id) -> tsql
 SELECT (SELECT TOP 5 a, b FROM t ORDER BY b DESC FOR JSON PATH) AS j FROM x
@@ -550,7 +548,6 @@ SELECT SYSDATETIMEOFFSET()
 SELECT TIMEFROMPARTS(23, 59, 59, 0, 0) -> tsql
 SELECT TOP 10 s.RECORDID, n.c.VALUE('(/*:FORM_ROOT/*:SOME_TAG)[1]', 'float') AS SOME_TAG_VALUE FROM source_table.dbo.source_data AS s(nolock) CROSS APPLY FormContent.nodes('/*:FORM_ROOT') AS N(C)
 SELECT TRIM('.,! ' FROM '     #     test    .') AS Result
-SELECT TRIM(BOTH 'a' FROM a) -> mysql
 SELECT TRIM(BOTH 'a' FROM a) -> tsql
 SELECT TRUE AS a, FALSE AS b -> tsql
 SELECT TRUE, FALSE -> tsql
@@ -566,33 +563,21 @@ SELECT a = 1 UNION ALL SELECT a = b
 SELECT col FROM t OPTION(LABEL = 'foo') -> tsql
 SELECT j FROM (SELECT a AS j FROM t FOR JSON PATH) AS x
 SELECT n'test' -> spark
-SELECT t.x, y.z FROM x CROSS APPLY tvfTest(t.x) y(z) -> postgres
 SELECT t.x, y.z FROM x CROSS APPLY tvfTest(t.x) y(z) -> tsql
-SELECT t.x, y.z FROM x OUTER APPLY a.b.tvfTest(t.x)y(z) -> postgres
 SELECT t.x, y.z FROM x OUTER APPLY a.b.tvfTest(t.x)y(z) -> tsql
-SELECT t.x, y.z FROM x OUTER APPLY tvfTest(t.x)y(z) -> postgres
 SELECT t.x, y.z FROM x OUTER APPLY tvfTest(t.x)y(z) -> tsql
 SELECT val FROM (VALUES ((TRUE), (FALSE), (NULL))) AS t(val)
-SELECT x.a, x.b, t.v, t.y FROM x CROSS APPLY (SELECT v, y FROM t) t(v, y) -> postgres
 SELECT x.a, x.b, t.v, t.y FROM x CROSS APPLY (SELECT v, y FROM t) t(v, y) -> tsql
-SELECT x.a, x.b, t.v, t.y FROM x OUTER APPLY (SELECT v, y FROM t) t(v, y) -> postgres
 SELECT x.a, x.b, t.v, t.y FROM x OUTER APPLY (SELECT v, y FROM t) t(v, y) -> tsql
-SELECT x.a, x.b, t.v, t.y, s.v, s.y FROM x OUTER APPLY (SELECT v, y FROM t) t(v, y) OUTER APPLY (SELECT v, y FROM t) s(v, y) LEFT JOIN z ON z.id = s.id -> postgres
 SELECT x.a, x.b, t.v, t.y, s.v, s.y FROM x OUTER APPLY (SELECT v, y FROM t) t(v, y) OUTER APPLY (SELECT v, y FROM t) s(v, y) LEFT JOIN z ON z.id = s.id -> tsql
 SET @count = (SELECT COUNT(1) FROM x) -> databricks
 SET @count = (SELECT COUNT(1) FROM x) -> spark
 SET KEY VALUE -> tsql
 SET XACT_ABORT ON
 STDEV(x) -> tsql
-STRING_AGG(x, '|') -> mysql
-STRING_AGG(x, '|') -> postgres
 STRING_AGG(x, '|') -> tsql
-STRING_AGG(x, '|') WITHIN GROUP (ORDER BY z ASC) -> mysql
-STRING_AGG(x, '|') WITHIN GROUP (ORDER BY z ASC) -> postgres
 STRING_AGG(x, '|') WITHIN GROUP (ORDER BY z ASC) -> sqlite
 STRING_AGG(x, '|') WITHIN GROUP (ORDER BY z ASC) -> tsql
-STRING_AGG(x, y) WITHIN GROUP (ORDER BY z DESC) -> mysql
-STRING_AGG(x, y) WITHIN GROUP (ORDER BY z DESC) -> postgres
 STRING_AGG(x, y) WITHIN GROUP (ORDER BY z DESC) -> sqlite
 STRING_AGG(x, y) WITHIN GROUP (ORDER BY z DESC) -> tsql
 TRY_CONVERT(INT, x) -> spark

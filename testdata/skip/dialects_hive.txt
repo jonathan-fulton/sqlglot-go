@@ -23,13 +23,9 @@ ALTER TABLE x CHANGE COLUMN a b VARCHAR(10) -> hive
 ALTER TABLE x CHANGE COLUMN a b VARCHAR(10) -> spark
 ALTER TABLE x CHANGE a a VARCHAR(10)
 ALTER VIEW v1 SET TBLPROPERTIES ('tblp1'='1', 'tblp2'='2')
-APPROX_COUNT_DISTINCT(a) -> bigquery
-APPROX_COUNT_DISTINCT(a) -> duckdb
 APPROX_COUNT_DISTINCT(a) -> hive
-APPROX_COUNT_DISTINCT(a) -> snowflake
 APPROX_COUNT_DISTINCT(a) -> spark
 ARRAY_CONTAINS(x, 1) -> presto
-ARRAY_CONTAINS(x, 1) -> snowflake
 CAST(1 AS INT) -> hive
 CAST(1 AS INT) -> spark
 CAST(a AS BIT) -> hive
@@ -103,11 +99,9 @@ GET_JSON_OBJECT(x, '$.name') -> hive
 GET_JSON_OBJECT(x, '$.name') -> presto
 GET_JSON_OBJECT(x, '$.name') -> spark
 INSERT OVERWRITE DIRECTORY 'x' ROW FORMAT DELIMITED FIELDS TERMINATED BY '' COLLECTION ITEMS TERMINATED BY ',' MAP KEYS TERMINATED BY ':' LINES TERMINATED BY '' STORED AS TEXTFILE SELECT * FROM `a`.`b`
-LOCATE('a', x) -> duckdb
 LOCATE('a', x) -> hive
 LOCATE('a', x) -> presto
 LOCATE('a', x) -> spark
-LOCATE('a', x, 3) -> duckdb
 LOCATE('a', x, 3) -> hive
 LOCATE('a', x, 3) -> presto
 LOCATE('a', x, 3) -> spark
@@ -182,19 +176,14 @@ SELECT MAP(*), STRUCT(*) FROM t -> databricks
 SELECT MAP(*), STRUCT(*) FROM t -> spark
 SELECT MAP(*), STRUCT(*) FROM t -> spark2
 SELECT ROW() OVER (DISTRIBUTE BY x SORT BY y)
-SELECT SORT_ARRAY(x, FALSE) -> duckdb
 SELECT SORT_ARRAY(x, FALSE) -> presto
 SELECT TRUNC(CAST(ds AS TIMESTAMP), 'MONTH') -> presto
 SELECT WEEKOFYEAR('2024-05-22'), DAYOFMONTH('2024-05-22'), DAYOFWEEK('2024-05-22')
-SELECT a FROM x LATERAL VIEW EXPLODE(ARRAY(y)) t AS a -> duckdb
 SELECT a FROM x LATERAL VIEW EXPLODE(ARRAY(y)) t AS a -> presto
-SELECT a FROM x LATERAL VIEW EXPLODE(y) t AS a -> duckdb
 SELECT a FROM x LATERAL VIEW EXPLODE(y) t AS a -> presto
-SELECT a FROM x LATERAL VIEW POSEXPLODE(y) t AS pos, col -> duckdb
 SELECT a FROM x LATERAL VIEW POSEXPLODE(y) t AS pos, col -> presto
 SELECT a FROM x LATERAL VIEW POSEXPLODE(y) t AS pos, col -> trino
 SELECT a, SUM(c) FROM t GROUP BY a, DATE_FORMAT(b, 'yyyy'), GROUPING SETS ((a, DATE_FORMAT(b, 'yyyy')), a) -> hive
-SELECT a, b FROM x LATERAL VIEW EXPLODE(y) t AS a LATERAL VIEW EXPLODE(z) u AS b -> duckdb
 SELECT a, b FROM x LATERAL VIEW EXPLODE(y) t AS a LATERAL VIEW EXPLODE(z) u AS b -> presto
 SELECT transform
 TO_DATE(TO_DATE(x))
@@ -212,11 +201,9 @@ YEAR(x) -> duckdb
 YEAR(x) -> hive
 YEAR(x) -> presto
 YEAR(x) -> spark
-a REGEXP 'x' -> duckdb
 a REGEXP 'x' -> exasol
 a REGEXP 'x' -> hive
 a REGEXP 'x' -> spark
-a RLIKE 'x' -> duckdb
 a RLIKE 'x' -> exasol
 a RLIKE 'x' -> hive
 a RLIKE 'x' -> spark
@@ -236,7 +223,6 @@ databricks -> x DIV y
 doris -> COLLECT_SET(x)
 duckdb -> MAP(a, b, c, d)
 duckdb -> PERCENTILE_APPROX(x, 0.5)
-duckdb -> SELECT SORT_ARRAY(x, FALSE)
 duckdb -> x DIV y
 from_unixtime(x, "yyyy-MM-dd'T'HH") -> duckdb
 from_unixtime(x, "yyyy-MM-dd'T'HH") -> hive
@@ -268,7 +254,6 @@ presto -> x & 1
 presto -> x & 1 > 0
 presto -> x | 1
 presto -> ~x
-snowflake -> ARRAY_CONTAINS(x, 1)
 snowflake -> COLLECT_SET(x)
 spark -> MAP(a, b, c, d)
 spark -> PERCENTILE(DISTINCT x, 0.5)
@@ -300,7 +285,6 @@ x << 1 -> spark
 x >> 1 -> presto
 x >> 1 -> spark
 x DIV y -> databricks
-x DIV y -> duckdb
 x DIV y -> spark
 x DIV y -> spark2
 x | 1 -> presto

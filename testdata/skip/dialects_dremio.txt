@@ -2,7 +2,6 @@
  -> CAST(a AS FLOAT)
 DATETYPE(2024,2,2)
 DATETYPE(x,y,z)
-REGEXP_MATCHES(x, y) -> duckdb
 REGEXP_MATCHES(x, y) -> hive
 REGEXP_MATCHES(x, y) -> spark
 SELECT * FROM t LIMIT 1 + 1

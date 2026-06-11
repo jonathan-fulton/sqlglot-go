@@ -22,7 +22,6 @@ SELECT (TIMESTAMP '2025-12-30 20:00:00' - TIMESTAMP '2025-12-29 14:30:00') DAY T
 SELECT * FROM JSON_TABLE(my_doc, '$.data[*]' COLUMNS(NAME VARCHAR2(200) PATH '$.name', DATA CLOB FORMAT JSON PATH '$.data')) j
 SELECT * FROM T ORDER BY I OFFSET NVL(:variable1, 10) ROWS FETCH NEXT NVL(:variable2, 10) ROWS ONLY
 SELECT * FROM t FETCH FIRST 10 ROWS ONLY -> tsql
-SELECT * FROM t START WITH col CONNECT BY NOCYCLE PRIOR col1 = col2
 SELECT * FROM t WHERE JSON_EXISTS(name FORMAT JSON, '$[1].middle' DEFAULT 1 ON ERROR TRUE ON EMPTY)
 SELECT * FROM t WHERE JSON_EXISTS(name FORMAT JSON, '$[1].middle' NULL ON EMPTY)
 SELECT * FROM t WHERE JSON_EXISTS(name FORMAT JSON, '$[1].middle' PASSING 'name1' AS "var1", 'name2' AS "var2" DEFAULT 1 ON ERROR TRUE ON EMPTY)
@@ -218,12 +217,8 @@ UTC_TIME()
 UTC_TIME(6)
 UTC_TIMESTAMP()
 UTC_TIMESTAMP(6)
-\n            SELECT last_name "Employee",\n            LEVEL, SYS_CONNECT_BY_PATH(last_name, '/') "Path"\n            FROM employees\n            WHERE level <= 3 AND department_id = 80\n        CONNECT BY PRIOR employee_id = manager_id AND LEVEL <= 4START WITH last_name = 'King'
-\n            SELECT last_name "Employee",\n            LEVEL, SYS_CONNECT_BY_PATH(last_name, '/') "Path"\n            FROM employees\n            WHERE level <= 3 AND department_id = 80\n        START WITH last_name = 'King'CONNECT BY PRIOR employee_id = manager_id AND LEVEL <= 4
 duckdb -> SELECT * FROM test WHERE MOD(col1, 4) = 3
 oracle -> SELECT DBMS_RANDOM.VALUE()
 postgres -> CURRENT_TIMESTAMP BETWEEN TO_DATE(f.C_SDATE, 'YYYY/MM/DD') AND TO_DATE(f.C_EDATE, 'YYYY/MM/DD')
 postgres -> SELECT DBMS_RANDOM.VALUE()
-snowflake -> TO_NUMBER(x, fmt)
-snowflake -> TRUNC(3.14159, 2)
 teradata -> TO_NUMBER(expr, fmt, nlsparam)

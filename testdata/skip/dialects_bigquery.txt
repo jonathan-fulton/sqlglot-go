@@ -1,69 +1,33 @@
 # pending: known-failing cases for dialects/bigquery (one key per line; shrink only)
-APPROX_QUANTILES(ABS(x), 2) -> duckdb
-APPROX_QUANTILES(CASE WHEN x > 0 THEN x ELSE 0 END, 2) -> duckdb
-APPROX_QUANTILES(DISTINCT x, 2) -> duckdb
-APPROX_QUANTILES(x + y, 2) -> duckdb
-APPROX_QUANTILES(x, 1) -> duckdb
-APPROX_QUANTILES(x, 2 IGNORE NULLS) -> duckdb
-APPROX_QUANTILES(x, 2) -> duckdb
-APPROX_QUANTILES(x, 4) -> duckdb
 ARRAY_CONCAT([1, 2], [3, 4], [5, 6]) -> databricks
-ARRAY_CONCAT([1, 2], [3, 4], [5, 6]) -> duckdb
 ARRAY_CONCAT([1, 2], [3, 4], [5, 6]) -> hive
-ARRAY_CONCAT([1, 2], [3, 4], [5, 6]) -> postgres
 ARRAY_CONCAT([1, 2], [3, 4], [5, 6]) -> presto
 ARRAY_CONCAT([1, 2], [3, 4], [5, 6]) -> redshift
-ARRAY_CONCAT([1, 2], [3, 4], [5, 6]) -> snowflake
 ARRAY_CONCAT([1, 2], [3, 4], [5, 6]) -> spark
 ARRAY_CONCAT([1, 2], [3, 4], [5, 6]) -> spark2
 ARRAY_CONCAT([1, 2], [3, 4], [5, 6]) -> trino
 BIT_AND(x) -> databricks
 BIT_AND(x) -> dremio
-BIT_AND(x) -> duckdb
-BIT_AND(x) -> mysql
-BIT_AND(x) -> postgres
 BIT_AND(x) -> spark
 BIT_COUNT(x) -> databricks
-BIT_COUNT(x) -> mysql
 BIT_COUNT(x) -> spark
 BIT_OR(x) -> databricks
 BIT_OR(x) -> dremio
-BIT_OR(x) -> duckdb
-BIT_OR(x) -> mysql
-BIT_OR(x) -> postgres
 BIT_OR(x) -> spark
 BIT_XOR(x) -> databricks
-BIT_XOR(x) -> duckdb
-BIT_XOR(x) -> mysql
-BIT_XOR(x) -> postgres
 BIT_XOR(x) -> spark
-CAST(STRUCT<a INT64>(1) AS STRUCT<a INT64>) -> duckdb
 CREATE TABLE db.example_table (col_a STRUCT<struct_col_a INT64, struct_col_b STRUCT<nested_col_a STRING, nested_col_b STRING>>) -> hive
 CREATE TABLE db.example_table (col_a STRUCT<struct_col_a INT64, struct_col_b STRUCT<nested_col_a STRING, nested_col_b STRING>>) -> spark
 CREATE TABLE db.example_table (col_a struct<struct_col_a:int, struct_col_b:string>) -> hive
 CREATE TABLE db.example_table (col_a struct<struct_col_a:int, struct_col_b:string>) -> spark
-CURRENT_DATE('UTC') -> duckdb
-CURRENT_DATE('UTC') -> mysql
-CURRENT_DATE('UTC') -> postgres
-CURRENT_DATE('UTC') -> snowflake
-CURRENT_TIMESTAMP -> duckdb
-CURRENT_TIMESTAMP -> postgres
 CURRENT_TIMESTAMP -> presto
-CURRENT_TIMESTAMP() -> duckdb
-CURRENT_TIMESTAMP() -> postgres
 CURRENT_TIMESTAMP() -> presto
 CURRENT_TIMESTAMP() -> tsql
-DATE_ADD(CURRENT_DATE(), INTERVAL -1 DAY) -> duckdb
 DATE_ADD(CURRENT_DATE(), INTERVAL -1 DAY) -> hive
-DATE_ADD(CURRENT_DATE(), INTERVAL -1 DAY) -> mysql
-DATE_ADD(CURRENT_DATE(), INTERVAL -1 DAY) -> postgres
 DATE_ADD(CURRENT_DATE(), INTERVAL -1 DAY) -> presto
 DATE_ADD(CURRENT_DATE(), INTERVAL -1 DAY) -> spark
-DATE_DIFF('2021-01-01', '2020-01-01', DAY) -> duckdb
-DATE_DIFF(DATE '2010-07-07', DATE '2008-12-25', DAY) -> mysql
 DATE_DIFF(DATE '2010-07-07', DATE '2008-12-25', DAY) -> starrocks
 DATE_DIFF(DATE '2010-07-07', DATE '2008-12-25', MINUTE) -> starrocks
-DATE_SUB(CURRENT_DATE(), INTERVAL 1 DAY) -> postgres
 DECLARE x BIGDECIMAL(76, 38) -> duckdb
 DECLARE x BIGNUMERIC(76, 38) -> duckdb
 DELETE FROM db.example_table AS tb WHERE example_table.x = 1 -> presto
@@ -73,42 +37,26 @@ DELETE FROM db.t1 AS t1 WHERE NOT t1.c IN (SELECT db.t2.c FROM db.t2) -> presto
 DELETE db.example_table AS tb WHERE tb.x = 1 -> presto
 DELETE db.example_table WHERE x = 1 -> presto
 DELETE db.example_table tb WHERE tb.x = 1 -> presto
-DIV(x, y) -> duckdb
-EDIT_DISTANCE(col1, col2, max_distance => 3) -> duckdb
-EDIT_DISTANCE(col1, col2, max_distance => 3) -> postgres
-EDIT_DISTANCE(col1, col2, max_distance => 3) -> snowflake
-EXTRACT(HOUR FROM DATETIME(2008, 12, 25, 15, 30, 00)) -> duckdb
-EXTRACT(HOUR FROM DATETIME(2008, 12, 25, 15, 30, 00)) -> snowflake
 MD5(x) -> hive
 MD5(x) -> presto
 MD5(x) -> spark
 MD5(x) -> trino
-PARSE_TIMESTAMP('%Y-%m-%dT%H:%M:%E6S%z', x) -> duckdb
-PARSE_TIMESTAMP('%Y-%m-%dT%H:%M:%E6S%z', x) -> duckdb
 REGEXP_CONTAINS('foo', '.*') -> starrocks
 REGEXP_EXTRACT_ALL('a1_a2a3_a4A5a6', '(a)[0-9]') -> databricks
-REGEXP_EXTRACT_ALL('a1_a2a3_a4A5a6', '(a)[0-9]') -> snowflake
 REGEXP_EXTRACT_ALL('a1_a2a3_a4A5a6', '(a)[0-9]') -> spark
-REGEXP_EXTRACT_ALL('a1_a2a3_a4A5a6', 'a[0-9]') -> duckdb
 REGEXP_EXTRACT_ALL('a1_a2a3_a4A5a6', 'a[0-9]') -> presto
-REGEXP_EXTRACT_ALL('a1_a2a3_a4A5a6', 'a[0-9]') -> snowflake
 REGEXP_EXTRACT_ALL('a1_a2a3_a4A5a6', 'a[0-9]') -> trino
 SAFE_ADD(x, y) -> databricks
 SAFE_ADD(x, y) -> spark
-SAFE_CAST(some_date AS DATE FORMAT 'DD MONTH YYYY') -> duckdb
-SAFE_CAST(some_date AS DATE FORMAT 'YYYY-MM-DD') AS some_date -> duckdb
-SAFE_CAST(x AS TIMESTAMP) -> snowflake
 SAFE_DIVIDE(x + 1, 2 * y) -> databricks
 SAFE_DIVIDE(x + 1, 2 * y) -> hive
 SAFE_DIVIDE(x + 1, 2 * y) -> presto
-SAFE_DIVIDE(x + 1, 2 * y) -> snowflake
 SAFE_DIVIDE(x + 1, 2 * y) -> spark
 SAFE_DIVIDE(x + 1, 2 * y) -> spark2
 SAFE_DIVIDE(x + 1, 2 * y) -> trino
 SAFE_DIVIDE(x, y) -> databricks
 SAFE_DIVIDE(x, y) -> hive
 SAFE_DIVIDE(x, y) -> presto
-SAFE_DIVIDE(x, y) -> snowflake
 SAFE_DIVIDE(x, y) -> spark
 SAFE_DIVIDE(x, y) -> spark2
 SAFE_DIVIDE(x, y) -> trino
@@ -117,21 +65,16 @@ SAFE_MULTIPLY(x, y) -> spark
 SAFE_SUBTRACT(x, y) -> databricks
 SAFE_SUBTRACT(x, y) -> spark
 SELECT * FROM UNNEST(ARRAY<STRUCT<device_id INT64, time DATETIME, signal INT64, state STRING>>[STRUCT(1, DATETIME '2023-11-01 09:34:01', 74, 'INACTIVE'),STRUCT(4, DATETIME '2023-11-01 09:38:01', 80, 'ACTIVE')]) -> duckdb
-SELECT * FROM UNNEST(ARRAY<STRUCT<x INT64>>[]) -> duckdb
 SELECT * FROM UNNEST(['7', '14']) AS x -> presto
 SELECT * FROM UNNEST(['7', '14']) AS x -> spark
 SELECT * FROM UNNEST([STRUCT('Alice' AS name, 85 AS score), STRUCT('Bob', 92), STRUCT('Diana', 95)]) -> databricks
-SELECT * FROM UNNEST([STRUCT('Alice' AS name, 85 AS score), STRUCT('Bob', 92), STRUCT('Diana', 95)]) -> duckdb
 SELECT * FROM UNNEST([STRUCT('Alice' AS name, 85 AS score), STRUCT('Bob', 92), STRUCT('Diana', 95)]) -> hive
 SELECT * FROM UNNEST([STRUCT('Alice' AS name, 85 AS score), STRUCT('Bob', 92), STRUCT('Diana', 95)]) -> presto
-SELECT * FROM UNNEST([STRUCT('Alice' AS name, 85 AS score), STRUCT('Bob', 92), STRUCT('Diana', 95)]) -> snowflake
 SELECT * FROM UNNEST([STRUCT('Alice' AS name, 85 AS score), STRUCT('Bob', 92), STRUCT('Diana', 95)]) -> spark2
 SELECT * FROM UNNEST([STRUCT('Alice' AS name, 85 AS score), STRUCT('Bob', 92), STRUCT('Diana', 95)]) -> trino
 SELECT * FROM UNNEST([STRUCT('Alice' AS name, STRUCT(85 AS math, 90 AS english) AS scores), STRUCT('Bob' AS name, STRUCT(92 AS math, 88 AS english) AS scores)]) -> databricks
-SELECT * FROM UNNEST([STRUCT('Alice' AS name, STRUCT(85 AS math, 90 AS english) AS scores), STRUCT('Bob' AS name, STRUCT(92 AS math, 88 AS english) AS scores)]) -> duckdb
 SELECT * FROM UNNEST([STRUCT('Alice' AS name, STRUCT(85 AS math, 90 AS english) AS scores), STRUCT('Bob' AS name, STRUCT(92 AS math, 88 AS english) AS scores)]) -> hive
 SELECT * FROM UNNEST([STRUCT('Alice' AS name, STRUCT(85 AS math, 90 AS english) AS scores), STRUCT('Bob' AS name, STRUCT(92 AS math, 88 AS english) AS scores)]) -> presto
-SELECT * FROM UNNEST([STRUCT('Alice' AS name, STRUCT(85 AS math, 90 AS english) AS scores), STRUCT('Bob' AS name, STRUCT(92 AS math, 88 AS english) AS scores)]) -> snowflake
 SELECT * FROM UNNEST([STRUCT('Alice' AS name, STRUCT(85 AS math, 90 AS english) AS scores), STRUCT('Bob' AS name, STRUCT(92 AS math, 88 AS english) AS scores)]) -> spark2
 SELECT * FROM UNNEST([STRUCT('Alice' AS name, STRUCT(85 AS math, 90 AS english) AS scores), STRUCT('Bob' AS name, STRUCT(92 AS math, 88 AS english) AS scores)]) -> trino
 SELECT * FROM a WHERE b IN UNNEST([1, 2, 3]) -> hive
@@ -148,187 +91,44 @@ SELECT * FROM tbl CROSS JOIN UNNEST(col) AS ref WITH OFFSET AS pos -> databricks
 SELECT * FROM tbl CROSS JOIN UNNEST(col) AS ref WITH OFFSET AS pos -> hive
 SELECT * FROM tbl CROSS JOIN UNNEST(col) AS ref WITH OFFSET AS pos -> spark
 SELECT * FROM tbl CROSS JOIN UNNEST(col) AS ref WITH OFFSET AS pos -> spark2
-SELECT 1 & 1 -> snowflake
-SELECT ANY_VALUE(fruit HAVING MAX sold) FROM Store -> duckdb
-SELECT ANY_VALUE(fruit HAVING MIN sold) FROM Store -> duckdb
-SELECT ARRAY(SELECT AS STRUCT x1 AS x1, x2 AS x2 FROM t) AS array_col -> snowflake
-SELECT ARRAY<FLOAT64>[1, 2, 3] -> duckdb
-SELECT ARRAY_AGG(DISTINCT x IGNORE NULLS ORDER BY a, b DESC LIMIT 1, 10) AS x -> duckdb
 SELECT ARRAY_AGG(DISTINCT x IGNORE NULLS ORDER BY a, b DESC LIMIT 1, 10) AS x -> spark
-SELECT ARRAY_AGG(DISTINCT x IGNORE NULLS ORDER BY a, b DESC LIMIT 10) AS x -> duckdb
 SELECT ARRAY_AGG(DISTINCT x IGNORE NULLS ORDER BY a, b DESC LIMIT 10) AS x -> spark
-SELECT ARRAY_AGG(DISTINCT x ORDER BY x) -> snowflake
-SELECT ARRAY_AGG(x IGNORE NULLS ORDER BY col1 ASC, col2 DESC) -> snowflake
-SELECT ARRAY_AGG(x ORDER BY col1 ASC, col2 DESC) -> snowflake
-SELECT ARRAY_AGG(x ORDER BY x) -> snowflake
-SELECT ARRAY_AGG(x RESPECT NULLS ORDER BY col1 ASC, col2 DESC) -> snowflake
-SELECT ARRAY_CONCAT_AGG(1) -> snowflake
-SELECT ARRAY_TO_STRING(['cake', 'pie', NULL], '--') AS text -> duckdb
-SELECT ARRAY_TO_STRING(['cake', 'pie', NULL], '--', 'MISSING') AS text -> duckdb
-SELECT AS STRUCT ARRAY(SELECT AS STRUCT 1 AS b FROM x) AS y FROM z -> duckdb
 SELECT BIGDECIMAL '1' -> duckdb
 SELECT BIGNUMERIC '1' -> duckdb
 SELECT CAST(1 AS BIGDECIMAL) -> duckdb
 SELECT CAST(1 AS BIGNUMERIC) -> duckdb
-SELECT CAST(STRUCT(1) AS STRUCT<INT64>) -> snowflake
-SELECT CAST(col AS STRUCT<fld1 STRUCT<fld2 INT>>).fld1.fld2 -> snowflake
 SELECT COUNTIF(x) -> clickhouse
-SELECT DATE(2024, 1, 15) -> duckdb
-SELECT DATETIME('2020-01-01', 'America/Los_Angeles') -> duckdb
-SELECT DATETIME('2020-01-01', TIME '23:59:59') -> duckdb
 SELECT DATETIME_ADD('2023-01-01T00:00:00', INTERVAL 1 MILLISECOND) -> databricks
-SELECT DATETIME_ADD('2023-01-01T00:00:00', INTERVAL 1 MILLISECOND) -> duckdb
-SELECT DATETIME_ADD('2023-01-01T00:00:00', INTERVAL 1 MILLISECOND) -> snowflake
 SELECT DATETIME_ADD('2023-01-01T00:00:00', INTERVAL 1 MILLISECOND) -> spark
 SELECT DATETIME_DIFF('2023-01-01T00:00:00', '2023-01-01T05:00:00', MILLISECOND) -> databricks
-SELECT DATETIME_DIFF('2023-01-01T00:00:00', '2023-01-01T05:00:00', MILLISECOND) -> duckdb
-SELECT DATETIME_DIFF('2023-01-01T00:00:00', '2023-01-01T05:00:00', MILLISECOND) -> snowflake
 SELECT DATETIME_SUB('2023-01-01T00:00:00', INTERVAL 1 MILLISECOND) -> databricks
-SELECT DATETIME_SUB('2023-01-01T00:00:00', INTERVAL 1 MILLISECOND) -> duckdb
 SELECT DATETIME_SUB('2023-01-01T00:00:00', INTERVAL 1 MILLISECOND) -> spark
 SELECT DATETIME_TRUNC('2023-01-01T01:01:01', HOUR) -> databricks
-SELECT DATETIME_TRUNC('2023-01-01T01:01:01', HOUR) -> duckdb
-SELECT DATE_DIFF('2024-01-07', '2024-01-06', WEEK) -> duckdb
-SELECT DATE_DIFF('2024-01-15', '2022-04-28', WEEK(SATURDAY)) -> duckdb
-SELECT DATE_DIFF('2024-01-15', '2024-01-08', ISOWEEK) -> duckdb
-SELECT DATE_DIFF('2024-01-15', '2024-01-08', WEEK) -> duckdb
-SELECT DATE_DIFF('2024-06-15', '2024-01-08', WEEK(MONDAY)) -> duckdb
-SELECT DATE_DIFF('2026-01-15', '2024-01-08', WEEK(SUNDAY)) -> duckdb
-SELECT DATE_DIFF(DATE '2023-05-01', DATE '2024-01-15', ISOWEEK) -> duckdb
-SELECT DATE_DIFF(DATE '2024-01-01', DATE '2024-01-15', DAY) -> duckdb
-SELECT DATE_DIFF(DATE '2024-01-01', DATE '2024-01-15', WEEK(SUNDAY)) -> duckdb
-SELECT DATE_DIFF(DATE '2024-09-15', DATE '2024-01-08', WEEK(MONDAY)) -> duckdb
 SELECT DATE_SUB(CURRENT_DATE(), INTERVAL 2 DAY) -> databricks
-SELECT DATE_SUB(DATE '2008-12-25', INTERVAL 5 DAY) -> duckdb
-SELECT DATE_SUB(DATE '2008-12-25', INTERVAL 5 DAY) -> snowflake
-SELECT DATE_TRUNC(date, WEEK(FRIDAY)) -> duckdb
-SELECT DATE_TRUNC(date, WEEK(MONDAY)) -> duckdb
-SELECT DATE_TRUNC(date, WEEK(SATURDAY)) -> duckdb
-SELECT DATE_TRUNC(date, WEEK(SUNDAY)) -> duckdb
-SELECT DATE_TRUNC(date, WEEK(THURSDAY)) -> duckdb
-SELECT DATE_TRUNC(date, WEEK(TUESDAY)) -> duckdb
-SELECT DATE_TRUNC(date, WEEK(WEDNESDAY)) -> duckdb
-SELECT FORMAT_DATE('%Y%m%d', '2023-12-25') -> duckdb
-SELECT FORMAT_DATETIME('%F %T', DATETIME '2023-10-15 14:30:45') -> duckdb
-SELECT FORMAT_DATETIME('%Y%m%d %H:%M:%S', DATETIME '2023-12-25 15:30:00') -> duckdb
-SELECT FORMAT_DATETIME('%Y-%m-%e', DATETIME '2020-09-09 10:15:30') -> duckdb
-SELECT FORMAT_DATETIME('%c', DATETIME '2008-12-25 15:30:00') -> duckdb
-SELECT FORMAT_DATETIME('%x', '2023-12-25 15:30:00') -> duckdb
-SELECT FORMAT_TIMESTAMP("%b-%d-%Y", TIMESTAMP "2050-12-25 15:30:55+00") -> duckdb
-SELECT FORMAT_TIMESTAMP("%b-%d-%Y", TIMESTAMP "2050-12-25 15:30:55+00") -> snowflake
-SELECT GENERATE_DATE_ARRAY('2016-10-05', '2016-10-08') -> duckdb
-SELECT GENERATE_DATE_ARRAY('2016-10-05', '2016-10-08', INTERVAL '1' MONTH) -> duckdb
-SELECT GENERATE_TIMESTAMP_ARRAY('2016-10-05 00:00:00', '2016-10-07 00:00:00', INTERVAL '1' DAY) -> duckdb
-SELECT GENERATE_UUID() -> snowflake
 SELECT GENERATE_UUID() -> spark
 SELECT GENERATE_UUID() -> spark2
-SELECT GREATEST(1, NULL, 3) -> duckdb
-SELECT INSTR('foo@example.com', '@') -> duckdb
-SELECT INSTR('foo@example.com', '@') -> snowflake
-SELECT INT64(JSON_QUERY(JSON '{"key": 2000}', '$.key')) -> duckdb
-SELECT INT64(JSON_QUERY(JSON '{"key": 2000}', '$.key')) -> snowflake
-SELECT JSON_EXTRACT_ARRAY('{"fruits": [1, "oranges"]}', '$.fruits') -> duckdb
-SELECT JSON_EXTRACT_ARRAY('{"fruits": [1, "oranges"]}', '$.fruits') -> snowflake
-SELECT JSON_EXTRACT_SCALAR('5') -> duckdb
-SELECT JSON_EXTRACT_SCALAR('{"name": "Jakob", "age": "6"}', '$.age') -> duckdb
-SELECT JSON_EXTRACT_SCALAR('{"name": "Jakob", "age": "6"}', '$.age') -> snowflake
-SELECT JSON_QUERY('{"class": {"students": []}}', '$.class') -> duckdb
-SELECT JSON_QUERY('{"class": {"students": []}}', '$.class') -> snowflake
-SELECT JSON_QUERY(foo, '$.class') -> snowflake
-SELECT JSON_QUERY_ARRAY('{"fruits": [1, "oranges"]}', '$.fruits') -> duckdb
-SELECT JSON_QUERY_ARRAY('{"fruits": [1, "oranges"]}', '$.fruits') -> snowflake
-SELECT JSON_VALUE('5') -> duckdb
-SELECT JSON_VALUE('{"name": "Jakob", "age": "6"}', '$.age') -> duckdb
-SELECT JSON_VALUE('{"name": "Jakob", "age": "6"}', '$.age') -> snowflake
-SELECT JSON_VALUE_ARRAY('{"arr": [1, "a"]}', '$.arr') -> duckdb
-SELECT JSON_VALUE_ARRAY('{"arr": [1, "a"]}', '$.arr') -> snowflake
 SELECT LAST_DAY(CAST('2008-11-25' AS DATE), MONTH) -> clickhouse
-SELECT LAST_DAY(CAST('2008-11-25' AS DATE), MONTH) -> postgres
 SELECT LAST_DAY(CAST('2008-11-25' AS DATE), MONTH) -> presto
 SELECT LAST_DAY(CAST('2008-11-25' AS DATE), MONTH) -> tsql
-SELECT LEAST(1, NULL, 3) -> duckdb
-SELECT LENGTH(foo) -> duckdb
-SELECT MD5('abc') -> snowflake
-SELECT PARSE_DATE('%A %b %e %Y', 'Thursday Dec 25 2008') -> duckdb
-SELECT PARSE_DATE('%Y%m%d', '20081225') -> duckdb
-SELECT PARSE_DATE('%Y%m%d', '20081225') -> snowflake
-SELECT PERCENTILE_CONT(x, 0.5 RESPECT NULLS) OVER () -> duckdb
-SELECT REGEXP_EXTRACT(abc, 'pattern(group)', 1) FROM table -> duckdb
-SELECT REGEXP_EXTRACT(abc, 'pattern(group)', 1, 1) FROM table -> duckdb
-SELECT REGEXP_EXTRACT(abc, 'pattern(group)', 2) FROM table -> duckdb
-SELECT REGEXP_EXTRACT(abc, 'pattern(group)', 2, 3) FROM table -> duckdb
-SELECT ROUND(NUMERIC '2.25', 1, 'ROUND_HALF_AWAY_FROM_ZERO') AS value -> duckdb
-SELECT ROUND(NUMERIC '2.25', 1, 'ROUND_HALF_EVEN') AS value -> duckdb
-SELECT STRUCT(1, 2, 3), STRUCT(), STRUCT('abc'), STRUCT(1, t.str_col), STRUCT(1 as a, 'abc' AS b), STRUCT(str_col AS abc) -> duckdb
 SELECT STRUCT(1, 2, 3), STRUCT(), STRUCT('abc'), STRUCT(1, t.str_col), STRUCT(1 as a, 'abc' AS b), STRUCT(str_col AS abc) -> hive
-SELECT STRUCT(1, 2, 3), STRUCT(), STRUCT('abc'), STRUCT(1, t.str_col), STRUCT(1 as a, 'abc' AS b), STRUCT(str_col AS abc) -> snowflake
 SELECT STRUCT(1, 2, 3), STRUCT(), STRUCT('abc'), STRUCT(1, t.str_col), STRUCT(1 as a, 'abc' AS b), STRUCT(str_col AS abc) -> trino
-SELECT STRUCT<a INT64, b STRUCT<c STRING>>(1, STRUCT('c_str')) -> duckdb
-SELECT SUM(x IGNORE NULLS) AS x -> duckdb
-SELECT SUM(x RESPECT NULLS) AS x -> duckdb
-SELECT TIME(15, 30, 00) -> duckdb
-SELECT TIME(15, 30, 00) -> mysql
-SELECT TIME(15, 30, 00) -> postgres
 SELECT TIME(15, 30, 00) -> tsql
-SELECT TIME(foo, 'America/Los_Angeles') -> duckdb
-SELECT TIMESTAMP('2008-12-25 15:30:00', 'America/Los_Angeles') -> duckdb
-SELECT TIMESTAMP('2008-12-25 15:30:00', 'America/Los_Angeles') -> snowflake
 SELECT TIMESTAMP_ADD(TIMESTAMP "2008-12-25 15:30:00+00", INTERVAL 10 MINUTE) -> databricks
-SELECT TIMESTAMP_ADD(TIMESTAMP "2008-12-25 15:30:00+00", INTERVAL 10 MINUTE) -> duckdb
-SELECT TIMESTAMP_ADD(TIMESTAMP "2008-12-25 15:30:00+00", INTERVAL 10 MINUTE) -> mysql
-SELECT TIMESTAMP_ADD(TIMESTAMP "2008-12-25 15:30:00+00", INTERVAL 10 MINUTE) -> snowflake
 SELECT TIMESTAMP_ADD(TIMESTAMP "2008-12-25 15:30:00+00", INTERVAL 10 MINUTE) -> spark
 SELECT TIMESTAMP_DIFF(TIMESTAMP_SECONDS(60), TIMESTAMP_SECONDS(0), minute) -> databricks
-SELECT TIMESTAMP_DIFF(TIMESTAMP_SECONDS(60), TIMESTAMP_SECONDS(0), minute) -> duckdb
-SELECT TIMESTAMP_DIFF(TIMESTAMP_SECONDS(60), TIMESTAMP_SECONDS(0), minute) -> snowflake
-SELECT TIMESTAMP_MICROS(x) -> duckdb
-SELECT TIMESTAMP_MICROS(x) -> snowflake
 SELECT TIMESTAMP_MICROS(x) -> spark
-SELECT TIMESTAMP_SUB(TIMESTAMP "2008-12-25 15:30:00+00", INTERVAL 10 MINUTE) -> duckdb
-SELECT TIMESTAMP_SUB(TIMESTAMP "2008-12-25 15:30:00+00", INTERVAL 10 MINUTE) -> mysql
-SELECT TIMESTAMP_SUB(TIMESTAMP "2008-12-25 15:30:00+00", INTERVAL 10 MINUTE) -> snowflake
 SELECT TIMESTAMP_SUB(TIMESTAMP "2008-12-25 15:30:00+00", INTERVAL 10 MINUTE) -> spark
-SELECT TIMESTAMP_SUB(TIMESTAMP "2008-12-25 15:30:00+00", INTERVAL col MINUTE) -> snowflake
-SELECT TIME_ADD(CAST('09:05:03' AS TIME), INTERVAL 2 HOUR) -> duckdb
-SELECT TIME_DIFF('12:00:00', '12:30:00', MINUTE) -> duckdb
-SELECT TIME_SUB(CAST('09:05:03' AS TIME), INTERVAL 2 HOUR) -> duckdb
 SELECT TO_HEX(MD5(some_string)) -> clickhouse
 SELECT TO_HEX(MD5(some_string)) -> presto
 SELECT TO_HEX(MD5(some_string)) -> trino
-SELECT TO_HEX(SHA1('abc')) -> snowflake
-SELECT TO_JSON_STRING(STRUCT('Alice' AS name)) AS json_data -> snowflake
-SELECT UNIX_DATE(DATE '2008-12-25') -> duckdb
-SELECT UNIX_MICROS('2008-12-25 15:30:00+00') -> duckdb
-SELECT UNIX_MICROS(TIMESTAMP '2008-12-25 15:30:00+00') -> duckdb
-SELECT UNIX_MILLIS('2008-12-25 15:30:00+00') -> duckdb
-SELECT UNIX_MILLIS(TIMESTAMP '2008-12-25 15:30:00+00') -> duckdb
-SELECT UNIX_SECONDS('2008-12-25 15:30:00+00') -> duckdb
-SELECT UNIX_SECONDS('2008-12-25 15:30:00+00') -> snowflake
-SELECT category, ANY_VALUE(product HAVING MAX price), ANY_VALUE(product HAVING MIN cost), ANY_VALUE(supplier) FROM products GROUP BY category -> duckdb
-SELECT id, mnth + 1 AS a_mnth FROM t CROSS JOIN UNNEST(GENERATE_DATE_ARRAY(start_month, DATE_TRUNC(CURRENT_DATE, MONTH), INTERVAL '1' MONTH)) AS mnth -> duckdb
-SELECT id, mnth + 1 AS a_mnth FROM t CROSS JOIN UNNEST(GENERATE_DATE_ARRAY(start_month, DATE_TRUNC(CURRENT_DATE, MONTH), INTERVAL '1' MONTH)) AS mnth -> snowflake
-SELECT id, mnth AS a_mnth FROM t CROSS JOIN UNNEST(GENERATE_DATE_ARRAY(start_month, DATE_TRUNC(CURRENT_DATE, MONTH), INTERVAL '1' MONTH)) AS mnth -> duckdb
-SELECT id, mnth AS a_mnth FROM t CROSS JOIN UNNEST(GENERATE_DATE_ARRAY(start_month, DATE_TRUNC(CURRENT_DATE, MONTH), INTERVAL '1' MONTH)) AS mnth -> snowflake
-SELECT id, mnth FROM t CROSS JOIN UNNEST(GENERATE_DATE_ARRAY(start_month, DATE_TRUNC(CURRENT_DATE, MONTH), INTERVAL '1' MONTH)) AS mnth -> duckdb
-SELECT id, mnth FROM t CROSS JOIN UNNEST(GENERATE_DATE_ARRAY(start_month, DATE_TRUNC(CURRENT_DATE, MONTH), INTERVAL '1' MONTH)) AS mnth -> snowflake
-SELECT name, laps FROM UNNEST([STRUCT('Rudisha' AS name, [23.4, 26.3, 26.4, 26.1] AS laps), STRUCT('Makhloufi' AS name, [24.5, 25.4, 26.6, 26.1] AS laps)]) -> duckdb
-SELECT participant FROM UNNEST([STRUCT('Rudisha' AS name, [23.4, 26.3, 26.4, 26.1] AS laps)]) AS participant -> duckdb
 SELECT purchases, LAST_VALUE(item) OVER item_window AS most_popular FROM Produce WINDOW item_window AS (PARTITION BY purchases ORDER BY purchases ROWS BETWEEN 2 PRECEDING AND 2 FOLLOWING) -> presto
 SELECT purchases, LAST_VALUE(item) OVER item_window AS most_popular FROM Produce WINDOW item_window AS (PARTITION BY purchases ORDER BY purchases ROWS BETWEEN 2 PRECEDING AND 2 FOLLOWING) -> redshift
-SELECT purchases, LAST_VALUE(item) OVER item_window AS most_popular FROM Produce WINDOW item_window AS (PARTITION BY purchases ORDER BY purchases ROWS BETWEEN 2 PRECEDING AND 2 FOLLOWING) -> snowflake
 SELECT results FROM Coordinates AS c, UNNEST(c.position) AS results -> redshift
-SELECT ts + MAKE_INTERVAL(1, 2, minute => 5, day => 3) -> duckdb
-SELECT ts + MAKE_INTERVAL(1, 2, minute => 5, day => 3) -> snowflake
-SELECT ~1 -> snowflake
-SHA1(x) -> duckdb
 SHA1(x) -> presto
 SHA1(x) -> trino
 SHA256(x) -> clickhouse
-SHA256(x) -> duckdb
-SHA256(x) -> postgres
 SHA256(x) -> presto
 SHA256(x) -> redshift
-SHA256(x) -> snowflake
 SHA256(x) -> spark2
 SHA256(x) -> trino
 SHA512(x) -> clickhouse
@@ -338,49 +138,20 @@ TIMESTAMP(x) -> duckdb
 TIMESTAMP(x) -> presto
 TIMESTAMP(x) -> snowflake
 TIMESTAMP_DIFF(a, b, MONTH) -> databricks
-TIMESTAMP_DIFF(a, b, MONTH) -> mysql
-TIMESTAMP_DIFF(a, b, MONTH) -> snowflake
-TIMESTAMP_TRUNC(TIMESTAMP '2024-03-15 14:35:00', MINUTE, 'America/New_York') -> duckdb
-TIMESTAMP_TRUNC(TIMESTAMP '2024-03-15 14:35:47.123456', DAY) -> duckdb
-TIMESTAMP_TRUNC(TIMESTAMP '2024-03-15 14:35:47.123456', DAY, 'America/New_York') -> duckdb
-TIMESTAMP_TRUNC(TIMESTAMP '2025-01-01 14:35:47.123456', MINUTE) -> duckdb
-TO_JSON_STRING(x) -> duckdb
 TO_JSON_STRING(x) -> presto
 TO_JSON_STRING(x) -> spark
 TRIM(item, '*') -> spark
-WITH Races AS (SELECT '800M' AS race) SELECT race, name, laps FROM Races AS r CROSS JOIN UNNEST([STRUCT('Rudisha' AS name, [23.4, 26.3, 26.4, 26.1] AS laps)]) -> duckdb
-WITH Races AS (SELECT '800M' AS race) SELECT race, participant FROM Races AS r CROSS JOIN UNNEST([STRUCT('Rudisha' AS name, [23.4, 26.3, 26.4, 26.1] AS laps)]) AS participant -> duckdb
-WITH data AS (SELECT "A" AS fruit, 20 AS sold UNION ALL SELECT NULL AS fruit, 25 AS sold) SELECT ANY_VALUE(fruit HAVING MAX sold) FROM data -> duckdb
-WITH sample AS (SELECT * FROM UNNEST([TIMESTAMP '2024-03-15 14:35:46', TIMESTAMP '2024-03-16 01:12:03']) AS ts) SELECT ts, TIMESTAMP_TRUNC(ts, DAY, 'America/New_York') AS truncated_ts FROM sample -> duckdb
-WITH sample AS (SELECT * FROM UNNEST([TIMESTAMP '2024-03-15 14:35:46', TIMESTAMP '2024-03-16 01:12:03']) AS ts) SELECT ts, TIMESTAMP_TRUNC(ts, MINUTE) AS truncated_ts FROM sample -> duckdb
-WITH sample AS (SELECT * FROM UNNEST([TIMESTAMP '2024-03-15 14:35:46', TIMESTAMP '2024-03-16 01:12:03']) AS ts) SELECT ts, TIMESTAMP_TRUNC(ts, MINUTE, 'America/New_York') AS truncated_ts FROM sample -> duckdb
-WITH sample AS (SELECT ts FROM UNNEST([TIMESTAMP '2024-03-15 14:35:46', TIMESTAMP '2024-03-16 01:12:03']) AS ts) SELECT ts, TIMESTAMP_TRUNC(ts, DAY) AS truncated_ts FROM sample -> duckdb
-WITH t1 AS (SELECT ARRAY(SELECT AS STRUCT 1 AS a, 2 AS b) AS array_col) SELECT array_col[0].a, array_col[0].b FROM t1 -> snowflake
-WITH t1 AS (SELECT ARRAY(SELECT AS STRUCT x1 AS alias_x1, x2 /* test */ FROM t2 WHERE x2 = 4) AS array_col) SELECT array_col[0].alias_x1, array_col[0].x2 FROM t1 -> snowflake
-WITH t1 AS (SELECT ARRAY(SELECT AS STRUCT x1 AS alias_x1, x2 /* test */ FROM t2) AS array_col) SELECT array_col[0].alias_x1, array_col[0].x2 FROM t1 -> snowflake
-WITH x AS ( SELECT 1 AS id), test_cte AS ( SELECT ARRAY_CONCAT(( SELECT id FROM x WHERE FALSE)) AS result ) SELECT * FROM test_cte; -> snowflake
-[1, 2, 3] -> duckdb
 [1, 2, 3] -> presto
 clickhouse -> SELECT COUNTIF(x)
 clickhouse -> SHA256(x)
 clickhouse -> SHA512(x)
-current_time -> duckdb
 current_time -> presto
 current_time -> trino
 databricks -> REGEXP_EXTRACT_ALL('a1_a2a3_a4A5a6', 'a[0-9]')
 databricks -> TIMESTAMP_DIFF(a, b, MONTH)
-duckdb -> SELECT TIMESTAMP_MICROS(x)
-duckdb -> SHA256(x)
-mysql -> TIMESTAMP_DIFF(a, b, MONTH)
-postgres -> SHA256(x)
 presto -> REGEXP_EXTRACT_ALL('a1_a2a3_a4A5a6', 'a[0-9]')
 presto -> SHA256(x)
 presto -> SHA512(x)
-snowflake -> REGEXP_EXTRACT_ALL('a1_a2a3_a4A5a6', 'a[0-9]')
-snowflake -> SELECT LAST_DAY(CAST('2008-11-25' AS DATE), MONTH)
-snowflake -> SELECT LAST_DAY(CAST('2008-11-25' AS DATE), QUARTER)
-snowflake -> SELECT LENGTH(foo)
-snowflake -> SELECT TIME(15, 30, 00)
 spark -> REGEXP_EXTRACT_ALL('a1_a2a3_a4A5a6', 'a[0-9]')
 spark -> SELECT IF(pos = pos_2, col, NULL) AS col FROM UNNEST(GENERATE_ARRAY(0, GREATEST(ARRAY_LENGTH(IF(ARRAY_LENGTH(COALESCE([], [])) = 0, [[][SAFE_ORDINAL(0)]], []))) - 1)) AS pos CROSS JOIN UNNEST(IF(ARRAY_LENGTH(COALESCE([], [])) = 0, [[][SAFE_ORDINAL(0)]], [])) AS col WITH OFFSET AS pos_2 WHERE pos = pos_2 OR (pos > (ARRAY_LENGTH(IF(ARRAY_LENGTH(COALESCE([], [])) = 0, [[][SAFE_ORDINAL(0)]], [])) - 1) AND pos_2 = (ARRAY_LENGTH(IF(ARRAY_LENGTH(COALESCE([], [])) = 0, [[][SAFE_ORDINAL(0)]], [])) - 1))
 spark -> SELECT IF(pos = pos_2, col, NULL) AS col, IF(pos = pos_2, pos_2, NULL) AS pos_2 FROM UNNEST(GENERATE_ARRAY(0, GREATEST(ARRAY_LENGTH(IF(ARRAY_LENGTH(COALESCE([], [])) = 0, [[][SAFE_ORDINAL(0)]], []))) - 1)) AS pos CROSS JOIN UNNEST(IF(ARRAY_LENGTH(COALESCE([], [])) = 0, [[][SAFE_ORDINAL(0)]], [])) AS col WITH OFFSET AS pos_2 WHERE pos = pos_2 OR (pos > (ARRAY_LENGTH(IF(ARRAY_LENGTH(COALESCE([], [])) = 0, [[][SAFE_ORDINAL(0)]], [])) - 1) AND pos_2 = (ARRAY_LENGTH(IF(ARRAY_LENGTH(COALESCE([], [])) = 0, [[][SAFE_ORDINAL(0)]], [])) - 1))

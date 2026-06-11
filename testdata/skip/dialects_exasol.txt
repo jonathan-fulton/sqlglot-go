@@ -9,7 +9,6 @@ CAST(x AS TIMESTAMPLTZ)
 CREATE OR REPLACE VIEW "schema"."v" ("col" COMMENT IS 'desc') AS SELECT "src_col" AS "col" -> databricks
 CREATE OR REPLACE VIEW "schema"."v" ("col" COMMENT IS 'desc') AS SELECT "src_col" AS "col" -> exasol
 CURRENT_SCHEMA
-EDIT_DISTANCE(col1, col2) -> bigquery
 EDIT_DISTANCE(col1, col2) -> clickhouse
 EDIT_DISTANCE(col1, col2) -> drill
 EDIT_DISTANCE(col1, col2) -> exasol
@@ -17,19 +16,16 @@ GROUP_CONCAT(DISTINCT x ORDER BY y DESC) -> databricks
 GROUP_CONCAT(DISTINCT x ORDER BY y DESC) -> exasol
 GROUP_CONCAT(DISTINCT x ORDER BY y DESC) -> mysql
 GROUP_CONCAT(DISTINCT x ORDER BY y DESC) -> tsql
-HASHTYPE_MD5(x) -> bigquery
 HASHTYPE_MD5(x) -> clickhouse
 HASHTYPE_MD5(x) -> exasol
 HASHTYPE_MD5(x) -> hive
 HASHTYPE_MD5(x) -> presto
 HASHTYPE_MD5(x) -> spark
 HASHTYPE_MD5(x) -> trino
-HASH_MD5(x) -> bigquery
 HASH_MD5(x) -> clickhouse
 HASH_MD5(x) -> exasol
 HASH_MD5(x) -> presto
 HASH_MD5(x) -> trino
-HASH_SHA(x) -> bigquery
 HASH_SHA(x) -> clickhouse
 HASH_SHA(x) -> exasol
 HASH_SHA(x) -> presto
@@ -196,7 +192,6 @@ SELECT DAYS_BETWEEN(TIMESTAMP '2000-02-28 00:00:00', CURRENT_TIMESTAMP) -> tsql
 SELECT DIV(1234, 2) AS DIV
 SELECT FROM_POSIX_TIME(1234567890)
 SELECT FROM_POSIX_TIME(col) -> exasol
-SELECT FROM_POSIX_TIME(col) -> mysql
 SELECT HASHTYPE_MD5(a, b, c, d)
 SELECT HOURS_BETWEEN(TIMESTAMP '2000-02-28 00:00:00', CURRENT_TIMESTAMP) -> bigquery
 SELECT HOURS_BETWEEN(TIMESTAMP '2000-02-28 00:00:00', CURRENT_TIMESTAMP) -> duckdb
@@ -234,7 +229,6 @@ SELECT NULLIFZERO(1) NIZ1 -> snowflake
 SELECT NULLIFZERO(1) NIZ1 -> spark
 SELECT NULLIFZERO(1) NIZ1 -> sqlite
 SELECT REGEXP_SUBSTR('My mail address is my_mail@yahoo.com', '(?i)[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,4}') AS EMAIL -> exasol
-SELECT REGEXP_SUBSTR('My mail address is my_mail@yahoo.com', '(?i)[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,4}') AS EMAIL -> snowflake
 SELECT SECONDS_BETWEEN(TIMESTAMP '2000-02-28 00:00:00', CURRENT_TIMESTAMP) -> bigquery
 SELECT SECONDS_BETWEEN(TIMESTAMP '2000-02-28 00:00:00', CURRENT_TIMESTAMP) -> duckdb
 SELECT SECONDS_BETWEEN(TIMESTAMP '2000-02-28 00:00:00', CURRENT_TIMESTAMP) -> exasol
@@ -294,7 +288,6 @@ SELECT TRUNC(CAST('2006-12-31' AS DATE), 'YEAR') AS TRUNC -> presto
 SELECT UPPER(city), COUNT(*) FROM dealer GROUP BY ALL -> exasol
 SELECT USER
 SELECT USER()
-SELECT VAR_POP(current_salary) -> duckdb
 SELECT VAR_POP(current_salary) -> exasol
 SELECT VAR_POP(current_salary) -> presto
 SELECT WEEKOFYEAR('2024-05-22')
@@ -343,7 +336,6 @@ SELECT quarter('2016-08-31') -> exasol
 SELECT x REGEXP_LIKE '.*pattern.*'
 SELECT {d'2024-01-01'}
 SELECT {ts'2024-01-01 12:00:00'}
-STRPOS(haystack, needle) -> bigquery
 STRPOS(haystack, needle) -> databricks
 STRPOS(haystack, needle) -> exasol
 STRPOS(haystack, needle) -> oracle
@@ -486,7 +478,6 @@ redshift -> SELECT ADD_MONTHS('2000-02-28', -'1')
 redshift -> SELECT ADD_SECONDS('2000-02-28', -'1')
 redshift -> SELECT ADD_WEEKS('2000-02-28', -'1')
 redshift -> SELECT ADD_YEARS('2000-02-28', -'1')
-snowflake -> REGEXP_REPLACE(subject, pattern, replacement, position, occurrence)
 snowflake -> SELECT ADD_DAYS('2000-02-28', -'1')
 snowflake -> SELECT ADD_HOURS('2000-02-28', -'1')
 snowflake -> SELECT ADD_MINUTES('2000-02-28', -'1')

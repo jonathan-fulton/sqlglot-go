@@ -15,11 +15,9 @@ DATEDIFF('day', a, b) -> presto
 DATEDIFF('day', a, b) -> redshift
 DATEDIFF(days, a, b)
 DATE_PART(year, "somecol")
-GETDATE() -> duckdb
 GETDATE() -> redshift
 LISTAGG(DISTINCT foo, ', ')
 LISTAGG(sellerid, ', ') -> databricks
-LISTAGG(sellerid, ', ') -> duckdb
 LISTAGG(sellerid, ', ') -> redshift
 LISTAGG(sellerid, ', ') -> spark
 LISTAGG(sellerid, ', ') -> spark, version=3.0.0
@@ -77,15 +75,12 @@ SELECT DATE_PART(minute, timestamp '2023-01-04 04:05:06.789') -> snowflake
 SELECT DATE_PART(month, date '20220502') -> postgres
 SELECT DATE_PART(month, date '20220502') -> redshift
 SELECT DATE_PART(month, date '20220502') -> snowflake
-SELECT DISTINCT ON (a) a, b FROM x ORDER BY c DESC -> bigquery
 SELECT DISTINCT ON (a) a, b FROM x ORDER BY c DESC -> databricks
 SELECT DISTINCT ON (a) a, b FROM x ORDER BY c DESC -> drill
 SELECT DISTINCT ON (a) a, b FROM x ORDER BY c DESC -> hive
-SELECT DISTINCT ON (a) a, b FROM x ORDER BY c DESC -> mysql
 SELECT DISTINCT ON (a) a, b FROM x ORDER BY c DESC -> oracle
 SELECT DISTINCT ON (a) a, b FROM x ORDER BY c DESC -> presto
 SELECT DISTINCT ON (a) a, b FROM x ORDER BY c DESC -> redshift
-SELECT DISTINCT ON (a) a, b FROM x ORDER BY c DESC -> snowflake
 SELECT DISTINCT ON (a) a, b FROM x ORDER BY c DESC -> spark
 SELECT DISTINCT ON (a) a, b FROM x ORDER BY c DESC -> sqlite
 SELECT DISTINCT ON (a) a, b FROM x ORDER BY c DESC -> starrocks
@@ -93,7 +88,6 @@ SELECT DISTINCT ON (a) a, b FROM x ORDER BY c DESC -> tableau
 SELECT DISTINCT ON (a) a, b FROM x ORDER BY c DESC -> teradata
 SELECT DISTINCT ON (a) a, b FROM x ORDER BY c DESC -> trino
 SELECT DISTINCT ON (a) a, b FROM x ORDER BY c DESC -> tsql
-SELECT EXTRACT(EPOCH FROM CURRENT_DATE) -> snowflake
 SELECT JSON_EXTRACT_PATH_TEXT('{ "farm": {"barn": { "color": "red", "feed stocked": true }}}', 'farm', 'barn', 'color') -> bigquery
 SELECT JSON_EXTRACT_PATH_TEXT('{ "farm": {"barn": { "color": "red", "feed stocked": true }}}', 'farm', 'barn', 'color') -> databricks
 SELECT JSON_EXTRACT_PATH_TEXT('{ "farm": {"barn": { "color": "red", "feed stocked": true }}}', 'farm', 'barn', 'color') -> duckdb
@@ -127,4 +121,3 @@ duckdb -> x LIKE 'abc' || '%'
 spark -> SELECT APPROXIMATE COUNT(DISTINCT y)
 trino -> SELECT STRTOL('abc', 16)
 x ~* 'pat' -> redshift
-x ~* 'pat' -> snowflake

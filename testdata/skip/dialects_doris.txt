@@ -34,7 +34,6 @@ SELECT DATE_ADD(x, 7)
 SELECT DATE_ADD(x, INTERVAL '3' DAY)
 SELECT DATE_SUB(x, 3)
 SELECT DATE_SUB(x, INTERVAL '3' MONTH)
-SELECT JSON_EXTRACT(CAST('{"key": 1}' AS JSONB), '$.key') -> postgres
 SELECT REGEXP_LIKE(abc, '%foo%') -> doris
 SELECT SUBDATE(x, 7)
 SELECT TO_DATE('2020-02-02 00:00:00') -> doris
@@ -42,7 +41,6 @@ UPDATE accounts a SET a.balance = a.balance + 100, a.status_code = 'active' WHER
 UPDATE employees e SET e.salary = e.salary * 1.1 WHERE e.department = 'IT' -> doris
 UPDATE prices p SET p.amount = p.amount * 0.9 WHERE p.product_id IN (SELECT pr.id FROM products AS pr JOIN categories AS c ON pr.category_id = c.id WHERE c.foo = 'Electronics') -> doris
 clickhouse -> SELECT MAX_BY(a, b), MIN_BY(c, d)
-mysql -> SELECT GROUP_CONCAT('aa', ',')
 oracle -> MONTHS_ADD(d, n)
 postgres -> DELETE FROM orders o WHERE o.customer_id IN (SELECT c.id FROM customers AS c WHERE c.status_code = 'inactive')
 postgres -> DELETE FROM sales s WHERE s.id = 1

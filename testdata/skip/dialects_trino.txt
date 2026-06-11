@@ -17,8 +17,6 @@ JSON_QUERY(m.properties, 'lax $.area' OMIT QUOTES NULL ON ERROR)
 JSON_VALUE(jl.extra_attributes, 'lax $.amount_source' RETURNING VARCHAR)
 SELECT ARRAY_FIRST(ARRAY['a', 'b']) FROM tbl
 SELECT ARRAY_FIRST(ARRAY['a', 'b'], x -> x = 'b') FROM tbl
-SELECT FORMAT('%s', 123) -> duckdb
-SELECT FORMAT('%s', 123) -> snowflake
 SELECT JSON_VALUE('{"item": "shoes", "price": "49.95"}', 'lax $.price' RETURNING DECIMAL(4, 2) DEFAULT 1 ON EMPTY DEFAULT 1 ON ERROR) AS price
 SELECT JSON_VALUE('{"item": "shoes", "price": "49.95"}', 'lax $.price' RETURNING DECIMAL(4, 2) ERROR ON EMPTY ERROR ON ERROR) AS price
 SELECT JSON_VALUE('{"item": "shoes", "price": "49.95"}', 'lax $.price' RETURNING DECIMAL(4, 2) NULL ON EMPTY NULL ON ERROR) AS price

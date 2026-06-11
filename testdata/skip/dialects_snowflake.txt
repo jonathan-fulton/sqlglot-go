@@ -1,44 +1,9 @@
 # pending: known-failing cases for dialects/snowflake (one key per line; shrink only)
-'foo' NOT REGEXP 'bar' -> bigquery
-'foo' NOT REGEXP 'bar' -> duckdb
-'foo' NOT REGEXP 'bar' -> postgres
-'foo' REGEXP 'bar' -> bigquery
-'foo' REGEXP 'bar' -> duckdb
-'foo' REGEXP 'bar' -> postgres
-APPROXIMATE_SIMILARITY(sig_col) -> duckdb
-ARRAYS_ZIP([1, 2, 3]) -> duckdb
-ARRAYS_ZIP([1, 2], [3, 4], [4, 5]) -> duckdb
-ARRAY_CONSTRUCT(0, 1, 2) -> bigquery
-ARRAY_CONSTRUCT(0, 1, 2) -> duckdb
 ARRAY_CONSTRUCT(0, 1, 2) -> presto
 ARRAY_CONSTRUCT_COMPACT(1, null, 2) -> spark
-ARRAY_GENERATE_RANGE(0, 3) -> bigquery
-ARRAY_GENERATE_RANGE(0, 3) -> duckdb
-ARRAY_GENERATE_RANGE(0, 3) -> postgres
 ARRAY_GENERATE_RANGE(0, 3) -> presto
-ARRAY_SLICE(arr, s, e) -> duckdb
 CREATE FUNCTION a() RETURNS TABLE (b INT) AS 'SELECT 1' -> bigquery
 CREATE TABLE t (x DECFLOAT) -> duckdb
-CREATE TABLE test_table (id NUMERIC NOT NULL AUTOINCREMENT) -> duckdb
-DATE('01-01-2000', 'MM-DD-YYYY') -> duckdb
-DATEADD(DAY, 5, CAST('2008-12-25' AS DATE)) -> bigquery
-DATEADD(NANOSECOND, -123456789, '2023-01-01 10:00:00.500000000') -> duckdb
-DATEADD(NANOSECOND, 123456789, '2023-01-01 10:00:00.000000000') -> duckdb
-DATEADD(NANOSECOND, nano_offset, timestamp_col) -> duckdb
-DATEDIFF(MONTH, '2020-01-15', '2023-06-20') -> duckdb
-DATEDIFF(NANOSECOND, '2023-01-01 10:00:00.000000000', '2023-01-01 10:00:00.123456789') -> duckdb
-DATEDIFF(NANOSECOND, start_time, end_time) -> duckdb
-DATEDIFF(QUARTER, '2020-01-15', '2023-06-20') -> duckdb
-DATEDIFF(WEEK, '2024-12-13', '2024-12-17') -> duckdb
-DATEDIFF(WEEK, '2024-12-15', '2024-12-16') -> duckdb
-DATEDIFF(YEAR, '2020-01-15', '2023-06-20') -> duckdb
-DATE_TRUNC('HOUR', CAST('14:23:45.123456' AS TIME)) -> duckdb
-DATE_TRUNC('HOUR', CAST('2026-01-01 00:00:00' AS TIMESTAMP)) -> duckdb
-DATE_TRUNC('HOUR', CAST('2026-01-01' AS DATE)) -> duckdb
-DATE_TRUNC('WEEK', CURRENT_DATE) -> duckdb
-DATE_TRUNC(MONTH, CAST('2024-06-15 14:23:45' AS TIMESTAMPTZ)) -> duckdb
-DATE_TRUNC(YEAR, TIMESTAMP '2026-01-01 00:00:00') -> duckdb
-DAYOFWEEKISO(foo) -> duckdb
 DIV0(a - b, c - d) -> hive
 DIV0(a - b, c - d) -> presto
 DIV0(a - b, c - d) -> spark
@@ -55,347 +20,79 @@ DIV0NULL(foo, bar) -> hive
 DIV0NULL(foo, bar) -> presto
 DIV0NULL(foo, bar) -> spark
 DIV0NULL(foo, bar) -> sqlite
-EDITDISTANCE(col1, col2, 3) -> bigquery
-EDITDISTANCE(col1, col2, 3) -> duckdb
-EDITDISTANCE(col1, col2, 3) -> postgres
 ENDSWITH('abc', 'c') -> clickhouse
 ENDSWITH('abc', 'c') -> databricks
 ENDSWITH('abc', 'c') -> spark
-EQUAL_NULL(a, b) -> duckdb
-IS_NULL_VALUE(x) -> duckdb
 JAROWINKLER_SIMILARITY('hello', 'world') -> clickhouse
-JAROWINKLER_SIMILARITY('hello', 'world') -> duckdb
-LAST_DAY(CAST('2024-01-15' AS DATE), QUARTER) -> duckdb
-LAST_DAY(CAST('2024-06-15' AS DATE), YEAR) -> duckdb
-LAST_DAY(CAST('2025-12-15' AS DATE), WEEK) -> duckdb
-MINHASH(4, col1) -> duckdb
-MINHASH_COMBINE(sig_col) -> duckdb
-NORMAL(0, 1, 42) -> duckdb
-NORMAL(10.5, 2.5, RANDOM()) -> duckdb
-NORMAL(10.5, 2.5, RANDOM(5)) -> duckdb
 NULLIFZERO(foo) -> hive
 NULLIFZERO(foo) -> presto
 NULLIFZERO(foo) -> spark
 NULLIFZERO(foo) -> sqlite
-OBJECT_CONSTRUCT('a', b, 'c', d) -> duckdb
-REGEXP_REPLACE(subject, pattern) -> duckdb
-REGEXP_REPLACE(subject, pattern, replacement) -> duckdb
-REGEXP_REPLACE(subject, pattern, replacement) -> postgres
-REGEXP_REPLACE(subject, pattern, replacement, 1, 0, 'c') -> duckdb
-REGEXP_REPLACE(subject, pattern, replacement, 1, 0, 'c') -> postgres
-REGEXP_REPLACE(subject, pattern, replacement, 1, 0, 'i') -> duckdb
-REGEXP_REPLACE(subject, pattern, replacement, 1, 1) -> duckdb
-REGEXP_REPLACE(subject, pattern, replacement, 3, 0) -> duckdb
-REGEXP_REPLACE(subject, pattern, replacement, 3, 1) -> duckdb
-REGEXP_REPLACE(subject, pattern, replacement, position) -> bigquery
-REGEXP_REPLACE(subject, pattern, replacement, position) -> duckdb
 REGEXP_REPLACE(subject, pattern, replacement, position) -> hive
-REGEXP_REPLACE(subject, pattern, replacement, position) -> postgres
-REGEXP_REPLACE(subject, pattern, replacement, position, occurrence, 'c') -> bigquery
-REGEXP_REPLACE(subject, pattern, replacement, position, occurrence, 'c') -> duckdb
 REGEXP_REPLACE(subject, pattern, replacement, position, occurrence, 'c') -> hive
 REGEXP_REPLACE(subject, pattern, replacement, position, occurrence, 'c') -> spark
-REGEXP_SUBSTR(subject, pattern) -> bigquery
-REGEXP_SUBSTR(subject, pattern) -> duckdb
 REGEXP_SUBSTR(subject, pattern, 1, 1, 'c', 1) -> databricks
 REGEXP_SUBSTR(subject, pattern, 1, 1, 'c', 1) -> hive
 REGEXP_SUBSTR(subject, pattern, 1, 1, 'c', 1) -> spark
 REGEXP_SUBSTR(subject, pattern, 1, 1, 'c', 1) -> spark2
-REGEXP_SUBSTR(subject, pattern, 1, 1, 'e') -> duckdb
-REGEXP_SUBSTR(subject, pattern, 1, 1, 'e', 0) -> duckdb
-REGEXP_SUBSTR(subject, pattern, 1, 2) -> duckdb
-REGEXP_SUBSTR(subject, pattern, 3) -> duckdb
-REGEXP_SUBSTR(subject, pattern, pos, occ, params, group) -> bigquery
 REGEXP_SUBSTR(subject, pattern, pos, occ, params, group) -> hive
 REGEXP_SUBSTR(subject, pattern, pos, occ, params, group) -> presto
 REGEXP_SUBSTR(subject, pattern, pos, occ, params, group) -> spark
-REGEXP_SUBSTR_ALL(subject, pattern) -> duckdb
-REGEXP_SUBSTR_ALL(subject, pattern, 1, 1, 'e') -> duckdb
-REGEXP_SUBSTR_ALL(subject, pattern, 1, 1, 'e', 0) -> duckdb
-REGEXP_SUBSTR_ALL(subject, pattern, 1, 2) -> duckdb
-REGEXP_SUBSTR_ALL(subject, pattern, 3) -> duckdb
 SELECT $1 AS "_1" FROM VALUES ('a'), ('b') -> spark
-SELECT * FROM (TABLE(GENERATOR(ROWCOUNT => 5)) JOIN other ON 1 = 1) -> duckdb
-SELECT * FROM example TABLESAMPLE BERNOULLI (3) SEED (82) -> duckdb
-SELECT * FROM t1 FULL OUTER JOIN t2 -> duckdb
-SELECT * FROM t1 INNER JOIN t2 -> duckdb
-SELECT * FROM t1 LEFT JOIN t2 -> duckdb
-SELECT * FROM t1 LEFT OUTER JOIN t2 -> duckdb
-SELECT * FROM t1 RIGHT JOIN t2 -> duckdb
-SELECT * FROM t1 RIGHT OUTER JOIN t2 -> duckdb
-SELECT 1 FROM TABLE(GENERATOR(ROWCOUNT => 5)) -> duckdb
-SELECT ADD_MONTHS('2016-02-29'::DATE, 1) -> duckdb
 SELECT ADD_MONTHS('2016-05-15'::DATE, -2.3) -> duckdb
-SELECT ADD_MONTHS('2016-05-15'::DATE, 0) -> duckdb
-SELECT ADD_MONTHS('2016-05-15'::DATE, 1) -> duckdb
-SELECT ADD_MONTHS('2016-05-15'::DATE, 2.7) -> duckdb
-SELECT ADD_MONTHS('2016-05-15'::DATE, 3.2::DECIMAL(10,2)) -> duckdb
-SELECT ADD_MONTHS('2016-05-15'::DATE, NULL) -> duckdb
-SELECT ADD_MONTHS('2016-05-31'::DATE, -1) -> duckdb
-SELECT ADD_MONTHS('2016-05-31'::DATE, 1) -> duckdb
-SELECT ADD_MONTHS('2023-01-31', 1) -> duckdb
-SELECT ADD_MONTHS('2023-01-31'::date, 1) -> duckdb
-SELECT ADD_MONTHS('2023-01-31'::timestamptz, 1) -> duckdb
-SELECT ADD_MONTHS(NULL::DATE, 2) -> duckdb
 SELECT APPROX_PERCENTILE(a, 0.5) FROM t -> presto
 SELECT APPROX_PERCENTILE(a, 0.5) FROM t -> trino
-SELECT ARRAYS_OVERLAP(col1, col2) -> duckdb
 SELECT ARRAY_AGG(DISTINCT a) -> spark
-SELECT ARRAY_AGG(DISTINCT col) WITHIN GROUP (ORDER BY col DESC) -> duckdb
-SELECT ARRAY_AGG(col) WITHIN GROUP (ORDER BY sort_col) -> duckdb
-SELECT ARRAY_CONTAINS(x, [1, NULL, 3]) -> duckdb
-SELECT ARRAY_DISTINCT(['A', NULL, 'B', NULL]) -> duckdb
-SELECT ARRAY_DISTINCT([1, 2, 2, 3, 1]) -> duckdb
-SELECT ARRAY_DISTINCT(col) -> duckdb
-SELECT ARRAY_EXCEPT([1, 2, 3], [2]) -> duckdb
-SELECT ARRAY_FLATTEN([['a', 'b'], ['c', 'd', 'e']]) -> duckdb
 SELECT ARRAY_FLATTEN([['a', 'b'], ['c', 'd', 'e']]) -> starrocks
-SELECT ARRAY_FLATTEN([[1, NULL, 3], [4]]) -> duckdb
-SELECT ARRAY_FLATTEN([[[1, 2], [3]], [[4], [5]]]) -> duckdb
-SELECT ARRAY_FLATTEN([[]]) -> duckdb
-SELECT ARRAY_GENERATE_RANGE(-5, -25, -10) -> duckdb
-SELECT ARRAY_GENERATE_RANGE(5, 1, -1) -> duckdb
-SELECT ARRAY_INTERSECTION([1, 2], [2, 3]) -> duckdb
 SELECT ARRAY_INTERSECTION([1, 2], [2, 3]) -> starrocks
-SELECT ARRAY_MAX([1, 2, 3]) -> duckdb
-SELECT ARRAY_MIN([1, 2, 3]) -> duckdb
-SELECT ARRAY_POSITION(2, ARRAY_CONSTRUCT(1, 2, 3)) -> duckdb
-SELECT ARRAY_SORT(x) -> duckdb
-SELECT ARRAY_SORT(x, FALSE) -> duckdb
-SELECT ARRAY_SORT(x, foo, TRUE) -> duckdb
-SELECT ARRAY_TO_STRING([], ',') -> duckdb
-SELECT ARRAY_TO_STRING(x, '') -> duckdb
 SELECT ARRAY_TO_STRING(x, '') -> spark
-SELECT ARRAY_TO_STRING(x, NULL) -> duckdb
-SELECT ARRAY_UNIQUE_AGG(col) FROM t -> duckdb
-SELECT ARRAY_UNIQUE_AGG(col) OVER (PARTITION BY grp) FROM t -> duckdb
-SELECT BASE64_DECODE_BINARY(x) -> duckdb
-SELECT BASE64_DECODE_BINARY(x, '-_+') -> duckdb
-SELECT BASE64_DECODE_STRING('U25vd2ZsYWtl') -> duckdb
-SELECT BASE64_DECODE_STRING('U25vd2ZsYWtl', '-_+') -> duckdb
-SELECT BASE64_ENCODE(x) -> duckdb
-SELECT BASE64_ENCODE(x, 76) -> duckdb
-SELECT BASE64_ENCODE(x, 76, '+/=') -> duckdb
-SELECT BITAND(BITSHIFTLEFT(255, 4), BITSHIFTLEFT(15, 2)) -> duckdb
-SELECT BITMAP_BIT_POSITION(10) -> duckdb
-SELECT BITMAP_CONSTRUCT_AGG(v) FROM t -> duckdb
-SELECT BITNOT(-1) -> duckdb
-SELECT BITOR(BITSHIFTLEFT(5, 16), BITSHIFTLEFT(3, 8)) -> duckdb
-SELECT BITSHIFTLEFT(255, 4) -> duckdb
 SELECT BITSHIFTLEFT(X'002A'::BINARY, 1) -> duckdb
-SELECT BITSHIFTRIGHT(255, 4) -> duckdb
 SELECT BITSHIFTRIGHT(X'002A'::BINARY, 1) -> duckdb
-SELECT BOOLAND(1, -2) -> duckdb
-SELECT BOOLAND_AGG(c1), BOOLAND_AGG(c2) FROM test -> duckdb
-SELECT BOOLAND_AGG(c1), BOOLAND_AGG(c2) FROM test -> mysql
 SELECT BOOLAND_AGG(c1), BOOLAND_AGG(c2) FROM test -> oracle
-SELECT BOOLAND_AGG(c1), BOOLAND_AGG(c2) FROM test -> postgres
 SELECT BOOLAND_AGG(c1), BOOLAND_AGG(c2) FROM test -> spark
 SELECT BOOLAND_AGG(c1), BOOLAND_AGG(c2) FROM test -> sqlite
-SELECT BOOLNOT(0) -> duckdb
-SELECT BOOLOR(1, 0) -> duckdb
-SELECT BOOLOR_AGG(c1), BOOLOR_AGG(c2) FROM test -> duckdb
 SELECT BOOLOR_AGG(c1), BOOLOR_AGG(c2) FROM test -> oracle
-SELECT BOOLOR_AGG(c1), BOOLOR_AGG(c2) FROM test -> postgres
 SELECT BOOLOR_AGG(c1), BOOLOR_AGG(c2) FROM test -> spark
 SELECT BOOLOR_AGG(c1), BOOLOR_AGG(c2) FROM test -> sqlite
-SELECT BOOLXOR(2, 0.3) -> duckdb
-SELECT BOOLXOR_AGG(c1) FROM test -> duckdb
 SELECT CAST(1.5 AS DECFLOAT) -> duckdb
-SELECT CEIL(1.234, 1.5) -> duckdb
-SELECT CEIL(1.753, 2) -> duckdb
-SELECT CEIL(123.45, -1) -> duckdb
-SELECT CEIL(a + b, 2) -> duckdb
-SELECT CHARINDEX('sub', 'testsubstring', -1) -> duckdb
-SELECT CHARINDEX('sub', 'testsubstring', p) -> duckdb
-SELECT CHECK_JSON(x) -> duckdb
-SELECT CONVERT_TIMEZONE('America/Los_Angeles', 'America/New_York', '2024-08-06 09:10:00.000') -> mysql
-SELECT CORR(a, b) -> duckdb
-SELECT CORR(a, b) FILTER(WHERE c > 0) -> duckdb
-SELECT CORR(a, b) FILTER(WHERE c > 0) OVER (PARTITION BY d) -> duckdb
-SELECT CORR(a, b) OVER (PARTITION BY c) -> duckdb
-SELECT CURRENT_TIME(4) -> duckdb
 SELECT CURRENT_VERSION() -> clickhouse
-SELECT CURRENT_VERSION() -> duckdb
-SELECT CURRENT_VERSION() -> mysql
-SELECT CURRENT_VERSION() -> postgres
 SELECT CURRENT_VERSION() -> redshift
 SELECT CURRENT_VERSION() -> singlestore
 SELECT CURRENT_VERSION() -> spark
 SELECT CURRENT_VERSION() -> trino
-SELECT DATE_FROM_PARTS(2024 + 2, 1 + 2, 2 + 3) -> duckdb
-SELECT DATE_FROM_PARTS(2024, 1, 60) -> duckdb
-SELECT DATE_FROM_PARTS(2026, -14, -32) -> duckdb
-SELECT DATE_FROM_PARTS(2026, 0, 0) -> duckdb
-SELECT DATE_FROM_PARTS(2026, 1, 100) -> duckdb
-SELECT DATE_FROM_PARTS(2026, 14, 32) -> duckdb
-SELECT DATE_FROM_PARTS(2026, NULL, 100) -> duckdb
-SELECT DATE_FROM_PARTS(year, month, date) -> duckdb
-SELECT DATE_PART(NANOSECOND, CAST('2026-01-06 11:45:00.123456789' AS TIMESTAMPNTZ)) -> duckdb
-SELECT DATE_PART(WEEKISO, CAST('2013-12-25' AS DATE)) -> duckdb
-SELECT DATE_PART(YEAROFWEEK, CAST('2026-01-06' AS DATE)) -> duckdb
-SELECT DATE_PART(YEAROFWEEKISO, CAST('2026-01-06' AS DATE)) -> duckdb
-SELECT DATE_PART(epoch_milliseconds, foo) as ddate from table_name -> duckdb
 SELECT DATE_PART(epoch_milliseconds, foo) as ddate from table_name -> presto
-SELECT DATE_PART(epoch_second, foo) as ddate from table_name -> duckdb
 SELECT DATE_PART(epoch_second, foo) as ddate from table_name -> presto
-SELECT DAYNAME(TO_DATE('2025-01-15')) -> duckdb
-SELECT DAYNAME(TO_TIMESTAMP('2025-02-28 10:30:45')) -> duckdb
-SELECT DAYOFWEEKISO('2024-01-15'::DATE) -> duckdb
-SELECT EXTRACT(EPOCH_MICROSECOND FROM CAST('2026-01-06 11:45:00' AS TIMESTAMP_NTZ)) -> duckdb
-SELECT EXTRACT(EPOCH_MILLISECOND FROM CAST('2026-01-06 11:45:00' AS TIMESTAMP_NTZ)) -> duckdb
-SELECT EXTRACT(EPOCH_NANOSECOND FROM CAST('2026-01-06 11:45:00' AS TIMESTAMP_NTZ)) -> duckdb
-SELECT EXTRACT(EPOCH_SECOND FROM CAST('2026-01-06 11:45:00' AS TIMESTAMP_NTZ)) -> duckdb
-SELECT EXTRACT(NANOSECOND FROM CAST('2026-01-06 11:45:00.123456789' AS TIMESTAMP_NTZ)) -> duckdb
-SELECT EXTRACT(WEEKISO FROM CAST('2026-01-06 11:45:00' AS TIMESTAMP_NTZ)) -> duckdb
-SELECT EXTRACT(WEEKISO FROM CAST('2026-01-06' AS DATE)) -> duckdb
-SELECT EXTRACT(YEAROFWEEK FROM CAST('2026-01-06 11:45:00' AS TIMESTAMP_NTZ)) -> duckdb
-SELECT EXTRACT(YEAROFWEEK FROM CAST('2026-01-06' AS DATE)) -> duckdb
-SELECT EXTRACT(YEAROFWEEKISO FROM CAST('2026-01-06 11:45:00' AS TIMESTAMP_NTZ)) -> duckdb
-SELECT EXTRACT(YEAROFWEEKISO FROM CAST('2026-01-06' AS DATE)) -> duckdb
-SELECT FLOOR(1.234, 1.5) -> duckdb
-SELECT FLOOR(1.753, 2) -> duckdb
-SELECT FLOOR(123.45, -1) -> duckdb
-SELECT FLOOR(a + b, 2) -> duckdb
 SELECT GET([4, 5, 6], 1) -> duckdb
 SELECT GET(v, 'field') -> duckdb
-SELECT GREATEST(1, 2) -> duckdb
-SELECT HEX_DECODE_BINARY('65') -> bigquery
 SELECT IFF(TRUE, 'true', 'false') -> spark
-SELECT INSERT(a, 0, 0, 'b') -> mysql
-SELECT IS_ARRAY(PARSE_JSON('[1,2,3]')) -> duckdb
-SELECT LEAST(1, 2) -> duckdb
-SELECT LISTAGG(DISTINCT col, '|SEPARATOR|') WITHIN GROUP (ORDER BY col2) FROM t -> duckdb
 SELECT LISTAGG(DISTINCT col, '|SEPARATOR|') WITHIN GROUP (ORDER BY col2) FROM t -> trino
-SELECT LISTAGG(col, '|SEPARATOR|') WITHIN GROUP (ORDER BY col2) FROM t -> duckdb
 SELECT LISTAGG(col, '|SEPARATOR|') WITHIN GROUP (ORDER BY col2) FROM t -> trino
-SELECT MAP_CAT(CAST(OBJECT_CONSTRUCT() AS MAP(VARCHAR, INT)), CAST(OBJECT_CONSTRUCT('a', 1) AS MAP(VARCHAR, INT))) -> duckdb
-SELECT MAP_CAT(CAST(m1 AS MAP(VARCHAR, INT)), CAST(m2 AS MAP(VARCHAR, INT))) -> duckdb
-SELECT MONTHNAME(TO_DATE('2025-01-15')) -> duckdb
-SELECT MONTHNAME(TO_TIMESTAMP('2025-02-28 10:30:45')) -> duckdb
-SELECT NEXT_DAY(CAST('2024-01-01 10:30:45' AS TIMESTAMP), 'Friday') -> duckdb
-SELECT NEXT_DAY(CAST('2024-01-01' AS DATE), 'Monday') -> duckdb
-SELECT NEXT_DAY(CAST('2024-01-01' AS DATE), day_column) -> duckdb
-SELECT NEXT_DAY(CAST('2024-01-05' AS DATE), 'Friday') -> duckdb
-SELECT NEXT_DAY(CAST('2024-01-05' AS DATE), 'WE') -> duckdb
-SELECT OBJECT_INSERT(OBJECT_INSERT(OBJECT_INSERT(OBJECT_CONSTRUCT('key5', 'value5'), 'key1', 5), 'key2', 2.2), 'key3', 'value3') -> duckdb
-SELECT OBJECT_INSERT(OBJECT_INSERT(OBJECT_INSERT(OBJECT_CONSTRUCT(), 'key1', 5), 'key2', 2.2), 'key3', 'value3') -> duckdb
-SELECT PARSE_JSON('{"a": {"b c": "foo"}}'):a:"b c" -> duckdb
 SELECT PARSE_JSON('{"fruit":"banana"}'):fruit -> databricks
-SELECT PARSE_JSON('{"fruit":"banana"}'):fruit -> duckdb
 SELECT PARSE_JSON('{"fruit":"banana"}'):fruit -> spark
 SELECT PARSE_JSON('{"fruit":"banana"}'):fruit -> tsql
-SELECT PERCENTILE_CONT(0.5) WITHIN GROUP (ORDER BY x) -> duckdb
-SELECT PERCENTILE_CONT(0.5) WITHIN GROUP (ORDER BY x) OVER () -> duckdb
-SELECT PREVIOUS_DAY(DATE '2024-01-15', 'Fr') -> duckdb
-SELECT PREVIOUS_DAY(DATE '2024-01-15', 'Monday') -> duckdb
-SELECT PREVIOUS_DAY(DATE '2024-01-15', day_column) -> duckdb
-SELECT PREVIOUS_DAY(TIMESTAMP '2024-01-15 10:30:45', 'Monday') -> duckdb
 SELECT RANDOM() -> duckdb
 SELECT RANDOM(123) -> duckdb
-SELECT RANDSTR(10, 123) -> duckdb
 SELECT RANDSTR(10, RANDOM()) -> duckdb
-SELECT RANDSTR(10, RANDOM(123)) -> duckdb
-SELECT REGEXP_COUNT('Hello World', 'L', 1, 'im') -> duckdb
-SELECT REGEXP_COUNT('hello world', 'l', 7) -> duckdb
-SELECT REGEXP_COUNT('hello', 'l') -> duckdb
-SELECT REGEXP_COUNT(subject, pattern) -> duckdb
-SELECT REGEXP_INSTR(subject, pattern) -> duckdb
-SELECT REGEXP_INSTR(subject, pattern, 1, 1, 0, 'im') -> duckdb
-SELECT REGEXP_INSTR(subject, pattern, 1, 2) -> duckdb
-SELECT REGEXP_INSTR(subject, pattern, 5) -> duckdb
-SELECT REGR_VALX(y, x) -> duckdb
-SELECT REGR_VALY(y, x) -> duckdb
-SELECT RLIKE(a, b) -> duckdb
 SELECT RLIKE(a, b) -> hive
 SELECT RLIKE(a, b) -> spark
-SELECT RLIKE(a, b, 'i') -> duckdb
-SELECT ROUND(2.25, 1, 'HALF_AWAY_FROM_ZERO') AS value -> duckdb
-SELECT ROUND(2.25, 1, 'HALF_TO_EVEN') AS value -> duckdb
-SELECT ROUND(2.256, 1.8) AS value -> duckdb
-SELECT ROUND(2.256, CAST(1.8 AS DECIMAL(38, 0))) AS value -> duckdb
-SELECT ROUND(EXPR => 2.25, SCALE => 1, ROUNDING_MODE => 'HALF_AWAY_FROM_ZERO') AS value -> duckdb
-SELECT ROUND(EXPR => 2.25, SCALE => 1, ROUNDING_MODE => 'HALF_TO_EVEN') AS value -> duckdb
-SELECT ROUND(ROUNDING_MODE => 'HALF_TO_EVEN', EXPR => 2.25, SCALE => 1) AS value -> duckdb
-SELECT ROUND(SCALE => 1, EXPR => 2.25, , ROUNDING_MODE => 'HALF_TO_EVEN') AS value -> duckdb
-SELECT SEQ1() FROM test -> duckdb
-SELECT SEQ1(0) FROM test -> duckdb
-SELECT SEQ1(1) FROM test -> duckdb
-SELECT SEQ2() FROM test -> duckdb
-SELECT SEQ2(0) FROM test -> duckdb
-SELECT SEQ2(1) FROM test -> duckdb
-SELECT SEQ4() FROM test -> duckdb
-SELECT SEQ4(0) FROM test -> duckdb
-SELECT SEQ4(1) FROM test -> duckdb
-SELECT SEQ8() FROM TABLE(GENERATOR(ROWCOUNT => 5)) -> duckdb
-SELECT SEQ8() FROM test -> duckdb
-SELECT SEQ8(0) FROM test -> duckdb
-SELECT SEQ8(1) FROM test -> duckdb
-SELECT SPACE(3.7) -> duckdb
-SELECT SPACE(5) -> duckdb
-SELECT SPACE(NULL) -> duckdb
-SELECT SPLIT('127.0.0.1', '.') -> duckdb
-SELECT SPLIT_PART('11.22.33', '.', 2) -> duckdb
-SELECT STRTOK('a$b/cg', '$/.') -> duckdb
-SELECT STRTOK('ab') -> duckdb
 SELECT ST_DISTANCE(a, b) -> starrocks
-SELECT TIMESTAMP_FROM_PARTS(2013, 4, 5, 12, 00, 00) -> duckdb
-SELECT TIMESTAMP_FROM_PARTS(TO_DATE('2023-06-15'), TO_TIME('14:30:45')) -> duckdb
-SELECT TIMESTAMP_LTZ_FROM_PARTS(2023, 6, 15, 14, 30, 45) -> duckdb
-SELECT TIMESTAMP_NTZ_FROM_PARTS(TO_DATE('2023-06-15'), TO_TIME('14:30:45')) -> duckdb
-SELECT TIMESTAMP_TZ_FROM_PARTS(2023, 6, 15, 14, 30, 45, 0, 'America/Los_Angeles') -> duckdb
-SELECT TIME_FROM_PARTS(0, 100, 0) -> duckdb
-SELECT TIME_FROM_PARTS(12, 34, 56) -> duckdb
-SELECT TIME_FROM_PARTS(12, 34, 56, 987654321) -> duckdb
-SELECT TIME_SLICE(DATE '2024-03-15', 1, 'DAY') -> duckdb
-SELECT TIME_SLICE(DATE '2024-03-15', 1, 'DAY', 'END') -> duckdb
-SELECT TIME_SLICE(DATE '2024-03-15', 1, 'WEEK', 'END') -> duckdb
-SELECT TIME_SLICE(TIMESTAMP '2024-03-15 14:37:42', 1, 'HOUR') -> duckdb
-SELECT TIME_SLICE(TIMESTAMP '2024-03-15 14:37:42', 1, 'HOUR', 'END') -> duckdb
-SELECT TIME_SLICE(TIMESTAMP '2024-03-15 14:37:42', 1, 'QUARTER') -> duckdb
-SELECT TIME_SLICE(TIMESTAMP '2024-03-15 14:37:42', 15, 'MINUTE') -> duckdb
 SELECT TO_ARRAY(['test']) -> spark
 SELECT TO_ARRAY(['test']) -> spark
-SELECT TO_TIME('093000', 'HH24MISS') -> duckdb
-SELECT TO_TIME('11.15.00', 'hh24.mi.ss') -> duckdb
-SELECT TO_TIME('2024-01-15 14:30:00'::TIMESTAMP) -> bigquery
-SELECT TO_TIMESTAMP('04/05/2013 01:02:03', 'mm/DD/yyyy hh24:mi:ss') -> bigquery
 SELECT TO_TIMESTAMP('04/05/2013 01:02:03', 'mm/DD/yyyy hh24:mi:ss') -> spark
 SELECT TO_TIMESTAMP('1659981729') -> spark
-SELECT TO_TIMESTAMP(1659981729) -> bigquery
 SELECT TO_TIMESTAMP(1659981729) -> redshift
 SELECT TO_TIMESTAMP(1659981729) -> spark
-SELECT TO_TIMESTAMP(1659981729000, 3) -> bigquery
 SELECT TO_TIMESTAMP(1659981729000, 3) -> redshift
 SELECT TO_TIMESTAMP(1659981729000, 3) -> spark
-SELECT TO_TIMESTAMP(16599817290000, 4) -> bigquery
 SELECT TO_TIMESTAMP(16599817290000, 4) -> redshift
 SELECT TO_TIMESTAMP(16599817290000, 4) -> spark
-SELECT TO_TIMESTAMP(1659981729000000000, 9) -> bigquery
-SELECT TO_TIMESTAMP(1659981729000000000, 9) -> duckdb
 SELECT TO_TIMESTAMP(1659981729000000000, 9) -> presto
 SELECT TO_TIMESTAMP(1659981729000000000, 9) -> redshift
 SELECT TO_TIMESTAMP(1659981729000000000, 9) -> spark
-SELECT TO_TIMESTAMP(col, 'DD-MM-YYYY HH12:MI:SS') FROM t -> bigquery
-SELECT TO_TIMESTAMP(col, 'DD-MM-YYYY HH12:MI:SS') FROM t -> duckdb
 SELECT TO_TIMESTAMP(col, 'DD-MM-YYYY HH12:MI:SS') FROM t -> spark
-SELECT TRY_PARSE_JSON(x) -> duckdb
-SELECT TRY_TO_TIME('093000', 'HH24MISS') -> duckdb
-SELECT TRY_TO_TIME('11.15.00', 'hh24.mi.ss') -> duckdb
-SELECT TRY_TO_TIMESTAMP('04/05/2013 01:02:03', 'mm/DD/yyyy hh24:mi:ss') -> duckdb
 SELECT To_BOOLEAN('T') -> duckdb
-SELECT VAR_POP(x) -> duckdb
-SELECT VAR_POP(x) -> postgres
-SELECT VAR_SAMP(x) -> postgres
-SELECT WEEKISO('2024-01-15'::DATE) -> duckdb
-SELECT YEAROFWEEK('2024-12-31'::DATE) -> duckdb
-SELECT YEAROFWEEKISO('2024-12-31'::DATE) -> duckdb
-SELECT ZIPF(1, 10, 1234) -> duckdb
-SELECT ZIPF(2, 100, RANDOM()) -> duckdb
-SELECT a NOT RLIKE b -> duckdb
 SELECT a NOT RLIKE b -> hive
 SELECT a NOT RLIKE b -> spark
-SELECT a RLIKE b -> duckdb
 SELECT a RLIKE b -> hive
 SELECT a RLIKE b -> spark
 SELECT i, p, o FROM qt QUALIFY ROW_NUMBER() OVER (PARTITION BY p ORDER BY o) = 1 -> hive
@@ -403,109 +100,44 @@ SELECT i, p, o FROM qt QUALIFY ROW_NUMBER() OVER (PARTITION BY p ORDER BY o) = 1
 SELECT i, p, o FROM qt QUALIFY ROW_NUMBER() OVER (PARTITION BY p ORDER BY o) = 1 -> spark
 SELECT i, p, o FROM qt QUALIFY ROW_NUMBER() OVER (PARTITION BY p ORDER BY o) = 1 -> sqlite
 SELECT i, p, o FROM qt QUALIFY ROW_NUMBER() OVER (PARTITION BY p ORDER BY o) = 1 -> trino
-SELECT x'ABCD' -> duckdb
-SELECT { 'Manitoba': 'Winnipeg', 'foo': 'bar' } AS province_capital -> duckdb
-SHA1(X'002A'::BINARY) -> duckdb
-SHA1(x) -> duckdb
 SQUARE(x) -> drill
 SQUARE(x) -> teradata
-SYSDATE() -> duckdb
-TIMESTAMPADD(NANOSECOND, 123456789, '2023-01-01 10:00:00.000000000') -> duckdb
-TIMESTAMPDIFF(NANOSECOND, '2023-01-01 10:00:00.000000000', '2023-01-01 10:00:00.123456789') -> duckdb
 TO_ARRAY(x) -> spark
-TO_CHAR(foo::TIMESTAMP, 'YYYY-MM') -> duckdb
 TO_CHAR(x, y) -> databricks
 TO_CHAR(x, y) -> drill
 TO_CHAR(x, y) -> oracle
-TO_CHAR(x, y) -> postgres
 TO_CHAR(x, y) -> teradata
-TO_DATE('01-01-2000', 'MM-DD-YYYY') -> duckdb
-TO_DATE(x, 'MM-DD-YYYY') -> duckdb
-TO_TIMESTAMP('2024-01-15 3:00 AM', 'YYYY-MM-DD HH12:MI AM') -> duckdb
-TO_TIMESTAMP('2024-01-15 3:00 AM', 'YYYY-MM-DD HH12:MI PM') -> duckdb
-TO_TIMESTAMP('2024-01-15 3:00 PM', 'YYYY-MM-DD HH12:MI AM') -> duckdb
-TO_TIMESTAMP('2024-01-15 3:00 PM', 'YYYY-MM-DD HH12:MI PM') -> duckdb
-TO_VARCHAR(foo::TIMESTAMP, 'YYYY-MM') -> duckdb
-TRUNC(3.14159) -> mysql
 TRUNC(3.14159) -> tsql
 TRUNC(3.14159, 2) -> clickhouse
-TRUNC(3.14159, 2) -> mysql
+TRUNC(3.14159, 2) -> duckdb
 TRUNC(3.14159, 2) -> presto
 TRUNC(3.14159, 2) -> spark
 TRUNC(3.14159, 2) -> tsql
-TRUNC(CAST(4.603 AS DECIMAL(38, 0)), CAST(2 AS DECIMAL(38, 0))) -> duckdb
+TRUNC(4.603, 2) -> duckdb
 TRY_TO_BOOLEAN('true') -> duckdb
-TRY_TO_DATE('01-01-2000', 'MM-DD-YYYY') -> duckdb
-TRY_TO_DATE('2013-04-28 20:57 +07', 'YYYY-MM-DD HH24:MI tzh') -> duckdb
-TRY_TO_DATE('2013-04-28 20:57 +0700', 'YYYY-MM-DD HH24:MI tzhtzm') -> duckdb
-TRY_TO_DATE('2013-04-28 20:57 +07:00', 'YYYY-MM-DD HH24:MI tzh:tzm') -> duckdb
-TRY_TO_DATE('2013-04-28T20:57', 'YYYY-MM-DD"T"HH24:MI:SS') -> duckdb
-TRY_TO_DATE('2013-04-28T20:57:01', 'yyyy-mm-DDThh24:mi:ss.ff1') -> duckdb
-TRY_TO_DATE('2013-04-28T20:57:01', 'yyyy-mm-DDThh24:mi:ss.ff2') -> duckdb
-TRY_TO_DATE('2013-04-28T20:57:01', 'yyyy-mm-DDThh24:mi:ss.ff3') -> duckdb
-TRY_TO_DATE('2013-04-28T20:57:01', 'yyyy-mm-DDThh24:mi:ss.ff4') -> duckdb
-TRY_TO_DATE('2013-04-28T20:57:01', 'yyyy-mm-DDThh24:mi:ss.ff5') -> duckdb
-TRY_TO_DATE('2013-04-28T20:57:01', 'yyyy-mm-DDThh24:mi:ss.ff6') -> duckdb
-TRY_TO_DATE('2013-04-28T20:57:01', 'yyyy-mm-DDThh24:mi:ss.ff7') -> duckdb
-TRY_TO_DATE('2013-04-28T20:57:01', 'yyyy-mm-DDThh24:mi:ss.ff8') -> duckdb
-TRY_TO_DATE('2013-04-28T20:57:01', 'yyyy-mm-DDThh24:mi:ss.ff9') -> duckdb
-TRY_TO_DATE('2013-04-28T20:57:01.888', 'yyyy-mm-DDThh24:mi:ss.ff') -> duckdb
-UNIFORM(1, 10, 5) -> duckdb
 UNIFORM(1, 10, RANDOM()) -> databricks
-UNIFORM(1, 10, RANDOM()) -> duckdb
 UNIFORM(1, 10, RANDOM(5)) -> databricks
-UNIFORM(1, 10, RANDOM(5)) -> duckdb
-UUID_STRING('fe971b24-9572-4005-b22f-351e9c09274d', 'foo') -> bigquery
 UUID_STRING('fe971b24-9572-4005-b22f-351e9c09274d', 'foo') -> databricks
-UUID_STRING('fe971b24-9572-4005-b22f-351e9c09274d', 'foo') -> duckdb
 UUID_STRING('fe971b24-9572-4005-b22f-351e9c09274d', 'foo') -> hive
-UUID_STRING('fe971b24-9572-4005-b22f-351e9c09274d', 'foo') -> postgres
 UUID_STRING('fe971b24-9572-4005-b22f-351e9c09274d', 'foo') -> spark
 UUID_STRING('fe971b24-9572-4005-b22f-351e9c09274d', 'foo') -> spark2
-WITH t AS (SELECT PARSE_JSON('{"a": [1, 2]}') AS v), s AS (SELECT 1 AS x) SELECT t.v:a[s.x] FROM t, s -> duckdb
-WITH t AS (SELECT PARSE_JSON('{"a": {"b": [1, 2]}}') AS v), s AS (SELECT 1 AS x) SELECT t.v:a:b[s.x] FROM t, s -> duckdb
-WITH t AS (SELECT PARSE_JSON('{"a": {"b": [{"r": {"d": 1}}]}}') AS v), s AS (SELECT 0 AS x) SELECT t.v:a.b[s.x].r.d FROM t, s -> duckdb
-WITH t AS (SELECT PARSE_JSON('{"a": {"b": [{"r": {"d": [10, 20, 30]}}]}}') AS v), s AS (SELECT 0 AS x, 2 AS y) SELECT t.v:a.b[s.x].r.d[s.y] FROM t, s -> duckdb
-WITH t AS (SELECT PARSE_JSON('{"c": [{"r": 1}]}') AS v), s AS (SELECT 0 AS x) SELECT t.v:c[s.x].r FROM t, s -> duckdb
-WITH t AS (SELECT PARSE_JSON('{"c": [{"r": 1}]}') AS v), s AS (SELECT 0 AS x) SELECT t.v:c[s.x]:r FROM t, s -> duckdb
-WITH t AS (SELECT PARSE_JSON('{"c": [{"r": {"d": 1}}]}') AS v), s AS (SELECT 0 AS x) SELECT t.v:c[s.x].r.d FROM t, s -> duckdb
-WITH t AS (SELECT PARSE_JSON('{"c": [{"r": {"d": 1}}]}') AS v), s AS (SELECT 0 AS x) SELECT t.v:c[s.x]:r:d::varchar FROM t, s -> duckdb
-WITH t AS (SELECT PARSE_JSON('{"c": [{"r": {"d": {"e": 1}}}]}') AS v), s AS (SELECT 0 AS x) SELECT t.v:c[s.x].r.d.e FROM t, s -> duckdb
-WITH vartab(v) AS (select parse_json('[{"attr": [{"name": "banana"}]}]')) SELECT GET_PATH(v, '[0].attr[0].name') FROM vartab -> bigquery
-WITH vartab(v) AS (select parse_json('[{"attr": [{"name": "banana"}]}]')) SELECT GET_PATH(v, '[0].attr[0].name') FROM vartab -> duckdb
 WITH vartab(v) AS (select parse_json('[{"attr": [{"name": "banana"}]}]')) SELECT GET_PATH(v, '[0].attr[0].name') FROM vartab -> tsql
-WITH vartab(v) AS (select parse_json('{"attr": [{"name": "banana"}]}')) SELECT GET_PATH(v, 'attr[0].name') FROM vartab -> bigquery
-WITH vartab(v) AS (select parse_json('{"attr": [{"name": "banana"}]}')) SELECT GET_PATH(v, 'attr[0].name') FROM vartab -> duckdb
 WITH vartab(v) AS (select parse_json('{"attr": [{"name": "banana"}]}')) SELECT GET_PATH(v, 'attr[0].name') FROM vartab -> tsql
 ZEROIFNULL(foo) -> hive
 ZEROIFNULL(foo) -> presto
 ZEROIFNULL(foo) -> spark
 ZEROIFNULL(foo) -> sqlite
-\n            SELECT col:"customer's department"\n             -> postgres
-bigquery -> OBJECT_CONSTRUCT_KEEP_NULL('key_1', 'one', 'key_2', NULL)
-bigquery -> REGEXP_SUBSTR(subject, pattern)
-bigquery -> SELECT TO_TIMESTAMP('04/05/2013 01:02:03', 'mm/DD/yyyy hh24:mi:ss')
 databricks -> REGEXP_SUBSTR(subject, pattern, 1, 1, 'c', 1)
-duckdb -> REGEXP_REPLACE(subject, pattern, replacement)
-duckdb -> REGEXP_SUBSTR(subject, pattern, 1, 1, 'c', group)
-duckdb -> SELECT LISTAGG(DISTINCT col, '|SEPARATOR|') WITHIN GROUP (ORDER BY col2) FROM t
-duckdb -> SELECT LISTAGG(col, '|SEPARATOR|') WITHIN GROUP (ORDER BY col2) FROM t
-duckdb -> SELECT TIMESTAMP_FROM_PARTS(2013, 4, 5, 12, 00, 00)
-duckdb -> SELECT TO_TIMESTAMP('04/05/2013 01:02:03', 'mm/DD/yyyy hh24:mi:ss')
 hive -> REGEXP_SUBSTR(subject, pattern, 1, 1, 'c', 1)
 hive -> REGEXP_SUBSTR(subject, pattern, 1, 1, 'c', group)
 oracle -> POWER(x, 2)
 oracle -> TRUNC(price, 2)
-postgres -> ARRAY_GENERATE_RANGE(0, 3 + 1)
 presto -> REGEXP_SUBSTR(subject, pattern, 1, 1, 'c', group)
 presto -> SELECT APPROX_PERCENTILE(a, 0.5) FROM t
 spark -> REGEXP_SUBSTR(subject, pattern, 1, 1, 'c', 1)
 spark -> REGEXP_SUBSTR(subject, pattern, 1, 1, 'c', group)
 spark2 -> REGEXP_SUBSTR(subject, pattern, 1, 1, 'c', 1)
-trim(date_column, 'UTC') -> postgres
 trino -> SELECT APPROX_PERCENTILE(a, 0.5) FROM t
 trino -> SELECT LISTAGG(DISTINCT col, '|SEPARATOR|') WITHIN GROUP (ORDER BY col2) FROM t
 trino -> SELECT LISTAGG(col, '|SEPARATOR|') WITHIN GROUP (ORDER BY col2) FROM t
 tsql -> POWER(x, 2)
-TRUNC(3.14159, 2) -> duckdb
-TRUNC(4.603, 2) -> duckdb
