@@ -203,9 +203,151 @@ def gen_tokenizer_settings() -> None:
     print(f"tokens/settings_gen.go: {len(dialect_names)} dialects")
 
 
+def collect_expr_classes():
+    """All Expr subclasses, with every dialect loaded, sorted by qualname."""
+    for name in list(Dialect.classes):
+        Dialect.get_or_raise(name or None)
+    import sqlglot.expressions as exp
+
+    seen = {}
+    stack = [exp.Expr]
+    while stack:
+        cls = stack.pop()
+        for sub in cls.__subclasses__():
+            if sub.__qualname__ not in seen:
+                seen[sub.__qualname__] = sub
+                stack.append(sub)
+    return [seen[q] for q in sorted(seen)], exp
+
+
+def gen_expressions() -> None:
+    classes, exp = collect_expr_classes()
+    import sqlglot.expressions.datatypes as dt
+
+    def kind_const(cls) -> str:
+        # Avoid clashing with the Go Expression struct name.
+        return cls.__qualname__ + "_" if cls.__qualname__ == "Expression" else cls.__qualname__
+
+    lines = [HEADER, "package exp\n"]
+    lines.append("// Kind constants mirror the Python Expr class catalog (sorted by name).")
+    lines.append("const (")
+    lines.append(f"\t{kind_const(classes[0])} Kind = iota + 1")
+    for cls in classes[1:]:
+        lines.append(f"\t{kind_const(cls)}")
+    lines.append(f"\tnumKinds = {len(classes)}")
+    lines.append(")\n")
+
+    lines.append("// kindNames maps Kind to the Python class qualname.")
+    lines.append("var kindNames = [numKinds + 1]string{")
+    for cls in classes:
+        lines.append(f"\t{kind_const(cls)}: {go_string(cls.__qualname__)},")
+    lines.append("}\n")
+
+    lines.append("// kindKeys maps Kind to Python cls.key (lowercased class name).")
+    lines.append("var kindKeys = [numKinds + 1]string{")
+    for cls in classes:
+        lines.append(f"\t{kind_const(cls)}: {go_string(cls.key)},")
+    lines.append("}\n")
+
+    lines.append("// serdeClasses maps Kind to the qualified class name used by serde.")
+    lines.append("var serdeClasses = [numKinds + 1]string{")
+    for cls in classes:
+        name = cls.__qualname__
+        if cls.__module__ != exp.__name__:
+            name = f"{cls.__module__}.{name}"
+        lines.append(f"\t{kind_const(cls)}: {go_string(name)},")
+    lines.append("}\n")
+
+    lines.append("// kindBySerdeClass resolves serde class names back to kinds.")
+    lines.append("var kindBySerdeClass = map[string]Kind{")
+    for cls in classes:
+        name = cls.__qualname__
+        if cls.__module__ != exp.__name__:
+            name = f"{cls.__module__}.{name}"
+        lines.append(f"\t{go_string(name)}: {kind_const(cls)},")
+    lines.append("}\n")
+
+    lines.append("// KindByName resolves a Python class qualname to its Kind (0 if unknown).")
+    lines.append("var kindByName = map[string]Kind{")
+    for cls in classes:
+        lines.append(f"\t{go_string(cls.__qualname__)}: {kind_const(cls)},")
+    lines.append("}\n")
+
+    lines.append("// argTypes holds each kind's declared args, in declaration order.")
+    lines.append("var argTypes = [numKinds + 1][]ArgType{")
+    for cls in classes:
+        args = ", ".join(
+            f"{{Name: {go_string(k)}, Required: {str(bool(v)).lower()}}}"
+            for k, v in cls.arg_types.items()
+        )
+        lines.append(f"\t{kind_const(cls)}: {{{args}}},")
+    lines.append("}\n")
+
+    lines.append("// kindAncestors lists each kind's Expr-subclass ancestors (MRO order).")
+    lines.append("var kindAncestors = [numKinds + 1][]Kind{")
+    for cls in classes:
+        ancestors = [
+            kind_const(c)
+            for c in cls.__mro__[1:]
+            if c is not exp.Expr and isinstance(c, type) and issubclass(c, exp.Expr)
+        ]
+        lines.append(f"\t{kind_const(cls)}: {{{', '.join(ancestors)}}},")
+    lines.append("}\n")
+
+    func_lines = []
+    varlen = []
+    for cls in classes:
+        if issubclass(cls, exp.Func) and cls is not exp.Func:
+            try:
+                names = cls.sql_names()
+            except Exception:
+                continue
+            if names:
+                func_lines.append(
+                    f"\t{kind_const(cls)}: {{{', '.join(go_string(n) for n in names)}}},"
+                )
+            if cls.is_var_len_args:
+                varlen.append(f"\t{kind_const(cls)}: true,")
+    lines.append("// funcSQLNames maps Func kinds to their SQL names.")
+    lines.append("var funcSQLNames = map[Kind][]string{")
+    lines.extend(func_lines)
+    lines.append("}\n")
+    lines.append("// varLenArgKinds marks Func kinds whose last arg is variadic.")
+    lines.append("var varLenArgKinds = map[Kind]bool{")
+    lines.extend(varlen)
+    lines.append("}\n")
+
+    for flag, go_name in [
+        ("is_subquery", "subqueryKinds"),
+        ("is_cast", "castKinds"),
+        ("is_data_type", "dataTypeKinds"),
+        ("is_primitive", "primitiveKinds"),
+    ]:
+        rows = [f"\t{kind_const(c)}: true," for c in classes if getattr(c, flag, False)]
+        lines.append(f"var {go_name} = map[Kind]bool{{")
+        lines.extend(rows)
+        lines.append("}\n")
+
+    with open(os.path.join(REPO, "exp", "kinds_gen.go"), "w") as f:
+        f.write("\n".join(lines))
+    print(f"exp/kinds_gen.go: {len(classes)} kinds")
+
+    # DataType.Type enum values
+    lines = [HEADER, "package exp\n"]
+    lines.append("// DType constants mirror Python DataType.Type enum values.")
+    lines.append("const (")
+    for member in dt.DType:
+        lines.append(f"\tDType{member.name} DType = {go_string(member.value)}")
+    lines.append(")\n")
+    with open(os.path.join(REPO, "exp", "dtypes_gen.go"), "w") as f:
+        f.write("\n".join(lines))
+    print(f"exp/dtypes_gen.go: {len(list(dt.DType))} dtypes")
+
+
 def main() -> None:
     gen_token_types()
     gen_tokenizer_settings()
+    gen_expressions()
 
 
 if __name__ == "__main__":

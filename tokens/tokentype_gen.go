@@ -4,1338 +4,1338 @@ package tokens
 
 // TokenType constants mirror Python sqlglot TokenType (IntEnum) values.
 const (
-	L_PAREN                 TokenType = 1
-	R_PAREN                 TokenType = 2
-	L_BRACKET               TokenType = 3
-	R_BRACKET               TokenType = 4
-	L_BRACE                 TokenType = 5
-	R_BRACE                 TokenType = 6
-	COMMA                   TokenType = 7
-	DOT                     TokenType = 8
-	DASH                    TokenType = 9
-	PLUS                    TokenType = 10
-	COLON                   TokenType = 11
-	DOTCOLON                TokenType = 12
-	DOTCARET                TokenType = 13
-	DCOLON                  TokenType = 14
-	DCOLONDOLLAR            TokenType = 15
-	DCOLONPERCENT           TokenType = 16
-	DCOLONQMARK             TokenType = 17
-	DQMARK                  TokenType = 18
-	SEMICOLON               TokenType = 19
-	STAR                    TokenType = 20
-	BACKSLASH               TokenType = 21
-	SLASH                   TokenType = 22
-	LT                      TokenType = 23
-	LTE                     TokenType = 24
-	GT                      TokenType = 25
-	GTE                     TokenType = 26
-	NOT                     TokenType = 27
-	EQ                      TokenType = 28
-	NEQ                     TokenType = 29
-	NULLSAFE_EQ             TokenType = 30
-	COLON_EQ                TokenType = 31
-	COLON_GT                TokenType = 32
-	NCOLON_GT               TokenType = 33
-	AND                     TokenType = 34
-	OR                      TokenType = 35
-	AMP                     TokenType = 36
-	DPIPE                   TokenType = 37
-	PIPE_GT                 TokenType = 38
-	PIPE                    TokenType = 39
-	PIPE_SLASH              TokenType = 40
-	DPIPE_SLASH             TokenType = 41
-	CARET                   TokenType = 42
-	CARET_AT                TokenType = 43
-	TILDE                   TokenType = 44
-	ARROW                   TokenType = 45
-	DARROW                  TokenType = 46
-	FARROW                  TokenType = 47
-	HASH                    TokenType = 48
-	HASH_ARROW              TokenType = 49
-	DHASH_ARROW             TokenType = 50
-	LR_ARROW                TokenType = 51
-	LLRR_ARROW              TokenType = 52
-	DAT                     TokenType = 53
-	LT_AT                   TokenType = 54
-	AT_GT                   TokenType = 55
-	DOLLAR                  TokenType = 56
-	PARAMETER               TokenType = 57
-	SESSION                 TokenType = 58
-	SESSION_PARAMETER       TokenType = 59
-	SESSION_USER            TokenType = 60
-	DAMP                    TokenType = 61
-	AMP_LT                  TokenType = 62
-	AMP_GT                  TokenType = 63
-	ADJACENT                TokenType = 64
-	XOR                     TokenType = 65
-	DSTAR                   TokenType = 66
-	QMARK_AMP               TokenType = 67
-	QMARK_PIPE              TokenType = 68
-	HASH_DASH               TokenType = 69
-	EXCLAMATION             TokenType = 70
-	URI_START               TokenType = 71
-	BLOCK_START             TokenType = 72
-	BLOCK_END               TokenType = 73
-	SPACE                   TokenType = 74
-	BREAK                   TokenType = 75
-	STRING                  TokenType = 76
-	NUMBER                  TokenType = 77
-	IDENTIFIER              TokenType = 78
-	DATABASE                TokenType = 79
-	COLUMN                  TokenType = 80
-	COLUMN_DEF              TokenType = 81
-	SCHEMA                  TokenType = 82
-	TABLE                   TokenType = 83
-	WAREHOUSE               TokenType = 84
-	STAGE                   TokenType = 85
-	STREAM                  TokenType = 86
-	STREAMLIT               TokenType = 87
-	VAR                     TokenType = 88
-	BIT_STRING              TokenType = 89
-	HEX_STRING              TokenType = 90
-	BYTE_STRING             TokenType = 91
-	NATIONAL_STRING         TokenType = 92
-	RAW_STRING              TokenType = 93
-	HEREDOC_STRING          TokenType = 94
-	UNICODE_STRING          TokenType = 95
-	BIT                     TokenType = 96
-	BOOLEAN                 TokenType = 97
-	TINYINT                 TokenType = 98
-	UTINYINT                TokenType = 99
-	SMALLINT                TokenType = 100
-	USMALLINT               TokenType = 101
-	MEDIUMINT               TokenType = 102
-	UMEDIUMINT              TokenType = 103
-	INT                     TokenType = 104
-	UINT                    TokenType = 105
-	BIGINT                  TokenType = 106
-	UBIGINT                 TokenType = 107
-	BIGNUM                  TokenType = 108
-	INT128                  TokenType = 109
-	UINT128                 TokenType = 110
-	INT256                  TokenType = 111
-	UINT256                 TokenType = 112
-	FLOAT                   TokenType = 113
-	DOUBLE                  TokenType = 114
-	UDOUBLE                 TokenType = 115
-	DECIMAL                 TokenType = 116
-	DECIMAL32               TokenType = 117
-	DECIMAL64               TokenType = 118
-	DECIMAL128              TokenType = 119
-	DECIMAL256              TokenType = 120
-	DECFLOAT                TokenType = 121
-	UDECIMAL                TokenType = 122
-	BIGDECIMAL              TokenType = 123
-	CHAR                    TokenType = 124
-	NCHAR                   TokenType = 125
-	VARCHAR                 TokenType = 126
-	NVARCHAR                TokenType = 127
-	BPCHAR                  TokenType = 128
-	TEXT                    TokenType = 129
-	MEDIUMTEXT              TokenType = 130
-	LONGTEXT                TokenType = 131
-	BLOB                    TokenType = 132
-	MEDIUMBLOB              TokenType = 133
-	LONGBLOB                TokenType = 134
-	TINYBLOB                TokenType = 135
-	TINYTEXT                TokenType = 136
-	NAME                    TokenType = 137
-	BINARY                  TokenType = 138
-	VARBINARY               TokenType = 139
-	JSON                    TokenType = 140
-	JSONB                   TokenType = 141
-	TIME                    TokenType = 142
-	TIMETZ                  TokenType = 143
-	TIME_NS                 TokenType = 144
-	TIMESTAMP               TokenType = 145
-	TIMESTAMPTZ             TokenType = 146
-	TIMESTAMPLTZ            TokenType = 147
-	TIMESTAMPNTZ            TokenType = 148
-	TIMESTAMP_S             TokenType = 149
-	TIMESTAMP_MS            TokenType = 150
-	TIMESTAMP_NS            TokenType = 151
-	DATETIME                TokenType = 152
-	DATETIME2               TokenType = 153
-	DATETIME64              TokenType = 154
-	SMALLDATETIME           TokenType = 155
-	DATE                    TokenType = 156
-	DATE32                  TokenType = 157
-	INT4RANGE               TokenType = 158
-	INT4MULTIRANGE          TokenType = 159
-	INT8RANGE               TokenType = 160
-	INT8MULTIRANGE          TokenType = 161
-	NUMRANGE                TokenType = 162
-	NUMMULTIRANGE           TokenType = 163
-	TSRANGE                 TokenType = 164
-	TSMULTIRANGE            TokenType = 165
-	TSTZRANGE               TokenType = 166
-	TSTZMULTIRANGE          TokenType = 167
-	DATERANGE               TokenType = 168
-	DATEMULTIRANGE          TokenType = 169
-	UUID                    TokenType = 170
-	GEOGRAPHY               TokenType = 171
-	GEOGRAPHYPOINT          TokenType = 172
-	NULLABLE                TokenType = 173
-	GEOMETRY                TokenType = 174
-	POINT                   TokenType = 175
-	RING                    TokenType = 176
-	LINESTRING              TokenType = 177
-	LOCALTIME               TokenType = 178
-	LOCALTIMESTAMP          TokenType = 179
-	SYSTIMESTAMP            TokenType = 180
-	MULTILINESTRING         TokenType = 181
-	POLYGON                 TokenType = 182
-	MULTIPOLYGON            TokenType = 183
-	HLLSKETCH               TokenType = 184
-	HSTORE                  TokenType = 185
-	SUPER                   TokenType = 186
-	SERIAL                  TokenType = 187
-	SMALLSERIAL             TokenType = 188
-	BIGSERIAL               TokenType = 189
-	XML                     TokenType = 190
-	YEAR                    TokenType = 191
-	USERDEFINED             TokenType = 192
-	MONEY                   TokenType = 193
-	SMALLMONEY              TokenType = 194
-	ROWVERSION              TokenType = 195
-	IMAGE                   TokenType = 196
-	VARIANT                 TokenType = 197
-	OBJECT                  TokenType = 198
-	INET                    TokenType = 199
-	IPADDRESS               TokenType = 200
-	IPPREFIX                TokenType = 201
-	IPV4                    TokenType = 202
-	IPV6                    TokenType = 203
-	ENUM                    TokenType = 204
-	ENUM8                   TokenType = 205
-	ENUM16                  TokenType = 206
-	FIXEDSTRING             TokenType = 207
-	LOWCARDINALITY          TokenType = 208
-	NESTED                  TokenType = 209
-	AGGREGATEFUNCTION       TokenType = 210
+	L_PAREN TokenType = 1
+	R_PAREN TokenType = 2
+	L_BRACKET TokenType = 3
+	R_BRACKET TokenType = 4
+	L_BRACE TokenType = 5
+	R_BRACE TokenType = 6
+	COMMA TokenType = 7
+	DOT TokenType = 8
+	DASH TokenType = 9
+	PLUS TokenType = 10
+	COLON TokenType = 11
+	DOTCOLON TokenType = 12
+	DOTCARET TokenType = 13
+	DCOLON TokenType = 14
+	DCOLONDOLLAR TokenType = 15
+	DCOLONPERCENT TokenType = 16
+	DCOLONQMARK TokenType = 17
+	DQMARK TokenType = 18
+	SEMICOLON TokenType = 19
+	STAR TokenType = 20
+	BACKSLASH TokenType = 21
+	SLASH TokenType = 22
+	LT TokenType = 23
+	LTE TokenType = 24
+	GT TokenType = 25
+	GTE TokenType = 26
+	NOT TokenType = 27
+	EQ TokenType = 28
+	NEQ TokenType = 29
+	NULLSAFE_EQ TokenType = 30
+	COLON_EQ TokenType = 31
+	COLON_GT TokenType = 32
+	NCOLON_GT TokenType = 33
+	AND TokenType = 34
+	OR TokenType = 35
+	AMP TokenType = 36
+	DPIPE TokenType = 37
+	PIPE_GT TokenType = 38
+	PIPE TokenType = 39
+	PIPE_SLASH TokenType = 40
+	DPIPE_SLASH TokenType = 41
+	CARET TokenType = 42
+	CARET_AT TokenType = 43
+	TILDE TokenType = 44
+	ARROW TokenType = 45
+	DARROW TokenType = 46
+	FARROW TokenType = 47
+	HASH TokenType = 48
+	HASH_ARROW TokenType = 49
+	DHASH_ARROW TokenType = 50
+	LR_ARROW TokenType = 51
+	LLRR_ARROW TokenType = 52
+	DAT TokenType = 53
+	LT_AT TokenType = 54
+	AT_GT TokenType = 55
+	DOLLAR TokenType = 56
+	PARAMETER TokenType = 57
+	SESSION TokenType = 58
+	SESSION_PARAMETER TokenType = 59
+	SESSION_USER TokenType = 60
+	DAMP TokenType = 61
+	AMP_LT TokenType = 62
+	AMP_GT TokenType = 63
+	ADJACENT TokenType = 64
+	XOR TokenType = 65
+	DSTAR TokenType = 66
+	QMARK_AMP TokenType = 67
+	QMARK_PIPE TokenType = 68
+	HASH_DASH TokenType = 69
+	EXCLAMATION TokenType = 70
+	URI_START TokenType = 71
+	BLOCK_START TokenType = 72
+	BLOCK_END TokenType = 73
+	SPACE TokenType = 74
+	BREAK TokenType = 75
+	STRING TokenType = 76
+	NUMBER TokenType = 77
+	IDENTIFIER TokenType = 78
+	DATABASE TokenType = 79
+	COLUMN TokenType = 80
+	COLUMN_DEF TokenType = 81
+	SCHEMA TokenType = 82
+	TABLE TokenType = 83
+	WAREHOUSE TokenType = 84
+	STAGE TokenType = 85
+	STREAM TokenType = 86
+	STREAMLIT TokenType = 87
+	VAR TokenType = 88
+	BIT_STRING TokenType = 89
+	HEX_STRING TokenType = 90
+	BYTE_STRING TokenType = 91
+	NATIONAL_STRING TokenType = 92
+	RAW_STRING TokenType = 93
+	HEREDOC_STRING TokenType = 94
+	UNICODE_STRING TokenType = 95
+	BIT TokenType = 96
+	BOOLEAN TokenType = 97
+	TINYINT TokenType = 98
+	UTINYINT TokenType = 99
+	SMALLINT TokenType = 100
+	USMALLINT TokenType = 101
+	MEDIUMINT TokenType = 102
+	UMEDIUMINT TokenType = 103
+	INT TokenType = 104
+	UINT TokenType = 105
+	BIGINT TokenType = 106
+	UBIGINT TokenType = 107
+	BIGNUM TokenType = 108
+	INT128 TokenType = 109
+	UINT128 TokenType = 110
+	INT256 TokenType = 111
+	UINT256 TokenType = 112
+	FLOAT TokenType = 113
+	DOUBLE TokenType = 114
+	UDOUBLE TokenType = 115
+	DECIMAL TokenType = 116
+	DECIMAL32 TokenType = 117
+	DECIMAL64 TokenType = 118
+	DECIMAL128 TokenType = 119
+	DECIMAL256 TokenType = 120
+	DECFLOAT TokenType = 121
+	UDECIMAL TokenType = 122
+	BIGDECIMAL TokenType = 123
+	CHAR TokenType = 124
+	NCHAR TokenType = 125
+	VARCHAR TokenType = 126
+	NVARCHAR TokenType = 127
+	BPCHAR TokenType = 128
+	TEXT TokenType = 129
+	MEDIUMTEXT TokenType = 130
+	LONGTEXT TokenType = 131
+	BLOB TokenType = 132
+	MEDIUMBLOB TokenType = 133
+	LONGBLOB TokenType = 134
+	TINYBLOB TokenType = 135
+	TINYTEXT TokenType = 136
+	NAME TokenType = 137
+	BINARY TokenType = 138
+	VARBINARY TokenType = 139
+	JSON TokenType = 140
+	JSONB TokenType = 141
+	TIME TokenType = 142
+	TIMETZ TokenType = 143
+	TIME_NS TokenType = 144
+	TIMESTAMP TokenType = 145
+	TIMESTAMPTZ TokenType = 146
+	TIMESTAMPLTZ TokenType = 147
+	TIMESTAMPNTZ TokenType = 148
+	TIMESTAMP_S TokenType = 149
+	TIMESTAMP_MS TokenType = 150
+	TIMESTAMP_NS TokenType = 151
+	DATETIME TokenType = 152
+	DATETIME2 TokenType = 153
+	DATETIME64 TokenType = 154
+	SMALLDATETIME TokenType = 155
+	DATE TokenType = 156
+	DATE32 TokenType = 157
+	INT4RANGE TokenType = 158
+	INT4MULTIRANGE TokenType = 159
+	INT8RANGE TokenType = 160
+	INT8MULTIRANGE TokenType = 161
+	NUMRANGE TokenType = 162
+	NUMMULTIRANGE TokenType = 163
+	TSRANGE TokenType = 164
+	TSMULTIRANGE TokenType = 165
+	TSTZRANGE TokenType = 166
+	TSTZMULTIRANGE TokenType = 167
+	DATERANGE TokenType = 168
+	DATEMULTIRANGE TokenType = 169
+	UUID TokenType = 170
+	GEOGRAPHY TokenType = 171
+	GEOGRAPHYPOINT TokenType = 172
+	NULLABLE TokenType = 173
+	GEOMETRY TokenType = 174
+	POINT TokenType = 175
+	RING TokenType = 176
+	LINESTRING TokenType = 177
+	LOCALTIME TokenType = 178
+	LOCALTIMESTAMP TokenType = 179
+	SYSTIMESTAMP TokenType = 180
+	MULTILINESTRING TokenType = 181
+	POLYGON TokenType = 182
+	MULTIPOLYGON TokenType = 183
+	HLLSKETCH TokenType = 184
+	HSTORE TokenType = 185
+	SUPER TokenType = 186
+	SERIAL TokenType = 187
+	SMALLSERIAL TokenType = 188
+	BIGSERIAL TokenType = 189
+	XML TokenType = 190
+	YEAR TokenType = 191
+	USERDEFINED TokenType = 192
+	MONEY TokenType = 193
+	SMALLMONEY TokenType = 194
+	ROWVERSION TokenType = 195
+	IMAGE TokenType = 196
+	VARIANT TokenType = 197
+	OBJECT TokenType = 198
+	INET TokenType = 199
+	IPADDRESS TokenType = 200
+	IPPREFIX TokenType = 201
+	IPV4 TokenType = 202
+	IPV6 TokenType = 203
+	ENUM TokenType = 204
+	ENUM8 TokenType = 205
+	ENUM16 TokenType = 206
+	FIXEDSTRING TokenType = 207
+	LOWCARDINALITY TokenType = 208
+	NESTED TokenType = 209
+	AGGREGATEFUNCTION TokenType = 210
 	SIMPLEAGGREGATEFUNCTION TokenType = 211
-	TDIGEST                 TokenType = 212
-	UNKNOWN                 TokenType = 213
-	VECTOR                  TokenType = 214
-	DYNAMIC                 TokenType = 215
-	VOID                    TokenType = 216
-	ALIAS                   TokenType = 217
-	ALTER                   TokenType = 218
-	ALL                     TokenType = 219
-	ANTI                    TokenType = 220
-	ANY                     TokenType = 221
-	APPLY                   TokenType = 222
-	ARRAY                   TokenType = 223
-	ASC                     TokenType = 224
-	ASOF                    TokenType = 225
-	ATTACH                  TokenType = 226
-	AUTO_INCREMENT          TokenType = 227
-	BEGIN                   TokenType = 228
-	BETWEEN                 TokenType = 229
-	BULK_COLLECT_INTO       TokenType = 230
-	CACHE                   TokenType = 231
-	CASE                    TokenType = 232
-	CHARACTER_SET           TokenType = 233
-	CLUSTER_BY              TokenType = 234
-	COLLATE                 TokenType = 235
-	COMMAND                 TokenType = 236
-	COMMENT                 TokenType = 237
-	COMMIT                  TokenType = 238
-	CONNECT_BY              TokenType = 239
-	CONSTRAINT              TokenType = 240
-	COPY                    TokenType = 241
-	CREATE                  TokenType = 242
-	CROSS                   TokenType = 243
-	CUBE                    TokenType = 244
-	CURRENT_DATE            TokenType = 245
-	CURRENT_DATETIME        TokenType = 246
-	CURRENT_SCHEMA          TokenType = 247
-	CURRENT_TIME            TokenType = 248
-	CURRENT_TIMESTAMP       TokenType = 249
-	CURRENT_USER            TokenType = 250
-	CURRENT_USER_ID         TokenType = 251
-	CURRENT_ROLE            TokenType = 252
-	CURRENT_CATALOG         TokenType = 253
-	DECLARE                 TokenType = 254
-	DEFAULT                 TokenType = 255
-	DELETE                  TokenType = 256
-	DESC                    TokenType = 257
-	DESCRIBE                TokenType = 258
-	DETACH                  TokenType = 259
-	DICTIONARY              TokenType = 260
-	DISTINCT                TokenType = 261
-	DISTRIBUTE_BY           TokenType = 262
-	DIV                     TokenType = 263
-	DROP                    TokenType = 264
-	ELSE                    TokenType = 265
-	END                     TokenType = 266
-	ESCAPE                  TokenType = 267
-	EXCEPT                  TokenType = 268
-	EXECUTE                 TokenType = 269
-	EXISTS                  TokenType = 270
-	FALSE                   TokenType = 271
-	FETCH                   TokenType = 272
-	FILE                    TokenType = 273
-	FILE_FORMAT             TokenType = 274
-	FILTER                  TokenType = 275
-	FINAL                   TokenType = 276
-	FIRST                   TokenType = 277
-	FOR                     TokenType = 278
-	FORCE                   TokenType = 279
-	FOREIGN_KEY             TokenType = 280
-	FORMAT                  TokenType = 281
-	FROM                    TokenType = 282
-	FULL                    TokenType = 283
-	FUNCTION                TokenType = 284
-	GET                     TokenType = 285
-	GLOB                    TokenType = 286
-	GLOBAL                  TokenType = 287
-	GRANT                   TokenType = 288
-	GROUP_BY                TokenType = 289
-	GROUPING_SETS           TokenType = 290
-	HAVING                  TokenType = 291
-	HINT                    TokenType = 292
-	IGNORE                  TokenType = 293
-	ILIKE                   TokenType = 294
-	IN                      TokenType = 295
-	INDEX                   TokenType = 296
-	INDEXED_BY              TokenType = 297
-	INNER                   TokenType = 298
-	INSERT                  TokenType = 299
-	INSTALL                 TokenType = 300
-	INTEGRATION             TokenType = 301
-	INTERSECT               TokenType = 302
-	INTERVAL                TokenType = 303
-	INTO                    TokenType = 304
-	INTRODUCER              TokenType = 305
-	IRLIKE                  TokenType = 306
-	IS                      TokenType = 307
-	ISNULL                  TokenType = 308
-	JOIN                    TokenType = 309
-	JOIN_MARKER             TokenType = 310
-	KEEP                    TokenType = 311
-	KEY                     TokenType = 312
-	KILL                    TokenType = 313
-	LANGUAGE                TokenType = 314
-	LATERAL                 TokenType = 315
-	LEFT                    TokenType = 316
-	LIKE                    TokenType = 317
-	LIMIT                   TokenType = 318
-	LIST                    TokenType = 319
-	LOAD                    TokenType = 320
-	LOCK                    TokenType = 321
-	MAP                     TokenType = 322
-	MATCH                   TokenType = 323
-	MATCH_CONDITION         TokenType = 324
-	MATCH_RECOGNIZE         TokenType = 325
-	MEMBER_OF               TokenType = 326
-	MERGE                   TokenType = 327
-	MOD                     TokenType = 328
-	MODEL                   TokenType = 329
-	NATURAL                 TokenType = 330
-	NEXT                    TokenType = 331
-	NOTHING                 TokenType = 332
-	NOTNULL                 TokenType = 333
-	NULL                    TokenType = 334
-	OBJECT_IDENTIFIER       TokenType = 335
-	OFFSET                  TokenType = 336
-	ON                      TokenType = 337
-	ONLY                    TokenType = 338
-	OPERATOR                TokenType = 339
-	ORDER_BY                TokenType = 340
-	ORDER_SIBLINGS_BY       TokenType = 341
-	ORDERED                 TokenType = 342
-	ORDINALITY              TokenType = 343
-	OUT                     TokenType = 344
-	INOUT                   TokenType = 345
-	OUTER                   TokenType = 346
-	OVER                    TokenType = 347
-	OVERLAPS                TokenType = 348
-	OVERWRITE               TokenType = 349
-	PACKAGE                 TokenType = 350
-	PARTITION               TokenType = 351
-	PARTITION_BY            TokenType = 352
-	PERCENT                 TokenType = 353
-	PIVOT                   TokenType = 354
-	PLACEHOLDER             TokenType = 355
-	POLICY                  TokenType = 356
-	POOL                    TokenType = 357
-	POSITIONAL              TokenType = 358
-	PRAGMA                  TokenType = 359
-	PREWHERE                TokenType = 360
-	PRIMARY_KEY             TokenType = 361
-	PROCEDURE               TokenType = 362
-	PROPERTIES              TokenType = 363
-	PSEUDO_TYPE             TokenType = 364
-	PUT                     TokenType = 365
-	QUALIFY                 TokenType = 366
-	QUOTE                   TokenType = 367
-	QDCOLON                 TokenType = 368
-	RANGE                   TokenType = 369
-	RECURSIVE               TokenType = 370
-	REFRESH                 TokenType = 371
-	RENAME                  TokenType = 372
-	REPLACE                 TokenType = 373
-	RETURNING               TokenType = 374
-	REVOKE                  TokenType = 375
-	REFERENCES              TokenType = 376
-	RIGHT                   TokenType = 377
-	RLIKE                   TokenType = 378
-	ROLE                    TokenType = 379
-	ROLLBACK                TokenType = 380
-	ROLLUP                  TokenType = 381
-	ROW                     TokenType = 382
-	ROWS                    TokenType = 383
-	RULE                    TokenType = 384
-	SELECT                  TokenType = 385
-	SEMI                    TokenType = 386
-	SEPARATOR               TokenType = 387
-	SEQUENCE                TokenType = 388
-	SERDE_PROPERTIES        TokenType = 389
-	SET                     TokenType = 390
-	SETTINGS                TokenType = 391
-	SHOW                    TokenType = 392
-	SIMILAR_TO              TokenType = 393
-	SOME                    TokenType = 394
-	SORT_BY                 TokenType = 395
-	SOUNDS_LIKE             TokenType = 396
-	SQL_SECURITY            TokenType = 397
-	START_WITH              TokenType = 398
-	STORAGE_INTEGRATION     TokenType = 399
-	STRAIGHT_JOIN           TokenType = 400
-	STRUCT                  TokenType = 401
-	SUMMARIZE               TokenType = 402
-	TABLE_SAMPLE            TokenType = 403
-	TAG                     TokenType = 404
-	TEMPORARY               TokenType = 405
-	TOP                     TokenType = 406
-	THEN                    TokenType = 407
-	TRUE                    TokenType = 408
-	TRUNCATE                TokenType = 409
-	TRIGGER                 TokenType = 410
-	TYPE                    TokenType = 411
-	UNCACHE                 TokenType = 412
-	UNION                   TokenType = 413
-	UNNEST                  TokenType = 414
-	UNPIVOT                 TokenType = 415
-	UPDATE                  TokenType = 416
-	USE                     TokenType = 417
-	USING                   TokenType = 418
-	VALUES                  TokenType = 419
-	VARIADIC                TokenType = 420
-	VIEW                    TokenType = 421
-	SEMANTIC_VIEW           TokenType = 422
-	VOLATILE                TokenType = 423
-	VOLUME                  TokenType = 424
-	WHEN                    TokenType = 425
-	WHERE                   TokenType = 426
-	WINDOW                  TokenType = 427
-	WITH                    TokenType = 428
-	UNIQUE                  TokenType = 429
-	UTC_DATE                TokenType = 430
-	UTC_TIME                TokenType = 431
-	UTC_TIMESTAMP           TokenType = 432
-	VERSION_SNAPSHOT        TokenType = 433
-	TIMESTAMP_SNAPSHOT      TokenType = 434
-	OPTION                  TokenType = 435
-	SINK                    TokenType = 436
-	SOURCE                  TokenType = 437
-	ANALYZE                 TokenType = 438
-	NAMESPACE               TokenType = 439
-	EXPORT                  TokenType = 440
-	HIVE_TOKEN_STREAM       TokenType = 441
-	SENTINEL                TokenType = 442
+	TDIGEST TokenType = 212
+	UNKNOWN TokenType = 213
+	VECTOR TokenType = 214
+	DYNAMIC TokenType = 215
+	VOID TokenType = 216
+	ALIAS TokenType = 217
+	ALTER TokenType = 218
+	ALL TokenType = 219
+	ANTI TokenType = 220
+	ANY TokenType = 221
+	APPLY TokenType = 222
+	ARRAY TokenType = 223
+	ASC TokenType = 224
+	ASOF TokenType = 225
+	ATTACH TokenType = 226
+	AUTO_INCREMENT TokenType = 227
+	BEGIN TokenType = 228
+	BETWEEN TokenType = 229
+	BULK_COLLECT_INTO TokenType = 230
+	CACHE TokenType = 231
+	CASE TokenType = 232
+	CHARACTER_SET TokenType = 233
+	CLUSTER_BY TokenType = 234
+	COLLATE TokenType = 235
+	COMMAND TokenType = 236
+	COMMENT TokenType = 237
+	COMMIT TokenType = 238
+	CONNECT_BY TokenType = 239
+	CONSTRAINT TokenType = 240
+	COPY TokenType = 241
+	CREATE TokenType = 242
+	CROSS TokenType = 243
+	CUBE TokenType = 244
+	CURRENT_DATE TokenType = 245
+	CURRENT_DATETIME TokenType = 246
+	CURRENT_SCHEMA TokenType = 247
+	CURRENT_TIME TokenType = 248
+	CURRENT_TIMESTAMP TokenType = 249
+	CURRENT_USER TokenType = 250
+	CURRENT_USER_ID TokenType = 251
+	CURRENT_ROLE TokenType = 252
+	CURRENT_CATALOG TokenType = 253
+	DECLARE TokenType = 254
+	DEFAULT TokenType = 255
+	DELETE TokenType = 256
+	DESC TokenType = 257
+	DESCRIBE TokenType = 258
+	DETACH TokenType = 259
+	DICTIONARY TokenType = 260
+	DISTINCT TokenType = 261
+	DISTRIBUTE_BY TokenType = 262
+	DIV TokenType = 263
+	DROP TokenType = 264
+	ELSE TokenType = 265
+	END TokenType = 266
+	ESCAPE TokenType = 267
+	EXCEPT TokenType = 268
+	EXECUTE TokenType = 269
+	EXISTS TokenType = 270
+	FALSE TokenType = 271
+	FETCH TokenType = 272
+	FILE TokenType = 273
+	FILE_FORMAT TokenType = 274
+	FILTER TokenType = 275
+	FINAL TokenType = 276
+	FIRST TokenType = 277
+	FOR TokenType = 278
+	FORCE TokenType = 279
+	FOREIGN_KEY TokenType = 280
+	FORMAT TokenType = 281
+	FROM TokenType = 282
+	FULL TokenType = 283
+	FUNCTION TokenType = 284
+	GET TokenType = 285
+	GLOB TokenType = 286
+	GLOBAL TokenType = 287
+	GRANT TokenType = 288
+	GROUP_BY TokenType = 289
+	GROUPING_SETS TokenType = 290
+	HAVING TokenType = 291
+	HINT TokenType = 292
+	IGNORE TokenType = 293
+	ILIKE TokenType = 294
+	IN TokenType = 295
+	INDEX TokenType = 296
+	INDEXED_BY TokenType = 297
+	INNER TokenType = 298
+	INSERT TokenType = 299
+	INSTALL TokenType = 300
+	INTEGRATION TokenType = 301
+	INTERSECT TokenType = 302
+	INTERVAL TokenType = 303
+	INTO TokenType = 304
+	INTRODUCER TokenType = 305
+	IRLIKE TokenType = 306
+	IS TokenType = 307
+	ISNULL TokenType = 308
+	JOIN TokenType = 309
+	JOIN_MARKER TokenType = 310
+	KEEP TokenType = 311
+	KEY TokenType = 312
+	KILL TokenType = 313
+	LANGUAGE TokenType = 314
+	LATERAL TokenType = 315
+	LEFT TokenType = 316
+	LIKE TokenType = 317
+	LIMIT TokenType = 318
+	LIST TokenType = 319
+	LOAD TokenType = 320
+	LOCK TokenType = 321
+	MAP TokenType = 322
+	MATCH TokenType = 323
+	MATCH_CONDITION TokenType = 324
+	MATCH_RECOGNIZE TokenType = 325
+	MEMBER_OF TokenType = 326
+	MERGE TokenType = 327
+	MOD TokenType = 328
+	MODEL TokenType = 329
+	NATURAL TokenType = 330
+	NEXT TokenType = 331
+	NOTHING TokenType = 332
+	NOTNULL TokenType = 333
+	NULL TokenType = 334
+	OBJECT_IDENTIFIER TokenType = 335
+	OFFSET TokenType = 336
+	ON TokenType = 337
+	ONLY TokenType = 338
+	OPERATOR TokenType = 339
+	ORDER_BY TokenType = 340
+	ORDER_SIBLINGS_BY TokenType = 341
+	ORDERED TokenType = 342
+	ORDINALITY TokenType = 343
+	OUT TokenType = 344
+	INOUT TokenType = 345
+	OUTER TokenType = 346
+	OVER TokenType = 347
+	OVERLAPS TokenType = 348
+	OVERWRITE TokenType = 349
+	PACKAGE TokenType = 350
+	PARTITION TokenType = 351
+	PARTITION_BY TokenType = 352
+	PERCENT TokenType = 353
+	PIVOT TokenType = 354
+	PLACEHOLDER TokenType = 355
+	POLICY TokenType = 356
+	POOL TokenType = 357
+	POSITIONAL TokenType = 358
+	PRAGMA TokenType = 359
+	PREWHERE TokenType = 360
+	PRIMARY_KEY TokenType = 361
+	PROCEDURE TokenType = 362
+	PROPERTIES TokenType = 363
+	PSEUDO_TYPE TokenType = 364
+	PUT TokenType = 365
+	QUALIFY TokenType = 366
+	QUOTE TokenType = 367
+	QDCOLON TokenType = 368
+	RANGE TokenType = 369
+	RECURSIVE TokenType = 370
+	REFRESH TokenType = 371
+	RENAME TokenType = 372
+	REPLACE TokenType = 373
+	RETURNING TokenType = 374
+	REVOKE TokenType = 375
+	REFERENCES TokenType = 376
+	RIGHT TokenType = 377
+	RLIKE TokenType = 378
+	ROLE TokenType = 379
+	ROLLBACK TokenType = 380
+	ROLLUP TokenType = 381
+	ROW TokenType = 382
+	ROWS TokenType = 383
+	RULE TokenType = 384
+	SELECT TokenType = 385
+	SEMI TokenType = 386
+	SEPARATOR TokenType = 387
+	SEQUENCE TokenType = 388
+	SERDE_PROPERTIES TokenType = 389
+	SET TokenType = 390
+	SETTINGS TokenType = 391
+	SHOW TokenType = 392
+	SIMILAR_TO TokenType = 393
+	SOME TokenType = 394
+	SORT_BY TokenType = 395
+	SOUNDS_LIKE TokenType = 396
+	SQL_SECURITY TokenType = 397
+	START_WITH TokenType = 398
+	STORAGE_INTEGRATION TokenType = 399
+	STRAIGHT_JOIN TokenType = 400
+	STRUCT TokenType = 401
+	SUMMARIZE TokenType = 402
+	TABLE_SAMPLE TokenType = 403
+	TAG TokenType = 404
+	TEMPORARY TokenType = 405
+	TOP TokenType = 406
+	THEN TokenType = 407
+	TRUE TokenType = 408
+	TRUNCATE TokenType = 409
+	TRIGGER TokenType = 410
+	TYPE TokenType = 411
+	UNCACHE TokenType = 412
+	UNION TokenType = 413
+	UNNEST TokenType = 414
+	UNPIVOT TokenType = 415
+	UPDATE TokenType = 416
+	USE TokenType = 417
+	USING TokenType = 418
+	VALUES TokenType = 419
+	VARIADIC TokenType = 420
+	VIEW TokenType = 421
+	SEMANTIC_VIEW TokenType = 422
+	VOLATILE TokenType = 423
+	VOLUME TokenType = 424
+	WHEN TokenType = 425
+	WHERE TokenType = 426
+	WINDOW TokenType = 427
+	WITH TokenType = 428
+	UNIQUE TokenType = 429
+	UTC_DATE TokenType = 430
+	UTC_TIME TokenType = 431
+	UTC_TIMESTAMP TokenType = 432
+	VERSION_SNAPSHOT TokenType = 433
+	TIMESTAMP_SNAPSHOT TokenType = 434
+	OPTION TokenType = 435
+	SINK TokenType = 436
+	SOURCE TokenType = 437
+	ANALYZE TokenType = 438
+	NAMESPACE TokenType = 439
+	EXPORT TokenType = 440
+	HIVE_TOKEN_STREAM TokenType = 441
+	SENTINEL TokenType = 442
 )
 
 // tokenTypeNames maps TokenType values to their Python names.
 var tokenTypeNames = map[TokenType]string{
-	L_PAREN:                 "L_PAREN",
-	R_PAREN:                 "R_PAREN",
-	L_BRACKET:               "L_BRACKET",
-	R_BRACKET:               "R_BRACKET",
-	L_BRACE:                 "L_BRACE",
-	R_BRACE:                 "R_BRACE",
-	COMMA:                   "COMMA",
-	DOT:                     "DOT",
-	DASH:                    "DASH",
-	PLUS:                    "PLUS",
-	COLON:                   "COLON",
-	DOTCOLON:                "DOTCOLON",
-	DOTCARET:                "DOTCARET",
-	DCOLON:                  "DCOLON",
-	DCOLONDOLLAR:            "DCOLONDOLLAR",
-	DCOLONPERCENT:           "DCOLONPERCENT",
-	DCOLONQMARK:             "DCOLONQMARK",
-	DQMARK:                  "DQMARK",
-	SEMICOLON:               "SEMICOLON",
-	STAR:                    "STAR",
-	BACKSLASH:               "BACKSLASH",
-	SLASH:                   "SLASH",
-	LT:                      "LT",
-	LTE:                     "LTE",
-	GT:                      "GT",
-	GTE:                     "GTE",
-	NOT:                     "NOT",
-	EQ:                      "EQ",
-	NEQ:                     "NEQ",
-	NULLSAFE_EQ:             "NULLSAFE_EQ",
-	COLON_EQ:                "COLON_EQ",
-	COLON_GT:                "COLON_GT",
-	NCOLON_GT:               "NCOLON_GT",
-	AND:                     "AND",
-	OR:                      "OR",
-	AMP:                     "AMP",
-	DPIPE:                   "DPIPE",
-	PIPE_GT:                 "PIPE_GT",
-	PIPE:                    "PIPE",
-	PIPE_SLASH:              "PIPE_SLASH",
-	DPIPE_SLASH:             "DPIPE_SLASH",
-	CARET:                   "CARET",
-	CARET_AT:                "CARET_AT",
-	TILDE:                   "TILDE",
-	ARROW:                   "ARROW",
-	DARROW:                  "DARROW",
-	FARROW:                  "FARROW",
-	HASH:                    "HASH",
-	HASH_ARROW:              "HASH_ARROW",
-	DHASH_ARROW:             "DHASH_ARROW",
-	LR_ARROW:                "LR_ARROW",
-	LLRR_ARROW:              "LLRR_ARROW",
-	DAT:                     "DAT",
-	LT_AT:                   "LT_AT",
-	AT_GT:                   "AT_GT",
-	DOLLAR:                  "DOLLAR",
-	PARAMETER:               "PARAMETER",
-	SESSION:                 "SESSION",
-	SESSION_PARAMETER:       "SESSION_PARAMETER",
-	SESSION_USER:            "SESSION_USER",
-	DAMP:                    "DAMP",
-	AMP_LT:                  "AMP_LT",
-	AMP_GT:                  "AMP_GT",
-	ADJACENT:                "ADJACENT",
-	XOR:                     "XOR",
-	DSTAR:                   "DSTAR",
-	QMARK_AMP:               "QMARK_AMP",
-	QMARK_PIPE:              "QMARK_PIPE",
-	HASH_DASH:               "HASH_DASH",
-	EXCLAMATION:             "EXCLAMATION",
-	URI_START:               "URI_START",
-	BLOCK_START:             "BLOCK_START",
-	BLOCK_END:               "BLOCK_END",
-	SPACE:                   "SPACE",
-	BREAK:                   "BREAK",
-	STRING:                  "STRING",
-	NUMBER:                  "NUMBER",
-	IDENTIFIER:              "IDENTIFIER",
-	DATABASE:                "DATABASE",
-	COLUMN:                  "COLUMN",
-	COLUMN_DEF:              "COLUMN_DEF",
-	SCHEMA:                  "SCHEMA",
-	TABLE:                   "TABLE",
-	WAREHOUSE:               "WAREHOUSE",
-	STAGE:                   "STAGE",
-	STREAM:                  "STREAM",
-	STREAMLIT:               "STREAMLIT",
-	VAR:                     "VAR",
-	BIT_STRING:              "BIT_STRING",
-	HEX_STRING:              "HEX_STRING",
-	BYTE_STRING:             "BYTE_STRING",
-	NATIONAL_STRING:         "NATIONAL_STRING",
-	RAW_STRING:              "RAW_STRING",
-	HEREDOC_STRING:          "HEREDOC_STRING",
-	UNICODE_STRING:          "UNICODE_STRING",
-	BIT:                     "BIT",
-	BOOLEAN:                 "BOOLEAN",
-	TINYINT:                 "TINYINT",
-	UTINYINT:                "UTINYINT",
-	SMALLINT:                "SMALLINT",
-	USMALLINT:               "USMALLINT",
-	MEDIUMINT:               "MEDIUMINT",
-	UMEDIUMINT:              "UMEDIUMINT",
-	INT:                     "INT",
-	UINT:                    "UINT",
-	BIGINT:                  "BIGINT",
-	UBIGINT:                 "UBIGINT",
-	BIGNUM:                  "BIGNUM",
-	INT128:                  "INT128",
-	UINT128:                 "UINT128",
-	INT256:                  "INT256",
-	UINT256:                 "UINT256",
-	FLOAT:                   "FLOAT",
-	DOUBLE:                  "DOUBLE",
-	UDOUBLE:                 "UDOUBLE",
-	DECIMAL:                 "DECIMAL",
-	DECIMAL32:               "DECIMAL32",
-	DECIMAL64:               "DECIMAL64",
-	DECIMAL128:              "DECIMAL128",
-	DECIMAL256:              "DECIMAL256",
-	DECFLOAT:                "DECFLOAT",
-	UDECIMAL:                "UDECIMAL",
-	BIGDECIMAL:              "BIGDECIMAL",
-	CHAR:                    "CHAR",
-	NCHAR:                   "NCHAR",
-	VARCHAR:                 "VARCHAR",
-	NVARCHAR:                "NVARCHAR",
-	BPCHAR:                  "BPCHAR",
-	TEXT:                    "TEXT",
-	MEDIUMTEXT:              "MEDIUMTEXT",
-	LONGTEXT:                "LONGTEXT",
-	BLOB:                    "BLOB",
-	MEDIUMBLOB:              "MEDIUMBLOB",
-	LONGBLOB:                "LONGBLOB",
-	TINYBLOB:                "TINYBLOB",
-	TINYTEXT:                "TINYTEXT",
-	NAME:                    "NAME",
-	BINARY:                  "BINARY",
-	VARBINARY:               "VARBINARY",
-	JSON:                    "JSON",
-	JSONB:                   "JSONB",
-	TIME:                    "TIME",
-	TIMETZ:                  "TIMETZ",
-	TIME_NS:                 "TIME_NS",
-	TIMESTAMP:               "TIMESTAMP",
-	TIMESTAMPTZ:             "TIMESTAMPTZ",
-	TIMESTAMPLTZ:            "TIMESTAMPLTZ",
-	TIMESTAMPNTZ:            "TIMESTAMPNTZ",
-	TIMESTAMP_S:             "TIMESTAMP_S",
-	TIMESTAMP_MS:            "TIMESTAMP_MS",
-	TIMESTAMP_NS:            "TIMESTAMP_NS",
-	DATETIME:                "DATETIME",
-	DATETIME2:               "DATETIME2",
-	DATETIME64:              "DATETIME64",
-	SMALLDATETIME:           "SMALLDATETIME",
-	DATE:                    "DATE",
-	DATE32:                  "DATE32",
-	INT4RANGE:               "INT4RANGE",
-	INT4MULTIRANGE:          "INT4MULTIRANGE",
-	INT8RANGE:               "INT8RANGE",
-	INT8MULTIRANGE:          "INT8MULTIRANGE",
-	NUMRANGE:                "NUMRANGE",
-	NUMMULTIRANGE:           "NUMMULTIRANGE",
-	TSRANGE:                 "TSRANGE",
-	TSMULTIRANGE:            "TSMULTIRANGE",
-	TSTZRANGE:               "TSTZRANGE",
-	TSTZMULTIRANGE:          "TSTZMULTIRANGE",
-	DATERANGE:               "DATERANGE",
-	DATEMULTIRANGE:          "DATEMULTIRANGE",
-	UUID:                    "UUID",
-	GEOGRAPHY:               "GEOGRAPHY",
-	GEOGRAPHYPOINT:          "GEOGRAPHYPOINT",
-	NULLABLE:                "NULLABLE",
-	GEOMETRY:                "GEOMETRY",
-	POINT:                   "POINT",
-	RING:                    "RING",
-	LINESTRING:              "LINESTRING",
-	LOCALTIME:               "LOCALTIME",
-	LOCALTIMESTAMP:          "LOCALTIMESTAMP",
-	SYSTIMESTAMP:            "SYSTIMESTAMP",
-	MULTILINESTRING:         "MULTILINESTRING",
-	POLYGON:                 "POLYGON",
-	MULTIPOLYGON:            "MULTIPOLYGON",
-	HLLSKETCH:               "HLLSKETCH",
-	HSTORE:                  "HSTORE",
-	SUPER:                   "SUPER",
-	SERIAL:                  "SERIAL",
-	SMALLSERIAL:             "SMALLSERIAL",
-	BIGSERIAL:               "BIGSERIAL",
-	XML:                     "XML",
-	YEAR:                    "YEAR",
-	USERDEFINED:             "USERDEFINED",
-	MONEY:                   "MONEY",
-	SMALLMONEY:              "SMALLMONEY",
-	ROWVERSION:              "ROWVERSION",
-	IMAGE:                   "IMAGE",
-	VARIANT:                 "VARIANT",
-	OBJECT:                  "OBJECT",
-	INET:                    "INET",
-	IPADDRESS:               "IPADDRESS",
-	IPPREFIX:                "IPPREFIX",
-	IPV4:                    "IPV4",
-	IPV6:                    "IPV6",
-	ENUM:                    "ENUM",
-	ENUM8:                   "ENUM8",
-	ENUM16:                  "ENUM16",
-	FIXEDSTRING:             "FIXEDSTRING",
-	LOWCARDINALITY:          "LOWCARDINALITY",
-	NESTED:                  "NESTED",
-	AGGREGATEFUNCTION:       "AGGREGATEFUNCTION",
+	L_PAREN: "L_PAREN",
+	R_PAREN: "R_PAREN",
+	L_BRACKET: "L_BRACKET",
+	R_BRACKET: "R_BRACKET",
+	L_BRACE: "L_BRACE",
+	R_BRACE: "R_BRACE",
+	COMMA: "COMMA",
+	DOT: "DOT",
+	DASH: "DASH",
+	PLUS: "PLUS",
+	COLON: "COLON",
+	DOTCOLON: "DOTCOLON",
+	DOTCARET: "DOTCARET",
+	DCOLON: "DCOLON",
+	DCOLONDOLLAR: "DCOLONDOLLAR",
+	DCOLONPERCENT: "DCOLONPERCENT",
+	DCOLONQMARK: "DCOLONQMARK",
+	DQMARK: "DQMARK",
+	SEMICOLON: "SEMICOLON",
+	STAR: "STAR",
+	BACKSLASH: "BACKSLASH",
+	SLASH: "SLASH",
+	LT: "LT",
+	LTE: "LTE",
+	GT: "GT",
+	GTE: "GTE",
+	NOT: "NOT",
+	EQ: "EQ",
+	NEQ: "NEQ",
+	NULLSAFE_EQ: "NULLSAFE_EQ",
+	COLON_EQ: "COLON_EQ",
+	COLON_GT: "COLON_GT",
+	NCOLON_GT: "NCOLON_GT",
+	AND: "AND",
+	OR: "OR",
+	AMP: "AMP",
+	DPIPE: "DPIPE",
+	PIPE_GT: "PIPE_GT",
+	PIPE: "PIPE",
+	PIPE_SLASH: "PIPE_SLASH",
+	DPIPE_SLASH: "DPIPE_SLASH",
+	CARET: "CARET",
+	CARET_AT: "CARET_AT",
+	TILDE: "TILDE",
+	ARROW: "ARROW",
+	DARROW: "DARROW",
+	FARROW: "FARROW",
+	HASH: "HASH",
+	HASH_ARROW: "HASH_ARROW",
+	DHASH_ARROW: "DHASH_ARROW",
+	LR_ARROW: "LR_ARROW",
+	LLRR_ARROW: "LLRR_ARROW",
+	DAT: "DAT",
+	LT_AT: "LT_AT",
+	AT_GT: "AT_GT",
+	DOLLAR: "DOLLAR",
+	PARAMETER: "PARAMETER",
+	SESSION: "SESSION",
+	SESSION_PARAMETER: "SESSION_PARAMETER",
+	SESSION_USER: "SESSION_USER",
+	DAMP: "DAMP",
+	AMP_LT: "AMP_LT",
+	AMP_GT: "AMP_GT",
+	ADJACENT: "ADJACENT",
+	XOR: "XOR",
+	DSTAR: "DSTAR",
+	QMARK_AMP: "QMARK_AMP",
+	QMARK_PIPE: "QMARK_PIPE",
+	HASH_DASH: "HASH_DASH",
+	EXCLAMATION: "EXCLAMATION",
+	URI_START: "URI_START",
+	BLOCK_START: "BLOCK_START",
+	BLOCK_END: "BLOCK_END",
+	SPACE: "SPACE",
+	BREAK: "BREAK",
+	STRING: "STRING",
+	NUMBER: "NUMBER",
+	IDENTIFIER: "IDENTIFIER",
+	DATABASE: "DATABASE",
+	COLUMN: "COLUMN",
+	COLUMN_DEF: "COLUMN_DEF",
+	SCHEMA: "SCHEMA",
+	TABLE: "TABLE",
+	WAREHOUSE: "WAREHOUSE",
+	STAGE: "STAGE",
+	STREAM: "STREAM",
+	STREAMLIT: "STREAMLIT",
+	VAR: "VAR",
+	BIT_STRING: "BIT_STRING",
+	HEX_STRING: "HEX_STRING",
+	BYTE_STRING: "BYTE_STRING",
+	NATIONAL_STRING: "NATIONAL_STRING",
+	RAW_STRING: "RAW_STRING",
+	HEREDOC_STRING: "HEREDOC_STRING",
+	UNICODE_STRING: "UNICODE_STRING",
+	BIT: "BIT",
+	BOOLEAN: "BOOLEAN",
+	TINYINT: "TINYINT",
+	UTINYINT: "UTINYINT",
+	SMALLINT: "SMALLINT",
+	USMALLINT: "USMALLINT",
+	MEDIUMINT: "MEDIUMINT",
+	UMEDIUMINT: "UMEDIUMINT",
+	INT: "INT",
+	UINT: "UINT",
+	BIGINT: "BIGINT",
+	UBIGINT: "UBIGINT",
+	BIGNUM: "BIGNUM",
+	INT128: "INT128",
+	UINT128: "UINT128",
+	INT256: "INT256",
+	UINT256: "UINT256",
+	FLOAT: "FLOAT",
+	DOUBLE: "DOUBLE",
+	UDOUBLE: "UDOUBLE",
+	DECIMAL: "DECIMAL",
+	DECIMAL32: "DECIMAL32",
+	DECIMAL64: "DECIMAL64",
+	DECIMAL128: "DECIMAL128",
+	DECIMAL256: "DECIMAL256",
+	DECFLOAT: "DECFLOAT",
+	UDECIMAL: "UDECIMAL",
+	BIGDECIMAL: "BIGDECIMAL",
+	CHAR: "CHAR",
+	NCHAR: "NCHAR",
+	VARCHAR: "VARCHAR",
+	NVARCHAR: "NVARCHAR",
+	BPCHAR: "BPCHAR",
+	TEXT: "TEXT",
+	MEDIUMTEXT: "MEDIUMTEXT",
+	LONGTEXT: "LONGTEXT",
+	BLOB: "BLOB",
+	MEDIUMBLOB: "MEDIUMBLOB",
+	LONGBLOB: "LONGBLOB",
+	TINYBLOB: "TINYBLOB",
+	TINYTEXT: "TINYTEXT",
+	NAME: "NAME",
+	BINARY: "BINARY",
+	VARBINARY: "VARBINARY",
+	JSON: "JSON",
+	JSONB: "JSONB",
+	TIME: "TIME",
+	TIMETZ: "TIMETZ",
+	TIME_NS: "TIME_NS",
+	TIMESTAMP: "TIMESTAMP",
+	TIMESTAMPTZ: "TIMESTAMPTZ",
+	TIMESTAMPLTZ: "TIMESTAMPLTZ",
+	TIMESTAMPNTZ: "TIMESTAMPNTZ",
+	TIMESTAMP_S: "TIMESTAMP_S",
+	TIMESTAMP_MS: "TIMESTAMP_MS",
+	TIMESTAMP_NS: "TIMESTAMP_NS",
+	DATETIME: "DATETIME",
+	DATETIME2: "DATETIME2",
+	DATETIME64: "DATETIME64",
+	SMALLDATETIME: "SMALLDATETIME",
+	DATE: "DATE",
+	DATE32: "DATE32",
+	INT4RANGE: "INT4RANGE",
+	INT4MULTIRANGE: "INT4MULTIRANGE",
+	INT8RANGE: "INT8RANGE",
+	INT8MULTIRANGE: "INT8MULTIRANGE",
+	NUMRANGE: "NUMRANGE",
+	NUMMULTIRANGE: "NUMMULTIRANGE",
+	TSRANGE: "TSRANGE",
+	TSMULTIRANGE: "TSMULTIRANGE",
+	TSTZRANGE: "TSTZRANGE",
+	TSTZMULTIRANGE: "TSTZMULTIRANGE",
+	DATERANGE: "DATERANGE",
+	DATEMULTIRANGE: "DATEMULTIRANGE",
+	UUID: "UUID",
+	GEOGRAPHY: "GEOGRAPHY",
+	GEOGRAPHYPOINT: "GEOGRAPHYPOINT",
+	NULLABLE: "NULLABLE",
+	GEOMETRY: "GEOMETRY",
+	POINT: "POINT",
+	RING: "RING",
+	LINESTRING: "LINESTRING",
+	LOCALTIME: "LOCALTIME",
+	LOCALTIMESTAMP: "LOCALTIMESTAMP",
+	SYSTIMESTAMP: "SYSTIMESTAMP",
+	MULTILINESTRING: "MULTILINESTRING",
+	POLYGON: "POLYGON",
+	MULTIPOLYGON: "MULTIPOLYGON",
+	HLLSKETCH: "HLLSKETCH",
+	HSTORE: "HSTORE",
+	SUPER: "SUPER",
+	SERIAL: "SERIAL",
+	SMALLSERIAL: "SMALLSERIAL",
+	BIGSERIAL: "BIGSERIAL",
+	XML: "XML",
+	YEAR: "YEAR",
+	USERDEFINED: "USERDEFINED",
+	MONEY: "MONEY",
+	SMALLMONEY: "SMALLMONEY",
+	ROWVERSION: "ROWVERSION",
+	IMAGE: "IMAGE",
+	VARIANT: "VARIANT",
+	OBJECT: "OBJECT",
+	INET: "INET",
+	IPADDRESS: "IPADDRESS",
+	IPPREFIX: "IPPREFIX",
+	IPV4: "IPV4",
+	IPV6: "IPV6",
+	ENUM: "ENUM",
+	ENUM8: "ENUM8",
+	ENUM16: "ENUM16",
+	FIXEDSTRING: "FIXEDSTRING",
+	LOWCARDINALITY: "LOWCARDINALITY",
+	NESTED: "NESTED",
+	AGGREGATEFUNCTION: "AGGREGATEFUNCTION",
 	SIMPLEAGGREGATEFUNCTION: "SIMPLEAGGREGATEFUNCTION",
-	TDIGEST:                 "TDIGEST",
-	UNKNOWN:                 "UNKNOWN",
-	VECTOR:                  "VECTOR",
-	DYNAMIC:                 "DYNAMIC",
-	VOID:                    "VOID",
-	ALIAS:                   "ALIAS",
-	ALTER:                   "ALTER",
-	ALL:                     "ALL",
-	ANTI:                    "ANTI",
-	ANY:                     "ANY",
-	APPLY:                   "APPLY",
-	ARRAY:                   "ARRAY",
-	ASC:                     "ASC",
-	ASOF:                    "ASOF",
-	ATTACH:                  "ATTACH",
-	AUTO_INCREMENT:          "AUTO_INCREMENT",
-	BEGIN:                   "BEGIN",
-	BETWEEN:                 "BETWEEN",
-	BULK_COLLECT_INTO:       "BULK_COLLECT_INTO",
-	CACHE:                   "CACHE",
-	CASE:                    "CASE",
-	CHARACTER_SET:           "CHARACTER_SET",
-	CLUSTER_BY:              "CLUSTER_BY",
-	COLLATE:                 "COLLATE",
-	COMMAND:                 "COMMAND",
-	COMMENT:                 "COMMENT",
-	COMMIT:                  "COMMIT",
-	CONNECT_BY:              "CONNECT_BY",
-	CONSTRAINT:              "CONSTRAINT",
-	COPY:                    "COPY",
-	CREATE:                  "CREATE",
-	CROSS:                   "CROSS",
-	CUBE:                    "CUBE",
-	CURRENT_DATE:            "CURRENT_DATE",
-	CURRENT_DATETIME:        "CURRENT_DATETIME",
-	CURRENT_SCHEMA:          "CURRENT_SCHEMA",
-	CURRENT_TIME:            "CURRENT_TIME",
-	CURRENT_TIMESTAMP:       "CURRENT_TIMESTAMP",
-	CURRENT_USER:            "CURRENT_USER",
-	CURRENT_USER_ID:         "CURRENT_USER_ID",
-	CURRENT_ROLE:            "CURRENT_ROLE",
-	CURRENT_CATALOG:         "CURRENT_CATALOG",
-	DECLARE:                 "DECLARE",
-	DEFAULT:                 "DEFAULT",
-	DELETE:                  "DELETE",
-	DESC:                    "DESC",
-	DESCRIBE:                "DESCRIBE",
-	DETACH:                  "DETACH",
-	DICTIONARY:              "DICTIONARY",
-	DISTINCT:                "DISTINCT",
-	DISTRIBUTE_BY:           "DISTRIBUTE_BY",
-	DIV:                     "DIV",
-	DROP:                    "DROP",
-	ELSE:                    "ELSE",
-	END:                     "END",
-	ESCAPE:                  "ESCAPE",
-	EXCEPT:                  "EXCEPT",
-	EXECUTE:                 "EXECUTE",
-	EXISTS:                  "EXISTS",
-	FALSE:                   "FALSE",
-	FETCH:                   "FETCH",
-	FILE:                    "FILE",
-	FILE_FORMAT:             "FILE_FORMAT",
-	FILTER:                  "FILTER",
-	FINAL:                   "FINAL",
-	FIRST:                   "FIRST",
-	FOR:                     "FOR",
-	FORCE:                   "FORCE",
-	FOREIGN_KEY:             "FOREIGN_KEY",
-	FORMAT:                  "FORMAT",
-	FROM:                    "FROM",
-	FULL:                    "FULL",
-	FUNCTION:                "FUNCTION",
-	GET:                     "GET",
-	GLOB:                    "GLOB",
-	GLOBAL:                  "GLOBAL",
-	GRANT:                   "GRANT",
-	GROUP_BY:                "GROUP_BY",
-	GROUPING_SETS:           "GROUPING_SETS",
-	HAVING:                  "HAVING",
-	HINT:                    "HINT",
-	IGNORE:                  "IGNORE",
-	ILIKE:                   "ILIKE",
-	IN:                      "IN",
-	INDEX:                   "INDEX",
-	INDEXED_BY:              "INDEXED_BY",
-	INNER:                   "INNER",
-	INSERT:                  "INSERT",
-	INSTALL:                 "INSTALL",
-	INTEGRATION:             "INTEGRATION",
-	INTERSECT:               "INTERSECT",
-	INTERVAL:                "INTERVAL",
-	INTO:                    "INTO",
-	INTRODUCER:              "INTRODUCER",
-	IRLIKE:                  "IRLIKE",
-	IS:                      "IS",
-	ISNULL:                  "ISNULL",
-	JOIN:                    "JOIN",
-	JOIN_MARKER:             "JOIN_MARKER",
-	KEEP:                    "KEEP",
-	KEY:                     "KEY",
-	KILL:                    "KILL",
-	LANGUAGE:                "LANGUAGE",
-	LATERAL:                 "LATERAL",
-	LEFT:                    "LEFT",
-	LIKE:                    "LIKE",
-	LIMIT:                   "LIMIT",
-	LIST:                    "LIST",
-	LOAD:                    "LOAD",
-	LOCK:                    "LOCK",
-	MAP:                     "MAP",
-	MATCH:                   "MATCH",
-	MATCH_CONDITION:         "MATCH_CONDITION",
-	MATCH_RECOGNIZE:         "MATCH_RECOGNIZE",
-	MEMBER_OF:               "MEMBER_OF",
-	MERGE:                   "MERGE",
-	MOD:                     "MOD",
-	MODEL:                   "MODEL",
-	NATURAL:                 "NATURAL",
-	NEXT:                    "NEXT",
-	NOTHING:                 "NOTHING",
-	NOTNULL:                 "NOTNULL",
-	NULL:                    "NULL",
-	OBJECT_IDENTIFIER:       "OBJECT_IDENTIFIER",
-	OFFSET:                  "OFFSET",
-	ON:                      "ON",
-	ONLY:                    "ONLY",
-	OPERATOR:                "OPERATOR",
-	ORDER_BY:                "ORDER_BY",
-	ORDER_SIBLINGS_BY:       "ORDER_SIBLINGS_BY",
-	ORDERED:                 "ORDERED",
-	ORDINALITY:              "ORDINALITY",
-	OUT:                     "OUT",
-	INOUT:                   "INOUT",
-	OUTER:                   "OUTER",
-	OVER:                    "OVER",
-	OVERLAPS:                "OVERLAPS",
-	OVERWRITE:               "OVERWRITE",
-	PACKAGE:                 "PACKAGE",
-	PARTITION:               "PARTITION",
-	PARTITION_BY:            "PARTITION_BY",
-	PERCENT:                 "PERCENT",
-	PIVOT:                   "PIVOT",
-	PLACEHOLDER:             "PLACEHOLDER",
-	POLICY:                  "POLICY",
-	POOL:                    "POOL",
-	POSITIONAL:              "POSITIONAL",
-	PRAGMA:                  "PRAGMA",
-	PREWHERE:                "PREWHERE",
-	PRIMARY_KEY:             "PRIMARY_KEY",
-	PROCEDURE:               "PROCEDURE",
-	PROPERTIES:              "PROPERTIES",
-	PSEUDO_TYPE:             "PSEUDO_TYPE",
-	PUT:                     "PUT",
-	QUALIFY:                 "QUALIFY",
-	QUOTE:                   "QUOTE",
-	QDCOLON:                 "QDCOLON",
-	RANGE:                   "RANGE",
-	RECURSIVE:               "RECURSIVE",
-	REFRESH:                 "REFRESH",
-	RENAME:                  "RENAME",
-	REPLACE:                 "REPLACE",
-	RETURNING:               "RETURNING",
-	REVOKE:                  "REVOKE",
-	REFERENCES:              "REFERENCES",
-	RIGHT:                   "RIGHT",
-	RLIKE:                   "RLIKE",
-	ROLE:                    "ROLE",
-	ROLLBACK:                "ROLLBACK",
-	ROLLUP:                  "ROLLUP",
-	ROW:                     "ROW",
-	ROWS:                    "ROWS",
-	RULE:                    "RULE",
-	SELECT:                  "SELECT",
-	SEMI:                    "SEMI",
-	SEPARATOR:               "SEPARATOR",
-	SEQUENCE:                "SEQUENCE",
-	SERDE_PROPERTIES:        "SERDE_PROPERTIES",
-	SET:                     "SET",
-	SETTINGS:                "SETTINGS",
-	SHOW:                    "SHOW",
-	SIMILAR_TO:              "SIMILAR_TO",
-	SOME:                    "SOME",
-	SORT_BY:                 "SORT_BY",
-	SOUNDS_LIKE:             "SOUNDS_LIKE",
-	SQL_SECURITY:            "SQL_SECURITY",
-	START_WITH:              "START_WITH",
-	STORAGE_INTEGRATION:     "STORAGE_INTEGRATION",
-	STRAIGHT_JOIN:           "STRAIGHT_JOIN",
-	STRUCT:                  "STRUCT",
-	SUMMARIZE:               "SUMMARIZE",
-	TABLE_SAMPLE:            "TABLE_SAMPLE",
-	TAG:                     "TAG",
-	TEMPORARY:               "TEMPORARY",
-	TOP:                     "TOP",
-	THEN:                    "THEN",
-	TRUE:                    "TRUE",
-	TRUNCATE:                "TRUNCATE",
-	TRIGGER:                 "TRIGGER",
-	TYPE:                    "TYPE",
-	UNCACHE:                 "UNCACHE",
-	UNION:                   "UNION",
-	UNNEST:                  "UNNEST",
-	UNPIVOT:                 "UNPIVOT",
-	UPDATE:                  "UPDATE",
-	USE:                     "USE",
-	USING:                   "USING",
-	VALUES:                  "VALUES",
-	VARIADIC:                "VARIADIC",
-	VIEW:                    "VIEW",
-	SEMANTIC_VIEW:           "SEMANTIC_VIEW",
-	VOLATILE:                "VOLATILE",
-	VOLUME:                  "VOLUME",
-	WHEN:                    "WHEN",
-	WHERE:                   "WHERE",
-	WINDOW:                  "WINDOW",
-	WITH:                    "WITH",
-	UNIQUE:                  "UNIQUE",
-	UTC_DATE:                "UTC_DATE",
-	UTC_TIME:                "UTC_TIME",
-	UTC_TIMESTAMP:           "UTC_TIMESTAMP",
-	VERSION_SNAPSHOT:        "VERSION_SNAPSHOT",
-	TIMESTAMP_SNAPSHOT:      "TIMESTAMP_SNAPSHOT",
-	OPTION:                  "OPTION",
-	SINK:                    "SINK",
-	SOURCE:                  "SOURCE",
-	ANALYZE:                 "ANALYZE",
-	NAMESPACE:               "NAMESPACE",
-	EXPORT:                  "EXPORT",
-	HIVE_TOKEN_STREAM:       "HIVE_TOKEN_STREAM",
-	SENTINEL:                "SENTINEL",
+	TDIGEST: "TDIGEST",
+	UNKNOWN: "UNKNOWN",
+	VECTOR: "VECTOR",
+	DYNAMIC: "DYNAMIC",
+	VOID: "VOID",
+	ALIAS: "ALIAS",
+	ALTER: "ALTER",
+	ALL: "ALL",
+	ANTI: "ANTI",
+	ANY: "ANY",
+	APPLY: "APPLY",
+	ARRAY: "ARRAY",
+	ASC: "ASC",
+	ASOF: "ASOF",
+	ATTACH: "ATTACH",
+	AUTO_INCREMENT: "AUTO_INCREMENT",
+	BEGIN: "BEGIN",
+	BETWEEN: "BETWEEN",
+	BULK_COLLECT_INTO: "BULK_COLLECT_INTO",
+	CACHE: "CACHE",
+	CASE: "CASE",
+	CHARACTER_SET: "CHARACTER_SET",
+	CLUSTER_BY: "CLUSTER_BY",
+	COLLATE: "COLLATE",
+	COMMAND: "COMMAND",
+	COMMENT: "COMMENT",
+	COMMIT: "COMMIT",
+	CONNECT_BY: "CONNECT_BY",
+	CONSTRAINT: "CONSTRAINT",
+	COPY: "COPY",
+	CREATE: "CREATE",
+	CROSS: "CROSS",
+	CUBE: "CUBE",
+	CURRENT_DATE: "CURRENT_DATE",
+	CURRENT_DATETIME: "CURRENT_DATETIME",
+	CURRENT_SCHEMA: "CURRENT_SCHEMA",
+	CURRENT_TIME: "CURRENT_TIME",
+	CURRENT_TIMESTAMP: "CURRENT_TIMESTAMP",
+	CURRENT_USER: "CURRENT_USER",
+	CURRENT_USER_ID: "CURRENT_USER_ID",
+	CURRENT_ROLE: "CURRENT_ROLE",
+	CURRENT_CATALOG: "CURRENT_CATALOG",
+	DECLARE: "DECLARE",
+	DEFAULT: "DEFAULT",
+	DELETE: "DELETE",
+	DESC: "DESC",
+	DESCRIBE: "DESCRIBE",
+	DETACH: "DETACH",
+	DICTIONARY: "DICTIONARY",
+	DISTINCT: "DISTINCT",
+	DISTRIBUTE_BY: "DISTRIBUTE_BY",
+	DIV: "DIV",
+	DROP: "DROP",
+	ELSE: "ELSE",
+	END: "END",
+	ESCAPE: "ESCAPE",
+	EXCEPT: "EXCEPT",
+	EXECUTE: "EXECUTE",
+	EXISTS: "EXISTS",
+	FALSE: "FALSE",
+	FETCH: "FETCH",
+	FILE: "FILE",
+	FILE_FORMAT: "FILE_FORMAT",
+	FILTER: "FILTER",
+	FINAL: "FINAL",
+	FIRST: "FIRST",
+	FOR: "FOR",
+	FORCE: "FORCE",
+	FOREIGN_KEY: "FOREIGN_KEY",
+	FORMAT: "FORMAT",
+	FROM: "FROM",
+	FULL: "FULL",
+	FUNCTION: "FUNCTION",
+	GET: "GET",
+	GLOB: "GLOB",
+	GLOBAL: "GLOBAL",
+	GRANT: "GRANT",
+	GROUP_BY: "GROUP_BY",
+	GROUPING_SETS: "GROUPING_SETS",
+	HAVING: "HAVING",
+	HINT: "HINT",
+	IGNORE: "IGNORE",
+	ILIKE: "ILIKE",
+	IN: "IN",
+	INDEX: "INDEX",
+	INDEXED_BY: "INDEXED_BY",
+	INNER: "INNER",
+	INSERT: "INSERT",
+	INSTALL: "INSTALL",
+	INTEGRATION: "INTEGRATION",
+	INTERSECT: "INTERSECT",
+	INTERVAL: "INTERVAL",
+	INTO: "INTO",
+	INTRODUCER: "INTRODUCER",
+	IRLIKE: "IRLIKE",
+	IS: "IS",
+	ISNULL: "ISNULL",
+	JOIN: "JOIN",
+	JOIN_MARKER: "JOIN_MARKER",
+	KEEP: "KEEP",
+	KEY: "KEY",
+	KILL: "KILL",
+	LANGUAGE: "LANGUAGE",
+	LATERAL: "LATERAL",
+	LEFT: "LEFT",
+	LIKE: "LIKE",
+	LIMIT: "LIMIT",
+	LIST: "LIST",
+	LOAD: "LOAD",
+	LOCK: "LOCK",
+	MAP: "MAP",
+	MATCH: "MATCH",
+	MATCH_CONDITION: "MATCH_CONDITION",
+	MATCH_RECOGNIZE: "MATCH_RECOGNIZE",
+	MEMBER_OF: "MEMBER_OF",
+	MERGE: "MERGE",
+	MOD: "MOD",
+	MODEL: "MODEL",
+	NATURAL: "NATURAL",
+	NEXT: "NEXT",
+	NOTHING: "NOTHING",
+	NOTNULL: "NOTNULL",
+	NULL: "NULL",
+	OBJECT_IDENTIFIER: "OBJECT_IDENTIFIER",
+	OFFSET: "OFFSET",
+	ON: "ON",
+	ONLY: "ONLY",
+	OPERATOR: "OPERATOR",
+	ORDER_BY: "ORDER_BY",
+	ORDER_SIBLINGS_BY: "ORDER_SIBLINGS_BY",
+	ORDERED: "ORDERED",
+	ORDINALITY: "ORDINALITY",
+	OUT: "OUT",
+	INOUT: "INOUT",
+	OUTER: "OUTER",
+	OVER: "OVER",
+	OVERLAPS: "OVERLAPS",
+	OVERWRITE: "OVERWRITE",
+	PACKAGE: "PACKAGE",
+	PARTITION: "PARTITION",
+	PARTITION_BY: "PARTITION_BY",
+	PERCENT: "PERCENT",
+	PIVOT: "PIVOT",
+	PLACEHOLDER: "PLACEHOLDER",
+	POLICY: "POLICY",
+	POOL: "POOL",
+	POSITIONAL: "POSITIONAL",
+	PRAGMA: "PRAGMA",
+	PREWHERE: "PREWHERE",
+	PRIMARY_KEY: "PRIMARY_KEY",
+	PROCEDURE: "PROCEDURE",
+	PROPERTIES: "PROPERTIES",
+	PSEUDO_TYPE: "PSEUDO_TYPE",
+	PUT: "PUT",
+	QUALIFY: "QUALIFY",
+	QUOTE: "QUOTE",
+	QDCOLON: "QDCOLON",
+	RANGE: "RANGE",
+	RECURSIVE: "RECURSIVE",
+	REFRESH: "REFRESH",
+	RENAME: "RENAME",
+	REPLACE: "REPLACE",
+	RETURNING: "RETURNING",
+	REVOKE: "REVOKE",
+	REFERENCES: "REFERENCES",
+	RIGHT: "RIGHT",
+	RLIKE: "RLIKE",
+	ROLE: "ROLE",
+	ROLLBACK: "ROLLBACK",
+	ROLLUP: "ROLLUP",
+	ROW: "ROW",
+	ROWS: "ROWS",
+	RULE: "RULE",
+	SELECT: "SELECT",
+	SEMI: "SEMI",
+	SEPARATOR: "SEPARATOR",
+	SEQUENCE: "SEQUENCE",
+	SERDE_PROPERTIES: "SERDE_PROPERTIES",
+	SET: "SET",
+	SETTINGS: "SETTINGS",
+	SHOW: "SHOW",
+	SIMILAR_TO: "SIMILAR_TO",
+	SOME: "SOME",
+	SORT_BY: "SORT_BY",
+	SOUNDS_LIKE: "SOUNDS_LIKE",
+	SQL_SECURITY: "SQL_SECURITY",
+	START_WITH: "START_WITH",
+	STORAGE_INTEGRATION: "STORAGE_INTEGRATION",
+	STRAIGHT_JOIN: "STRAIGHT_JOIN",
+	STRUCT: "STRUCT",
+	SUMMARIZE: "SUMMARIZE",
+	TABLE_SAMPLE: "TABLE_SAMPLE",
+	TAG: "TAG",
+	TEMPORARY: "TEMPORARY",
+	TOP: "TOP",
+	THEN: "THEN",
+	TRUE: "TRUE",
+	TRUNCATE: "TRUNCATE",
+	TRIGGER: "TRIGGER",
+	TYPE: "TYPE",
+	UNCACHE: "UNCACHE",
+	UNION: "UNION",
+	UNNEST: "UNNEST",
+	UNPIVOT: "UNPIVOT",
+	UPDATE: "UPDATE",
+	USE: "USE",
+	USING: "USING",
+	VALUES: "VALUES",
+	VARIADIC: "VARIADIC",
+	VIEW: "VIEW",
+	SEMANTIC_VIEW: "SEMANTIC_VIEW",
+	VOLATILE: "VOLATILE",
+	VOLUME: "VOLUME",
+	WHEN: "WHEN",
+	WHERE: "WHERE",
+	WINDOW: "WINDOW",
+	WITH: "WITH",
+	UNIQUE: "UNIQUE",
+	UTC_DATE: "UTC_DATE",
+	UTC_TIME: "UTC_TIME",
+	UTC_TIMESTAMP: "UTC_TIMESTAMP",
+	VERSION_SNAPSHOT: "VERSION_SNAPSHOT",
+	TIMESTAMP_SNAPSHOT: "TIMESTAMP_SNAPSHOT",
+	OPTION: "OPTION",
+	SINK: "SINK",
+	SOURCE: "SOURCE",
+	ANALYZE: "ANALYZE",
+	NAMESPACE: "NAMESPACE",
+	EXPORT: "EXPORT",
+	HIVE_TOKEN_STREAM: "HIVE_TOKEN_STREAM",
+	SENTINEL: "SENTINEL",
 }
 
 // tokenTypesByName maps Python TokenType names to values.
 var tokenTypesByName = map[string]TokenType{
-	"L_PAREN":                 L_PAREN,
-	"R_PAREN":                 R_PAREN,
-	"L_BRACKET":               L_BRACKET,
-	"R_BRACKET":               R_BRACKET,
-	"L_BRACE":                 L_BRACE,
-	"R_BRACE":                 R_BRACE,
-	"COMMA":                   COMMA,
-	"DOT":                     DOT,
-	"DASH":                    DASH,
-	"PLUS":                    PLUS,
-	"COLON":                   COLON,
-	"DOTCOLON":                DOTCOLON,
-	"DOTCARET":                DOTCARET,
-	"DCOLON":                  DCOLON,
-	"DCOLONDOLLAR":            DCOLONDOLLAR,
-	"DCOLONPERCENT":           DCOLONPERCENT,
-	"DCOLONQMARK":             DCOLONQMARK,
-	"DQMARK":                  DQMARK,
-	"SEMICOLON":               SEMICOLON,
-	"STAR":                    STAR,
-	"BACKSLASH":               BACKSLASH,
-	"SLASH":                   SLASH,
-	"LT":                      LT,
-	"LTE":                     LTE,
-	"GT":                      GT,
-	"GTE":                     GTE,
-	"NOT":                     NOT,
-	"EQ":                      EQ,
-	"NEQ":                     NEQ,
-	"NULLSAFE_EQ":             NULLSAFE_EQ,
-	"COLON_EQ":                COLON_EQ,
-	"COLON_GT":                COLON_GT,
-	"NCOLON_GT":               NCOLON_GT,
-	"AND":                     AND,
-	"OR":                      OR,
-	"AMP":                     AMP,
-	"DPIPE":                   DPIPE,
-	"PIPE_GT":                 PIPE_GT,
-	"PIPE":                    PIPE,
-	"PIPE_SLASH":              PIPE_SLASH,
-	"DPIPE_SLASH":             DPIPE_SLASH,
-	"CARET":                   CARET,
-	"CARET_AT":                CARET_AT,
-	"TILDE":                   TILDE,
-	"ARROW":                   ARROW,
-	"DARROW":                  DARROW,
-	"FARROW":                  FARROW,
-	"HASH":                    HASH,
-	"HASH_ARROW":              HASH_ARROW,
-	"DHASH_ARROW":             DHASH_ARROW,
-	"LR_ARROW":                LR_ARROW,
-	"LLRR_ARROW":              LLRR_ARROW,
-	"DAT":                     DAT,
-	"LT_AT":                   LT_AT,
-	"AT_GT":                   AT_GT,
-	"DOLLAR":                  DOLLAR,
-	"PARAMETER":               PARAMETER,
-	"SESSION":                 SESSION,
-	"SESSION_PARAMETER":       SESSION_PARAMETER,
-	"SESSION_USER":            SESSION_USER,
-	"DAMP":                    DAMP,
-	"AMP_LT":                  AMP_LT,
-	"AMP_GT":                  AMP_GT,
-	"ADJACENT":                ADJACENT,
-	"XOR":                     XOR,
-	"DSTAR":                   DSTAR,
-	"QMARK_AMP":               QMARK_AMP,
-	"QMARK_PIPE":              QMARK_PIPE,
-	"HASH_DASH":               HASH_DASH,
-	"EXCLAMATION":             EXCLAMATION,
-	"URI_START":               URI_START,
-	"BLOCK_START":             BLOCK_START,
-	"BLOCK_END":               BLOCK_END,
-	"SPACE":                   SPACE,
-	"BREAK":                   BREAK,
-	"STRING":                  STRING,
-	"NUMBER":                  NUMBER,
-	"IDENTIFIER":              IDENTIFIER,
-	"DATABASE":                DATABASE,
-	"COLUMN":                  COLUMN,
-	"COLUMN_DEF":              COLUMN_DEF,
-	"SCHEMA":                  SCHEMA,
-	"TABLE":                   TABLE,
-	"WAREHOUSE":               WAREHOUSE,
-	"STAGE":                   STAGE,
-	"STREAM":                  STREAM,
-	"STREAMLIT":               STREAMLIT,
-	"VAR":                     VAR,
-	"BIT_STRING":              BIT_STRING,
-	"HEX_STRING":              HEX_STRING,
-	"BYTE_STRING":             BYTE_STRING,
-	"NATIONAL_STRING":         NATIONAL_STRING,
-	"RAW_STRING":              RAW_STRING,
-	"HEREDOC_STRING":          HEREDOC_STRING,
-	"UNICODE_STRING":          UNICODE_STRING,
-	"BIT":                     BIT,
-	"BOOLEAN":                 BOOLEAN,
-	"TINYINT":                 TINYINT,
-	"UTINYINT":                UTINYINT,
-	"SMALLINT":                SMALLINT,
-	"USMALLINT":               USMALLINT,
-	"MEDIUMINT":               MEDIUMINT,
-	"UMEDIUMINT":              UMEDIUMINT,
-	"INT":                     INT,
-	"UINT":                    UINT,
-	"BIGINT":                  BIGINT,
-	"UBIGINT":                 UBIGINT,
-	"BIGNUM":                  BIGNUM,
-	"INT128":                  INT128,
-	"UINT128":                 UINT128,
-	"INT256":                  INT256,
-	"UINT256":                 UINT256,
-	"FLOAT":                   FLOAT,
-	"DOUBLE":                  DOUBLE,
-	"UDOUBLE":                 UDOUBLE,
-	"DECIMAL":                 DECIMAL,
-	"DECIMAL32":               DECIMAL32,
-	"DECIMAL64":               DECIMAL64,
-	"DECIMAL128":              DECIMAL128,
-	"DECIMAL256":              DECIMAL256,
-	"DECFLOAT":                DECFLOAT,
-	"UDECIMAL":                UDECIMAL,
-	"BIGDECIMAL":              BIGDECIMAL,
-	"CHAR":                    CHAR,
-	"NCHAR":                   NCHAR,
-	"VARCHAR":                 VARCHAR,
-	"NVARCHAR":                NVARCHAR,
-	"BPCHAR":                  BPCHAR,
-	"TEXT":                    TEXT,
-	"MEDIUMTEXT":              MEDIUMTEXT,
-	"LONGTEXT":                LONGTEXT,
-	"BLOB":                    BLOB,
-	"MEDIUMBLOB":              MEDIUMBLOB,
-	"LONGBLOB":                LONGBLOB,
-	"TINYBLOB":                TINYBLOB,
-	"TINYTEXT":                TINYTEXT,
-	"NAME":                    NAME,
-	"BINARY":                  BINARY,
-	"VARBINARY":               VARBINARY,
-	"JSON":                    JSON,
-	"JSONB":                   JSONB,
-	"TIME":                    TIME,
-	"TIMETZ":                  TIMETZ,
-	"TIME_NS":                 TIME_NS,
-	"TIMESTAMP":               TIMESTAMP,
-	"TIMESTAMPTZ":             TIMESTAMPTZ,
-	"TIMESTAMPLTZ":            TIMESTAMPLTZ,
-	"TIMESTAMPNTZ":            TIMESTAMPNTZ,
-	"TIMESTAMP_S":             TIMESTAMP_S,
-	"TIMESTAMP_MS":            TIMESTAMP_MS,
-	"TIMESTAMP_NS":            TIMESTAMP_NS,
-	"DATETIME":                DATETIME,
-	"DATETIME2":               DATETIME2,
-	"DATETIME64":              DATETIME64,
-	"SMALLDATETIME":           SMALLDATETIME,
-	"DATE":                    DATE,
-	"DATE32":                  DATE32,
-	"INT4RANGE":               INT4RANGE,
-	"INT4MULTIRANGE":          INT4MULTIRANGE,
-	"INT8RANGE":               INT8RANGE,
-	"INT8MULTIRANGE":          INT8MULTIRANGE,
-	"NUMRANGE":                NUMRANGE,
-	"NUMMULTIRANGE":           NUMMULTIRANGE,
-	"TSRANGE":                 TSRANGE,
-	"TSMULTIRANGE":            TSMULTIRANGE,
-	"TSTZRANGE":               TSTZRANGE,
-	"TSTZMULTIRANGE":          TSTZMULTIRANGE,
-	"DATERANGE":               DATERANGE,
-	"DATEMULTIRANGE":          DATEMULTIRANGE,
-	"UUID":                    UUID,
-	"GEOGRAPHY":               GEOGRAPHY,
-	"GEOGRAPHYPOINT":          GEOGRAPHYPOINT,
-	"NULLABLE":                NULLABLE,
-	"GEOMETRY":                GEOMETRY,
-	"POINT":                   POINT,
-	"RING":                    RING,
-	"LINESTRING":              LINESTRING,
-	"LOCALTIME":               LOCALTIME,
-	"LOCALTIMESTAMP":          LOCALTIMESTAMP,
-	"SYSTIMESTAMP":            SYSTIMESTAMP,
-	"MULTILINESTRING":         MULTILINESTRING,
-	"POLYGON":                 POLYGON,
-	"MULTIPOLYGON":            MULTIPOLYGON,
-	"HLLSKETCH":               HLLSKETCH,
-	"HSTORE":                  HSTORE,
-	"SUPER":                   SUPER,
-	"SERIAL":                  SERIAL,
-	"SMALLSERIAL":             SMALLSERIAL,
-	"BIGSERIAL":               BIGSERIAL,
-	"XML":                     XML,
-	"YEAR":                    YEAR,
-	"USERDEFINED":             USERDEFINED,
-	"MONEY":                   MONEY,
-	"SMALLMONEY":              SMALLMONEY,
-	"ROWVERSION":              ROWVERSION,
-	"IMAGE":                   IMAGE,
-	"VARIANT":                 VARIANT,
-	"OBJECT":                  OBJECT,
-	"INET":                    INET,
-	"IPADDRESS":               IPADDRESS,
-	"IPPREFIX":                IPPREFIX,
-	"IPV4":                    IPV4,
-	"IPV6":                    IPV6,
-	"ENUM":                    ENUM,
-	"ENUM8":                   ENUM8,
-	"ENUM16":                  ENUM16,
-	"FIXEDSTRING":             FIXEDSTRING,
-	"LOWCARDINALITY":          LOWCARDINALITY,
-	"NESTED":                  NESTED,
-	"AGGREGATEFUNCTION":       AGGREGATEFUNCTION,
+	"L_PAREN": L_PAREN,
+	"R_PAREN": R_PAREN,
+	"L_BRACKET": L_BRACKET,
+	"R_BRACKET": R_BRACKET,
+	"L_BRACE": L_BRACE,
+	"R_BRACE": R_BRACE,
+	"COMMA": COMMA,
+	"DOT": DOT,
+	"DASH": DASH,
+	"PLUS": PLUS,
+	"COLON": COLON,
+	"DOTCOLON": DOTCOLON,
+	"DOTCARET": DOTCARET,
+	"DCOLON": DCOLON,
+	"DCOLONDOLLAR": DCOLONDOLLAR,
+	"DCOLONPERCENT": DCOLONPERCENT,
+	"DCOLONQMARK": DCOLONQMARK,
+	"DQMARK": DQMARK,
+	"SEMICOLON": SEMICOLON,
+	"STAR": STAR,
+	"BACKSLASH": BACKSLASH,
+	"SLASH": SLASH,
+	"LT": LT,
+	"LTE": LTE,
+	"GT": GT,
+	"GTE": GTE,
+	"NOT": NOT,
+	"EQ": EQ,
+	"NEQ": NEQ,
+	"NULLSAFE_EQ": NULLSAFE_EQ,
+	"COLON_EQ": COLON_EQ,
+	"COLON_GT": COLON_GT,
+	"NCOLON_GT": NCOLON_GT,
+	"AND": AND,
+	"OR": OR,
+	"AMP": AMP,
+	"DPIPE": DPIPE,
+	"PIPE_GT": PIPE_GT,
+	"PIPE": PIPE,
+	"PIPE_SLASH": PIPE_SLASH,
+	"DPIPE_SLASH": DPIPE_SLASH,
+	"CARET": CARET,
+	"CARET_AT": CARET_AT,
+	"TILDE": TILDE,
+	"ARROW": ARROW,
+	"DARROW": DARROW,
+	"FARROW": FARROW,
+	"HASH": HASH,
+	"HASH_ARROW": HASH_ARROW,
+	"DHASH_ARROW": DHASH_ARROW,
+	"LR_ARROW": LR_ARROW,
+	"LLRR_ARROW": LLRR_ARROW,
+	"DAT": DAT,
+	"LT_AT": LT_AT,
+	"AT_GT": AT_GT,
+	"DOLLAR": DOLLAR,
+	"PARAMETER": PARAMETER,
+	"SESSION": SESSION,
+	"SESSION_PARAMETER": SESSION_PARAMETER,
+	"SESSION_USER": SESSION_USER,
+	"DAMP": DAMP,
+	"AMP_LT": AMP_LT,
+	"AMP_GT": AMP_GT,
+	"ADJACENT": ADJACENT,
+	"XOR": XOR,
+	"DSTAR": DSTAR,
+	"QMARK_AMP": QMARK_AMP,
+	"QMARK_PIPE": QMARK_PIPE,
+	"HASH_DASH": HASH_DASH,
+	"EXCLAMATION": EXCLAMATION,
+	"URI_START": URI_START,
+	"BLOCK_START": BLOCK_START,
+	"BLOCK_END": BLOCK_END,
+	"SPACE": SPACE,
+	"BREAK": BREAK,
+	"STRING": STRING,
+	"NUMBER": NUMBER,
+	"IDENTIFIER": IDENTIFIER,
+	"DATABASE": DATABASE,
+	"COLUMN": COLUMN,
+	"COLUMN_DEF": COLUMN_DEF,
+	"SCHEMA": SCHEMA,
+	"TABLE": TABLE,
+	"WAREHOUSE": WAREHOUSE,
+	"STAGE": STAGE,
+	"STREAM": STREAM,
+	"STREAMLIT": STREAMLIT,
+	"VAR": VAR,
+	"BIT_STRING": BIT_STRING,
+	"HEX_STRING": HEX_STRING,
+	"BYTE_STRING": BYTE_STRING,
+	"NATIONAL_STRING": NATIONAL_STRING,
+	"RAW_STRING": RAW_STRING,
+	"HEREDOC_STRING": HEREDOC_STRING,
+	"UNICODE_STRING": UNICODE_STRING,
+	"BIT": BIT,
+	"BOOLEAN": BOOLEAN,
+	"TINYINT": TINYINT,
+	"UTINYINT": UTINYINT,
+	"SMALLINT": SMALLINT,
+	"USMALLINT": USMALLINT,
+	"MEDIUMINT": MEDIUMINT,
+	"UMEDIUMINT": UMEDIUMINT,
+	"INT": INT,
+	"UINT": UINT,
+	"BIGINT": BIGINT,
+	"UBIGINT": UBIGINT,
+	"BIGNUM": BIGNUM,
+	"INT128": INT128,
+	"UINT128": UINT128,
+	"INT256": INT256,
+	"UINT256": UINT256,
+	"FLOAT": FLOAT,
+	"DOUBLE": DOUBLE,
+	"UDOUBLE": UDOUBLE,
+	"DECIMAL": DECIMAL,
+	"DECIMAL32": DECIMAL32,
+	"DECIMAL64": DECIMAL64,
+	"DECIMAL128": DECIMAL128,
+	"DECIMAL256": DECIMAL256,
+	"DECFLOAT": DECFLOAT,
+	"UDECIMAL": UDECIMAL,
+	"BIGDECIMAL": BIGDECIMAL,
+	"CHAR": CHAR,
+	"NCHAR": NCHAR,
+	"VARCHAR": VARCHAR,
+	"NVARCHAR": NVARCHAR,
+	"BPCHAR": BPCHAR,
+	"TEXT": TEXT,
+	"MEDIUMTEXT": MEDIUMTEXT,
+	"LONGTEXT": LONGTEXT,
+	"BLOB": BLOB,
+	"MEDIUMBLOB": MEDIUMBLOB,
+	"LONGBLOB": LONGBLOB,
+	"TINYBLOB": TINYBLOB,
+	"TINYTEXT": TINYTEXT,
+	"NAME": NAME,
+	"BINARY": BINARY,
+	"VARBINARY": VARBINARY,
+	"JSON": JSON,
+	"JSONB": JSONB,
+	"TIME": TIME,
+	"TIMETZ": TIMETZ,
+	"TIME_NS": TIME_NS,
+	"TIMESTAMP": TIMESTAMP,
+	"TIMESTAMPTZ": TIMESTAMPTZ,
+	"TIMESTAMPLTZ": TIMESTAMPLTZ,
+	"TIMESTAMPNTZ": TIMESTAMPNTZ,
+	"TIMESTAMP_S": TIMESTAMP_S,
+	"TIMESTAMP_MS": TIMESTAMP_MS,
+	"TIMESTAMP_NS": TIMESTAMP_NS,
+	"DATETIME": DATETIME,
+	"DATETIME2": DATETIME2,
+	"DATETIME64": DATETIME64,
+	"SMALLDATETIME": SMALLDATETIME,
+	"DATE": DATE,
+	"DATE32": DATE32,
+	"INT4RANGE": INT4RANGE,
+	"INT4MULTIRANGE": INT4MULTIRANGE,
+	"INT8RANGE": INT8RANGE,
+	"INT8MULTIRANGE": INT8MULTIRANGE,
+	"NUMRANGE": NUMRANGE,
+	"NUMMULTIRANGE": NUMMULTIRANGE,
+	"TSRANGE": TSRANGE,
+	"TSMULTIRANGE": TSMULTIRANGE,
+	"TSTZRANGE": TSTZRANGE,
+	"TSTZMULTIRANGE": TSTZMULTIRANGE,
+	"DATERANGE": DATERANGE,
+	"DATEMULTIRANGE": DATEMULTIRANGE,
+	"UUID": UUID,
+	"GEOGRAPHY": GEOGRAPHY,
+	"GEOGRAPHYPOINT": GEOGRAPHYPOINT,
+	"NULLABLE": NULLABLE,
+	"GEOMETRY": GEOMETRY,
+	"POINT": POINT,
+	"RING": RING,
+	"LINESTRING": LINESTRING,
+	"LOCALTIME": LOCALTIME,
+	"LOCALTIMESTAMP": LOCALTIMESTAMP,
+	"SYSTIMESTAMP": SYSTIMESTAMP,
+	"MULTILINESTRING": MULTILINESTRING,
+	"POLYGON": POLYGON,
+	"MULTIPOLYGON": MULTIPOLYGON,
+	"HLLSKETCH": HLLSKETCH,
+	"HSTORE": HSTORE,
+	"SUPER": SUPER,
+	"SERIAL": SERIAL,
+	"SMALLSERIAL": SMALLSERIAL,
+	"BIGSERIAL": BIGSERIAL,
+	"XML": XML,
+	"YEAR": YEAR,
+	"USERDEFINED": USERDEFINED,
+	"MONEY": MONEY,
+	"SMALLMONEY": SMALLMONEY,
+	"ROWVERSION": ROWVERSION,
+	"IMAGE": IMAGE,
+	"VARIANT": VARIANT,
+	"OBJECT": OBJECT,
+	"INET": INET,
+	"IPADDRESS": IPADDRESS,
+	"IPPREFIX": IPPREFIX,
+	"IPV4": IPV4,
+	"IPV6": IPV6,
+	"ENUM": ENUM,
+	"ENUM8": ENUM8,
+	"ENUM16": ENUM16,
+	"FIXEDSTRING": FIXEDSTRING,
+	"LOWCARDINALITY": LOWCARDINALITY,
+	"NESTED": NESTED,
+	"AGGREGATEFUNCTION": AGGREGATEFUNCTION,
 	"SIMPLEAGGREGATEFUNCTION": SIMPLEAGGREGATEFUNCTION,
-	"TDIGEST":                 TDIGEST,
-	"UNKNOWN":                 UNKNOWN,
-	"VECTOR":                  VECTOR,
-	"DYNAMIC":                 DYNAMIC,
-	"VOID":                    VOID,
-	"ALIAS":                   ALIAS,
-	"ALTER":                   ALTER,
-	"ALL":                     ALL,
-	"ANTI":                    ANTI,
-	"ANY":                     ANY,
-	"APPLY":                   APPLY,
-	"ARRAY":                   ARRAY,
-	"ASC":                     ASC,
-	"ASOF":                    ASOF,
-	"ATTACH":                  ATTACH,
-	"AUTO_INCREMENT":          AUTO_INCREMENT,
-	"BEGIN":                   BEGIN,
-	"BETWEEN":                 BETWEEN,
-	"BULK_COLLECT_INTO":       BULK_COLLECT_INTO,
-	"CACHE":                   CACHE,
-	"CASE":                    CASE,
-	"CHARACTER_SET":           CHARACTER_SET,
-	"CLUSTER_BY":              CLUSTER_BY,
-	"COLLATE":                 COLLATE,
-	"COMMAND":                 COMMAND,
-	"COMMENT":                 COMMENT,
-	"COMMIT":                  COMMIT,
-	"CONNECT_BY":              CONNECT_BY,
-	"CONSTRAINT":              CONSTRAINT,
-	"COPY":                    COPY,
-	"CREATE":                  CREATE,
-	"CROSS":                   CROSS,
-	"CUBE":                    CUBE,
-	"CURRENT_DATE":            CURRENT_DATE,
-	"CURRENT_DATETIME":        CURRENT_DATETIME,
-	"CURRENT_SCHEMA":          CURRENT_SCHEMA,
-	"CURRENT_TIME":            CURRENT_TIME,
-	"CURRENT_TIMESTAMP":       CURRENT_TIMESTAMP,
-	"CURRENT_USER":            CURRENT_USER,
-	"CURRENT_USER_ID":         CURRENT_USER_ID,
-	"CURRENT_ROLE":            CURRENT_ROLE,
-	"CURRENT_CATALOG":         CURRENT_CATALOG,
-	"DECLARE":                 DECLARE,
-	"DEFAULT":                 DEFAULT,
-	"DELETE":                  DELETE,
-	"DESC":                    DESC,
-	"DESCRIBE":                DESCRIBE,
-	"DETACH":                  DETACH,
-	"DICTIONARY":              DICTIONARY,
-	"DISTINCT":                DISTINCT,
-	"DISTRIBUTE_BY":           DISTRIBUTE_BY,
-	"DIV":                     DIV,
-	"DROP":                    DROP,
-	"ELSE":                    ELSE,
-	"END":                     END,
-	"ESCAPE":                  ESCAPE,
-	"EXCEPT":                  EXCEPT,
-	"EXECUTE":                 EXECUTE,
-	"EXISTS":                  EXISTS,
-	"FALSE":                   FALSE,
-	"FETCH":                   FETCH,
-	"FILE":                    FILE,
-	"FILE_FORMAT":             FILE_FORMAT,
-	"FILTER":                  FILTER,
-	"FINAL":                   FINAL,
-	"FIRST":                   FIRST,
-	"FOR":                     FOR,
-	"FORCE":                   FORCE,
-	"FOREIGN_KEY":             FOREIGN_KEY,
-	"FORMAT":                  FORMAT,
-	"FROM":                    FROM,
-	"FULL":                    FULL,
-	"FUNCTION":                FUNCTION,
-	"GET":                     GET,
-	"GLOB":                    GLOB,
-	"GLOBAL":                  GLOBAL,
-	"GRANT":                   GRANT,
-	"GROUP_BY":                GROUP_BY,
-	"GROUPING_SETS":           GROUPING_SETS,
-	"HAVING":                  HAVING,
-	"HINT":                    HINT,
-	"IGNORE":                  IGNORE,
-	"ILIKE":                   ILIKE,
-	"IN":                      IN,
-	"INDEX":                   INDEX,
-	"INDEXED_BY":              INDEXED_BY,
-	"INNER":                   INNER,
-	"INSERT":                  INSERT,
-	"INSTALL":                 INSTALL,
-	"INTEGRATION":             INTEGRATION,
-	"INTERSECT":               INTERSECT,
-	"INTERVAL":                INTERVAL,
-	"INTO":                    INTO,
-	"INTRODUCER":              INTRODUCER,
-	"IRLIKE":                  IRLIKE,
-	"IS":                      IS,
-	"ISNULL":                  ISNULL,
-	"JOIN":                    JOIN,
-	"JOIN_MARKER":             JOIN_MARKER,
-	"KEEP":                    KEEP,
-	"KEY":                     KEY,
-	"KILL":                    KILL,
-	"LANGUAGE":                LANGUAGE,
-	"LATERAL":                 LATERAL,
-	"LEFT":                    LEFT,
-	"LIKE":                    LIKE,
-	"LIMIT":                   LIMIT,
-	"LIST":                    LIST,
-	"LOAD":                    LOAD,
-	"LOCK":                    LOCK,
-	"MAP":                     MAP,
-	"MATCH":                   MATCH,
-	"MATCH_CONDITION":         MATCH_CONDITION,
-	"MATCH_RECOGNIZE":         MATCH_RECOGNIZE,
-	"MEMBER_OF":               MEMBER_OF,
-	"MERGE":                   MERGE,
-	"MOD":                     MOD,
-	"MODEL":                   MODEL,
-	"NATURAL":                 NATURAL,
-	"NEXT":                    NEXT,
-	"NOTHING":                 NOTHING,
-	"NOTNULL":                 NOTNULL,
-	"NULL":                    NULL,
-	"OBJECT_IDENTIFIER":       OBJECT_IDENTIFIER,
-	"OFFSET":                  OFFSET,
-	"ON":                      ON,
-	"ONLY":                    ONLY,
-	"OPERATOR":                OPERATOR,
-	"ORDER_BY":                ORDER_BY,
-	"ORDER_SIBLINGS_BY":       ORDER_SIBLINGS_BY,
-	"ORDERED":                 ORDERED,
-	"ORDINALITY":              ORDINALITY,
-	"OUT":                     OUT,
-	"INOUT":                   INOUT,
-	"OUTER":                   OUTER,
-	"OVER":                    OVER,
-	"OVERLAPS":                OVERLAPS,
-	"OVERWRITE":               OVERWRITE,
-	"PACKAGE":                 PACKAGE,
-	"PARTITION":               PARTITION,
-	"PARTITION_BY":            PARTITION_BY,
-	"PERCENT":                 PERCENT,
-	"PIVOT":                   PIVOT,
-	"PLACEHOLDER":             PLACEHOLDER,
-	"POLICY":                  POLICY,
-	"POOL":                    POOL,
-	"POSITIONAL":              POSITIONAL,
-	"PRAGMA":                  PRAGMA,
-	"PREWHERE":                PREWHERE,
-	"PRIMARY_KEY":             PRIMARY_KEY,
-	"PROCEDURE":               PROCEDURE,
-	"PROPERTIES":              PROPERTIES,
-	"PSEUDO_TYPE":             PSEUDO_TYPE,
-	"PUT":                     PUT,
-	"QUALIFY":                 QUALIFY,
-	"QUOTE":                   QUOTE,
-	"QDCOLON":                 QDCOLON,
-	"RANGE":                   RANGE,
-	"RECURSIVE":               RECURSIVE,
-	"REFRESH":                 REFRESH,
-	"RENAME":                  RENAME,
-	"REPLACE":                 REPLACE,
-	"RETURNING":               RETURNING,
-	"REVOKE":                  REVOKE,
-	"REFERENCES":              REFERENCES,
-	"RIGHT":                   RIGHT,
-	"RLIKE":                   RLIKE,
-	"ROLE":                    ROLE,
-	"ROLLBACK":                ROLLBACK,
-	"ROLLUP":                  ROLLUP,
-	"ROW":                     ROW,
-	"ROWS":                    ROWS,
-	"RULE":                    RULE,
-	"SELECT":                  SELECT,
-	"SEMI":                    SEMI,
-	"SEPARATOR":               SEPARATOR,
-	"SEQUENCE":                SEQUENCE,
-	"SERDE_PROPERTIES":        SERDE_PROPERTIES,
-	"SET":                     SET,
-	"SETTINGS":                SETTINGS,
-	"SHOW":                    SHOW,
-	"SIMILAR_TO":              SIMILAR_TO,
-	"SOME":                    SOME,
-	"SORT_BY":                 SORT_BY,
-	"SOUNDS_LIKE":             SOUNDS_LIKE,
-	"SQL_SECURITY":            SQL_SECURITY,
-	"START_WITH":              START_WITH,
-	"STORAGE_INTEGRATION":     STORAGE_INTEGRATION,
-	"STRAIGHT_JOIN":           STRAIGHT_JOIN,
-	"STRUCT":                  STRUCT,
-	"SUMMARIZE":               SUMMARIZE,
-	"TABLE_SAMPLE":            TABLE_SAMPLE,
-	"TAG":                     TAG,
-	"TEMPORARY":               TEMPORARY,
-	"TOP":                     TOP,
-	"THEN":                    THEN,
-	"TRUE":                    TRUE,
-	"TRUNCATE":                TRUNCATE,
-	"TRIGGER":                 TRIGGER,
-	"TYPE":                    TYPE,
-	"UNCACHE":                 UNCACHE,
-	"UNION":                   UNION,
-	"UNNEST":                  UNNEST,
-	"UNPIVOT":                 UNPIVOT,
-	"UPDATE":                  UPDATE,
-	"USE":                     USE,
-	"USING":                   USING,
-	"VALUES":                  VALUES,
-	"VARIADIC":                VARIADIC,
-	"VIEW":                    VIEW,
-	"SEMANTIC_VIEW":           SEMANTIC_VIEW,
-	"VOLATILE":                VOLATILE,
-	"VOLUME":                  VOLUME,
-	"WHEN":                    WHEN,
-	"WHERE":                   WHERE,
-	"WINDOW":                  WINDOW,
-	"WITH":                    WITH,
-	"UNIQUE":                  UNIQUE,
-	"UTC_DATE":                UTC_DATE,
-	"UTC_TIME":                UTC_TIME,
-	"UTC_TIMESTAMP":           UTC_TIMESTAMP,
-	"VERSION_SNAPSHOT":        VERSION_SNAPSHOT,
-	"TIMESTAMP_SNAPSHOT":      TIMESTAMP_SNAPSHOT,
-	"OPTION":                  OPTION,
-	"SINK":                    SINK,
-	"SOURCE":                  SOURCE,
-	"ANALYZE":                 ANALYZE,
-	"NAMESPACE":               NAMESPACE,
-	"EXPORT":                  EXPORT,
-	"HIVE_TOKEN_STREAM":       HIVE_TOKEN_STREAM,
-	"SENTINEL":                SENTINEL,
+	"TDIGEST": TDIGEST,
+	"UNKNOWN": UNKNOWN,
+	"VECTOR": VECTOR,
+	"DYNAMIC": DYNAMIC,
+	"VOID": VOID,
+	"ALIAS": ALIAS,
+	"ALTER": ALTER,
+	"ALL": ALL,
+	"ANTI": ANTI,
+	"ANY": ANY,
+	"APPLY": APPLY,
+	"ARRAY": ARRAY,
+	"ASC": ASC,
+	"ASOF": ASOF,
+	"ATTACH": ATTACH,
+	"AUTO_INCREMENT": AUTO_INCREMENT,
+	"BEGIN": BEGIN,
+	"BETWEEN": BETWEEN,
+	"BULK_COLLECT_INTO": BULK_COLLECT_INTO,
+	"CACHE": CACHE,
+	"CASE": CASE,
+	"CHARACTER_SET": CHARACTER_SET,
+	"CLUSTER_BY": CLUSTER_BY,
+	"COLLATE": COLLATE,
+	"COMMAND": COMMAND,
+	"COMMENT": COMMENT,
+	"COMMIT": COMMIT,
+	"CONNECT_BY": CONNECT_BY,
+	"CONSTRAINT": CONSTRAINT,
+	"COPY": COPY,
+	"CREATE": CREATE,
+	"CROSS": CROSS,
+	"CUBE": CUBE,
+	"CURRENT_DATE": CURRENT_DATE,
+	"CURRENT_DATETIME": CURRENT_DATETIME,
+	"CURRENT_SCHEMA": CURRENT_SCHEMA,
+	"CURRENT_TIME": CURRENT_TIME,
+	"CURRENT_TIMESTAMP": CURRENT_TIMESTAMP,
+	"CURRENT_USER": CURRENT_USER,
+	"CURRENT_USER_ID": CURRENT_USER_ID,
+	"CURRENT_ROLE": CURRENT_ROLE,
+	"CURRENT_CATALOG": CURRENT_CATALOG,
+	"DECLARE": DECLARE,
+	"DEFAULT": DEFAULT,
+	"DELETE": DELETE,
+	"DESC": DESC,
+	"DESCRIBE": DESCRIBE,
+	"DETACH": DETACH,
+	"DICTIONARY": DICTIONARY,
+	"DISTINCT": DISTINCT,
+	"DISTRIBUTE_BY": DISTRIBUTE_BY,
+	"DIV": DIV,
+	"DROP": DROP,
+	"ELSE": ELSE,
+	"END": END,
+	"ESCAPE": ESCAPE,
+	"EXCEPT": EXCEPT,
+	"EXECUTE": EXECUTE,
+	"EXISTS": EXISTS,
+	"FALSE": FALSE,
+	"FETCH": FETCH,
+	"FILE": FILE,
+	"FILE_FORMAT": FILE_FORMAT,
+	"FILTER": FILTER,
+	"FINAL": FINAL,
+	"FIRST": FIRST,
+	"FOR": FOR,
+	"FORCE": FORCE,
+	"FOREIGN_KEY": FOREIGN_KEY,
+	"FORMAT": FORMAT,
+	"FROM": FROM,
+	"FULL": FULL,
+	"FUNCTION": FUNCTION,
+	"GET": GET,
+	"GLOB": GLOB,
+	"GLOBAL": GLOBAL,
+	"GRANT": GRANT,
+	"GROUP_BY": GROUP_BY,
+	"GROUPING_SETS": GROUPING_SETS,
+	"HAVING": HAVING,
+	"HINT": HINT,
+	"IGNORE": IGNORE,
+	"ILIKE": ILIKE,
+	"IN": IN,
+	"INDEX": INDEX,
+	"INDEXED_BY": INDEXED_BY,
+	"INNER": INNER,
+	"INSERT": INSERT,
+	"INSTALL": INSTALL,
+	"INTEGRATION": INTEGRATION,
+	"INTERSECT": INTERSECT,
+	"INTERVAL": INTERVAL,
+	"INTO": INTO,
+	"INTRODUCER": INTRODUCER,
+	"IRLIKE": IRLIKE,
+	"IS": IS,
+	"ISNULL": ISNULL,
+	"JOIN": JOIN,
+	"JOIN_MARKER": JOIN_MARKER,
+	"KEEP": KEEP,
+	"KEY": KEY,
+	"KILL": KILL,
+	"LANGUAGE": LANGUAGE,
+	"LATERAL": LATERAL,
+	"LEFT": LEFT,
+	"LIKE": LIKE,
+	"LIMIT": LIMIT,
+	"LIST": LIST,
+	"LOAD": LOAD,
+	"LOCK": LOCK,
+	"MAP": MAP,
+	"MATCH": MATCH,
+	"MATCH_CONDITION": MATCH_CONDITION,
+	"MATCH_RECOGNIZE": MATCH_RECOGNIZE,
+	"MEMBER_OF": MEMBER_OF,
+	"MERGE": MERGE,
+	"MOD": MOD,
+	"MODEL": MODEL,
+	"NATURAL": NATURAL,
+	"NEXT": NEXT,
+	"NOTHING": NOTHING,
+	"NOTNULL": NOTNULL,
+	"NULL": NULL,
+	"OBJECT_IDENTIFIER": OBJECT_IDENTIFIER,
+	"OFFSET": OFFSET,
+	"ON": ON,
+	"ONLY": ONLY,
+	"OPERATOR": OPERATOR,
+	"ORDER_BY": ORDER_BY,
+	"ORDER_SIBLINGS_BY": ORDER_SIBLINGS_BY,
+	"ORDERED": ORDERED,
+	"ORDINALITY": ORDINALITY,
+	"OUT": OUT,
+	"INOUT": INOUT,
+	"OUTER": OUTER,
+	"OVER": OVER,
+	"OVERLAPS": OVERLAPS,
+	"OVERWRITE": OVERWRITE,
+	"PACKAGE": PACKAGE,
+	"PARTITION": PARTITION,
+	"PARTITION_BY": PARTITION_BY,
+	"PERCENT": PERCENT,
+	"PIVOT": PIVOT,
+	"PLACEHOLDER": PLACEHOLDER,
+	"POLICY": POLICY,
+	"POOL": POOL,
+	"POSITIONAL": POSITIONAL,
+	"PRAGMA": PRAGMA,
+	"PREWHERE": PREWHERE,
+	"PRIMARY_KEY": PRIMARY_KEY,
+	"PROCEDURE": PROCEDURE,
+	"PROPERTIES": PROPERTIES,
+	"PSEUDO_TYPE": PSEUDO_TYPE,
+	"PUT": PUT,
+	"QUALIFY": QUALIFY,
+	"QUOTE": QUOTE,
+	"QDCOLON": QDCOLON,
+	"RANGE": RANGE,
+	"RECURSIVE": RECURSIVE,
+	"REFRESH": REFRESH,
+	"RENAME": RENAME,
+	"REPLACE": REPLACE,
+	"RETURNING": RETURNING,
+	"REVOKE": REVOKE,
+	"REFERENCES": REFERENCES,
+	"RIGHT": RIGHT,
+	"RLIKE": RLIKE,
+	"ROLE": ROLE,
+	"ROLLBACK": ROLLBACK,
+	"ROLLUP": ROLLUP,
+	"ROW": ROW,
+	"ROWS": ROWS,
+	"RULE": RULE,
+	"SELECT": SELECT,
+	"SEMI": SEMI,
+	"SEPARATOR": SEPARATOR,
+	"SEQUENCE": SEQUENCE,
+	"SERDE_PROPERTIES": SERDE_PROPERTIES,
+	"SET": SET,
+	"SETTINGS": SETTINGS,
+	"SHOW": SHOW,
+	"SIMILAR_TO": SIMILAR_TO,
+	"SOME": SOME,
+	"SORT_BY": SORT_BY,
+	"SOUNDS_LIKE": SOUNDS_LIKE,
+	"SQL_SECURITY": SQL_SECURITY,
+	"START_WITH": START_WITH,
+	"STORAGE_INTEGRATION": STORAGE_INTEGRATION,
+	"STRAIGHT_JOIN": STRAIGHT_JOIN,
+	"STRUCT": STRUCT,
+	"SUMMARIZE": SUMMARIZE,
+	"TABLE_SAMPLE": TABLE_SAMPLE,
+	"TAG": TAG,
+	"TEMPORARY": TEMPORARY,
+	"TOP": TOP,
+	"THEN": THEN,
+	"TRUE": TRUE,
+	"TRUNCATE": TRUNCATE,
+	"TRIGGER": TRIGGER,
+	"TYPE": TYPE,
+	"UNCACHE": UNCACHE,
+	"UNION": UNION,
+	"UNNEST": UNNEST,
+	"UNPIVOT": UNPIVOT,
+	"UPDATE": UPDATE,
+	"USE": USE,
+	"USING": USING,
+	"VALUES": VALUES,
+	"VARIADIC": VARIADIC,
+	"VIEW": VIEW,
+	"SEMANTIC_VIEW": SEMANTIC_VIEW,
+	"VOLATILE": VOLATILE,
+	"VOLUME": VOLUME,
+	"WHEN": WHEN,
+	"WHERE": WHERE,
+	"WINDOW": WINDOW,
+	"WITH": WITH,
+	"UNIQUE": UNIQUE,
+	"UTC_DATE": UTC_DATE,
+	"UTC_TIME": UTC_TIME,
+	"UTC_TIMESTAMP": UTC_TIMESTAMP,
+	"VERSION_SNAPSHOT": VERSION_SNAPSHOT,
+	"TIMESTAMP_SNAPSHOT": TIMESTAMP_SNAPSHOT,
+	"OPTION": OPTION,
+	"SINK": SINK,
+	"SOURCE": SOURCE,
+	"ANALYZE": ANALYZE,
+	"NAMESPACE": NAMESPACE,
+	"EXPORT": EXPORT,
+	"HIVE_TOKEN_STREAM": HIVE_TOKEN_STREAM,
+	"SENTINEL": SENTINEL,
 }
