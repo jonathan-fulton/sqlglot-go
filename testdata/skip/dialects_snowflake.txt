@@ -5,12 +5,9 @@ CREATE TABLE t (x DECFLOAT) -> duckdb
 SELECT ADD_MONTHS('2016-05-15'::DATE, -2.3) -> duckdb
 SELECT BITSHIFTLEFT(X'002A'::BINARY, 1) -> duckdb
 SELECT BITSHIFTRIGHT(X'002A'::BINARY, 1) -> duckdb
-SELECT BOOLAND_AGG(c1), BOOLAND_AGG(c2) FROM test -> oracle
-SELECT BOOLOR_AGG(c1), BOOLOR_AGG(c2) FROM test -> oracle
 SELECT CAST(1.5 AS DECFLOAT) -> duckdb
 SELECT GET([4, 5, 6], 1) -> duckdb
 SELECT GET(v, 'field') -> duckdb
-SELECT PARSE_JSON('{"fruit":"banana"}'):fruit -> tsql
 SELECT RANDOM() -> duckdb
 SELECT RANDOM(123) -> duckdb
 SELECT RANDSTR(10, RANDOM()) -> duckdb
@@ -19,16 +16,6 @@ SELECT TO_ARRAY(['test']) -> spark
 SELECT TO_TIMESTAMP(16599817290000, 4) -> spark
 SELECT TO_TIMESTAMP(1659981729000000000, 9) -> spark
 SELECT To_BOOLEAN('T') -> duckdb
-SQUARE(x) -> teradata
-TO_CHAR(x, y) -> oracle
-TO_CHAR(x, y) -> teradata
-TRUNC(3.14159) -> tsql
 TRUNC(3.14159, 2) -> duckdb
-TRUNC(3.14159, 2) -> tsql
 TRUNC(4.603, 2) -> duckdb
 TRY_TO_BOOLEAN('true') -> duckdb
-WITH vartab(v) AS (select parse_json('[{"attr": [{"name": "banana"}]}]')) SELECT GET_PATH(v, '[0].attr[0].name') FROM vartab -> tsql
-WITH vartab(v) AS (select parse_json('{"attr": [{"name": "banana"}]}')) SELECT GET_PATH(v, 'attr[0].name') FROM vartab -> tsql
-oracle -> POWER(x, 2)
-oracle -> TRUNC(price, 2)
-tsql -> POWER(x, 2)

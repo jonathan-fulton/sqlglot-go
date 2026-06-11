@@ -1,3 +1,0 @@
-# pending: known-failing cases for dialects/hive (one key per line; shrink only)
-DATE_ADD('2020-01-01', 1) -> tsql
-DATE_SUB('2020-01-01', 1) -> tsql

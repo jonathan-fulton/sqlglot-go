@@ -1,5 +1,4 @@
 # pending: known-failing cases for dialects/bigquery (one key per line; shrink only)
-CURRENT_TIMESTAMP() -> tsql
 DECLARE x BIGDECIMAL(76, 38) -> duckdb
 DECLARE x BIGNUMERIC(76, 38) -> duckdb
 SELECT * FROM UNNEST(ARRAY<STRUCT<device_id INT64, time DATETIME, signal INT64, state STRING>>[STRUCT(1, DATETIME '2023-11-01 09:34:01', 74, 'INACTIVE'),STRUCT(4, DATETIME '2023-11-01 09:38:01', 80, 'ACTIVE')]) -> duckdb
@@ -9,8 +8,6 @@ SELECT BIGDECIMAL '1' -> duckdb
 SELECT BIGNUMERIC '1' -> duckdb
 SELECT CAST(1 AS BIGDECIMAL) -> duckdb
 SELECT CAST(1 AS BIGNUMERIC) -> duckdb
-SELECT LAST_DAY(CAST('2008-11-25' AS DATE), MONTH) -> tsql
-SELECT TIME(15, 30, 00) -> tsql
 TIMESTAMP(x) -> duckdb
 TIMESTAMP(x) -> presto
 TIMESTAMP(x) -> snowflake

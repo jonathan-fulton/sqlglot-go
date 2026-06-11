@@ -1,3 +1,0 @@
-# pending: known-failing cases for dialects/postgres (one key per line; shrink only)
-JSON_EXTRACT_PATH('{"f2":{"f3":1},"f4":{"f5":99,"f6":"foo"}}','f4') -> tsql
-tsql -> SELECT CURRENT_TIMESTAMP + INTERVAL '-3 MONTH'

@@ -1,3 +1,0 @@
-# pending: known-failing cases for dialects/teradata (one key per line; shrink only)
-CAST('1992-01' AS DATE FORMAT 'YYYY-DD') -> databricks
-CAST('1992-01' AS DATE FORMAT 'YYYY-DD') -> spark

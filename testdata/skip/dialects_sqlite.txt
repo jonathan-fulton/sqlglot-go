@@ -1,2 +1,0 @@
-# pending: known-failing cases for dialects/sqlite (one key per line; shrink only)
-UNICODE(x) -> oracle

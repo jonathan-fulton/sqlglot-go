@@ -1,7 +1,0 @@
-# pending: known-failing cases for dialects/redshift (one key per line; shrink only)
-SELECT ADD_MONTHS('2008-03-31', 1) -> tsql
-SELECT DATEADD(month, 18, '2008-02-28') -> tsql
-SELECT DATEDIFF(week, '2009-01-01', '2009-12-31') -> tsql
-SELECT DISTINCT ON (a) a, b FROM x ORDER BY c DESC -> oracle
-SELECT DISTINCT ON (a) a, b FROM x ORDER BY c DESC -> teradata
-SELECT DISTINCT ON (a) a, b FROM x ORDER BY c DESC -> tsql

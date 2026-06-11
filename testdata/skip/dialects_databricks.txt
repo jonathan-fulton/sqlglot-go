@@ -1,4 +1,0 @@
-# pending: known-failing cases for dialects/databricks (one key per line; shrink only)
-SELECT DATEADD(year, 1, '2020-01-01') -> tsql
-SELECT DATEDIFF(year, 'start', 'end') -> tsql
-SELECT DATE_ADD('2020-01-01', 1) -> tsql

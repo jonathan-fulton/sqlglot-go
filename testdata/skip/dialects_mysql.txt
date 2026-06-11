@@ -1,19 +1,9 @@
 # pending: known-failing cases for dialects/mysql (one key per line; shrink only)
-CHAR(10) -> tsql
-GROUP_CONCAT(DISTINCT a, b, c ORDER BY d SEPARATOR '') -> tsql
-GROUP_CONCAT(DISTINCT a, b, c SEPARATOR '') -> tsql
-GROUP_CONCAT(DISTINCT x ORDER BY y DESC SEPARATOR '') -> tsql
-GROUP_CONCAT(DISTINCT x ORDER BY y DESC) -> tsql
-GROUP_CONCAT(a, b, c ORDER BY d SEPARATOR '') -> tsql
-GROUP_CONCAT(a, b, c SEPARATOR '') -> tsql
-GROUP_CONCAT(a, b, c SEPARATOR ',') -> tsql
-GROUP_CONCAT(x ORDER BY y SEPARATOR z) -> tsql
 SELECT * FROM test LIMIT 0 + 1, 0 + 1 -> bigquery
 SELECT * FROM test LIMIT 0 + 1, 0 + 1 -> mysql
 SELECT * FROM test LIMIT 0 + 1, 0 + 1 -> presto
 SELECT * FROM test LIMIT 0 + 1, 0 + 1 -> snowflake
 SELECT * FROM test LIMIT 0 + 1, 0 + 1 -> trino
-TRUNCATE(3.14159, 2) -> tsql
 postgres -> SELECT * FROM t1 LEFT OUTER JOIN t2 ON t1.x = t2.x UNION ALL SELECT * FROM t1 RIGHT OUTER JOIN t2 ON t1.x = t2.x WHERE NOT EXISTS(SELECT 1 FROM t1 WHERE t1.x = t2.x)
 postgres -> SELECT * FROM t1 LEFT OUTER JOIN t2 USING (x) UNION ALL SELECT * FROM t1 RIGHT OUTER JOIN t2 USING (x) WHERE NOT EXISTS(SELECT 1 FROM t1 WHERE t1.x = t2.x)
 postgres -> SELECT * FROM t1 LEFT OUTER JOIN t2 USING (x, y) UNION ALL SELECT * FROM t1 RIGHT OUTER JOIN t2 USING (x, y) WHERE NOT EXISTS(SELECT 1 FROM t1 WHERE t1.x = t2.x AND t1.y = t2.y)

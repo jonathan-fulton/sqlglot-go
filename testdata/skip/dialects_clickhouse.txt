@@ -1,2 +1,0 @@
-# pending: known-failing cases for dialects/clickhouse (one key per line; shrink only)
-oracle -> SELECT CAST(STR_TO_DATE(SUBSTRING(a.eta, 1, 10), '%Y-%m-%d') AS Nullable(DATE))

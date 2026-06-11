@@ -1,12 +1,5 @@
 # pending: known-failing cases for dialects/duckdb (one key per line; shrink only)
-ALTER TABLE "db"."t1" RENAME TO "db"."t2" -> tsql
-ALTER TABLE db.t1 RENAME TO db.t2 -> tsql
-ARRAY_TO_STRING(arr, delim) -> tsql
 COUNT_IF(x) -> duckdb, version=1.0
-SELECT * FROM t1 ANTI JOIN t2 ON t1.x = t2.x -> teradata
-SELECT * FROM t1 ANTI JOIN t2 ON t1.x = t2.x -> tsql
-SELECT * FROM t1 SEMI JOIN t2 ON t1.x = t2.x -> teradata
-SELECT * FROM t1 SEMI JOIN t2 ON t1.x = t2.x -> tsql
 SELECT CONCAT(COALESCE(['abc'], []), ['bcg']) -> spark
 SELECT RANGE(1, 1) -> spark
 SELECT RANGE(1, 2) -> spark
@@ -14,7 +7,6 @@ SELECT RANGE(1, 5) -> spark
 SELECT RANGE(1, 5, 2) -> spark
 SELECT RANGE(5, 1, -1) -> spark
 SELECT RANGE(5, 1, 0) -> spark
-SELECT STRFTIME(CAST('2020-01-01' AS TIMESTAMP), CONCAT('%Y', '%m')) -> tsql
 WITH t AS (SELECT 2 AS c) SELECT RANGE(1, c) FROM t -> spark
 WITH t AS (SELECT 5 AS c) SELECT RANGE(1, c) FROM t -> spark
 WITH t AS (SELECT i, i * i * i * i * i AS i5 FROM RANGE(1, 5) t(i)) SELECT * FROM t -> sqlite

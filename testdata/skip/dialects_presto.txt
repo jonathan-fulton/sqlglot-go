@@ -1,3 +1,0 @@
-# pending: known-failing cases for dialects/presto (one key per line; shrink only)
-STRPOS(haystack, needle, occurrence) -> oracle
-STRPOS(haystack, needle, occurrence) -> teradata

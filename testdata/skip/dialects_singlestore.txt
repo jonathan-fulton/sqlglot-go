@@ -1,4 +1,0 @@
-# pending: known-failing cases for dialects/singlestore (one key per line; shrink only)
-oracle -> SELECT JSON_AGG(name ORDER BY id ASC NULLS LAST, name DESC NULLS FIRST) FROM t
-oracle -> SELECT JSON_BUILD_ARRAY(id, name) FROM t
-oracle -> SELECT JSON_MATCH_ANY_EXISTS('{"a":1}', 'a')
