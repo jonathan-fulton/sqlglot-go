@@ -401,6 +401,7 @@ def gen_dialect_flags() -> None:
                 strdicts.append(name)
 
     lines = [HEADER, "package dialect\n"]
+    lines.append('import "github.com/jonathanfulton/sqlglot-go/exp"\n')
     lines.append("// Flags holds per-dialect feature flags, mirroring Python Dialect class attrs.")
     lines.append("type Flags struct {")
     for n in bools:
@@ -415,6 +416,11 @@ def gen_dialect_flags() -> None:
         lines.append(f"\t{camel(n)} map[string]bool")
     for n in strdicts:
         lines.append(f"\t{camel(n)} map[string]string")
+    # Explicitly-handled DType-valued attrs (skipped by the generic groups
+    # above): DEFAULT_NULL_TYPE is an exp.DType enum and COERCES_TO maps
+    # exp.DType to sets of exp.DType.
+    lines.append("\tDefaultNullType exp.DType")
+    lines.append("\tCoercesTo map[exp.DType]map[exp.DType]bool")
     lines.append("}\n")
 
     lines.append("// flagsByDialect holds the resolved flags per dialect name.")
@@ -453,6 +459,17 @@ def gen_dialect_flags() -> None:
                     f"{go_string(k)}: {go_string(x)}, " for k, x in sorted_items(v)
                 )
                 lines.append(f"\t\t{camel(n)}: map[string]string{{{rows}}},")
+        lines.append(f"\t\tDefaultNullType: exp.DType{d.DEFAULT_NULL_TYPE.name},")
+        coerces_to = getattr(d, "COERCES_TO")
+        if coerces_to:
+            lines.append("\t\tCoercesTo: map[exp.DType]map[exp.DType]bool{")
+            for k in sorted(coerces_to, key=lambda x: x.name):
+                targets = coerces_to[k]
+                rows = "".join(
+                    f"exp.DType{x.name}: true, " for x in sorted(targets, key=lambda x: x.name)
+                )
+                lines.append(f"\t\t\texp.DType{k.name}: {{{rows}}},")
+            lines.append("\t\t},")
         lines.append("\t},")
     lines.append("}\n")
     lines.append("func ptr(s string) *string { return &s }\n")

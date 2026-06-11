@@ -28,6 +28,10 @@ func (k Kind) Key() string {
 // KindByName resolves a Python class qualname to its Kind (0 if unknown).
 func KindByName(name string) Kind { return kindByName[name] }
 
+// NumKinds returns the number of generated kinds; valid kinds are
+// 1..NumKinds. It supports Go ports of Python's helper.subclasses scans.
+func NumKinds() int { return int(numKinds) }
+
 // ArgType describes one declared argument of a kind.
 type ArgType struct {
 	Name     string

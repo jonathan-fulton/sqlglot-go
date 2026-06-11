@@ -32,16 +32,9 @@ BEGIN TRANSACTION transaction_name WITH MARK 'description'
 CASE WHEN TRUE THEN 'y' WHEN FALSE THEN 'n' ELSE NULL END -> tsql
 CASE WHEN a IN (TRUE) THEN 'y' ELSE 'n' END -> tsql
 CASE WHEN a NOT IN (FALSE) THEN 'y' ELSE 'n' END -> tsql
-CAST(x AS DATETIME2(6)) -> hive
 CAST(x AS int) OR y
-CAST(x as FLOAT(32)) -> hive
-CAST(x as FLOAT(36)) -> hive
-CAST(x as FLOAT(6)) -> hive
-CAST(x as FLOAT(64)) -> spark
-CAST(x as FLOAT(99)) -> hive
 CAST(x as MONEY) -> spark
 CAST(x as SMALLMONEY) -> spark
-CAST(x as TIME(4)) -> spark
 CEILING(2)
 CHARINDEX('sub', 'testsubstring') -> spark
 CHARINDEX('sub', 'testsubstring') -> tsql
@@ -136,7 +129,6 @@ CREATE TABLE db.t1 (a INTEGER, b INTEGER, CONSTRAINT c PRIMARY KEY (a DESC, b))
 CREATE TABLE db.t1 (a INTEGER, b VARCHAR(50), CONSTRAINT c PRIMARY KEY (a DESC))
 CREATE TABLE schema.table AS SELECT a, id FROM (SELECT a, (SELECT id FROM tb ORDER BY t DESC LIMIT 1) as id FROM tbl) AS _subquery
 CREATE TABLE tbl (id INTEGER NOT NULL IDENTITY(10, 1) PRIMARY KEY) -> databricks
-CREATE TABLE test_table([ID] [BIGINT] NOT NULL,[EffectiveFrom] [DATETIME2] (3) NOT NULL) -> spark
 CREATE TABLE x ( A INTEGER NOT NULL, B INTEGER NULL ) -> hive
 CREATE TABLE x ( A INTEGER NOT NULL, B INTEGER NULL ) -> hive
 CREATE TABLE x (CONSTRAINT "pk_mytable" UNIQUE NONCLUSTERED (a DESC)) ON b (c)
@@ -420,7 +412,6 @@ SELECT @x -> databricks
 SELECT @x -> hive
 SELECT @x -> spark
 SELECT ATN2(x, y)
-SELECT CAST((SELECT x FROM y) AS VARCHAR) AS test -> spark
 SELECT CAST(SUBSTRING('ABCD~1234', CHARINDEX('~', 'ABCD~1234') + 1, LEN('ABCD~1234')) AS BIGINT)
 SELECT CONVERT(DATETIME, '2006-04-25T15:50:59.997', 126) -> duckdb
 SELECT CONVERT(DATETIME, '2006-04-25T15:50:59.997', 126) -> tsql
