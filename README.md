@@ -3,7 +3,8 @@
 A Go port of [sqlglot](https://github.com/tobymao/sqlglot) — a no-dependency SQL parser,
 transpiler, and optimizer.
 
-**Status: all 33 dialects and the optimizer core ported.** This port is driven by
+**Status: feature-complete port — tokenizer, parser, generator, all 33 dialects,
+the full optimizer, lineage, and diff.** This port is driven by
 the Python project's test fixtures through a conformance harness; run
 `make conformance` for the live report.
 
@@ -18,7 +19,9 @@ the Python project's test fixtures through a conformance harness; run
 | `sql/identity` | full tokenize→parse→generate roundtrip | **100%** (954/954) |
 | `pretty` | pretty-printer output | **100%** (29/29) |
 | `dialects/*` | 14.7k extracted dialect test cases, all 33 dialects | **99.5%** (71 pending cases recorded in `testdata/skip/`) |
-| `optimizer/*` | per-rule optimizer fixtures (simplify, normalize, qualify cluster, annotate_types/functions) | **100%** (2,500+ cases) |
+| `optimizer/*` | every rule's fixture file + the full optimize() pipeline | **100%** (2,900+ cases, zero skips) |
+| `optimizer/tpc-h`, `tpc-ds` | end-to-end optimize of all TPC-H/TPC-DS queries | **100%** (121/121) |
+| `jsonpath/cts` | JSONPath compliance test suite | **100%** (526/526) |
 
 ## Goals
 
@@ -27,10 +30,11 @@ the Python project's test fixtures through a conformance harness; run
   generated SQL matches Python's output byte-for-byte on the shared corpus.
 - Zero runtime dependencies.
 
-## Non-goals (initially)
+## Non-goals
 
 - The Python `executor/` and `planner.py` (a Python SQL engine — use a native Go engine).
 - CLI (`__main__.py`).
+- HTML lineage rendering.
 
 ## Relationship to upstream
 
