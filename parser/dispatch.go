@@ -100,6 +100,7 @@ type Overrides struct {
 	ParseParameter                     func(p *Parser) *exp.Expression
 	ParsePartition                     func(p *Parser) *exp.Expression
 	ParsePartitionAndOrder             func(p *Parser) ([]*exp.Expression, *exp.Expression)
+	ParsePartitionRangeValue           func(p *Parser) *exp.Expression
 	ParsePartitionedBy                 func(p *Parser) *exp.Expression
 	ParsePivotAggregation              func(p *Parser) *exp.Expression
 	ParsePosition                      func(p *Parser, haystackFirst bool) *exp.Expression

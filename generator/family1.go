@@ -1253,12 +1253,18 @@ func (g *Generator) unicodestringSQL(e *exp.Expression) string {
 	}
 
 	if unicodeStart == "" || (escape != nil && !g.settings.SupportsUescape) {
-		substitute := escapeSubstitute
-		if g.settings.UnicodeSubstitute != nil && *g.settings.UnicodeSubstitute != "" {
-			// Python templates use \1 for group references; Go uses ${1}.
-			substitute = strings.ReplaceAll(*g.settings.UnicodeSubstitute, `\1`, "${1}")
+		if g.virtual.UnicodeSubstituteFunc != nil {
+			this = escapePattern.ReplaceAllStringFunc(this, func(m string) string {
+				return g.virtual.UnicodeSubstituteFunc(escapePattern.FindStringSubmatch(m)[1])
+			})
+		} else {
+			substitute := escapeSubstitute
+			if g.settings.UnicodeSubstitute != nil && *g.settings.UnicodeSubstitute != "" {
+				// Python templates use \1 for group references; Go uses ${1}.
+				substitute = strings.ReplaceAll(*g.settings.UnicodeSubstitute, `\1`, "${1}")
+			}
+			this = escapePattern.ReplaceAllString(this, substitute)
 		}
-		this = escapePattern.ReplaceAllString(this, substitute)
 	}
 
 	return leftQuote + this + rightQuote + escapeSQL

@@ -780,7 +780,12 @@ func (p *Parser) parseFunctionCall(anonymous, optionalParens, anyToken bool) *ex
 		if knownFunction {
 			var fn *exp.Expression
 			if isCustom {
+				p.builderArgsOverride = nil
 				fn = p.customFunctionBuilder(upper, argsList)
+				if p.builderArgsOverride != nil {
+					argsList = p.builderArgsOverride
+					p.builderArgsOverride = nil
+				}
 			} else {
 				fn = exp.FromArgList(functionKind, argsList)
 			}

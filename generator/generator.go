@@ -66,6 +66,11 @@ type GenVirtual struct {
 	// (nil = base exp.SAFE_IDENTIFIER_RE behavior).
 	SafeJSONPathKey func(name string) bool
 
+	// UnicodeSubstituteFunc mirrors per-dialect *callable* UNICODE_SUBSTITUTE
+	// overrides (SingleStore): it maps a unicode escape's hex digits to the
+	// replacement text. Nil = the string-template substitute from settings.
+	UnicodeSubstituteFunc func(hexDigits string) string
+
 	// Dialect-level overrides (Python Dialect subclass methods).
 	CanQuote func(g *Generator, identifier *exp.Expression, identify string) bool
 
