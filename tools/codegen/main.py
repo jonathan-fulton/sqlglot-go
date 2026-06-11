@@ -669,6 +669,9 @@ def main() -> None:
     gen_expressions()
     gen_dialect_flags()
     gen_parser_settings()
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    from gen_generator import gen_generator_settings
+    gen_generator_settings()
 
 
 if __name__ == "__main__":
