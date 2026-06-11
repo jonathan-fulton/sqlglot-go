@@ -1581,18 +1581,18 @@ func init() {
 			tokens.SHOW: snowflakeParseShow,
 		},
 
-		PropertyParsers: map[string]func(p *Parser) *exp.Expression{
-			"CREDENTIALS": snowflakeParseCredentialsProperty,
-			"FILE_FORMAT": snowflakeParseFileFormatProperty,
-			"LOCATION":    snowflakeParseLocationProperty,
-			"ROW": func(p *Parser) *exp.Expression {
+		PropertyParsers: map[string]func(p *Parser) any{
+			"CREDENTIALS": func(p *Parser) any { return snowflakeParseCredentialsProperty(p) },
+			"FILE_FORMAT": func(p *Parser) any { return snowflakeParseFileFormatProperty(p) },
+			"LOCATION":    func(p *Parser) any { return snowflakeParseLocationProperty(p) },
+			"ROW": func(p *Parser) any {
 				if p.matchTextSeq("ACCESS", "POLICY") {
 					return snowflakeParseRowAccessPolicy(p)
 				}
 				return p.parseRow()
 			},
-			"TAG": snowflakeParseTag,
-			"USING": func(p *Parser) *exp.Expression {
+			"TAG": func(p *Parser) any { return snowflakeParseTag(p) },
+			"USING": func(p *Parser) any {
 				if p.matchTextSeq("TEMPLATE") {
 					return p.expr(exp.New(exp.UsingTemplateProperty, "this", p.parseStatement()))
 				}
