@@ -3,8 +3,8 @@
 A Go port of [sqlglot](https://github.com/tobymao/sqlglot) — a no-dependency SQL parser,
 transpiler, and optimizer.
 
-**Status: base dialect complete; per-dialect overrides in progress.** This port is
-driven by the Python project's test fixtures through a conformance harness; run
+**Status: all 33 dialects and the optimizer core ported.** This port is driven by
+the Python project's test fixtures through a conformance harness; run
 `make conformance` for the live report.
 
 ## Conformance (vs. pinned Python sqlglot)
@@ -17,9 +17,8 @@ driven by the Python project's test fixtures through a conformance harness; run
 | `gen/identity` | golden AST → generate == Python's SQL | **100%** (954/954) |
 | `sql/identity` | full tokenize→parse→generate roundtrip | **100%** (954/954) |
 | `pretty` | pretty-printer output | **100%** (29/29) |
-| `dialects/*` | 13.4k extracted dialect test cases | ~50% pass; failures are in
-  per-dialect parser/generator *function* overrides (Phase 6/7) and recorded in
-  `testdata/skip/` (skip lists only shrink) |
+| `dialects/*` | 14.7k extracted dialect test cases, all 33 dialects | **99.5%** (71 pending cases recorded in `testdata/skip/`) |
+| `optimizer/*` | per-rule optimizer fixtures (simplify, normalize, qualify cluster, annotate_types/functions) | **100%** (2,500+ cases) |
 
 ## Goals
 
