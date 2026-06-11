@@ -1,86 +1,19 @@
 # pending: known-failing cases for dialects/postgres (one key per line; shrink only)
- -> SELECT DATE_PART('epoch', CAST('2023-01-04 04:05:06.789' AS TIMESTAMP))
- -> VAR_POP(x)
- -> x #> 'y'
- -> x #>> 'y'
-'[1,2,3]'::json->2
-'[1,2,3]'::json->>2
-'{"a":1,"b":2}'::json->'b' -> postgres
 '{"a":1,"b":2}'::json->'b' -> redshift
-'{"a":1,"b":2}'::json->>'b'
-'{"a":[1,2,3],"b":[4,5,6]}'::json#>'{a,2}'
-'{"a":[1,2,3],"b":[4,5,6]}'::json#>>'{a,2}'
-'{"x": {"y": 1}}'::json->'x'->'y'
 1 / DIV(4, 2) -> bigquery
 1 / DIV(4, 2) -> duckdb
-1 / DIV(4, 2) -> sqlite
-1::"udt"
-ALTER TABLE t1 SET (fillfactor = 5, autovacuum_enabled = TRUE)
-ALTER TABLE t1 SET ACCESS METHOD method
-ALTER TABLE t1 SET LOGGED
-ALTER TABLE t1 SET TABLESPACE tablespace
-ALTER TABLE t1 SET UNLOGGED
-ALTER TABLE t1 SET WITHOUT CLUSTER
-ALTER TABLE t1 SET WITHOUT OIDS
-ARRAY[1, 2, 3] && ARRAY[1, 2]
-ARRAY[x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x,x]
 BEGIN -> presto
 BEGIN -> trino
-CAST(5 AS "MyCatalog"."MySchema"."MyType")
-CAST(5 AS "MySchema"."MyType")
-CAST(5 AS "MyType")
-CAST(5 AS MySchema."MyType")
 CAST(DIV(4, 2) AS DECIMAL(5, 3)) -> duckdb
-CAST(DIV(4, 2) AS DECIMAL(5, 3)) -> postgres
-CREATE FUNCTION foo(IN a INT DEFAULT 0, OUT b INT)
-CREATE FUNCTION foo(IN a INT)
-CREATE FUNCTION foo(INOUT a INT)
-CREATE FUNCTION foo(INOUT y VARCHAR DEFAULT 'test')
-CREATE FUNCTION foo(OUT a INT)
-CREATE FUNCTION foo(OUT result INT, IN input INT DEFAULT 10)
-CREATE FUNCTION foo(OUT x INT DEFAULT 5)
-CREATE FUNCTION foo(VARIADIC a INT[])
-CREATE FUNCTION foo(VARIADIC args INT[] DEFAULT ARRAY[]::INT[]) -> postgres
-CREATE FUNCTION foo(a INT, OUT b INT, INOUT c VARCHAR, VARIADIC d INT[])
-CREATE FUNCTION foo(variadic INT[])
-CREATE FUNCTION x(INT) RETURNS INT SET search_path = 'public'
-CREATE FUNCTION x(INT) RETURNS INT SET search_path TO 'public'
-CREATE OR REPLACE FUNCTION foo(INOUT id UUID)
-CREATE OR REPLACE FUNCTION foo(id UUID, OUT created_at TIMESTAMPTZ)
-CREATE TABLE cities_ab PARTITION OF cities (CONSTRAINT city_id_nonzero CHECK (city_id <> 0)) FOR VALUES IN ('a', 'b') PARTITION BY RANGE(population)
-CREATE TABLE t (col INT[3])
-CREATE TABLE t (col INT[3][5])
-CREATE TABLE t (col integer ARRAY)
-CREATE TABLE t (col integer ARRAY[3])
-CREATE TABLE tbl (col UUID UNIQUE DEFAULT GEN_RANDOM_UUID())
-CREATE TABLE tbl (col_a INT GENERATED ALWAYS AS (1 + 2) STORED)
-CREATE TABLE tbl (col_a INTERVAL GENERATED ALWAYS AS (a - b) STORED)
-CREATE TABLE test (elems JSONB[])
-CREATE TABLE test (foo INT) PARTITION BY HASH(foo)
-CREATE TABLE test (foo VARCHAR(64)[])
-CREATE TABLE test (x TIMESTAMP WITHOUT TIME ZONE[][])
-CREATE TABLE test (x TIMESTAMP WITHOUT TIME ZONE[][])
-CREATE TYPE mood AS ENUM ('sad', 'ok', 'happy')
-CREATE TYPE mood AS ENUM ()
-CREATE TYPE public.mood AS ENUM ('sad', 'ok')
-END AND CHAIN
-END WORK AND NO CHAIN
 GENERATE_SERIES('2019-01-01'::TIMESTAMP, NOW(), '1day') -> databricks
 GENERATE_SERIES('2019-01-01'::TIMESTAMP, NOW(), '1day') -> hive
-GENERATE_SERIES('2019-01-01'::TIMESTAMP, NOW(), '1day') -> postgres
 GENERATE_SERIES('2019-01-01'::TIMESTAMP, NOW(), '1day') -> presto
 GENERATE_SERIES('2019-01-01'::TIMESTAMP, NOW(), '1day') -> spark
 GENERATE_SERIES('2019-01-01'::TIMESTAMP, NOW(), '1day') -> spark2
 GENERATE_SERIES('2019-01-01'::TIMESTAMP, NOW(), '1day') -> trino
-GENERATE_SERIES(a, b, '  2   days  ') -> postgres
 GENERATE_SERIES(a, b, '  2   days  ') -> presto
 GENERATE_SERIES(a, b, '  2   days  ') -> trino
-JSON_EXTRACT_PATH('{"f2":{"f3":1},"f4":{"f5":99,"f6":"foo"}}','f4') ->
-JSON_EXTRACT_PATH('{"f2":{"f3":1},"f4":{"f5":99,"f6":"foo"}}','f4') -> bigquery
 JSON_EXTRACT_PATH('{"f2":{"f3":1},"f4":{"f5":99,"f6":"foo"}}','f4') -> duckdb
-JSON_EXTRACT_PATH('{"f2":{"f3":1},"f4":{"f5":99,"f6":"foo"}}','f4') -> mysql
-JSON_EXTRACT_PATH('{"f2":{"f3":1},"f4":{"f5":99,"f6":"foo"}}','f4') -> postgres
-JSON_EXTRACT_PATH('{"f2":{"f3":1},"f4":{"f5":99,"f6":"foo"}}','f4') -> presto
 JSON_EXTRACT_PATH('{"f2":{"f3":1},"f4":{"f5":99,"f6":"foo"}}','f4') -> redshift
 JSON_EXTRACT_PATH('{"f2":{"f3":1},"f4":{"f5":99,"f6":"foo"}}','f4') -> spark
 JSON_EXTRACT_PATH('{"f2":{"f3":1},"f4":{"f5":99,"f6":"foo"}}','f4') -> sqlite
@@ -88,201 +21,59 @@ JSON_EXTRACT_PATH('{"f2":{"f3":1},"f4":{"f5":99,"f6":"foo"}}','f4') -> tsql
 JSON_EXTRACT_PATH(x, 'x', 'y', 'z') -> duckdb
 JSON_EXTRACT_PATH(x, 'x', 'y', 'z') -> redshift
 JSON_EXTRACT_PATH_TEXT('{"farm": ["a", "b", "c"]}', 'farm', '0') -> duckdb
-JSON_EXTRACT_PATH_TEXT('{"farm": ["a", "b", "c"]}', 'farm', '0') -> postgres
 JSON_EXTRACT_PATH_TEXT('{"farm": ["a", "b", "c"]}', 'farm', '0') -> redshift
-LENGTH(x)
-LENGTH(x, utf8)
-LEVENSHTEIN_LESS_EQUAL(col1, col2, 1)
-LEVENSHTEIN_LESS_EQUAL(col1, col2, 1, 2, 3, 4)
-MERGE INTO x USING (SELECT id) AS y ON a = b WHEN MATCHED THEN UPDATE SET x.a = y.b WHEN NOT MATCHED THEN INSERT (a, b) VALUES (y.a, y.b)
-SELECT '["a", "b"]'::jsonb ?& array['a', 'b']
-SELECT 'testa 1' NOT ILIKE ALL (ARRAY['testa%', 'testb%'])
-SELECT 'testa 1' NOT ILIKE ANY(ARRAY['testa%', 'testb%'])
-SELECT 'testa 1' NOT LIKE ALL (ARRAY['testa%', 'testb%'])
-SELECT 'testa 1' NOT LIKE ANY(ARRAY['testa%', 'testb%'])
-SELECT '{"a":1, "b":2, "c":3}'::jsonb ?| array['b', 'c']
 SELECT (data -> 'en-US') AS acat FROM my_table -> duckdb
-SELECT (data -> 'en-US') AS acat FROM my_table -> postgres
 SELECT (data ->> 'en-US') AS acat FROM my_table -> duckdb
-SELECT (data ->> 'en-US') AS acat FROM my_table -> postgres
 SELECT * FROM "test_table" ORDER BY RANDOM() LIMIT 5 -> duckdb
-SELECT * FROM "test_table" ORDER BY RANDOM() LIMIT 5 -> postgres
-SELECT * FROM "x" WHERE SUBSTRING("x"."foo" FROM 1 FOR 2) IN ('mas')
 SELECT * FROM GENERATE_SERIES(a, b) -> databricks
 SELECT * FROM GENERATE_SERIES(a, b) -> hive
-SELECT * FROM GENERATE_SERIES(a, b) -> postgres
 SELECT * FROM GENERATE_SERIES(a, b) -> presto
 SELECT * FROM GENERATE_SERIES(a, b) -> spark
 SELECT * FROM GENERATE_SERIES(a, b) -> spark2
 SELECT * FROM GENERATE_SERIES(a, b) -> trino
-SELECT * FROM GENERATE_SERIES(a, b) -> tsql
-SELECT * FROM UNNEST(ARRAY[1, 2], ARRAY['foo', 'bar', 'baz']) AS x(a, b)
-SELECT * FROM foo WHERE id = %(id_param)s
-SELECT * FROM foo WHERE id = %s
-SELECT * FROM r CROSS JOIN LATERAL UNNEST(ARRAY[1]) AS s(location)
-SELECT * FROM schema_name.table_name st WHERE JSON_EXTRACT_PATH_TEXT((st.data)::json, variadic array['test'::text]) = 'test'::text
-SELECT * FROM t CROSS JOIN GENERATE_SERIES(2, 4) -> postgres
 SELECT * FROM t CROSS JOIN GENERATE_SERIES(2, 4) -> presto
 SELECT * FROM t CROSS JOIN GENERATE_SERIES(2, 4) -> trino
-SELECT * FROM t CROSS JOIN GENERATE_SERIES(2, 4) -> tsql
-SELECT * FROM t CROSS JOIN GENERATE_SERIES(2, 4) AS s -> postgres
 SELECT * FROM t CROSS JOIN GENERATE_SERIES(2, 4) AS s -> presto
 SELECT * FROM t CROSS JOIN GENERATE_SERIES(2, 4) AS s -> trino
-SELECT * FROM t CROSS JOIN GENERATE_SERIES(2, 4) AS s -> tsql
-SELECT * FROM x WHERE SUBSTRING('Thomas' FROM '%#"o_a#"_' FOR '#') IN ('mas')
-SELECT * FROM x WHERE SUBSTRING('Thomas' FROM '...$') IN ('mas')
-SELECT * FROM x WHERE SUBSTRING(col1 FROM 3 + LENGTH(col1) - 10 FOR 10) IN (col2) -> hive
-SELECT * FROM x WHERE SUBSTRING(col1 FROM 3 + LENGTH(col1) - 10 FOR 10) IN (col2) -> spark
-SELECT ANY_VALUE(1) AS col -> postgres, version=13.9
-SELECT ANY_VALUE(1) AS col -> postgres, version=15
-SELECT ANY_VALUE(1) AS col -> postgres, version=16
-SELECT ANY_VALUE(1) AS col -> postgres, version=17.5
-SELECT ARRAY[1, 2, 3]
-SELECT ARRAY[1, 2, 3] <@ ARRAY[1, 2]
 SELECT ARRAY[1, 2, 3] @> ARRAY[1, 2] -> duckdb
-SELECT ARRAY[1, 2, 3] @> ARRAY[1, 2] -> postgres
 SELECT ARRAY[]::INT[] AS foo -> duckdb
-SELECT ARRAY[]::INT[] AS foo -> postgres
-SELECT ARRAY_LENGTH(ARRAY[1, 2, 3], 1)
-SELECT CASE WHEN SUBSTRING('abcdefg' FROM 1 FOR 2) IN ('ab') THEN 1 ELSE 0 END
-SELECT CASE WHEN SUBSTRING('abcdefg' FROM 1) IN ('ab') THEN 1 ELSE 0 END
 SELECT CAST('2025-02-01 00:00:00' AS TIMESTAMP) - MAKE_INTERVAL(years => 1) -> mysql
-SELECT CURRENT_SCHEMA
-SELECT CURRENT_USER
 SELECT DATE_BIN('30 days', timestamp_col, (SELECT MIN(TIMESTAMP) from table)) FROM table -> duckdb
-SELECT DATE_PART('isodow'::varchar(6), current_date)
-SELECT DATE_PART('minute', timestamp '2023-01-04 04:05:06.789') -> postgres
-SELECT DATE_PART('minute', timestamp '2023-01-04 04:05:06.789') -> redshift
 SELECT DATE_PART('minute', timestamp '2023-01-04 04:05:06.789') -> snowflake
-SELECT DATE_PART('month', date '20220502') -> postgres
-SELECT DATE_PART('month', date '20220502') -> redshift
 SELECT DATE_PART('month', date '20220502') -> snowflake
-SELECT DATE_TRUNC('QUARTER', CAST('2025-04-26' AS DATE))
-SELECT GENERATE_SERIES(1, 5) -> postgres
-SELECT GET_BIT(CAST(44 AS BIT(10)), 6)
 SELECT JSONB_EXISTS('{"a": [1,2,3]}', 'a') -> duckdb
-SELECT JSONB_EXISTS('{"a": [1,2,3]}', 'a') -> postgres
 SELECT JSONB_OBJECT_AGG(k, v) FROM t -> duckdb
-SELECT JSONB_OBJECT_AGG(k, v) FROM t -> postgres
-SELECT JSON_AGG(DISTINCT c1 ORDER BY c1) FROM (VALUES ('c'), ('b'), ('a')) AS t(c1)
-SELECT JSON_AGG(DISTINCT name) FROM users
-SELECT JSON_AGG(c1 ORDER BY c1) FROM (VALUES ('c'), ('b'), ('a')) AS t(c1)
-SELECT JSON_ARRAY_ELEMENTS((foo->'sections')::JSON) AS sections
 SELECT JSON_EXTRACT_PATH_TEXT(x, k1, k2, k3) FROM t -> clickhouse
-SELECT JSON_EXTRACT_PATH_TEXT(x, k1, k2, k3) FROM t -> postgres
 SELECT JSON_EXTRACT_PATH_TEXT(x, k1, k2, k3) FROM t -> redshift
 SELECT JSON_OBJECT_AGG(k, v) FROM t -> duckdb
-SELECT JSON_OBJECT_AGG(k, v) FROM t -> postgres
-SELECT MLEAST(VARIADIC ARRAY[10, -1, 5, 4.4])
-SELECT MLEAST(VARIADIC ARRAY[]::numeric[])
-SELECT NOT 'testa 1' LIKE ALL (ARRAY['testa%', 'testb%'])
-SELECT NOT ('testa 1' LIKE ALL (ARRAY['testa%', 'testb%']))
 SELECT NOW() + MAKE_INTERVAL(years => 1, months => 2, days => 3) -> mysql
-SELECT NOW() + MAKE_INTERVAL(years => 1, months => 2, days => 3) -> postgres
 SELECT NOW() - MAKE_INTERVAL(years => 1, months => 2, days => 3) -> mysql
-SELECT NOW() - MAKE_INTERVAL(years => 1, months => 2, days => 3) -> postgres
 SELECT PERCENTILE_CONT(0.5) WITHIN GROUP (ORDER BY amount) -> databricks
 SELECT PERCENTILE_CONT(0.5) WITHIN GROUP (ORDER BY amount) -> presto
 SELECT PERCENTILE_CONT(0.5) WITHIN GROUP (ORDER BY amount) -> spark
 SELECT PERCENTILE_CONT(0.5) WITHIN GROUP (ORDER BY amount) -> trino
-SELECT REGEXP_REPLACE('aaa', 'a', 'b') -> duckdb
-SELECT REGEXP_REPLACE('mr .', '[^a-zA-Z]', '', 'g') -> duckdb
-SELECT REGEXP_REPLACE('mr .', '[^a-zA-Z]', '', 'g') -> postgres
-SELECT SUBSTRING('Thomas' FOR 3 FROM 2)
-SELECT SUBSTRING('afafa' for 1)
-SELECT SUBSTRING('bla' + 'foo' || 'bar' FROM 3 - 1 + 5 FOR 4 + SOME_FUNC(arg1, arg2))
-SELECT SUBSTRING(2022::CHAR(4) || LPAD(3::CHAR(2), 2, '0') FROM 3 FOR 4)
-SELECT TO_CHAR(foo, bar) -> postgres
 SELECT TO_CHAR(foo, bar) -> redshift
 SELECT TO_DATE('01/01/2000', 'MM/DD/YYYY') -> duckdb
-SELECT TO_DATE('01/01/2000', 'MM/DD/YYYY') -> postgres
-SELECT TO_TIMESTAMP('05 Dec 2000 10:00 AM', 'DD Mon YYYY HH:MI AM')
-SELECT TO_TIMESTAMP('05 Dec 2000 10:00 PM', 'DD Mon YYYY HH:MI PM')
-SELECT TO_TIMESTAMP(1284352323.5), TO_TIMESTAMP('05 Dec 2000', 'DD Mon YYYY')
-SELECT TRIM(' X' FROM ' XXX ')
-SELECT TRIM(ARRAY_TO_STRING(ARRAY(SELECT val FROM UNNEST(ARRAY['a', 'b']) WITH ORDINALITY AS u(val, rn)), ' '))
-SELECT TRIM(LEADING 'bla' FROM ' XXX ' COLLATE utf8_bin)
-SELECT UNNEST(ARRAY[1]) -> postgres
 SELECT UNNEST(ARRAY[1]) -> presto
-SELECT UNNEST(c) FROM t -> postgres
 SELECT UNNEST(c) FROM t -> presto
-SELECT VERSION()
-SELECT a, LOGICAL_OR(b) FROM table GROUP BY a
-SELECT col[1] -> bigquery
-SELECT col[1] -> duckdb
-SELECT col[1] -> hive
-SELECT col[1] -> postgres
-SELECT col[1] -> presto
-SELECT date_add(current_date, interval '7' day)
 SELECT foo -> '12' -> clickhouse
-SELECT foo -> '12' -> postgres
 SELECT foo -> 1 -> duckdb
-SELECT foo -> 1 -> postgres
 SELECT foo ->> '12' -> clickhouse
-SELECT foo ->> '12' -> postgres
 SELECT foo ->> 1 -> duckdb
-SELECT foo ->> 1 -> postgres
-SELECT to_timestamp(123)::time without time zone
-SELECT ~x
-SHA384(x)
-STRING_AGG(DISTINCT x, ',' ORDER BY y DESC)
-STRING_AGG(x, ',' ORDER BY y DESC)
-STRING_AGG(x, ',' ORDER BY y)
-STRING_AGG(x, y)
 STRING_TO_ARRAY('xx~^~yy~^~zz', '~^~', 'yy') -> doris
-TO_TIMESTAMP(123::DOUBLE PRECISION)
-TRIM(BOTH 'as' FROM 'as string as') -> postgres
 TRIM(BOTH 'as' FROM 'as string as') -> spark
-VARIANCE(x)
-VAR_POP(x)
-VAR_POP(x) -> postgres
-VAR_SAMP(x)
-WIDTH_BUCKET(10, 5, 15, 25)
-WIDTH_BUCKET(10, ARRAY[5, 15])
 WITH dates AS (SELECT GENERATE_SERIES('2020-01-01'::DATE, '2024-01-01'::DATE, '1 day'::INTERVAL) AS date), date_table AS (SELECT DISTINCT DATE_TRUNC('MONTH', date) AS date FROM dates) SELECT * FROM date_table -> duckdb
-WITH dates AS (SELECT GENERATE_SERIES('2020-01-01'::DATE, '2024-01-01'::DATE, '1 day'::INTERVAL) AS date), date_table AS (SELECT DISTINCT DATE_TRUNC('MONTH', date) AS date FROM dates) SELECT * FROM date_table -> postgres
 WITH t AS (SELECT ARRAY[1, 2, 3] AS col) SELECT * FROM t WHERE 1 <= ANY(col) AND 2 = ANY(col) -> databricks
 WITH t AS (SELECT ARRAY[1, 2, 3] AS col) SELECT * FROM t WHERE 1 <= ANY(col) AND 2 = ANY(col) -> hive
-WITH t AS (SELECT ARRAY[1, 2, 3] AS col) SELECT * FROM t WHERE 1 <= ANY(col) AND 2 = ANY(col) -> postgres
 WITH t AS (SELECT ARRAY[1, 2, 3] AS col) SELECT * FROM t WHERE 1 <= ANY(col) AND 2 = ANY(col) -> spark
 WITH t AS (SELECT ARRAY[1, 2, 3] AS col) SELECT * FROM t WHERE 1 <= ANY(col) AND 2 = ANY(col) -> spark2
-\n            CREATE INDEX index_ci_builds_on_commit_id_and_artifacts_expireatandidpartial\n            ON public.ci_builds\n            USING btree (commit_id, artifacts_expire_at, id)\n            WHERE (\n                ((type)::text = 'Ci::Build'::text)\n                AND ((retried = false) OR (retried IS NULL))\n                AND ((name)::text = ANY (ARRAY[\n                    ('sast'::character varying)::text,\n                    ('dependency_scanning'::character varying)::text,\n                    ('sast:container'::character varying)::text,\n                    ('container_scanning'::character varying)::text,\n                    ('dast'::character varying)::text\n                ]))\n            )\n
-\n            WITH\n              json_data AS (SELECT '{"field_id": [1, 2, 3]}'::JSON AS data),\n              field_ids AS (SELECT 'field_id' AS field_id)\n\n            SELECT\n                JSON_ARRAY_ELEMENTS(json_data.data -> field_ids.field_id) AS element\n            FROM json_data, field_ids\n
-bigquery -> ROUND(CAST(CAST(x AS DOUBLE PRECISION) AS DECIMAL), 4)
 clickhouse -> SELECT JSON_EXTRACT_PATH_TEXT(x, k1, k2, k3) FROM t
 duckdb -> CAST(DIV(4, 2) AS DECIMAL(5, 3))
-duckdb -> JSON_EXTRACT_PATH(x, 'x', 'y', 'z')
-duckdb -> JSON_EXTRACT_PATH_TEXT('{"farm": ["a", "b", "c"]}', 'farm', '0')
 duckdb -> ROUND(CAST(x AS DECIMAL(18, 3)), 4)
-duckdb -> SELECT ARRAY[1, 2, 3] @> ARRAY[1, 2]
 duckdb -> SELECT REGEXP_REPLACE('aaa', 'a', 'b')
-hive -> ROUND(CAST(CAST(x AS DOUBLE PRECISION) AS DECIMAL), 4)
-merge into x as x using (select id) as y on a = b WHEN matched then update set X."A" = y.b -> postgres
 merge into x as x using (select id) as y on a = b WHEN matched then update set X."A" = y.b -> trino
-merge into x as z using (select id) as y on a = b WHEN matched then update set X.a = y.b -> postgres
-merge into x as z using (select id) as y on a = b WHEN matched then update set Z.a = y.b -> postgres
-merge into x using (select id) as y on a = b WHEN matched then update set x.a = y.b -> postgres
-mysql -> CREATE TABLE t (c INT)
 mysql -> SELECT CURRENT_TIMESTAMP + INTERVAL '-3 MONTH'
-postgres -> 1 / DIV(4, 2)
-postgres -> JSON_EXTRACT_PATH(x, 'x', 'y', 'z')
-postgres -> ROUND(CAST(CAST(x AS DOUBLE PRECISION) AS DECIMAL), 4)
-postgres -> SELECT CURRENT_TIMESTAMP + INTERVAL '-3 MONTH'
-postgres -> SELECT REGEXP_REPLACE('aaa', 'a', 'b')
 redshift -> JSON_EXTRACT_PATH_TEXT('{"farm": ["a", "b", "c"]}', 'farm', '0')
 redshift -> SELECT JSON_EXTRACT_PATH_TEXT(x, k1, k2, k3) FROM t
 redshift -> SELECT TO_CHAR(foo, bar)
-trino -> WITH t(boxcrate) AS (\n  SELECT\n    CAST('[{"boxes": [{"name": "f1", "type": "plant", "color": "red"}]}]' AS JSON)\n)\nSELECT\n  JSON_EXTRACT_PATH_TEXT(boxes, 'name') AS name,\n  JSON_EXTRACT_PATH_TEXT(boxes, 'type') AS type,\n  JSON_EXTRACT_PATH_TEXT(boxes, 'color') AS color\nFROM t\nCROSS JOIN JSON_ARRAY_ELEMENTS(CAST(boxcrate AS JSON)) AS x(tbox)\nCROSS JOIN JSON_ARRAY_ELEMENTS(CAST(JSON_EXTRACT_PATH(tbox, 'boxes') AS JSON)) AS y(boxes)
 tsql -> SELECT CURRENT_TIMESTAMP + INTERVAL '-3 MONTH'
-x !~ 'y'
-x !~* 'y'
-x # y -> postgres
-x #> 'y' -> postgres
-x #>> 'y' -> postgres
-x -> 'y' -> 0 -> 'z' -> postgres
-x ? 'x'
-x ? y -> postgres
-x @@ y
-x ~ 'y'
-x ~* 'y'
-x::JSON -> 'duration' ->> -1

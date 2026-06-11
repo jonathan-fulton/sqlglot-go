@@ -7,6 +7,7 @@ package parser
 // windows.
 
 import (
+	"strconv"
 	"strings"
 	"unicode"
 
@@ -86,14 +87,47 @@ func (p *Parser) formatTimeText(s string) string {
 	return formatted
 }
 
-// applyIndexOffset mirrors expressions.apply_index_offset. The non-zero
-// offset path requires annotate_types/simplify from the optimizer, which is
-// not ported; the base dialect's INDEX_OFFSET is 0, so this is a no-op there.
+// applyIndexOffset mirrors expressions.apply_index_offset. Python annotates
+// `this`/`expression` with optimizer.annotate_types (not ported); pre-annotated
+// types and integer literals are still visible. Mirrors the generator's
+// f2ApplyIndexOffset port of the same Python helper.
 func applyIndexOffset(this *exp.Expression, expressions []*exp.Expression, offset int) []*exp.Expression {
-	_ = this
 	if offset == 0 || len(expressions) != 1 {
 		return expressions
 	}
+
+	expression := expressions[0]
+
+	if t := this.Type(); t != nil {
+		dt, _ := t.Get("this").(exp.DType)
+		if dt != exp.DTypeUNKNOWN && dt != exp.DTypeARRAY {
+			return expressions
+		}
+	}
+
+	n := expression
+	neg := false
+	for n.Is(exp.Neg) {
+		neg = !neg
+		n = n.This()
+	}
+	if n.IsExactly(exp.Literal) && !n.GetBool("is_string") {
+		if v, err := strconv.ParseInt(n.Name(), 10, 64); err == nil {
+			if neg {
+				v = -v
+			}
+			v += int64(offset)
+			var out *exp.Expression
+			if v < 0 {
+				out = exp.New(exp.Neg, "this",
+					exp.New(exp.Literal, "this", strconv.FormatInt(-v, 10), "is_string", false))
+			} else {
+				out = exp.New(exp.Literal, "this", strconv.FormatInt(v, 10), "is_string", false)
+			}
+			return []*exp.Expression{out}
+		}
+	}
+
 	return expressions
 }
 
