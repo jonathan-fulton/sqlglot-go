@@ -50,6 +50,7 @@ func registerHandlers(m map[exp.Kind]handler) {
 // equivalent of dialect generator subclasses overriding plain methods).
 // Nil fields fall through to the base implementation.
 type GenVirtual struct {
+	AddColumnSQL         func(g *Generator, e *exp.Expression) string
 	AfterHavingModifiers func(g *Generator, e *exp.Expression) []string
 	AfterLimitModifiers  func(g *Generator, e *exp.Expression) []string
 	ColumnParts          func(g *Generator, e *exp.Expression) string
@@ -369,18 +370,17 @@ func (g *Generator) Generate(expression *exp.Expression, copy bool) (result stri
 // preprocess applies generic preprocessing transformations.
 func (g *Generator) preprocess(expression *exp.Expression) *exp.Expression {
 	expression = g.moveCTEsToTopLevel(expression)
-	// ENSURE_BOOLS dialects need transforms.ensure_bools (ported with the
-	// transforms package).
+
+	if g.settings.EnsureBools {
+		expression = transforms.EnsureBools(expression)
+	}
+
 	return expression
 }
 
+// _move_ctes_to_top_level
 func (g *Generator) moveCTEsToTopLevel(expression *exp.Expression) *exp.Expression {
-	// Python checks `type(expression) in EXPRESSIONS_WITHOUT_NESTED_CTES`
-	// (exact type) on the root expression only. Create roots are excluded
-	// until the dialects whose sets include exp.Create (the tsql family)
-	// port their create_sql overrides, which re-attach the hoisted WITH.
-	if expression.Parent() == nil && !expression.IsExactly(exp.Create) &&
-		g.settings.ExpressionsWithoutNestedCtes[expression.Kind()] {
+	if expression.Parent() == nil && g.settings.ExpressionsWithoutNestedCtes[expression.Kind()] {
 		for _, node := range expression.FindAll(exp.With) {
 			if node.Parent() != expression {
 				return transforms.MoveCtesToTopLevel(expression)

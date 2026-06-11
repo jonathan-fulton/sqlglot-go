@@ -840,9 +840,10 @@ func EnsureBools(expression *exp.Expression) *exp.Expression {
 	return expression
 }
 
-// isUnknownOrNumericType mirrors node.is_type(DType.UNKNOWN, *NUMERIC_TYPES).
+// isUnknownOrNumericType mirrors node.is_type(DType.UNKNOWN, *NUMERIC_TYPES)
+// (Type() follows Python is_type's cast/data-type fallbacks).
 func isUnknownOrNumericType(node *exp.Expression) bool {
-	t := node.RawType()
+	t := node.Type()
 	if t == nil {
 		return false
 	}

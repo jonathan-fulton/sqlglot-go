@@ -780,8 +780,15 @@ func (g *Generator) alterSessionSQL(e *exp.Expression) string {
 	return keyword + " " + itemsSQL
 }
 
-// add_column_sql
+// add_column_sql (dispatches to a dialect override when registered)
 func (g *Generator) addColumnSQL(e *exp.Expression) string {
+	if f := g.virtual.AddColumnSQL; f != nil {
+		return f(g, e)
+	}
+	return g.addColumnSQLBase(e)
+}
+
+func (g *Generator) addColumnSQLBase(e *exp.Expression) string {
 	sql := g.sql(e)
 	var columnText string
 	if e.Is(exp.Schema) {

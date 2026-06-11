@@ -42,6 +42,11 @@ type Parser struct {
 	// count). A builder sets it; parseFunctionCall consumes it before
 	// validating.
 	builderArgsOverride []any
+
+	// funcValidationArgs lets a FUNCTIONS builder narrow the argument list
+	// used for arity validation, mirroring Python builders that pop consumed
+	// entries from the shared args list (e.g. TSQL's HASHBYTES).
+	funcValidationArgs []any
 }
 
 // RenderSQL is wired by the top-level sqlglot package to the generator

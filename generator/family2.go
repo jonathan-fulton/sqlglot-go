@@ -190,7 +190,12 @@ func f2OutputName(e *exp.Expression) string {
 	case e.Is(exp.Alias), e.Is(exp.Subquery):
 		return e.Alias()
 	case e.Kind().IsCast():
-		return e.Name()
+		// Python Cast.name is self.this.name, which recurses through casts.
+		inner := e.This()
+		for inner != nil && inner.Kind().IsCast() {
+			inner = inner.This()
+		}
+		return inner.Name()
 	case e.Is(exp.Paren):
 		return e.This().Name()
 	case e.Is(exp.Bracket):
