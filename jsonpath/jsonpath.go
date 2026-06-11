@@ -3,6 +3,8 @@
 package jsonpath
 
 import (
+	"encoding/json"
+	"errors"
 	"fmt"
 	"strconv"
 	"sync"
@@ -299,6 +301,11 @@ func Parse(path string, dialectName string) (result *exp.Expression, err error) 
 		if number != "" {
 			n, convErr := strconv.Atoi(number)
 			if convErr != nil {
+				if errors.Is(convErr, strconv.ErrRange) {
+					// Python's int() has arbitrary precision; keep the digits
+					// as a json.Number so out-of-range indexes still parse.
+					return json.Number(number)
+				}
 				// int(number) raising ValueError propagates in Python.
 				panic(convErr)
 			}
