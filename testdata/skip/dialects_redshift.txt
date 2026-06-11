@@ -77,11 +77,9 @@ SELECT DATE_PART(minute, timestamp '2023-01-04 04:05:06.789') -> snowflake
 SELECT DATE_PART(month, date '20220502') -> postgres
 SELECT DATE_PART(month, date '20220502') -> redshift
 SELECT DATE_PART(month, date '20220502') -> snowflake
-SELECT DISTINCT ON (a) a, b FROM x ORDER BY c DESC -> bigquery
 SELECT DISTINCT ON (a) a, b FROM x ORDER BY c DESC -> databricks
 SELECT DISTINCT ON (a) a, b FROM x ORDER BY c DESC -> drill
 SELECT DISTINCT ON (a) a, b FROM x ORDER BY c DESC -> hive
-SELECT DISTINCT ON (a) a, b FROM x ORDER BY c DESC -> mysql
 SELECT DISTINCT ON (a) a, b FROM x ORDER BY c DESC -> oracle
 SELECT DISTINCT ON (a) a, b FROM x ORDER BY c DESC -> presto
 SELECT DISTINCT ON (a) a, b FROM x ORDER BY c DESC -> redshift

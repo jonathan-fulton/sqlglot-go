@@ -32,16 +32,9 @@ BEGIN TRANSACTION transaction_name WITH MARK 'description'
 CASE WHEN TRUE THEN 'y' WHEN FALSE THEN 'n' ELSE NULL END -> tsql
 CASE WHEN a IN (TRUE) THEN 'y' ELSE 'n' END -> tsql
 CASE WHEN a NOT IN (FALSE) THEN 'y' ELSE 'n' END -> tsql
-CAST(x AS DATETIME2(6)) -> hive
 CAST(x AS int) OR y
-CAST(x as FLOAT(32)) -> hive
-CAST(x as FLOAT(36)) -> hive
-CAST(x as FLOAT(6)) -> hive
-CAST(x as FLOAT(64)) -> spark
-CAST(x as FLOAT(99)) -> hive
 CAST(x as MONEY) -> spark
 CAST(x as SMALLMONEY) -> spark
-CAST(x as TIME(4)) -> spark
 CEILING(2)
 CHARINDEX('sub', 'testsubstring') -> spark
 CHARINDEX('sub', 'testsubstring') -> tsql
@@ -136,7 +129,6 @@ CREATE TABLE db.t1 (a INTEGER, b INTEGER, CONSTRAINT c PRIMARY KEY (a DESC, b))
 CREATE TABLE db.t1 (a INTEGER, b VARCHAR(50), CONSTRAINT c PRIMARY KEY (a DESC))
 CREATE TABLE schema.table AS SELECT a, id FROM (SELECT a, (SELECT id FROM tb ORDER BY t DESC LIMIT 1) as id FROM tbl) AS _subquery
 CREATE TABLE tbl (id INTEGER NOT NULL IDENTITY(10, 1) PRIMARY KEY) -> databricks
-CREATE TABLE test_table([ID] [BIGINT] NOT NULL,[EffectiveFrom] [DATETIME2] (3) NOT NULL) -> spark
 CREATE TABLE x ( A INTEGER NOT NULL, B INTEGER NULL ) -> hive
 CREATE TABLE x ( A INTEGER NOT NULL, B INTEGER NULL ) -> hive
 CREATE TABLE x (CONSTRAINT "pk_mytable" UNIQUE NONCLUSTERED (a DESC)) ON b (c)
@@ -260,8 +252,6 @@ ROLLBACK TRAN -> tsql
 ROLLBACK TRANSACTION
 ROLLBACK TRANSACTION @tran_name_variable
 ROLLBACK TRANSACTION transaction_name
-SCHEMA_NAME(id) -> mysql
-SCHEMA_NAME(id) -> postgres
 SCHEMA_NAME(id) -> sqlite
 SCHEMA_NAME(id) -> tsql
 SELECT (SELECT TOP 5 a, b FROM t ORDER BY b DESC FOR JSON PATH) AS j FROM x
@@ -422,7 +412,6 @@ SELECT @x -> databricks
 SELECT @x -> hive
 SELECT @x -> spark
 SELECT ATN2(x, y)
-SELECT CAST((SELECT x FROM y) AS VARCHAR) AS test -> spark
 SELECT CAST(SUBSTRING('ABCD~1234', CHARINDEX('~', 'ABCD~1234') + 1, LEN('ABCD~1234')) AS BIGINT)
 SELECT CONVERT(DATETIME, '2006-04-25T15:50:59.997', 126) -> duckdb
 SELECT CONVERT(DATETIME, '2006-04-25T15:50:59.997', 126) -> tsql
@@ -550,7 +539,6 @@ SELECT SYSDATETIMEOFFSET()
 SELECT TIMEFROMPARTS(23, 59, 59, 0, 0) -> tsql
 SELECT TOP 10 s.RECORDID, n.c.VALUE('(/*:FORM_ROOT/*:SOME_TAG)[1]', 'float') AS SOME_TAG_VALUE FROM source_table.dbo.source_data AS s(nolock) CROSS APPLY FormContent.nodes('/*:FORM_ROOT') AS N(C)
 SELECT TRIM('.,! ' FROM '     #     test    .') AS Result
-SELECT TRIM(BOTH 'a' FROM a) -> mysql
 SELECT TRIM(BOTH 'a' FROM a) -> tsql
 SELECT TRUE AS a, FALSE AS b -> tsql
 SELECT TRUE, FALSE -> tsql
@@ -566,33 +554,21 @@ SELECT a = 1 UNION ALL SELECT a = b
 SELECT col FROM t OPTION(LABEL = 'foo') -> tsql
 SELECT j FROM (SELECT a AS j FROM t FOR JSON PATH) AS x
 SELECT n'test' -> spark
-SELECT t.x, y.z FROM x CROSS APPLY tvfTest(t.x) y(z) -> postgres
 SELECT t.x, y.z FROM x CROSS APPLY tvfTest(t.x) y(z) -> tsql
-SELECT t.x, y.z FROM x OUTER APPLY a.b.tvfTest(t.x)y(z) -> postgres
 SELECT t.x, y.z FROM x OUTER APPLY a.b.tvfTest(t.x)y(z) -> tsql
-SELECT t.x, y.z FROM x OUTER APPLY tvfTest(t.x)y(z) -> postgres
 SELECT t.x, y.z FROM x OUTER APPLY tvfTest(t.x)y(z) -> tsql
 SELECT val FROM (VALUES ((TRUE), (FALSE), (NULL))) AS t(val)
-SELECT x.a, x.b, t.v, t.y FROM x CROSS APPLY (SELECT v, y FROM t) t(v, y) -> postgres
 SELECT x.a, x.b, t.v, t.y FROM x CROSS APPLY (SELECT v, y FROM t) t(v, y) -> tsql
-SELECT x.a, x.b, t.v, t.y FROM x OUTER APPLY (SELECT v, y FROM t) t(v, y) -> postgres
 SELECT x.a, x.b, t.v, t.y FROM x OUTER APPLY (SELECT v, y FROM t) t(v, y) -> tsql
-SELECT x.a, x.b, t.v, t.y, s.v, s.y FROM x OUTER APPLY (SELECT v, y FROM t) t(v, y) OUTER APPLY (SELECT v, y FROM t) s(v, y) LEFT JOIN z ON z.id = s.id -> postgres
 SELECT x.a, x.b, t.v, t.y, s.v, s.y FROM x OUTER APPLY (SELECT v, y FROM t) t(v, y) OUTER APPLY (SELECT v, y FROM t) s(v, y) LEFT JOIN z ON z.id = s.id -> tsql
 SET @count = (SELECT COUNT(1) FROM x) -> databricks
 SET @count = (SELECT COUNT(1) FROM x) -> spark
 SET KEY VALUE -> tsql
 SET XACT_ABORT ON
 STDEV(x) -> tsql
-STRING_AGG(x, '|') -> mysql
-STRING_AGG(x, '|') -> postgres
 STRING_AGG(x, '|') -> tsql
-STRING_AGG(x, '|') WITHIN GROUP (ORDER BY z ASC) -> mysql
-STRING_AGG(x, '|') WITHIN GROUP (ORDER BY z ASC) -> postgres
 STRING_AGG(x, '|') WITHIN GROUP (ORDER BY z ASC) -> sqlite
 STRING_AGG(x, '|') WITHIN GROUP (ORDER BY z ASC) -> tsql
-STRING_AGG(x, y) WITHIN GROUP (ORDER BY z DESC) -> mysql
-STRING_AGG(x, y) WITHIN GROUP (ORDER BY z DESC) -> postgres
 STRING_AGG(x, y) WITHIN GROUP (ORDER BY z DESC) -> sqlite
 STRING_AGG(x, y) WITHIN GROUP (ORDER BY z DESC) -> tsql
 TRY_CONVERT(INT, x) -> spark

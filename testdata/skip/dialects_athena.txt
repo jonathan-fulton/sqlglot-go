@@ -28,5 +28,4 @@ DROP TABLE `foo`
 DROP TABLE foo
 DROP TABLE foo
 SELECT '\d+'
-SELECT CAST(ds AS VARCHAR) AS ds FROM (VALUES ('2022-01-01')) AS t(ds) -> hive
 USING EXTERNAL FUNCTION some_function(input VARBINARY)\n            RETURNS VARCHAR\n                LAMBDA 'some-name'\n            SELECT\n            some_function(1)

@@ -224,6 +224,5 @@ duckdb -> SELECT * FROM test WHERE MOD(col1, 4) = 3
 oracle -> SELECT DBMS_RANDOM.VALUE()
 postgres -> CURRENT_TIMESTAMP BETWEEN TO_DATE(f.C_SDATE, 'YYYY/MM/DD') AND TO_DATE(f.C_EDATE, 'YYYY/MM/DD')
 postgres -> SELECT DBMS_RANDOM.VALUE()
-snowflake -> TO_NUMBER(x, fmt)
 snowflake -> TRUNC(3.14159, 2)
 teradata -> TO_NUMBER(expr, fmt, nlsparam)

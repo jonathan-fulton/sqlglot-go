@@ -28,26 +28,16 @@ SELECT DATEADD(year, 1, '2020-01-01') -> databricks
 SELECT DATEADD(year, 1, '2020-01-01') -> tsql
 SELECT DATEDIFF('end', 'start') -> databricks
 SELECT DATEDIFF(day, 'start', 'end') -> databricks
-SELECT DATEDIFF(day, 'start', 'end') -> postgres
 SELECT DATEDIFF(hour, 'start', 'end') -> databricks
-SELECT DATEDIFF(hour, 'start', 'end') -> postgres
 SELECT DATEDIFF(microsecond, 'start', 'end') -> databricks
-SELECT DATEDIFF(microsecond, 'start', 'end') -> postgres
 SELECT DATEDIFF(millisecond, 'start', 'end') -> databricks
-SELECT DATEDIFF(millisecond, 'start', 'end') -> postgres
 SELECT DATEDIFF(minute, 'start', 'end') -> databricks
-SELECT DATEDIFF(minute, 'start', 'end') -> postgres
 SELECT DATEDIFF(month, 'start', 'end') -> databricks
-SELECT DATEDIFF(month, 'start', 'end') -> postgres
 SELECT DATEDIFF(quarter, 'start', 'end') -> databricks
-SELECT DATEDIFF(quarter, 'start', 'end') -> postgres
 SELECT DATEDIFF(second, 'start', 'end') -> databricks
-SELECT DATEDIFF(second, 'start', 'end') -> postgres
 SELECT DATEDIFF(week, 'start', 'end') -> databricks
-SELECT DATEDIFF(week, 'start', 'end') -> postgres
 SELECT DATEDIFF(year, 'start', 'end') -> databricks
 SELECT DATEDIFF(year, 'start', 'end') -> databricks
-SELECT DATEDIFF(year, 'start', 'end') -> postgres
 SELECT DATEDIFF(year, 'start', 'end') -> tsql
 SELECT DATE_ADD('2020-01-01', 1) -> databricks
 SELECT DATE_ADD('2020-01-01', 1) -> tsql
@@ -79,7 +69,6 @@ SELECT c1:item[1].price -> spark
 SELECT c1:item[1].price FROM VALUES ('{ "item": [ { "model" : "basic", "price" : 6.12 }, { "model" : "medium", "price" : 9.24 } ] }') AS T(c1)
 SELECT c1:price, c1:price.foo, c1:price.bar[1]
 SELECT col:`fr'uit` -> databricks
-SELECT col:`fr'uit` -> postgres
 SELECT raw:`zip code`, raw:`fb:testid`, raw:store['bicycle'], raw:store["zip code"]
 SELECT test, LISTAGG(email, '') AS Email FROM organizations GROUP BY test
 SET VAR v = 5
@@ -88,9 +77,7 @@ SET VARIABLE v = (SELECT MAX(c1) FROM VALUES (1), (2) AS T(c1))
 SET VARIABLE v = 5
 SET VARIABLE v = DEFAULT
 SET VARIABLE v1 = 1, v2 = '2'
-UNIFORM(1, 10) -> databricks
 UNIFORM(1, 10) -> snowflake
-UNIFORM(1, 10, 5) -> databricks
 UNIFORM(1, 10, 5) -> snowflake
 WITH t AS (SELECT '{"x-y": "z"}' AS c) SELECT get_json_object(c, '$.x-y') FROM t
 databricks -> SELECT IF(x > 0, 'positive', 'non-positive')

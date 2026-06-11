@@ -1,5 +1,4 @@
 # pending: known-failing cases for dialects/teradata (one key per line; shrink only)
-CAST('1992-01' AS DATE FORMAT 'YYYY-DD') -> bigquery
 CAST('1992-01' AS DATE FORMAT 'YYYY-DD') -> databricks
 CAST('1992-01' AS DATE FORMAT 'YYYY-DD') -> spark
 CAST('1992-01' AS DATE FORMAT 'YYYY-DD') -> teradata
@@ -61,7 +60,6 @@ databricks -> DATABASE tduser
 snowflake -> CAST(TO_CHAR(x, 'Q') AS INT)
 snowflake -> CAST(TO_CHAR(x, 'Q') AS INT)
 snowflake -> CURRENT_TIMESTAMP
-snowflake -> EXTRACT(MONTH FROM x)
 snowflake -> SELECT '2023-01-01' + (7 * INTERVAL '5' DAY)
 snowflake -> SELECT '2023-01-01' + (90 * INTERVAL '5' DAY)
 snowflake -> SELECT '2023-01-01' + INTERVAL '5' YEAR

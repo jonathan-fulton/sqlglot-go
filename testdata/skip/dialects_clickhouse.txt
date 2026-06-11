@@ -179,11 +179,6 @@ SELECT arrayJoin([1, 2, 3] AS src) AS dst, 'Hello', src
 SELECT arrayJoin([1,2,3]) -> clickhouse
 SELECT arrayJoin([1,2,3]) -> postgres
 SELECT col.^nested, t.col2.^nested, t.col3.^nested.twice FROM t
-SELECT col[1] -> bigquery
-SELECT col[1] -> clickhouse
-SELECT col[1] -> duckdb
-SELECT col[1] -> hive
-SELECT col[1] -> presto
 SELECT exponentialTimeDecayedAvg(60)(a, b)
 SELECT formatDateTime(NOW(), '%Y-%m-%d') -> clickhouse
 SELECT formatDateTime(NOW(), '%Y-%m-%d') -> mysql
@@ -229,7 +224,6 @@ SELECT s, arr_external FROM arrays_test ARRAY JOIN [1, 2, 3] AS arr_external
 SELECT sum(1) AS impressions, (arrayJoin(arrayZip(cities, browsers)) AS t).1 AS city, t.2 AS browser FROM (SELECT ['Istanbul', 'Berlin', 'Bobruisk'] AS cities, ['Firefox', 'Chrome', 'Chrome'] AS browsers) GROUP BY 2, 3
 SELECT t.c FROM (SELECT arrayJoin([1,2,3,4,5]) AS c) AS t WHERE (t.c + 0) NOT IN (1,2)
 SELECT toString(CHAR(104.1, 101, 108.9, 108.9, 111, 32))
-SELECT uniq(x) FROM (SELECT any(y) AS x FROM (SELECT 1 AS y)) -> bigquery
 SELECT xor(0, 1, 1, 0)
 SELECT xor(0, 1, xor(1, 0, 0)) -> clickhouse
 SELECT xor(0, 1, xor(1, 0, 0)) -> mysql
