@@ -392,7 +392,7 @@ func (a *TypeAnnotator) getScopeSourceSelects(scope *Scope, sourceName string) *
 	}
 
 	selects := newTypeMap()
-	source := scope.Sources[sourceName]
+	source, _ := scope.Sources.Get(sourceName)
 
 	if source.IsScope() {
 		expression := source.Scope.Expression
@@ -472,7 +472,7 @@ func (a *TypeAnnotator) getScopeSourceSelects(scope *Scope, sourceName string) *
 			parent := pivot.Parent()
 			var parentSource Source
 			if parent != nil {
-				parentSource = scope.Sources[aliasOrName(parent)]
+				parentSource, _ = scope.Sources.Get(aliasOrName(parent))
 			}
 
 			var srcTypes *typeMap
@@ -508,7 +508,7 @@ func (a *TypeAnnotator) getScopeSourceSelects(scope *Scope, sourceName string) *
 func (a *TypeAnnotator) AnnotateScope(scope *Scope) {
 	if ms, ok := a.Schema.(*schema.MappingSchema); ok {
 		for _, tableColumn := range scope.TableColumns() {
-			source := scope.Sources[tableColumn.Name()]
+			source, _ := scope.Sources.Get(tableColumn.Name())
 
 			if source.Table != nil {
 				found, err := ms.Find(source.Table, false, true)
@@ -616,7 +616,7 @@ func (a *TypeAnnotator) annotateExpression(expression *exp.Expression, scope *Sc
 			var source Source
 			sourceScope := scope
 			for sourceScope != nil && source.IsZero() {
-				source = sourceScope.Sources[expr.Text("table")]
+				source, _ = sourceScope.Sources.Get(expr.Text("table"))
 				if source.IsZero() {
 					sourceScope = sourceScope.Parent
 				}

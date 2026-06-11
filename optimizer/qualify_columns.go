@@ -407,7 +407,7 @@ func expandAliasRefsFn(scope *Scope, rslv *resolver, d *qualifyDialect, expandOn
 				// source name; expanding could nest aggregations.
 				if isHaving && d.flags.ProjectionAliasesShadowSourceNames && !skipReplace {
 					for _, n := range aliasExpression.FindAll(exp.Column) {
-						parts := columnParts(n)
+						parts := qColumnParts(n)
 						if len(parts) > 0 && projections[parts[0].Name()] {
 							skipReplace = true
 							break
@@ -440,7 +440,7 @@ func expandAliasRefsFn(scope *Scope, rslv *resolver, d *qualifyDialect, expandOn
 				} else {
 					replaced = true
 					newNode := column.Replace(exp.New(exp.Paren, "this", aliasExpression.Copy()))
-					simplified := simplifyParens(newNode, d)
+					simplified := qSimplifyParens(newNode, d)
 					if simplified != newNode {
 						newNode.Replace(simplified)
 					}
@@ -561,13 +561,13 @@ func expandOrderByAndDistinctOn(scope *Scope, rslv *resolver) {
 			}
 
 			for _, node := range modifierExpressions {
-				if isIntLiteral(node) {
+				if qIsIntLiteral(node) {
 					node.Replace(exp.ToIdentifier(selectByPos(expression, node).Alias(), nil))
 				} else {
 					replacement := node
 					// Python dict semantics: the last structurally-equal key wins.
 					for i := len(selects) - 1; i >= 0; i-- {
-						if exprEqual(selects[i].key, node) {
+						if qExprEqual(selects[i].key, node) {
 							replacement = selects[i].value
 							break
 						}
@@ -591,7 +591,7 @@ func expandPositionalReferences(scope *Scope, expressions []*exp.Expression, d *
 	}
 
 	for _, node := range expressions {
-		if isIntLiteral(node) && node.IsExactly(exp.Literal) {
+		if qIsIntLiteral(node) && node.IsExactly(exp.Literal) {
 			sel := selectByPos(expression, node)
 
 			if aliasFlag {
@@ -615,7 +615,7 @@ func expandPositionalReferences(scope *Scope, expressions []*exp.Expression, d *
 					}
 
 					for _, column := range selectExpr.FindAll(exp.Column) {
-						parts := columnParts(column)
+						parts := qColumnParts(column)
 						if len(parts) > 0 && ambiguousProjections[parts[0].Name()] {
 							ambiguous = true
 							break
@@ -684,7 +684,7 @@ func convertColumnsToDots(scope *Scope, rslv *resolver) {
 			continue
 		}
 
-		parts := columnParts(column)
+		parts := qColumnParts(column)
 		root, rest := parts[0], parts[1:]
 
 		var columnTable *exp.Expression
@@ -742,7 +742,7 @@ func qualifyColumnsScope(scope *Scope, rslv *resolver, allowPartialQualification
 				// against the post-pivot set.
 				if columnSource.Table != nil {
 					if pivots := exp.ExprList(columnSource.Table.GetList("pivots")); len(pivots) > 0 {
-						sourceColumns = pivotOutputColumns(pivots[0], sourceColumns)
+						sourceColumns = qPivotOutputColumns(pivots[0], sourceColumns)
 					}
 				}
 				if !allowPartialQualification &&
@@ -775,7 +775,7 @@ func qualifyColumnsScope(scope *Scope, rslv *resolver, allowPartialQualification
 
 			if table != nil {
 				column.Set("table", table)
-			} else if rslv.dialect.flags.TablesReferenceableAsColumns && len(columnParts(column)) == 1 {
+			} else if rslv.dialect.flags.TablesReferenceableAsColumns && len(qColumnParts(column)) == 1 {
 				if _, ok := scope.SelectedSources()[columnName]; ok {
 					// BigQuery and Postgres allow tables to be referenced as columns,
 					// treating them as structs/records
@@ -801,7 +801,7 @@ func qualifyColumnsScope(scope *Scope, rslv *resolver, allowPartialQualification
 // foo.bar.* where bar is a struct column.
 func expandStructStarsNoParens(expression *exp.Expression) []*exp.Expression {
 	dotColumn := expression.Find(exp.Column)
-	if dotColumn == nil || !isType(dotColumn.Type(), exp.DTypeSTRUCT) {
+	if dotColumn == nil || !qIsType(dotColumn.Type(), exp.DTypeSTRUCT) {
 		return nil
 	}
 
@@ -828,7 +828,7 @@ func expandStructStarsNoParens(expression *exp.Expression) []*exp.Expression {
 				return nil
 			}
 
-			if field.Name() == part.Name() && isType(field.GetExpr("kind"), exp.DTypeSTRUCT) {
+			if field.Name() == part.Name() && qIsType(field.GetExpr("kind"), exp.DTypeSTRUCT) {
 				startingStruct = field
 				matched = true
 				break
@@ -879,7 +879,7 @@ func expandStructStarsWithParens(expression *exp.Expression) []*exp.Expression {
 
 	// find column definition to get data-type
 	dotColumn := expression.Find(exp.Column)
-	if dotColumn == nil || !isType(dotColumn.Type(), exp.DTypeSTRUCT) {
+	if dotColumn == nil || !qIsType(dotColumn.Type(), exp.DTypeSTRUCT) {
 		return nil
 	}
 
@@ -961,7 +961,7 @@ func expandStarsFn(
 	coalescedColumns := map[string]bool{}
 	d := rslv.dialect
 
-	pivot := seqGet(scope.Pivots(), 0)
+	pivot := qSeqGet(scope.Pivots(), 0)
 
 	if d.flags.SupportsStructStarExpansion {
 		for _, col := range scope.Stars() {
@@ -1045,7 +1045,7 @@ func expandStarsFn(
 			replacedColumns := replaceColumns[table]
 
 			if pivot != nil {
-				pivotColumns := pivotOutputColumns(pivot, columns)
+				pivotColumns := qPivotOutputColumns(pivot, columns)
 				if len(pivotColumns) == 0 {
 					pivotColumns = pivotAliasColumnNames(pivot)
 				}

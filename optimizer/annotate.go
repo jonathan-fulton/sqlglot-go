@@ -57,7 +57,7 @@ func (a *annotator) typeOf(e *exp.Expression, s *Scope) *exp.Expression {
 	if e == nil {
 		return nil
 	}
-	if t := e.Type(); t != nil && !isType(t, exp.DTypeUNKNOWN) {
+	if t := e.Type(); t != nil && !qIsType(t, exp.DTypeUNKNOWN) {
 		return t
 	}
 
@@ -81,7 +81,7 @@ func (a *annotator) typeOf(e *exp.Expression, s *Scope) *exp.Expression {
 	case e.Is(exp.Struct):
 		t = a.structType(e, s)
 	case e.Is(exp.Array):
-		if element := a.typeOf(seqGet(e.Expressions(), 0), s); element != nil {
+		if element := a.typeOf(qSeqGet(e.Expressions(), 0), s); element != nil {
 			t = exp.New(exp.DataType,
 				"this", exp.DTypeARRAY,
 				"expressions", exp.NewList(element.Copy()),
@@ -89,8 +89,8 @@ func (a *annotator) typeOf(e *exp.Expression, s *Scope) *exp.Expression {
 			)
 		}
 	case e.Is(exp.Unnest):
-		argType := a.typeOf(seqGet(e.Expressions(), 0), s)
-		if argType != nil && isType(argType, exp.DTypeARRAY) {
+		argType := a.typeOf(qSeqGet(e.Expressions(), 0), s)
+		if argType != nil && qIsType(argType, exp.DTypeARRAY) {
 			if elements := argType.Expressions(); len(elements) > 0 {
 				t = elements[0].Copy()
 			}
@@ -98,7 +98,7 @@ func (a *annotator) typeOf(e *exp.Expression, s *Scope) *exp.Expression {
 			t = argType.Copy()
 		}
 	case e.Is(exp.Subquery):
-		if sel := seqGet(exprSelects(e.This()), 0); sel != nil {
+		if sel := qSeqGet(exprSelects(e.This()), 0); sel != nil {
 			t = a.typeOf(sel, s)
 		}
 	case e.Is(exp.Column):
@@ -147,7 +147,7 @@ func (a *annotator) structValue(expr *exp.Expression, s *Scope) *exp.Expression 
 		this = expr.This().Copy()
 	}
 
-	if kind != nil && isType(kind, exp.DTypeUNKNOWN) {
+	if kind != nil && qIsType(kind, exp.DTypeUNKNOWN) {
 		return nil
 	}
 
@@ -177,7 +177,7 @@ func (a *annotator) columnType(column *exp.Expression, s *Scope) *exp.Expression
 	switch {
 	case source.Table != nil:
 		colType, err := a.schema.GetColumnType(source.Table, column, "", nil)
-		if err == nil && colType != nil && !isType(colType, exp.DTypeUNKNOWN) {
+		if err == nil && colType != nil && !qIsType(colType, exp.DTypeUNKNOWN) {
 			return colType.Copy()
 		}
 	case source.Scope != nil:
@@ -185,7 +185,7 @@ func (a *annotator) columnType(column *exp.Expression, s *Scope) *exp.Expression
 			if outputName(sel) != column.Name() {
 				continue
 			}
-			if t := sel.Type(); t != nil && !isType(t, exp.DTypeUNKNOWN) {
+			if t := sel.Type(); t != nil && !qIsType(t, exp.DTypeUNKNOWN) {
 				return t.Copy()
 			}
 			if t := a.typeOf(sel.Unalias(), source.Scope); t != nil {

@@ -228,11 +228,11 @@ func (r *resolver) getSourceColumns(name string, onlyVisible bool) []string {
 		// can directly select a struct field in a query. this handles the case
 		// where the unnest is statically defined.
 		if r.dialect.flags.UnnestColumnOnly && sourceExpr.Is(exp.Unnest) {
-			if t := sourceExpr.Type(); t == nil || isType(t, exp.DTypeUNKNOWN) {
-				unnestExpr := seqGet(sourceExpr.Expressions(), 0)
+			if t := sourceExpr.Type(); t == nil || qIsType(t, exp.DTypeUNKNOWN) {
+				unnestExpr := qSeqGet(sourceExpr.Expressions(), 0)
 				if unnestExpr.Is(exp.Column) && r.scope.Parent != nil {
 					colType := r.getUnnestColumnType(unnestExpr, r.scope.Parent)
-					if colType != nil && isType(colType, exp.DTypeARRAY) {
+					if colType != nil && qIsType(colType, exp.DTypeARRAY) {
 						if elementTypes := colType.Expressions(); len(elementTypes) > 0 {
 							sourceExpr.SetType(elementTypes[0].Copy())
 						}
@@ -255,7 +255,7 @@ func (r *resolver) getSourceColumns(name string, onlyVisible bool) []string {
 		columns = r.getSourceColumnsFromSetOp(source.Scope.Expression)
 	default:
 		selectable := source.Scope.Expression
-		sel := seqGet(exprSelects(selectable), 0)
+		sel := qSeqGet(exprSelects(selectable), 0)
 
 		if sel.Is(exp.QueryTransform) {
 			// https://spark.apache.org/docs/3.5.1/sql-ref-syntax-qry-select-transform.html
@@ -496,14 +496,14 @@ func (r *resolver) getColumnTypeFromScope(source Source, column *exp.Expression)
 		if err != nil {
 			panic(err)
 		}
-		if colType != nil && !isType(colType, exp.DTypeUNKNOWN) {
+		if colType != nil && !qIsType(colType, exp.DTypeUNKNOWN) {
 			return colType
 		}
 	} else if source.Scope != nil {
 		// iterate over all sources in the scope
 		for _, name := range source.Scope.Sources.Names() {
 			nestedSource, _ := source.Scope.Sources.Get(name)
-			if colType := r.getColumnTypeFromScope(nestedSource, column); colType != nil && !isType(colType, exp.DTypeUNKNOWN) {
+			if colType := r.getColumnTypeFromScope(nestedSource, column); colType != nil && !qIsType(colType, exp.DTypeUNKNOWN) {
 				return colType
 			}
 		}
@@ -514,11 +514,11 @@ func (r *resolver) getColumnTypeFromScope(source Source, column *exp.Expression)
 
 // structFieldNames mirrors Resolver._struct_field_names.
 func structFieldNames(colType *exp.Expression) []string {
-	if colType != nil && isType(colType, exp.DTypeARRAY) {
-		colType = seqGet(colType.Expressions(), 0)
+	if colType != nil && qIsType(colType, exp.DTypeARRAY) {
+		colType = qSeqGet(colType.Expressions(), 0)
 	}
 
-	if colType == nil || !isType(colType, exp.DTypeSTRUCT) {
+	if colType == nil || !qIsType(colType, exp.DTypeSTRUCT) {
 		return nil
 	}
 	var out []string

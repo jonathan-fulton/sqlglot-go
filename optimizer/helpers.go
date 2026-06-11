@@ -131,13 +131,13 @@ func numberLiteral(n int) *exp.Expression {
 	return exp.New(exp.Literal, "this", strconv.Itoa(n), "is_string", false)
 }
 
-// isIntLiteral mirrors Expr.is_int for the Literal/Neg cases.
-func isIntLiteral(e *exp.Expression) bool {
+// qIsIntLiteral mirrors Expr.is_int for the Literal/Neg cases.
+func qIsIntLiteral(e *exp.Expression) bool {
 	if e == nil {
 		return false
 	}
 	if e.Is(exp.Neg) {
-		return isIntLiteral(e.This())
+		return qIsIntLiteral(e.This())
 	}
 	if !e.IsExactly(exp.Literal) || e.GetBool("is_string") {
 		return false
@@ -146,9 +146,9 @@ func isIntLiteral(e *exp.Expression) bool {
 	return err == nil
 }
 
-// columnParts mirrors Column.parts: the catalog, db, table and name parts
+// qColumnParts mirrors Column.parts: the catalog, db, table and name parts
 // that are present, in that order.
-func columnParts(column *exp.Expression) []*exp.Expression {
+func qColumnParts(column *exp.Expression) []*exp.Expression {
 	var parts []*exp.Expression
 	for _, key := range []string{"catalog", "db", "table", "this"} {
 		if part := column.GetExpr(key); part != nil {
@@ -164,7 +164,7 @@ func dotParts(dot *exp.Expression) []*exp.Expression {
 	flat := dot.Flatten(true)
 	this, rest := flat[0], flat[1:]
 
-	parts := columnParts(this)
+	parts := qColumnParts(this)
 	return append(parts, rest...)
 }
 
@@ -173,11 +173,11 @@ func partsOf(e *exp.Expression) []*exp.Expression {
 	if e.Is(exp.Dot) {
 		return dotParts(e)
 	}
-	return columnParts(e)
+	return qColumnParts(e)
 }
 
-// tableParts mirrors Table.parts: catalog, db and this, flattening Dots.
-func tableParts(table *exp.Expression) []*exp.Expression {
+// qTableParts mirrors Table.parts: catalog, db and this, flattening Dots.
+func qTableParts(table *exp.Expression) []*exp.Expression {
 	var parts []*exp.Expression
 	for _, arg := range []string{"catalog", "db", "this"} {
 		part := table.GetExpr(arg)
@@ -224,9 +224,9 @@ func pivotIsUnpivot(pivot *exp.Expression) bool {
 	return truthy(pivot.Get("unpivot"))
 }
 
-// pivotOutputColumns mirrors Pivot.output_columns, returning the post-rename
+// qPivotOutputColumns mirrors Pivot.output_columns, returning the post-rename
 // output column names in order (the Python dict's keys).
-func pivotOutputColumns(pivot *exp.Expression, prePivotColumns []string) []string {
+func qPivotOutputColumns(pivot *exp.Expression, prePivotColumns []string) []string {
 	excluded := map[string]bool{}
 	var outputs []string
 
@@ -350,9 +350,9 @@ func udtfNamedSelects(e *exp.Expression) []string {
 	return out
 }
 
-// simplifyParens ports simplify.simplify_parens (the only simplify rule the
+// qSimplifyParens ports simplify.simplify_parens (the only simplify rule the
 // qualification cluster uses).
-func simplifyParens(expression *exp.Expression, d *qualifyDialect) *exp.Expression {
+func qSimplifyParens(expression *exp.Expression, d *qualifyDialect) *exp.Expression {
 	if !expression.Is(exp.Paren) {
 		return expression
 	}
@@ -394,10 +394,10 @@ func simplifyParens(expression *exp.Expression, d *qualifyDialect) *exp.Expressi
 	return expression
 }
 
-// exprEqual mirrors Expression.__eq__/__hash__ structural equality: same
+// qExprEqual mirrors Expression.__eq__/__hash__ structural equality: same
 // exact class, args compared recursively where None/False values count as
 // absent and strings compare case-insensitively.
-func exprEqual(a, b *exp.Expression) bool {
+func qExprEqual(a, b *exp.Expression) bool {
 	if a == b {
 		return true
 	}
@@ -416,7 +416,7 @@ func exprEqual(a, b *exp.Expression) bool {
 		keys[k] = true
 	}
 	for k := range keys {
-		if !argValueEqual(a.Get(k), b.Get(k)) {
+		if !qArgValueEqual(a.Get(k), b.Get(k)) {
 			return false
 		}
 	}
@@ -435,21 +435,21 @@ func argValueSignificant(v any) bool {
 	return true
 }
 
-func argValueEqual(va, vb any) bool {
+func qArgValueEqual(va, vb any) bool {
 	if !argValueSignificant(va) && !argValueSignificant(vb) {
 		return true
 	}
 	switch a := va.(type) {
 	case *exp.Expression:
 		b, ok := vb.(*exp.Expression)
-		return ok && exprEqual(a, b)
+		return ok && qExprEqual(a, b)
 	case []any:
 		b, ok := vb.([]any)
 		if !ok || len(a) != len(b) {
 			return false
 		}
 		for i := range a {
-			if !argValueEqual(a[i], b[i]) {
+			if !qArgValueEqual(a[i], b[i]) {
 				return false
 			}
 		}
@@ -462,8 +462,8 @@ func argValueEqual(va, vb any) bool {
 	}
 }
 
-// seqGet mirrors helper.seq_get.
-func seqGet(list []*exp.Expression, i int) *exp.Expression {
+// qSeqGet mirrors helper.seq_get.
+func qSeqGet(list []*exp.Expression, i int) *exp.Expression {
 	if i >= 0 && i < len(list) {
 		return list[i]
 	}
@@ -496,7 +496,7 @@ func dtypeOf(dataType *exp.Expression) exp.DType {
 	return ""
 }
 
-// isType mirrors DataType.is_type for a single DType.
-func isType(dataType *exp.Expression, dtype exp.DType) bool {
+// qIsType mirrors DataType.is_type for a single DType.
+func qIsType(dataType *exp.Expression, dtype exp.DType) bool {
 	return dtypeOf(dataType) == dtype
 }

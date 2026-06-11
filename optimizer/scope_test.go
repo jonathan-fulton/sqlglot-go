@@ -36,7 +36,7 @@ func sqlOf(t *testing.T, e *exp.Expression) string {
 	return out
 }
 
-func sortedSourceNames(sm *SourceMap) []string {
+func sortedSourceNames(sm *optimizer.SourceMap) []string {
 	names := append([]string(nil), sm.Names()...)
 	sort.Strings(names)
 	return names

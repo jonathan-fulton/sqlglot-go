@@ -145,7 +145,7 @@ func QualifyTables(
 			}
 
 			setAlias(derivedTable, canonicalAliases, "", scope, false, nil)
-			if pivot := seqGet(exp.ExprList(derivedTable.GetList("pivots")), 0); pivot != nil {
+			if pivot := qSeqGet(exp.ExprList(derivedTable.GetList("pivots")), 0); pivot != nil {
 				setAlias(pivot, canonicalAliases, "", nil, false, nil)
 			}
 		}
@@ -162,7 +162,7 @@ func QualifyTables(
 				// e.g. a pivoted cte
 				isRealTableSource := name != ""
 
-				pivot := seqGet(exp.ExprList(src.GetList("pivots")), 0)
+				pivot := qSeqGet(exp.ExprList(src.GetList("pivots")), 0)
 				if pivot != nil {
 					name = src.Name()
 				}
@@ -193,7 +193,7 @@ func QualifyTables(
 				setAlias(src, canonicalAliases, targetAlias, nil, true, functionColumns)
 
 				var fqnParts []string
-				for _, p := range tableParts(src) {
+				for _, p := range qTableParts(src) {
 					fqnParts = append(fqnParts, p.Name())
 				}
 				sourceFQN := strings.Join(fqnParts, ".")
@@ -248,7 +248,7 @@ func QualifyTables(
 			columnTable := column.Text("table")
 
 			if column.Text("db") != "" {
-				parts := columnParts(column)
+				parts := qColumnParts(column)
 				var prefix []string
 				for _, p := range parts[:len(parts)-1] {
 					prefix = append(prefix, p.Name())
