@@ -593,3 +593,14 @@ func (g *Generator) tokenSQL(tokenType tokens.TokenType) string {
 
 // functionFallbackSQL and propertySQL are implemented by the family files;
 // declared here so dispatch compiles before they land.
+
+// callHandler invokes another family's ported method directly by kind (the
+// Go equivalent of Python's direct self.foo_sql(e) calls), without the
+// maybe_comment wrapper.
+func (g *Generator) callHandler(kind exp.Kind, e *exp.Expression) string {
+	if h, ok := baseHandlers[kind]; ok {
+		return h(g, e)
+	}
+	g.unsupported("not ported: handler for " + kind.String())
+	return ""
+}
