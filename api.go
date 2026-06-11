@@ -3,6 +3,9 @@ package sqlglot
 import (
 	"fmt"
 
+	"github.com/jonathanfulton/sqlglot-go/exp"
+	"github.com/jonathanfulton/sqlglot-go/generator"
+	"github.com/jonathanfulton/sqlglot-go/parser"
 	"github.com/jonathanfulton/sqlglot-go/tokens"
 )
 
@@ -27,8 +30,56 @@ func Tokenize(sql string, opts Options) ([]tokens.Token, error) {
 	return tokens.NewTokenizer(settings).Tokenize(sql)
 }
 
+// Parse parses sql into one expression tree per statement.
+func Parse(sql string, opts Options) ([]*exp.Expression, error) {
+	toks, err := Tokenize(sql, opts)
+	if err != nil {
+		return nil, err
+	}
+	p, err := parser.New(opts.Read)
+	if err != nil {
+		return nil, err
+	}
+	return p.Parse(toks, sql)
+}
+
+// ParseOne parses sql and returns the first statement's expression tree.
+func ParseOne(sql string, opts Options) (*exp.Expression, error) {
+	statements, err := Parse(sql, opts)
+	if err != nil {
+		return nil, err
+	}
+	if len(statements) == 0 || statements[0] == nil {
+		return nil, fmt.Errorf("sqlglot: no statement parsed from %q", sql)
+	}
+	return statements[0], nil
+}
+
 // Transpile parses sql with the opts.Read dialect and generates one SQL
 // string per statement with the opts.Write dialect.
 func Transpile(sql string, opts Options) ([]string, error) {
-	return nil, ErrNotImplemented
+	statements, err := Parse(sql, opts)
+	if err != nil {
+		return nil, err
+	}
+	g, err := generator.New(opts.Write, generator.Options{
+		Pretty:   opts.Pretty,
+		Identify: opts.Identify,
+	})
+	if err != nil {
+		return nil, err
+	}
+	out := make([]string, 0, len(statements))
+	for _, statement := range statements {
+		if statement == nil {
+			out = append(out, "")
+			continue
+		}
+		sql, err := g.Generate(statement, false)
+		if err != nil {
+			return nil, err
+		}
+		out = append(out, sql)
+	}
+	return out, nil
 }
