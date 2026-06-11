@@ -32,6 +32,20 @@ func newSettings(dialectName string) *tokens.Settings {
 	flags := dialect.FlagsFor(dialectName)
 	dialectTokens := tokens.SettingsFor(dialectName)
 
+	settings := baseSettings(flags, dialectTokens)
+
+	// Per-dialect JSONPathTokenizer overrides (Python: dialect-level
+	// `class JSONPathTokenizer(jsonpath.JSONPathTokenizer)` subclasses).
+	switch dialectName {
+	case "snowflake":
+		// Snowflake.JSONPathTokenizer: SINGLE_TOKENS.pop("$")
+		delete(settings.SingleTokens, '$')
+	}
+
+	return settings
+}
+
+func baseSettings(flags *dialect.Flags, dialectTokens *tokens.Settings) *tokens.Settings {
 	return &tokens.Settings{
 		// JSONPathTokenizer.SINGLE_TOKENS
 		SingleTokens: map[rune]tokens.TokenType{

@@ -522,6 +522,10 @@ func (p *Parser) noParenFunctionParser(name string) *exp.Expression {
 		return p.expr(exp.New(exp.ConnectByRoot, "this", p.parseColumn()))
 	case "IF":
 		return p.parseIf()
+	case "PRIOR":
+		// Registered dynamically by _parse_connect_with_prior; the key is only
+		// present in NoParenFunctionParsersKeys while parsing CONNECT BY.
+		return p.expr(exp.New(exp.Prior, "this", p.parseBitwise()))
 	}
 	p.raiseError("No no-paren function parser for "+name, nil)
 	return nil

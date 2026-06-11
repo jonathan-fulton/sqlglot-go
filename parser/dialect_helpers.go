@@ -126,6 +126,35 @@ func dlhFormatTime(flags *dialect.Flags, expression any) any {
 	return nil
 }
 
+// dlhDateUnits mirrors helper.DATE_UNITS.
+var dlhDateUnits = map[string]bool{
+	"day": true, "week": true, "month": true, "quarter": true, "year": true,
+	"year_month": true,
+}
+
+// dlhIsDateUnit mirrors helper.is_date_unit.
+func dlhIsDateUnit(expression *exp.Expression) bool {
+	return expression != nil && dlhDateUnits[strings.ToLower(expression.Name())]
+}
+
+// dlhMapDatePart mirrors dialect.map_date_part (flags supplies the target
+// dialect's DATE_PART_MAPPING; Python's default dialect is the base dialect,
+// i.e. dialect.FlagsFor("")).
+func dlhMapDatePart(part *exp.Expression, flags *dialect.Flags) *exp.Expression {
+	mapped := ""
+	if part != nil && !(part.Is(exp.Column) && len(columnParts(part)) != 1) {
+		mapped = flags.DatePartMapping[strings.ToUpper(part.Name())]
+	}
+	if mapped != "" {
+		if part.IsString() {
+			return literalString(mapped)
+		}
+		return exp.NewVar(mapped)
+	}
+
+	return part
+}
+
 // ---- ported module-level builders, in dialect.py source order ----
 
 // build_formatted_time: helper used for time expressions. dialectOverride ""

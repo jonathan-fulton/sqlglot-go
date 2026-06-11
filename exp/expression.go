@@ -684,9 +684,17 @@ func (e *Expression) Root() *Expression {
 	return node
 }
 
-// Unnest removes enclosing parentheses.
+// Unnest removes enclosing parentheses (Expression.unnest). For subqueries it
+// mirrors Python's virtual dispatch to Subquery.unnest, returning the first
+// non-subquery child instead.
 func (e *Expression) Unnest() *Expression {
 	node := e
+	if node != nil && node.Is(Subquery) {
+		for node.Is(Subquery) {
+			node = node.This()
+		}
+		return node
+	}
 	for node != nil && node.kind == Paren {
 		node = node.This()
 	}
