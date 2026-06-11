@@ -779,13 +779,19 @@ func (p *Parser) parseFunctionCall(anonymous, optionalParens, anyToken bool) *ex
 
 		if knownFunction {
 			var fn *exp.Expression
+			p.funcValidationArgs = nil
 			if isCustom {
 				fn = p.customFunctionBuilder(upper, argsList)
 			} else {
 				fn = exp.FromArgList(functionKind, argsList)
 			}
 
-			fn = p.validateExpression(fn, argsList)
+			validationArgs := argsList
+			if p.funcValidationArgs != nil {
+				validationArgs = p.funcValidationArgs
+				p.funcValidationArgs = nil
+			}
+			fn = p.validateExpression(fn, validationArgs)
 			if p.flags.PreserveOriginalNames {
 				fn.Meta()["name"] = this
 			}

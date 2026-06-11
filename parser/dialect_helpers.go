@@ -77,6 +77,20 @@ func dlhExprType(e *exp.Expression) exp.DType {
 		}
 		return exp.DTypeDOUBLE
 	}
+	// annotate_types' fixed-type functions (the subset needed by TRUNC-style
+	// builders; full inference is not ported).
+	switch {
+	case e.Is(exp.CurrentTimestamp):
+		return exp.DTypeTIMESTAMP
+	case e.Is(exp.CurrentTimestampLTZ):
+		return exp.DTypeTIMESTAMPLTZ
+	case e.Is(exp.CurrentDate):
+		return exp.DTypeDATE
+	case e.Is(exp.CurrentTime):
+		return exp.DTypeTIME
+	case e.Is(exp.CurrentDatetime):
+		return exp.DTypeDATETIME
+	}
 	return ""
 }
 

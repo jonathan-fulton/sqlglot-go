@@ -35,6 +35,11 @@ type Parser struct {
 	pipeCteCounter int
 	chunks         [][]tokens.Token
 	chunkIndex     int
+
+	// funcValidationArgs lets a FUNCTIONS builder narrow the argument list
+	// used for arity validation, mirroring Python builders that pop consumed
+	// entries from the shared args list (e.g. TSQL's HASHBYTES).
+	funcValidationArgs []any
 }
 
 // New creates a parser for the given dialect name ("" = base sqlglot).
