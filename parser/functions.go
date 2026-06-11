@@ -86,24 +86,6 @@ func (p *Parser) formatTimeText(s string) string {
 	return formatted
 }
 
-// toJSONPath mirrors Dialect.to_json_path. The sqlglot.jsonpath parser is
-// not ported yet, so string literals are returned unchanged (matching the
-// non-literal fallthrough in Python).
-func (p *Parser) toJSONPath(path any) any {
-	return path
-}
-
-// dataTypeFromStrUDT mirrors exp.DataType.from_str(name, udt=True). Python
-// re-parses the string via parse_one(into=DataType); type-string parsing is
-// not wired up yet, so anything that isn't UNKNOWN falls back to a
-// user-defined type.
-func dataTypeFromStrUDT(name string) *exp.Expression {
-	if strings.ToUpper(name) == "UNKNOWN" {
-		return exp.New(exp.DataType, "this", exp.DTypeUNKNOWN)
-	}
-	return exp.New(exp.DataType, "this", exp.DTypeUSERDEFINED, "kind", name)
-}
-
 // applyIndexOffset mirrors expressions.apply_index_offset. The non-zero
 // offset path requires annotate_types/simplify from the optimizer, which is
 // not ported; the base dialect's INDEX_OFFSET is 0, so this is a no-op there.
@@ -233,7 +215,7 @@ func buildUpper(args []any) *exp.Expression {
 func (p *Parser) buildExtractJSONWithPath(kind exp.Kind, args []any) *exp.Expression {
 	expression := exp.New(kind,
 		"this", seqGetA(args, 0),
-		"expression", p.toJSONPath(seqGetA(args, 1)),
+		"expression", anyOrNil(p.toJSONPath(asExpr(seqGetA(args, 1)))),
 	)
 	if len(args) > 2 && kind == exp.JSONExtract {
 		expression.Set("expressions", sliceFrom(args, 2))
@@ -446,7 +428,7 @@ func (p *Parser) customFunctionBuilder(name string, args []any) *exp.Expression 
 	case "JSON_KEYS":
 		return exp.New(exp.JSONKeys,
 			"this", seqGetA(args, 0),
-			"expression", p.toJSONPath(seqGetA(args, 1)),
+			"expression", anyOrNil(p.toJSONPath(asExpr(seqGetA(args, 1)))),
 		)
 	case "LIKE":
 		return buildLike(args)
@@ -1174,7 +1156,7 @@ func (p *Parser) parseCast(strict bool, safe any) *exp.Expression {
 	} else if to == nil {
 		p.raiseError("Expected TYPE after CAST", nil)
 	} else if to.Is(exp.Identifier) {
-		to = dataTypeFromStrUDT(to.Name())
+		to = p.dataTypeFromStr(to.Name(), true)
 	} else if dt, _ := to.ThisValue().(exp.DType); dt == exp.DTypeCHAR && p.match(tokens.CHARACTER_SET) {
 		to = exp.New(exp.DataType, "this", exp.DTypeCHARACTER_SET)
 		to.Set("kind", p.parseVarOrString(false))
@@ -2062,43 +2044,6 @@ func (p *Parser) parseInitcap() *exp.Expression {
 // The following methods belong to other families in parser.py but have no
 // frozen stub; they are ported here so this family compiles standalone. If
 // another family also ports them, deduplicate at merge time.
-
-// _parse_atom (expressions family; called by _parse_lambda's fast path)
-func (p *Parser) parseAtom() *exp.Expression {
-	if p.settings.IdentifierTokens[p.curr.Type] {
-		if column := p.parseColumn(); column != nil {
-			return column
-		}
-	}
-
-	token := p.curr
-	tokenType := token.Type
-
-	if !p.settings.PrimaryParsersKeys[tokenType] {
-		return nil
-	}
-
-	nextType := p.next.Type
-
-	if p.settings.ColumnOperatorsKeys[nextType] ||
-		p.settings.ColumnPostfixTokens[nextType] ||
-		(tokenType == tokens.STRING && nextType == tokens.STRING) {
-		return nil
-	}
-
-	p.advance(1)
-	return p.primaryParser(tokenType, token)
-}
-
-// _parse_at_time_zone (expressions family; called by _parse_cast)
-func (p *Parser) parseAtTimeZone(this *exp.Expression) *exp.Expression {
-	if !p.matchTextSeq("AT", "TIME", "ZONE") {
-		return this
-	}
-	return p.parseAtTimeZone(
-		p.expr(exp.New(exp.AtTimeZone, "this", this, "zone", p.parseUnary())),
-	)
-}
 
 // _parse_partition_by (DDL/properties family; called by
 // _parse_partition_and_order)
