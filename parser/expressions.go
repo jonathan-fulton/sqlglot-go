@@ -188,7 +188,10 @@ func (p *Parser) toJSONPath(path *exp.Expression) *exp.Expression {
 	if p.over != nil && p.over.ToJSONPath != nil {
 		return p.over.ToJSONPath(p, path)
 	}
+	return p.toJSONPathBase(path)
+}
 
+func (p *Parser) toJSONPathBase(path *exp.Expression) *exp.Expression {
 	if path.Is(exp.Literal) {
 		pathText := path.Name()
 		if path.IsNumber() {
