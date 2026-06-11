@@ -1,0 +1,95 @@
+{"sql":"SELECT TO_DATE('31-12-1999', 'dd-mm-yyyy') AS TO_DATE","generated":"SELECT TO_DATE('31-12-1999', 'DD-MM-YYYY') AS TO_DATE"}
+{"sql":"SELECT TO_DATE('31-12-1999', 'dd-mm-YY') AS TO_DATE","generated":"SELECT TO_DATE('31-12-1999', 'DD-MM-YY') AS TO_DATE"}
+{"sql":"SELECT TO_DATE('31-DECEMBER-1999', 'DD-MONTH-YYYY') AS TO_DATE","generated":"SELECT TO_DATE('31-DECEMBER-1999', 'DD-MONTH-YYYY') AS TO_DATE"}
+{"sql":"SELECT TO_DATE('31-DEC-1999', 'DD-MON-YYYY') AS TO_DATE","generated":"SELECT TO_DATE('31-DEC-1999', 'DD-MON-YYYY') AS TO_DATE"}
+{"sql":"SELECT WEEKOFYEAR('2024-05-22')","generated":"SELECT WEEK('2024-05-22')"}
+{"sql":"SELECT TO_CHAR(CAST('2024-07-08 13:45:00' AS TIMESTAMP), 'HH12') AS hour_12","generated":"SELECT TO_CHAR(CAST('2024-07-08 13:45:00' AS TIMESTAMP), 'HH12') AS hour_12"}
+{"sql":"SELECT TO_CHAR(CAST('2024-07-08 13:45:00' AS TIMESTAMP), 'HH24') AS hour_24","generated":"SELECT TO_CHAR(CAST('2024-07-08 13:45:00' AS TIMESTAMP), 'HH24') AS hour_24"}
+{"sql":"SELECT TO_CHAR(CAST('2024-07-08 13:45:00' AS TIMESTAMP), 'ID') AS iso_weekday","generated":"SELECT TO_CHAR(CAST('2024-07-08 13:45:00' AS TIMESTAMP), 'ID') AS iso_weekday"}
+{"sql":"SELECT TO_CHAR(CAST('2024-07-08 13:45:00' AS TIMESTAMP), 'IW') AS iso_week_number","generated":"SELECT TO_CHAR(CAST('2024-07-08 13:45:00' AS TIMESTAMP), 'IW') AS iso_week_number"}
+{"sql":"SELECT TO_CHAR(CAST('2024-07-08 13:45:00' AS TIMESTAMP), 'uW') AS week_number_uW","generated":"SELECT TO_CHAR(CAST('2024-07-08 13:45:00' AS TIMESTAMP), 'uW') AS week_number_uW"}
+{"sql":"SELECT TO_CHAR(CAST('2024-07-08 13:45:00' AS TIMESTAMP), 'VW') AS week_number_VW","generated":"SELECT TO_CHAR(CAST('2024-07-08 13:45:00' AS TIMESTAMP), 'VW') AS week_number_VW"}
+{"sql":"SELECT TO_CHAR(CAST('2024-07-08 13:45:00' AS TIMESTAMP), 'IYYY') AS iso_year","generated":"SELECT TO_CHAR(CAST('2024-07-08 13:45:00' AS TIMESTAMP), 'IYYY') AS iso_year"}
+{"sql":"SELECT TO_CHAR(CAST('2024-07-08 13:45:00' AS TIMESTAMP), 'MI') AS minutes","generated":"SELECT TO_CHAR(CAST('2024-07-08 13:45:00' AS TIMESTAMP), 'MI') AS minutes"}
+{"sql":"SELECT TO_CHAR(CAST('2024-07-08 13:45:00' AS TIMESTAMP), 'SS') AS seconds","generated":"SELECT TO_CHAR(CAST('2024-07-08 13:45:00' AS TIMESTAMP), 'SS') AS seconds"}
+{"sql":"SELECT TO_CHAR(CAST('2024-07-08 13:45:00' AS TIMESTAMP), 'DAY') AS day_full","generated":"SELECT TO_CHAR(CAST('2024-07-08 13:45:00' AS TIMESTAMP), 'DAY') AS day_full"}
+{"sql":"SELECT TO_CHAR(CAST('2024-07-08 13:45:00' AS TIMESTAMP), 'DY') AS day_abbr","generated":"SELECT TO_CHAR(CAST('2024-07-08 13:45:00' AS TIMESTAMP), 'DY') AS day_abbr"}
+{"sql":"SELECT CONVERT_TZ(CAST('2012-03-25 02:30:00' AS TIMESTAMP), 'Europe/Berlin', 'UTC', 'INVALID REJECT AMBIGUOUS REJECT') AS CONVERT_TZ","generated":"SELECT CONVERT_TZ(CAST('2012-03-25 02:30:00' AS TIMESTAMP), 'Europe/Berlin', 'UTC', 'INVALID REJECT AMBIGUOUS REJECT') AS CONVERT_TZ"}
+{"sql":"TIME_TO_STR(b, '%Y-%m-%d %H:%M:%S')","generated":"TO_CHAR(b, 'YYYY-MM-DD HH:MI:SS')"}
+{"sql":"SELECT TIME_TO_STR(CAST(STR_TO_TIME(date, '%Y%m%d') AS DATE), '%a') AS day_of_week","generated":"SELECT TO_CHAR(CAST(TO_DATE(date, 'YYYYMMDD') AS DATE), 'DY') AS day_of_week"}
+{"sql":"SELECT CAST(CAST(CURRENT_TIMESTAMP() AS TIMESTAMP) AT TIME ZONE 'CET' AS DATE) - 1","generated":"SELECT CAST(CONVERT_TZ(CAST(CURRENT_TIMESTAMP() AS TIMESTAMP), 'UTC', 'CET') AS DATE) - 1"}
+{"sql":"SELECT 1 AS [x]","generated":"SELECT 1 AS \"x\""}
+{"sql":"SYSTIMESTAMP","generated":"SYSTIMESTAMP()"}
+{"sql":"SELECT SYSTIMESTAMP()","generated":"SELECT SYSTIMESTAMP()"}
+{"sql":"SELECT SYSTIMESTAMP(6)","generated":"SELECT SYSTIMESTAMP(6)"}
+{"sql":"SELECT CURDATE()","generated":"SELECT CURRENT_DATE"}
+{"sql":"SELECT USER","generated":"SELECT CURRENT_USER"}
+{"sql":"SELECT USER()","generated":"SELECT CURRENT_USER"}
+{"sql":"SELECT CURRENT_USER","generated":"SELECT CURRENT_USER"}
+{"sql":"CURRENT_SCHEMA","generated":"CURRENT_SCHEMA"}
+{"sql":"SELECT NOW()","generated":"SELECT CURRENT_TIMESTAMP()"}
+{"sql":"SELECT FROM_POSIX_TIME(1234567890)","generated":"SELECT FROM_POSIX_TIME(1234567890)"}
+{"sql":"select foo, bar from table_1 minus select foo, bar from table_2","generated":"SELECT foo, bar FROM table_1 EXCEPT SELECT foo, bar FROM table_2"}
+{"sql":"SELECT 1 AS CS","generated":"SELECT 1 AS \"CS\""}
+{"sql":"SELECT 1 AS ADD","generated":"SELECT 1 AS \"ADD\""}
+{"sql":"SELECT 1 AS BOOLEAN","generated":"SELECT 1 AS \"BOOLEAN\""}
+{"sql":"SELECT 1 AS CALL","generated":"SELECT 1 AS \"CALL\""}
+{"sql":"SELECT 1 AS CONTROL","generated":"SELECT 1 AS \"CONTROL\""}
+{"sql":"SELECT JSON_VALUE('{\"d\":\"a\"}', '$.d' NULL ON ERROR) AS x","generated":"SELECT JSON_VALUE('{\"d\":\"a\"}', '$.d' NULL ON ERROR) AS x"}
+{"sql":"SELECT JSON_EXTRACT('{\"firstname\" : \"Ann\", \"surname\" : \"Smith\", \"age\" : 29}', '$.firstname', '$.surname', '$.age') EMITS (firstname VARCHAR(100), surname VARCHAR(100), age INT)","generated":"SELECT JSON_EXTRACT('{\"firstname\" : \"Ann\", \"surname\" : \"Smith\", \"age\" : 29}', '$.firstname', '$.surname', '$.age') EMITS (firstname VARCHAR(100), surname VARCHAR(100), age INT)"}
+{"sql":"SELECT ID FROM local WHERE \"LOCAL\".ID IS NULL","generated":"SELECT ID FROM \"LOCAL\" WHERE \"LOCAL\".ID IS NULL"}
+{"sql":"SELECT YEAR(a_date) AS \"a_year\" FROM MY_SUMMARY_TABLE GROUP BY LOCAL.\"a_year\"","generated":"SELECT YEAR(a_date) AS \"a_year\" FROM MY_SUMMARY_TABLE GROUP BY LOCAL.\"a_year\""}
+{"sql":"SELECT a_year AS a_year FROM \"LOCAL\" GROUP BY \"LOCAL\".a_year","generated":"SELECT a_year AS a_year FROM \"LOCAL\" GROUP BY \"LOCAL\".a_year"}
+{"sql":"SELECT YEAR(a_date) AS A_YEAR FROM my_table WHERE a_year > 2020","generated":"SELECT YEAR(a_date) AS A_YEAR FROM my_table WHERE LOCAL.A_YEAR > 2020"}
+{"sql":"SELECT SUM(amount) AS Total FROM my_table HAVING TOTAL > 10000","generated":"SELECT SUM(amount) AS Total FROM my_table HAVING LOCAL.Total > 10000"}
+{"sql":"SELECT TRUNC(123.456, 2) AS TRUNC","generated":"SELECT TRUNC(123.456, 2) AS TRUNC"}
+{"sql":"SELECT DIV(1234, 2) AS DIV","generated":"SELECT DIV(1234, 2) AS DIV"}
+{"sql":"TRUNC(123.456, 2)","generated":"TRUNC(123.456, 2)"}
+{"sql":"TRUNC(3.14159)","generated":"TRUNC(3.14159)"}
+{"sql":"TRUNC(CAST(x AS DATE))","generated":"TRUNC(CAST(x AS DATE))"}
+{"sql":"SELECT {d'2024-01-01'}","generated":"SELECT TO_DATE('2024-01-01')"}
+{"sql":"SELECT {ts'2024-01-01 12:00:00'}","generated":"SELECT TO_TIMESTAMP('2024-01-01 12:00:00')"}
+{"sql":"SELECT t.*, 1 FROM t","generated":"SELECT t.*, 1 FROM t"}
+{"sql":"SELECT t.* FROM t","generated":"SELECT t.* FROM t"}
+{"sql":"SELECT * FROM t","generated":"SELECT * FROM t"}
+{"sql":"WITH t AS (SELECT 1 AS x) SELECT t.*, 3 FROM t","generated":"WITH t AS (SELECT 1 AS x) SELECT t.*, 3 FROM t"}
+{"sql":"SELECT x REGEXP_LIKE '.*pattern.*'","generated":"SELECT x REGEXP_LIKE '.*pattern.*'"}
+{"sql":"SELECT name, age, IF age < 18 THEN 'underaged' ELSE 'adult' ENDIF AS LEGALITY FROM persons","generated":"SELECT name, age, IF age < 18 THEN 'underaged' ELSE 'adult' ENDIF AS LEGALITY FROM persons"}
+{"sql":"SELECT HASHTYPE_MD5(a, b, c, d)","generated":"SELECT HASHTYPE_MD5(a, b, c, d)"}
+{"sql":"TO_CHAR(CAST(TO_DATE(date, 'YYYYMMDD') AS TIMESTAMP), 'DY') AS day_of_week","generated":"TO_CHAR(CAST(TO_DATE(date, 'YYYYMMDD') AS TIMESTAMP), 'DY') AS day_of_week"}
+{"sql":"SELECT TO_CHAR(12345.67890, '9999999.999999999') AS TO_CHAR","generated":"SELECT TO_CHAR(12345.67890, '9999999.999999999') AS TO_CHAR"}
+{"sql":"SELECT TO_CHAR(DATE '1999-12-31') AS TO_CHAR","generated":"SELECT TO_CHAR(CAST('1999-12-31' AS DATE)) AS TO_CHAR"}
+{"sql":"SELECT TO_CHAR(TIMESTAMP '1999-12-31 23:59:00', 'HH24:MI:SS DD-MM-YYYY') AS TO_CHAR","generated":"SELECT TO_CHAR(CAST('1999-12-31 23:59:00' AS TIMESTAMP), 'HH24:MI:SS DD-MM-YYYY') AS TO_CHAR"}
+{"sql":"SELECT TO_CHAR(12345.6789) AS TO_CHAR","generated":"SELECT TO_CHAR(12345.6789) AS TO_CHAR"}
+{"sql":"SELECT TO_CHAR(-12345.67890, '000G000G000D000000MI') AS TO_CHAR","generated":"SELECT TO_CHAR(-12345.67890, '000G000G000D000000MI') AS TO_CHAR"}
+{"sql":"SELECT id, department, hire_date, GROUP_CONCAT(id ORDER BY hire_date SEPARATOR ',') OVER (PARTITION BY department rows between 1 preceding and 1 following) GROUP_CONCAT_RESULT from employee_table ORDER BY department, hire_date","generated":"SELECT id, department, hire_date, LISTAGG(id, ',') WITHIN GROUP (ORDER BY hire_date) OVER (PARTITION BY department rows BETWEEN 1 preceding AND 1 following) AS GROUP_CONCAT_RESULT FROM employee_table ORDER BY department, hire_date"}
+{"sql":"CAST(x AS BLOB)","generated":"CAST(x AS VARCHAR)"}
+{"sql":"CAST(x AS LONGBLOB)","generated":"CAST(x AS VARCHAR)"}
+{"sql":"CAST(x AS LONGTEXT)","generated":"CAST(x AS VARCHAR)"}
+{"sql":"CAST(x AS MEDIUMBLOB)","generated":"CAST(x AS VARCHAR)"}
+{"sql":"CAST(x AS MEDIUMTEXT)","generated":"CAST(x AS VARCHAR)"}
+{"sql":"CAST(x AS TINYBLOB)","generated":"CAST(x AS VARCHAR)"}
+{"sql":"CAST(x AS TINYTEXT)","generated":"CAST(x AS VARCHAR)"}
+{"sql":"CAST(x AS TEXT)","generated":"CAST(x AS LONG VARCHAR)"}
+{"sql":"SELECT CAST((CAST(202305 AS INT) - 100) AS LONG VARCHAR) AS CAL_YEAR_WEEK_ADJUSTED","generated":"SELECT CAST((CAST(202305 AS INT) - 100) AS LONG VARCHAR) AS CAL_YEAR_WEEK_ADJUSTED"}
+{"sql":"CAST(x AS VARBINARY)","generated":"CAST(x AS VARCHAR)"}
+{"sql":"CAST(x AS VARCHAR)","generated":"CAST(x AS VARCHAR)"}
+{"sql":"CAST(x AS CHAR)","generated":"CAST(x AS CHAR)"}
+{"sql":"CAST(x AS TINYINT)","generated":"CAST(x AS SMALLINT)"}
+{"sql":"CAST(x AS SMALLINT)","generated":"CAST(x AS SMALLINT)"}
+{"sql":"CAST(x AS INT)","generated":"CAST(x AS INT)"}
+{"sql":"CAST(x AS MEDIUMINT)","generated":"CAST(x AS INT)"}
+{"sql":"CAST(x AS BIGINT)","generated":"CAST(x AS BIGINT)"}
+{"sql":"CAST(x AS FLOAT)","generated":"CAST(x AS FLOAT)"}
+{"sql":"CAST(x AS DOUBLE)","generated":"CAST(x AS DOUBLE)"}
+{"sql":"CAST(x AS DECIMAL32)","generated":"CAST(x AS DECIMAL)"}
+{"sql":"CAST(x AS DECIMAL64)","generated":"CAST(x AS DECIMAL)"}
+{"sql":"CAST(x AS DECIMAL128)","generated":"CAST(x AS DECIMAL)"}
+{"sql":"CAST(x AS DECIMAL256)","generated":"CAST(x AS DECIMAL)"}
+{"sql":"CAST(x AS DATE)","generated":"CAST(x AS DATE)"}
+{"sql":"CAST(x AS DATETIME)","generated":"CAST(x AS TIMESTAMP)"}
+{"sql":"CAST(x AS TIMESTAMP)","generated":"CAST(x AS TIMESTAMP)"}
+{"sql":"CAST(x AS BOOLEAN)","generated":"CAST(x AS BOOLEAN)"}
+{"sql":"CAST(x AS TIMESTAMPLTZ)","generated":"CAST(x AS TIMESTAMP WITH LOCAL TIME ZONE)"}
+{"sql":"CAST(x AS TIMESTAMP(3) WITH LOCAL TIME ZONE)","generated":"CAST(x AS TIMESTAMP WITH LOCAL TIME ZONE)"}
+{"sql":"OPEN SCHEMA test","generated":"OPEN SCHEMA test"}

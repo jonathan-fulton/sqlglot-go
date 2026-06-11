@@ -1,0 +1,18 @@
+{"sql":"CURRENT_TIMESTAMP","generated":"CURRENT_TIMESTAMP"}
+{"sql":"NOW()","generated":"CURRENT_TIMESTAMP"}
+{"sql":"MZ_NOW()","generated":"MZ_NOW()"}
+{"sql":"SELECT CAST(1 AS mz_timestamp)","generated":"SELECT CAST(1 AS mz_timestamp)"}
+{"sql":"CREATE TABLE example (id INT, name LIST)","generated":"CREATE TABLE example (id INT, name LIST)"}
+{"sql":"SELECT LIST[]","generated":"SELECT LIST[]"}
+{"sql":"SELECT LIST[1, 2, 3]","generated":"SELECT LIST[1, 2, 3]"}
+{"sql":"SELECT LIST[LIST[1], LIST[2], NULL]","generated":"SELECT LIST[LIST[1], LIST[2], NULL]"}
+{"sql":"SELECT CAST(LIST[1, 2, 3] AS INT LIST)","generated":"SELECT CAST(LIST[1, 2, 3] AS INT LIST)"}
+{"sql":"SELECT CAST(NULL AS INT LIST)","generated":"SELECT CAST(NULL AS INT LIST)"}
+{"sql":"SELECT CAST(NULL AS INT LIST LIST LIST)","generated":"SELECT CAST(NULL AS INT LIST LIST LIST)"}
+{"sql":"SELECT LIST(SELECT 1)","generated":"SELECT LIST(SELECT 1)"}
+{"sql":"SELECT MAP[]","generated":"SELECT MAP[]"}
+{"sql":"SELECT MAP['a' => MAP['b' => 'c']]","generated":"SELECT MAP['a' => MAP['b' => 'c']]"}
+{"sql":"SELECT CAST(MAP['a' => 1] AS MAP[TEXT => INT])","generated":"SELECT CAST(MAP['a' => 1] AS MAP[TEXT => INT])"}
+{"sql":"SELECT CAST(NULL AS MAP[TEXT => INT])","generated":"SELECT CAST(NULL AS MAP[TEXT => INT])"}
+{"sql":"SELECT CAST(NULL AS MAP[TEXT => MAP[TEXT => INT]])","generated":"SELECT CAST(NULL AS MAP[TEXT => MAP[TEXT => INT]])"}
+{"sql":"SELECT MAP(SELECT 'a', 1)","generated":"SELECT MAP(SELECT 'a', 1)"}

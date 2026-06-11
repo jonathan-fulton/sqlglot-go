@@ -1,0 +1,23 @@
+{"sql":"ANALYZE tbl","generated":"ANALYZE tbl"}
+{"sql":"ANALYZE tbl WITH (prop1=val1, prop2=val2)","generated":"ANALYZE tbl WITH (prop1=val1, prop2=val2)"}
+{"sql":"DEALLOCATE PREPARE my_query","generated":"DEALLOCATE PREPARE my_query"}
+{"sql":"DESCRIBE INPUT x","generated":"DESCRIBE INPUT x"}
+{"sql":"DESCRIBE OUTPUT x","generated":"DESCRIBE OUTPUT x"}
+{"sql":"SELECT * FROM x qualify","generated":"SELECT * FROM x AS qualify"}
+{"sql":"CAST(x AS IPADDRESS)","generated":"CAST(x AS IPADDRESS)"}
+{"sql":"CAST(x AS IPPREFIX)","generated":"CAST(x AS IPPREFIX)"}
+{"sql":"CAST(TDIGEST_AGG(1) AS TDIGEST)","generated":"CAST(TDIGEST_AGG(1) AS TDIGEST)"}
+{"sql":"CAST(x AS HYPERLOGLOG)","generated":"CAST(x AS HYPERLOGLOG)"}
+{"sql":"RESET SESSION hive.optimized_reader_enabled","generated":"RESET SESSION hive.optimized_reader_enabled"}
+{"sql":"TIMESTAMP '2025-06-20 11:22:29 Europe/Prague'","generated":"CAST('2025-06-20 11:22:29 Europe/Prague' AS TIMESTAMP WITH TIME ZONE)"}
+{"sql":"CREATE OR REPLACE VIEW v SECURITY DEFINER AS SELECT id FROM t","generated":"CREATE OR REPLACE VIEW v SECURITY DEFINER AS SELECT id FROM t"}
+{"sql":"CREATE OR REPLACE VIEW v SECURITY INVOKER AS SELECT id FROM t","generated":"CREATE OR REPLACE VIEW v SECURITY INVOKER AS SELECT id FROM t"}
+{"sql":"FROM_UTF8(x, y)","generated":"FROM_UTF8(x, y)"}
+{"sql":"SELECT\n  *\nFROM orders\nMATCH_RECOGNIZE (\n  PARTITION BY custkey\n  ORDER BY\n    orderdate\n  MEASURES\n    A.totalprice AS starting_price,\n    LAST(B.totalprice) AS bottom_price,\n    LAST(C.totalprice) AS top_price\n  ONE ROW PER MATCH\n  AFTER MATCH SKIP PAST LAST ROW\n  PATTERN (A B+ C+ D+)\n  DEFINE\n    B AS totalprice < PREV(totalprice),\n    C AS totalprice > PREV(totalprice) AND totalprice <= A.totalprice,\n    D AS totalprice > PREV(totalprice),\n    E AS MAX(foo) >= NEXT(bar)\n)","generated":"SELECT * FROM orders MATCH_RECOGNIZE (PARTITION BY custkey ORDER BY orderdate MEASURES A.totalprice AS starting_price, LAST(B.totalprice) AS bottom_price, LAST(C.totalprice) AS top_price ONE ROW PER MATCH AFTER MATCH SKIP PAST LAST ROW PATTERN (A B+ C+ D+) DEFINE B AS totalprice < PREV(totalprice), C AS totalprice > PREV(totalprice) AND totalprice <= A.totalprice, D AS totalprice > PREV(totalprice), E AS MAX(foo) >= NEXT(bar))"}
+{"sql":"FROM_UNIXTIME(a, b)","generated":"FROM_UNIXTIME(a, b)"}
+{"sql":"FROM_UNIXTIME(a, b, c)","generated":"FROM_UNIXTIME(a, b, c)"}
+{"sql":"TRIM(a, b)","generated":"TRIM(a, b)"}
+{"sql":"VAR_POP(a)","generated":"VAR_POP(a)"}
+{"sql":"DATE_ADD('DAY', 1, y)","generated":"DATE_ADD('DAY', 1, y)"}
+{"sql":"DATE_ADD('DAY', FLOOR(5), y)","generated":"DATE_ADD('DAY', FLOOR(5), y)"}
+{"sql":"SELECT DATE_ADD('DAY', MOD(5, 2.5), y), DATE_ADD('DAY', CEIL(5.5), y)","generated":"SELECT DATE_ADD('DAY', CAST(5 % 2.5 AS BIGINT), y), DATE_ADD('DAY', CAST(CEIL(5.5) AS BIGINT), y)"}

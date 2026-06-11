@@ -1,0 +1,4 @@
+{"sql":"ANALYZE TABLE tbl COMPUTE STATISTICS","generated":"ANALYZE TABLE tbl COMPUTE STATISTICS"}
+{"sql":"ANALYZE TABLE tbl COMPUTE STATISTICS SAMPLE 5 PERCENT","generated":"ANALYZE TABLE tbl COMPUTE STATISTICS SAMPLE 5 PERCENT"}
+{"sql":"SELECT * FROM table(dfs.`test_data.xlsx`(type => 'excel', sheetName => 'secondSheet'))","generated":"SELECT * FROM table(dfs.`test_data.xlsx`(type => 'excel', sheetName => 'secondSheet'))"}
+{"sql":"SELECT * FROM (SELECT * FROM t) PIVOT(avg(c1) AS ac1 FOR c2 IN ('V' AS v))","generated":"SELECT * FROM (SELECT * FROM t) PIVOT(avg(c1) AS ac1 FOR c2 IN ('V' AS v))"}

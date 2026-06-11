@@ -1,0 +1,141 @@
+{"sql":"SELECT DATE_ADD(MONTH, 1, '2020-01-01')","generated":"SELECT DATE_ADD(MONTH, 1, '2020-01-01')"}
+{"sql":"SELECT DATEADD(e, 24) FROM t","generated":"SELECT DATE_ADD(e, 24) FROM t"}
+{"sql":"ANALYZE TABLE tbl COMPUTE DELTA STATISTICS NOSCAN","generated":"ANALYZE TABLE tbl COMPUTE DELTA STATISTICS NOSCAN"}
+{"sql":"ANALYZE TABLE tbl COMPUTE DELTA STATISTICS FOR ALL COLUMNS","generated":"ANALYZE TABLE tbl COMPUTE DELTA STATISTICS FOR ALL COLUMNS"}
+{"sql":"ANALYZE TABLE tbl COMPUTE DELTA STATISTICS FOR COLUMNS foo, bar","generated":"ANALYZE TABLE tbl COMPUTE DELTA STATISTICS FOR COLUMNS foo, bar"}
+{"sql":"ANALYZE TABLE ctlg.db.tbl COMPUTE DELTA STATISTICS NOSCAN","generated":"ANALYZE TABLE ctlg.db.tbl COMPUTE DELTA STATISTICS NOSCAN"}
+{"sql":"ANALYZE TABLES COMPUTE STATISTICS NOSCAN","generated":"ANALYZE TABLES COMPUTE STATISTICS NOSCAN"}
+{"sql":"ANALYZE TABLES FROM db COMPUTE STATISTICS","generated":"ANALYZE TABLES FROM db COMPUTE STATISTICS"}
+{"sql":"ANALYZE TABLES IN db COMPUTE STATISTICS","generated":"ANALYZE TABLES IN db COMPUTE STATISTICS"}
+{"sql":"ANALYZE TABLE ctlg.db.tbl PARTITION(foo = 'foo', bar = 'bar') COMPUTE STATISTICS NOSCAN","generated":"ANALYZE TABLE ctlg.db.tbl PARTITION(foo = 'foo', bar = 'bar') COMPUTE STATISTICS NOSCAN"}
+{"sql":"CREATE TABLE foo (my_arr ARRAY<STRING COLLATE UTF8_BINARY>)","generated":"CREATE TABLE foo (my_arr ARRAY<STRING COLLATE UTF8_BINARY>)"}
+{"sql":"CREATE TABLE foo (m MAP<STRING, STRING COLLATE UTF8_BINARY>)","generated":"CREATE TABLE foo (m MAP<STRING, STRING COLLATE UTF8_BINARY>)"}
+{"sql":"SELECT CAST('a' AS STRING COLLATE UTF8_BINARY)","generated":"SELECT CAST('a' AS STRING COLLATE UTF8_BINARY)"}
+{"sql":"SELECT COSH(1.5)","generated":"SELECT COSH(1.5)"}
+{"sql":"DESCRIBE EXTENDED staging.onetrade_startb AS JSON","generated":"DESCRIBE EXTENDED staging.onetrade_startb AS JSON"}
+{"sql":"SELECT BITMAP_BIT_POSITION(10)","generated":"SELECT BITMAP_BIT_POSITION(10)"}
+{"sql":"SELECT BITMAP_BUCKET_NUMBER(32769)","generated":"SELECT BITMAP_BUCKET_NUMBER(32769)"}
+{"sql":"SELECT BITMAP_CONSTRUCT_AGG(value)","generated":"SELECT BITMAP_CONSTRUCT_AGG(value)"}
+{"sql":"SELECT EXP(1)","generated":"SELECT EXP(1)"}
+{"sql":"SELECT MODE(category)","generated":"SELECT MODE(category)"}
+{"sql":"SELECT MODE(price, TRUE) AS deterministic_mode FROM products","generated":"SELECT MODE(price, TRUE) AS deterministic_mode FROM products"}
+{"sql":"REGEXP_LIKE(x, y)","generated":"REGEXP_LIKE(x, y)"}
+{"sql":"SELECT CAST(NULL AS VOID)","generated":"SELECT CAST(NULL AS VOID)"}
+{"sql":"SELECT void FROM t","generated":"SELECT void FROM t"}
+{"sql":"SELECT * FROM stream","generated":"SELECT * FROM stream"}
+{"sql":"SELECT * FROM STREAM t","generated":"SELECT * FROM STREAM t"}
+{"sql":"SELECT t.current_time FROM t","generated":"SELECT t.current_time FROM t"}
+{"sql":"ALTER TABLE labels ADD COLUMN label_score FLOAT","generated":"ALTER TABLE labels ADD COLUMN label_score FLOAT"}
+{"sql":"DESCRIBE HISTORY a.b","generated":"DESCRIBE HISTORY a.b"}
+{"sql":"DESCRIBE history.tbl","generated":"DESCRIBE history.tbl"}
+{"sql":"CREATE TABLE t (a STRUCT<c: MAP<STRING, STRING>>)","generated":"CREATE TABLE t (a STRUCT<c: MAP<STRING, STRING>>)"}
+{"sql":"CREATE TABLE t (c STRUCT<interval: DOUBLE COMMENT 'aaa'>)","generated":"CREATE TABLE t (c STRUCT<interval: DOUBLE COMMENT 'aaa'>)"}
+{"sql":"CREATE TABLE my_table TBLPROPERTIES (a.b=15)","generated":"CREATE TABLE my_table TBLPROPERTIES (a.b=15)"}
+{"sql":"CREATE TABLE my_table TBLPROPERTIES ('a.b'=15)","generated":"CREATE TABLE my_table TBLPROPERTIES ('a.b'=15)"}
+{"sql":"CREATE TABLE table1 CLUSTER BY AUTO","generated":"CREATE TABLE table1 CLUSTER BY AUTO"}
+{"sql":"ALTER TABLE t CLUSTER BY NONE","generated":"ALTER TABLE t CLUSTER BY NONE"}
+{"sql":"CREATE TABLE t CLUSTER BY (col1)","generated":"CREATE TABLE t CLUSTER BY (col1)"}
+{"sql":"CREATE TABLE t CLUSTER BY (col1, col2)","generated":"CREATE TABLE t CLUSTER BY (col1, col2)"}
+{"sql":"SELECT col1 FROM t CLUSTER BY col1","generated":"SELECT col1 FROM t CLUSTER BY col1"}
+{"sql":"SELECT col1, col2 FROM t CLUSTER BY col1, col2","generated":"SELECT col1, col2 FROM t CLUSTER BY col1, col2"}
+{"sql":"SELECT CAST('11 23:4:0' AS INTERVAL DAY TO HOUR)","generated":"SELECT CAST('11 23:4:0' AS INTERVAL DAY TO HOUR)"}
+{"sql":"SELECT CAST('11 23:4:0' AS INTERVAL DAY TO MINUTE)","generated":"SELECT CAST('11 23:4:0' AS INTERVAL DAY TO MINUTE)"}
+{"sql":"SELECT CAST('11 23:4:0' AS INTERVAL DAY TO SECOND)","generated":"SELECT CAST('11 23:4:0' AS INTERVAL DAY TO SECOND)"}
+{"sql":"SELECT CAST('23:00:00' AS INTERVAL HOUR TO MINUTE)","generated":"SELECT CAST('23:00:00' AS INTERVAL HOUR TO MINUTE)"}
+{"sql":"SELECT CAST('23:00:00' AS INTERVAL HOUR TO SECOND)","generated":"SELECT CAST('23:00:00' AS INTERVAL HOUR TO SECOND)"}
+{"sql":"SELECT CAST('23:00:00' AS INTERVAL MINUTE TO SECOND)","generated":"SELECT CAST('23:00:00' AS INTERVAL MINUTE TO SECOND)"}
+{"sql":"CREATE TABLE target SHALLOW CLONE source","generated":"CREATE TABLE target SHALLOW CLONE source"}
+{"sql":"INSERT INTO a REPLACE WHERE cond VALUES (1), (2)","generated":"INSERT INTO a REPLACE WHERE cond VALUES (1), (2)"}
+{"sql":"CREATE FUNCTION a.b(x INT) RETURNS INT RETURN x + 1","generated":"CREATE FUNCTION a.b(x INT) RETURNS INT RETURN x + 1"}
+{"sql":"CREATE FUNCTION a AS b","generated":"CREATE FUNCTION a AS b"}
+{"sql":"SELECT ${x} FROM ${y} WHERE ${z} > 1","generated":"SELECT ${x} FROM ${y} WHERE ${z} > 1"}
+{"sql":"CREATE TABLE foo (x DATE GENERATED ALWAYS AS (CAST(y AS DATE)))","generated":"CREATE TABLE foo (x DATE GENERATED ALWAYS AS (CAST(y AS DATE)))"}
+{"sql":"TRUNCATE TABLE t1 PARTITION(age = 10, name = 'test', address)","generated":"TRUNCATE TABLE t1 PARTITION(age = 10, name = 'test', address)"}
+{"sql":"SELECT PARSE_JSON('{}')","generated":"SELECT PARSE_JSON('{}')"}
+{"sql":"SELECT RANDSTR(123)","generated":"SELECT RANDSTR(123)"}
+{"sql":"SELECT RANDSTR(123, 456)","generated":"SELECT RANDSTR(123, 456)"}
+{"sql":"PARSE_URL('https://example.com/path')","generated":"PARSE_URL('https://example.com/path')"}
+{"sql":"PARSE_URL('https://example.com/path', 'HOST')","generated":"PARSE_URL('https://example.com/path', 'HOST')"}
+{"sql":"PARSE_URL('https://example.com/path', 'QUERY', 'param')","generated":"PARSE_URL('https://example.com/path', 'QUERY', 'param')"}
+{"sql":"CREATE TABLE IF NOT EXISTS db.table (a TIMESTAMP, b BOOLEAN GENERATED ALWAYS AS (NOT a IS NULL)) USING DELTA","generated":"CREATE TABLE IF NOT EXISTS db.table (a TIMESTAMP, b BOOLEAN GENERATED ALWAYS AS (NOT a IS NULL)) USING DELTA"}
+{"sql":"SELECT * FROM sales UNPIVOT INCLUDE NULLS (sales FOR quarter IN (q1 AS `Jan-Mar`))","generated":"SELECT * FROM sales UNPIVOT INCLUDE NULLS (sales FOR quarter IN (q1 AS `Jan-Mar`))"}
+{"sql":"SELECT * FROM sales UNPIVOT EXCLUDE NULLS (sales FOR quarter IN (q1 AS `Jan-Mar`))","generated":"SELECT * FROM sales UNPIVOT EXCLUDE NULLS (sales FOR quarter IN (q1 AS `Jan-Mar`))"}
+{"sql":"CREATE FUNCTION add_one(x INT) RETURNS INT LANGUAGE PYTHON AS $$def add_one(x):\n  return x+1$$","generated":"CREATE FUNCTION add_one(x INT) RETURNS INT LANGUAGE PYTHON AS $$def add_one(x):\n  return x+1$$"}
+{"sql":"CREATE FUNCTION add_one(x INT) RETURNS INT LANGUAGE PYTHON AS $FOO$def add_one(x):\n  return x+1$FOO$","generated":"CREATE FUNCTION add_one(x INT) RETURNS INT LANGUAGE PYTHON AS $FOO$def add_one(x):\n  return x+1$FOO$"}
+{"sql":"TRUNCATE TABLE t1 PARTITION(age = 10, name = 'test', city LIKE 'LA')","generated":"TRUNCATE TABLE t1 PARTITION(age = 10, name = 'test', city LIKE 'LA')"}
+{"sql":"COPY INTO target FROM `s3://link` FILEFORMAT = AVRO VALIDATE = ALL FILES = ('file1', 'file2') FORMAT_OPTIONS ('opt1'='true', 'opt2'='test') COPY_OPTIONS ('mergeSchema'='true')","generated":"COPY INTO target FROM `s3://link` FILEFORMAT = AVRO VALIDATE = ALL FILES = ('file1', 'file2') FORMAT_OPTIONS ('opt1'='true', 'opt2'='test') COPY_OPTIONS ('mergeSchema'='true')"}
+{"sql":"SELECT * FROM t1, t2","generated":"SELECT * FROM t1 CROSS JOIN t2"}
+{"sql":"SELECT TIMESTAMP '2025-04-29 18.47.18'::DATE","generated":"SELECT CAST(CAST('2025-04-29 18.47.18' AS DATE) AS TIMESTAMP)"}
+{"sql":"SELECT DATE_FORMAT(CAST(FROM_UTC_TIMESTAMP(foo, 'America/Los_Angeles') AS TIMESTAMP), 'yyyy-MM-dd HH:mm:ss') AS foo FROM t","generated":"SELECT DATE_FORMAT(CAST(FROM_UTC_TIMESTAMP(CAST(foo AS TIMESTAMP), 'America/Los_Angeles') AS TIMESTAMP), 'yyyy-MM-dd HH:mm:ss') AS foo FROM t"}
+{"sql":"DATE_DIFF(day, created_at, current_date())","generated":"DATEDIFF(DAY, created_at, CURRENT_DATE)"}
+{"sql":"SELECT r\"\\\\foo.bar\\\"","generated":"SELECT '\\\\\\\\foo.bar\\\\'"}
+{"sql":"FROM_UTC_TIMESTAMP(x::TIMESTAMP, tz)","generated":"FROM_UTC_TIMESTAMP(CAST(x AS TIMESTAMP), tz)"}
+{"sql":"SELECT SUBSTRING_INDEX(str, delim, count)","generated":"SELECT SUBSTRING_INDEX(str, delim, count)"}
+{"sql":"BITMAP_OR_AGG(x)","generated":"BITMAP_OR_AGG(x)"}
+{"sql":"SELECT SUBSTR('Spark' FROM 5 FOR 1)","generated":"SELECT SUBSTRING('Spark', 5, 1)"}
+{"sql":"SELECT SUBSTR('Spark SQL', 5)","generated":"SELECT SUBSTRING('Spark SQL', 5)"}
+{"sql":"SELECT SUBSTR(ENCODE('Spark SQL', 'utf-8'), 5)","generated":"SELECT SUBSTRING(ENCODE('Spark SQL', 'utf-8'), 5)"}
+{"sql":"CREATE TABLE t1 (foo BIGINT NOT NULL CONSTRAINT foo_c FOREIGN KEY REFERENCES t2)","generated":"CREATE TABLE t1 (foo BIGINT NOT NULL CONSTRAINT foo_c FOREIGN KEY REFERENCES t2)"}
+{"sql":"CREATE TABLE t1 (foo BIGINT NOT NULL CONSTRAINT foo_c FOREIGN KEY REFERENCES t2 (foo))","generated":"CREATE TABLE t1 (foo BIGINT NOT NULL CONSTRAINT foo_c FOREIGN KEY REFERENCES t2 (foo))"}
+{"sql":"CREATE TABLE t1 (foo BIGINT NOT NULL CONSTRAINT foo_c FOREIGN KEY REFERENCES t2 MATCH FULL)","generated":"CREATE TABLE t1 (foo BIGINT NOT NULL CONSTRAINT foo_c FOREIGN KEY REFERENCES t2 MATCH FULL)"}
+{"sql":"CREATE TABLE t1 (foo BIGINT NOT NULL CONSTRAINT foo_c FOREIGN KEY REFERENCES t2 NOT ENFORCED)","generated":"CREATE TABLE t1 (foo BIGINT NOT NULL CONSTRAINT foo_c FOREIGN KEY REFERENCES t2 NOT ENFORCED)"}
+{"sql":"SELECT test, LISTAGG(email, '') AS Email FROM organizations GROUP BY test","generated":"SELECT test, LISTAGG(email, '') AS Email FROM organizations GROUP BY test"}
+{"sql":"WITH t AS (VALUES ('foo_val') AS t(foo1)) SELECT foo1 FROM t","generated":"WITH t AS (SELECT * FROM VALUES ('foo_val') AS t(foo1)) SELECT foo1 FROM t"}
+{"sql":"NTILE() OVER (ORDER BY 1)","generated":"NTILE() OVER (ORDER BY 1)"}
+{"sql":"CURRENT_VERSION()","generated":"CURRENT_VERSION()"}
+{"sql":"SELECT ELT(2, 'foo', 'bar', 'baz') AS Result","generated":"SELECT ELT(2, 'foo', 'bar', 'baz') AS Result"}
+{"sql":"GETDATE()","generated":"CURRENT_TIMESTAMP()"}
+{"sql":"NOW()","generated":"CURRENT_TIMESTAMP()"}
+{"sql":"CURRENT_TIMEZONE()","generated":"CURRENT_TIMEZONE()"}
+{"sql":"CURDATE()","generated":"CURRENT_DATE"}
+{"sql":"CURDATE","generated":"CURRENT_DATE"}
+{"sql":"SELECT MAKE_INTERVAL(100, 11, 12, 13, 14, 14, 15)","generated":"SELECT MAKE_INTERVAL(100, 11, 12, 13, 14, 14, 15)"}
+{"sql":"SELECT name, GROUPING_ID() FROM customer GROUP BY ROLLUP (name)","generated":"SELECT name, GROUPING_ID() FROM customer GROUP BY ROLLUP (name)"}
+{"sql":"BIT_GET(11, 0)","generated":"GETBIT(11, 0)"}
+{"sql":"SELECT CURDATE()","generated":"SELECT CURRENT_DATE"}
+{"sql":"CREATE TABLE tbl (id BIGINT NOT NULL GENERATED BY DEFAULT AS IDENTITY (START WITH 1 INCREMENT BY 1))","generated":"CREATE TABLE tbl (id BIGINT NOT NULL GENERATED BY DEFAULT AS IDENTITY (START WITH 1 INCREMENT BY 1))"}
+{"sql":"CREATE TABLE tbl (id BIGINT NOT NULL GENERATED ALWAYS AS IDENTITY (START WITH 1 INCREMENT BY 1))","generated":"CREATE TABLE tbl (id BIGINT NOT NULL GENERATED ALWAYS AS IDENTITY (START WITH 1 INCREMENT BY 1))"}
+{"sql":"WITH t AS (SELECT '{\"x-y\": \"z\"}' AS c) SELECT get_json_object(c, '$.x-y') FROM t","generated":"WITH t AS (SELECT '{\"x-y\": \"z\"}' AS c) SELECT GET_JSON_OBJECT(c, '$[\"x-y\"]') FROM t"}
+{"sql":"DECLARE VAR x INT","generated":"DECLARE x INT"}
+{"sql":"DECLARE x INT","generated":"DECLARE x INT"}
+{"sql":"DECLARE VARIABLE myvar INT DEFAULT 1","generated":"DECLARE myvar INT = 1"}
+{"sql":"DECLARE x, y, z INT DEFAULT 1","generated":"DECLARE x, y, z INT = 1"}
+{"sql":"DECLARE x INT = 1","generated":"DECLARE x INT = 1"}
+{"sql":"DECLARE OR REPLACE x INT = 1","generated":"DECLARE OR REPLACE x INT = 1"}
+{"sql":"GRANT CREATE ON SCHEMA my_schema TO `alf@melmak.et`","generated":"GRANT CREATE ON SCHEMA my_schema TO `alf@melmak.et`"}
+{"sql":"GRANT SELECT ON TABLE sample_data TO `alf@melmak.et`","generated":"GRANT SELECT ON TABLE sample_data TO `alf@melmak.et`"}
+{"sql":"GRANT ALL PRIVILEGES ON TABLE forecasts TO finance","generated":"GRANT ALL PRIVILEGES ON TABLE forecasts TO finance"}
+{"sql":"GRANT SELECT ON TABLE t TO `fab9e00e-ca35-11ec-9d64-0242ac120002`","generated":"GRANT SELECT ON TABLE t TO `fab9e00e-ca35-11ec-9d64-0242ac120002`"}
+{"sql":"SELECT c1:price, c1:price.foo, c1:price.bar[1]","generated":"SELECT c1:price, c1:price.foo, c1:price.bar[1]"}
+{"sql":"SELECT TRY_CAST(c1:price AS ARRAY<VARIANT>)","generated":"SELECT TRY_CAST(c1:price AS ARRAY<VARIANT>)"}
+{"sql":"SELECT TRY_CAST(c1:[\"foo bar\"][\"baz qux\"] AS ARRAY<VARIANT>)","generated":"SELECT TRY_CAST(c1:[\"foo bar\"][\"baz qux\"] AS ARRAY<VARIANT>)"}
+{"sql":"SELECT c1:item[1].price FROM VALUES ('{ \"item\": [ { \"model\" : \"basic\", \"price\" : 6.12 }, { \"model\" : \"medium\", \"price\" : 9.24 } ] }') AS T(c1)","generated":"SELECT c1:item[1].price FROM VALUES ('{ \"item\": [ { \"model\" : \"basic\", \"price\" : 6.12 }, { \"model\" : \"medium\", \"price\" : 9.24 } ] }') AS T(c1)"}
+{"sql":"SELECT c1:item[*].price FROM VALUES ('{ \"item\": [ { \"model\" : \"basic\", \"price\" : 6.12 }, { \"model\" : \"medium\", \"price\" : 9.24 } ] }') AS T(c1)","generated":"SELECT c1:item[*].price FROM VALUES ('{ \"item\": [ { \"model\" : \"basic\", \"price\" : 6.12 }, { \"model\" : \"medium\", \"price\" : 9.24 } ] }') AS T(c1)"}
+{"sql":"SELECT FROM_JSON(c1:item[*].price, 'ARRAY<DOUBLE>')[0] FROM VALUES ('{ \"item\": [ { \"model\" : \"basic\", \"price\" : 6.12 }, { \"model\" : \"medium\", \"price\" : 9.24 } ] }') AS T(c1)","generated":"SELECT FROM_JSON(c1:item[*].price, 'ARRAY<DOUBLE>')[0] FROM VALUES ('{ \"item\": [ { \"model\" : \"basic\", \"price\" : 6.12 }, { \"model\" : \"medium\", \"price\" : 9.24 } ] }') AS T(c1)"}
+{"sql":"SELECT INLINE(FROM_JSON(c1:item[*], 'ARRAY<STRUCT<model STRING, price DOUBLE>>')) FROM VALUES ('{ \"item\": [ { \"model\" : \"basic\", \"price\" : 6.12 }, { \"model\" : \"medium\", \"price\" : 9.24 } ] }') AS T(c1)","generated":"SELECT INLINE(FROM_JSON(c1:item[*], 'ARRAY<STRUCT<model STRING, price DOUBLE>>')) FROM VALUES ('{ \"item\": [ { \"model\" : \"basic\", \"price\" : 6.12 }, { \"model\" : \"medium\", \"price\" : 9.24 } ] }') AS T(c1)"}
+{"sql":"SELECT c1:['price'] FROM VALUES ('{ \"price\": 5 }') AS T(c1)","generated":"SELECT c1:price FROM VALUES ('{ \"price\": 5 }') AS T(c1)"}
+{"sql":"SELECT GET_JSON_OBJECT(c1, '$.price') FROM VALUES ('{ \"price\": 5 }') AS T(c1)","generated":"SELECT GET_JSON_OBJECT(c1, '$.price') FROM VALUES ('{ \"price\": 5 }') AS T(c1)"}
+{"sql":"SELECT GET_JSON_OBJECT(col, path_col)","generated":"SELECT GET_JSON_OBJECT(col, path_col)"}
+{"sql":"SELECT GET_JSON_OBJECT(col, CONCAT('$.', field_name))","generated":"SELECT GET_JSON_OBJECT(col, CONCAT('$.', field_name))"}
+{"sql":"SELECT GET_JSON_OBJECT(GET_JSON_OBJECT(col, '$[0]'), '$.a')","generated":"SELECT GET_JSON_OBJECT(GET_JSON_OBJECT(col, '$[0]'), '$.a')"}
+{"sql":"SELECT raw:`zip code`, raw:`fb:testid`, raw:store['bicycle'], raw:store[\"zip code\"]","generated":"SELECT raw:[\"zip code\"], raw:[\"fb:testid\"], raw:store.bicycle, raw:store[\"zip code\"]"}
+{"sql":"SELECT OVERLAY('Spark SQL', 'ANSI ', 7, 0)","generated":"SELECT OVERLAY('Spark SQL' PLACING 'ANSI ' FROM 7 FOR 0)"}
+{"sql":"SELECT OVERLAY('Spark SQL' PLACING 'CORE' FROM 7)","generated":"SELECT OVERLAY('Spark SQL' PLACING 'CORE' FROM 7)"}
+{"sql":"SELECT OVERLAY(ENCODE('Spark SQL', 'utf-8') PLACING ENCODE('_', 'utf-8') FROM 6)","generated":"SELECT OVERLAY(ENCODE('Spark SQL', 'utf-8') PLACING ENCODE('_', 'utf-8') FROM 6)"}
+{"sql":"SELECT OVERLAY('Spark SQL' PLACING 'ANSI ' FROM 7 FOR 0)","generated":"SELECT OVERLAY('Spark SQL' PLACING 'ANSI ' FROM 7 FOR 0)"}
+{"sql":"SELECT '20'?::INTEGER","generated":"SELECT TRY_CAST('20' AS INT)"}
+{"sql":"REVOKE CREATE ON SCHEMA my_schema FROM `alf@melmak.et`","generated":"REVOKE CREATE ON SCHEMA my_schema FROM `alf@melmak.et`"}
+{"sql":"REVOKE SELECT ON TABLE sample_data FROM `alf@melmak.et`","generated":"REVOKE SELECT ON TABLE sample_data FROM `alf@melmak.et`"}
+{"sql":"REVOKE ALL PRIVILEGES ON TABLE forecasts FROM finance","generated":"REVOKE ALL PRIVILEGES ON TABLE forecasts FROM finance"}
+{"sql":"REVOKE SELECT ON TABLE t FROM `fab9e00e-ca35-11ec-9d64-0242ac120002`","generated":"REVOKE SELECT ON TABLE t FROM `fab9e00e-ca35-11ec-9d64-0242ac120002`"}
+{"sql":"SET VAR v = 5","generated":"SET VARIABLE v = 5"}
+{"sql":"SET VARIABLE v = 5","generated":"SET VARIABLE v = 5"}
+{"sql":"SET VARIABLE v1 = 1, v2 = '2'","generated":"SET VARIABLE v1 = 1, v2 = '2'"}
+{"sql":"SET VARIABLE (v1, v2) = (SELECT 1, 2)","generated":"SET VARIABLE (v1, v2) = (SELECT 1, 2)"}
+{"sql":"SET VARIABLE v = (SELECT MAX(c1) FROM VALUES (1), (2) AS T(c1))","generated":"SET VARIABLE v = (SELECT MAX(c1) FROM VALUES (1), (2) AS T(c1))"}
+{"sql":"SET VARIABLE v = DEFAULT","generated":"SET VARIABLE v = DEFAULT"}
+{"sql":"CREATE STREAMING TABLE raw_data AS SELECT * FROM STREAM READ_FILES('abfss://container@storageAccount.dfs.core.windows.net/base/path')","generated":"CREATE STREAMING TABLE raw_data AS SELECT * FROM STREAM READ_FILES('abfss://container@storageAccount.dfs.core.windows.net/base/path')"}
+{"sql":"CREATE OR REFRESH STREAMING TABLE csv_data (id INT, ts TIMESTAMP, event STRING) AS SELECT * FROM STREAM READ_FILES('s3://bucket/path', format => 'csv', schema => 'id int, ts timestamp, event string')","generated":"CREATE OR REFRESH STREAMING TABLE csv_data (id INT, ts TIMESTAMP, event STRING) AS SELECT * FROM STREAM READ_FILES('s3://bucket/path', format => 'csv', schema => 'id int, ts timestamp, event string')"}
+{"sql":"CREATE FUNCTION a() ENVIRONMENT (dependencies = '[\"foo1==1\", \"foo2==2\"]', environment_version = 'None')","generated":"CREATE FUNCTION a() ENVIRONMENT (dependencies = '[\"foo1==1\", \"foo2==2\"]', environment_version = 'None')"}
+{"sql":"CREATE FUNCTION a() HANDLER 'handler_function'","generated":"CREATE FUNCTION a() HANDLER 'handler_function'"}
+{"sql":"CREATE FUNCTION a() PARAMETER STYLE PANDAS","generated":"CREATE FUNCTION a() PARAMETER STYLE PANDAS"}

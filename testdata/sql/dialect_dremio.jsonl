@@ -1,0 +1,39 @@
+{"sql":"SELECT CURRENT_DATE_UTC","generated":"SELECT CURRENT_DATE_UTC"}
+{"sql":"SELECT CURRENT_DATE_UTC()","generated":"SELECT CURRENT_DATE_UTC"}
+{"sql":"SELECT DATE_ADD(col, 1)","generated":"SELECT DATE_ADD(col, 1)"}
+{"sql":"SELECT DATE_ADD(col, CAST(1 AS INTERVAL HOUR))","generated":"SELECT DATE_ADD(col, CAST(1 AS INTERVAL HOUR))"}
+{"sql":"SELECT DATE_ADD(TIMESTAMP '2022-01-01 12:00:00', CAST(-1 AS INTERVAL HOUR))","generated":"SELECT DATE_ADD(CAST('2022-01-01 12:00:00' AS TIMESTAMP), CAST(-1 AS INTERVAL HOUR))"}
+{"sql":"SELECT DATE_PART('YEAR', date '2021-04-01')","generated":"SELECT EXTRACT('YEAR' FROM CAST('2021-04-01' AS DATE))"}
+{"sql":"SELECT DATE_SUB(col, 1)","generated":"SELECT DATE_SUB(col, 1)"}
+{"sql":"SELECT DATE_SUB(col, CAST(1 AS INTERVAL HOUR))","generated":"SELECT DATE_SUB(col, CAST(1 AS INTERVAL HOUR))"}
+{"sql":"SELECT DATE_SUB(TIMESTAMP '2022-01-01 12:00:00', CAST(-1 AS INTERVAL HOUR))","generated":"SELECT DATE_SUB(CAST('2022-01-01 12:00:00' AS TIMESTAMP), CAST(-1 AS INTERVAL HOUR))"}
+{"sql":"SELECT DATE_FORMAT(CAST('2025-08-18 15:30:00' AS TIMESTAMP), 'yyyy-mm-dd')","generated":"SELECT TO_CHAR(CAST('2025-08-18 15:30:00' AS TIMESTAMP), 'yyyy-mm-dd')"}
+{"sql":"DATETYPE(2024,2,2)","generated":"DATE('2024-02-02')"}
+{"sql":"DATETYPE(x,y,z)","generated":"CAST(CONCAT(x, '-', y, '-', z) AS DATE)"}
+{"sql":"INTERVAL '7' DAYS","generated":"INTERVAL '7' DAY"}
+{"sql":"SELECT * FROM t LIMIT 1 + 1","generated":"SELECT * FROM t LIMIT 2"}
+{"sql":"SELECT COUNT(DISTINCT a, b) FROM t","generated":"SELECT COUNT(DISTINCT CASE WHEN a IS NULL THEN NULL WHEN b IS NULL THEN NULL ELSE (a, b) END) FROM t"}
+{"sql":"SELECT * FROM t ORDER BY a NULLS LAST","generated":"SELECT * FROM t ORDER BY a"}
+{"sql":"SELECT * FROM t ORDER BY a DESC NULLS LAST","generated":"SELECT * FROM t ORDER BY a DESC"}
+{"sql":"SELECT * FROM t ORDER BY a NULLS FIRST","generated":"SELECT * FROM t ORDER BY a NULLS FIRST"}
+{"sql":"SELECT * FROM t ORDER BY a DESC NULLS FIRST","generated":"SELECT * FROM t ORDER BY a DESC NULLS FIRST"}
+{"sql":"REGEXP_MATCHES(x, y)","generated":"REGEXP_LIKE(x, y)"}
+{"sql":"SELECT REPEAT(x, 5)","generated":"SELECT REPEAT(x, 5)"}
+{"sql":"SELECT REPEATSTR(x, 5)","generated":"SELECT REPEAT(x, 5)"}
+{"sql":"TO_CHAR(5555, '#')","generated":"TO_CHAR(5555, '#')"}
+{"sql":"TO_CHAR(3.14, '#.#')","generated":"TO_CHAR(3.14, '#.#')"}
+{"sql":"TO_CHAR(columnname, '#.##')","generated":"TO_CHAR(columnname, '#.##')"}
+{"sql":"TO_CHAR(5555)","generated":"TO_CHAR(5555)"}
+{"sql":"TO_CHAR(3.14, columnname)","generated":"TO_CHAR(3.14, columnname)"}
+{"sql":"TO_CHAR(123, 'abcd')","generated":"TO_CHAR(123, 'abcd')"}
+{"sql":"TO_CHAR(3.14, UPPER('abcd'))","generated":"TO_CHAR(3.14, UPPER('abcd'))"}
+{"sql":"CAST(x AS SMALLINT)","generated":"CAST(x AS INT)"}
+{"sql":"CAST(x AS TINYINT)","generated":"CAST(x AS INT)"}
+{"sql":"CAST(x AS BINARY)","generated":"CAST(x AS VARBINARY)"}
+{"sql":"CAST(x AS TEXT)","generated":"CAST(x AS VARCHAR)"}
+{"sql":"CAST(x AS NCHAR)","generated":"CAST(x AS VARCHAR)"}
+{"sql":"CAST(x AS CHAR)","generated":"CAST(x AS VARCHAR)"}
+{"sql":"CAST(x AS TIMESTAMPNTZ)","generated":"CAST(x AS TIMESTAMP)"}
+{"sql":"CAST(x AS DATETIME)","generated":"CAST(x AS TIMESTAMP)"}
+{"sql":"CAST(x AS ARRAY)","generated":"CAST(x AS LIST)"}
+{"sql":"CAST(x AS BIT)","generated":"CAST(x AS BOOLEAN)"}

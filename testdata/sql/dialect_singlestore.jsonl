@@ -1,0 +1,106 @@
+{"sql":"ALTER TABLE t CHANGE middle_initial middle_name","generated":"ALTER TABLE t CHANGE middle_initial middle_name"}
+{"sql":"ALTER TABLE t MODIFY COLUMN name TEXT COLLATE 'binary'","generated":"ALTER TABLE t MODIFY COLUMN name TEXT COLLATE 'binary'"}
+{"sql":"SELECT e'text'","generated":"SELECT e'text'"}
+{"sql":"SELECT E'text'","generated":"SELECT e'text'"}
+{"sql":"SELECT '{\"a\" : 1}' :> JSON","generated":"SELECT '{\"a\" : 1}' :> JSON"}
+{"sql":"SELECT NOW() !:> TIMESTAMP(6)","generated":"SELECT NOW() !:> TIMESTAMP(6)"}
+{"sql":"SELECT x :> GEOGRAPHYPOINT","generated":"SELECT x :> GEOGRAPHYPOINT"}
+{"sql":"SELECT name :> LONGTEXT COLLATE 'utf8mb4_bin' FROM `users`","generated":"SELECT name :> LONGTEXT :> LONGTEXT COLLATE 'utf8mb4_bin' FROM `users`"}
+{"sql":"SELECT `t0`.`name` FROM `t0`","generated":"SELECT `t0`.`name` FROM `t0`"}
+{"sql":"CREATE TABLE ComputedColumnConstraint (points INT, score AS (points * 2) PERSISTED BIGINT NOT NULL)","generated":"CREATE TABLE ComputedColumnConstraint (points INT, score AS (points * 2) PERSISTED BIGINT NOT NULL)"}
+{"sql":"SELECT DAYNAME('2014-04-18')","generated":"SELECT DATE_FORMAT('2014-04-18', '%W')"}
+{"sql":"SELECT HOUR('2009-02-13 23:31:30')","generated":"SELECT DATE_FORMAT('2009-02-13 23:31:30' :> TIME(6), '%k') :> INT"}
+{"sql":"SELECT MICROSECOND('2009-02-13 23:31:30.123456')","generated":"SELECT DATE_FORMAT('2009-02-13 23:31:30.123456' :> TIME(6), '%f') :> INT"}
+{"sql":"SELECT SECOND('2009-02-13 23:31:30.123456')","generated":"SELECT DATE_FORMAT('2009-02-13 23:31:30.123456' :> TIME(6), '%s') :> INT"}
+{"sql":"SELECT MONTHNAME('2014-04-18')","generated":"SELECT DATE_FORMAT('2014-04-18', '%M')"}
+{"sql":"SELECT WEEKDAY('2014-04-18')","generated":"SELECT (DAYOFWEEK('2014-04-18') + 5) % 7"}
+{"sql":"SELECT MINUTE('2009-02-13 23:31:30.123456')","generated":"SELECT DATE_FORMAT('2009-02-13 23:31:30.123456' :> TIME(6), '%i') :> INT"}
+{"sql":"SELECT * FROM employee WHERE JSON_MATCH_ANY(payroll::?names)","generated":"SELECT * FROM employee WHERE JSON_MATCH_ANY(payroll::?names)"}
+{"sql":"SELECT JSON_ARRAY_CONTAINS_STRING('[\"a\", \"b\"]', 'b')","generated":"SELECT JSON_ARRAY_CONTAINS_STRING('[\"a\", \"b\"]', 'b')"}
+{"sql":"SELECT JSON_ARRAY_CONTAINS_DOUBLE('[1, 2]', 1)","generated":"SELECT JSON_ARRAY_CONTAINS_DOUBLE('[1, 2]', 1)"}
+{"sql":"SELECT JSON_ARRAY_CONTAINS_JSON('[\"{\"a\": 1}\"]', '{\"a\":   1}')","generated":"SELECT JSON_ARRAY_CONTAINS_JSON('[\"{\"a\": 1}\"]', '{\"a\":   1}')"}
+{"sql":"SELECT JSON_AGG(name) FROM t","generated":"SELECT JSON_AGG(name) FROM t"}
+{"sql":"SELECT JSON_AGG(t.*) FROM t","generated":"SELECT JSON_AGG(t.*) FROM t"}
+{"sql":"JSON_BUILD_ARRAY(id, name)","generated":"JSON_BUILD_ARRAY(id, name)"}
+{"sql":"JSON_BUILD_OBJECT('name', name)","generated":"JSON_BUILD_OBJECT('name', name)"}
+{"sql":"SELECT a::b FROM t","generated":"SELECT JSON_EXTRACT_JSON(a, 'b') FROM t"}
+{"sql":"SELECT a::b FROM t","generated":"SELECT JSON_EXTRACT_JSON(a, 'b') FROM t"}
+{"sql":"SELECT a::$b FROM t","generated":"SELECT JSON_EXTRACT_STRING(a, 'b') FROM t"}
+{"sql":"SELECT a::%b FROM t","generated":"SELECT JSON_EXTRACT_DOUBLE(a, 'b') FROM t"}
+{"sql":"SELECT a::`b`::`2` FROM t","generated":"SELECT JSON_EXTRACT_JSON(JSON_EXTRACT_JSON(a, 'b'), '2') FROM t"}
+{"sql":"SELECT a::2 FROM t","generated":"SELECT JSON_EXTRACT_JSON(a, '2') FROM t"}
+{"sql":"SELECT MATCH(name) AGAINST('search term') FROM products","generated":"SELECT MATCH(name) AGAINST('search term') FROM products"}
+{"sql":"SELECT MATCH(name, name) AGAINST('book') FROM products","generated":"SELECT MATCH(name, name) AGAINST('book') FROM products"}
+{"sql":"SELECT MATCH(TABLE products2) AGAINST('search term') FROM products2","generated":"SELECT MATCH(TABLE products2) AGAINST('search term') FROM products2"}
+{"sql":"SELECT APPROX_COUNT_DISTINCT(asset_id1, asset_id2) AS approx_distinct_asset_id FROM acd_assets","generated":"SELECT APPROX_COUNT_DISTINCT(asset_id1, asset_id2) AS approx_distinct_asset_id FROM acd_assets"}
+{"sql":"SELECT `class`, student_id, test1, APPROX_PERCENTILE(test1, 0.3) OVER (PARTITION BY `class`) AS percentile FROM test_scores","generated":"SELECT `class`, student_id, test1, APPROX_PERCENTILE(test1, 0.3) OVER (PARTITION BY `class`) AS percentile FROM test_scores"}
+{"sql":"SELECT `class`, student_id, test1, APPROX_PERCENTILE(test1, 0.3, 0.4) OVER (PARTITION BY `class`) AS percentile FROM test_scores","generated":"SELECT `class`, student_id, test1, APPROX_PERCENTILE(test1, 0.3, 0.4) OVER (PARTITION BY `class`) AS percentile FROM test_scores"}
+{"sql":"SELECT * FROM abs","generated":"SELECT * FROM `abs`"}
+{"sql":"SELECT * FROM ABS","generated":"SELECT * FROM `ABS`"}
+{"sql":"SELECT * FROM security_lists_intersect","generated":"SELECT * FROM `security_lists_intersect`"}
+{"sql":"SELECT * FROM vacuum","generated":"SELECT * FROM `vacuum`"}
+{"sql":"SHOW AGGREGATES FROM db1","generated":"SHOW AGGREGATES FROM db1"}
+{"sql":"SHOW AGGREGATES LIKE 'multiply%'","generated":"SHOW AGGREGATES LIKE 'multiply%'"}
+{"sql":"SHOW CDC EXTRACTOR POOL","generated":"SHOW CDC EXTRACTOR POOL"}
+{"sql":"SHOW CREATE AGGREGATE avg_udaf","generated":"SHOW CREATE AGGREGATE avg_udaf"}
+{"sql":"SHOW CREATE PIPELINE mypipeline","generated":"SHOW CREATE PIPELINE mypipeline"}
+{"sql":"SHOW CREATE PROJECTION lineitem_sort_shipdate FOR TABLE lineitem","generated":"SHOW CREATE PROJECTION lineitem_sort_shipdate FOR TABLE lineitem"}
+{"sql":"SHOW DATABASE STATUS","generated":"SHOW DATABASE STATUS"}
+{"sql":"SHOW DISTRIBUTED_PLANCACHE STATUS","generated":"SHOW DISTRIBUTED_PLANCACHE STATUS"}
+{"sql":"SHOW FULLTEXT SERVICE STATUS","generated":"SHOW FULLTEXT SERVICE STATUS"}
+{"sql":"SHOW FULLTEXT SERVICE METRICS LOCAL","generated":"SHOW FULLTEXT SERVICE METRICS LOCAL"}
+{"sql":"SHOW FULLTEXT SERVICE METRICS FOR NODE 1","generated":"SHOW FULLTEXT SERVICE METRICS FOR NODE 1"}
+{"sql":"SHOW FUNCTIONS FROM db LIKE 'a'","generated":"SHOW FUNCTIONS FROM db LIKE 'a'"}
+{"sql":"SHOW GROUPS","generated":"SHOW GROUPS"}
+{"sql":"SHOW GROUPS FOR ROLE 'role_name_0'","generated":"SHOW GROUPS FOR ROLE 'role_name_0'"}
+{"sql":"SHOW GROUPS FOR USER 'root'","generated":"SHOW GROUPS FOR USER 'root'"}
+{"sql":"SHOW INDEXES FROM mytbl","generated":"SHOW INDEX FROM mytbl"}
+{"sql":"SHOW KEYS FROM mytbl","generated":"SHOW INDEX FROM mytbl"}
+{"sql":"SHOW LINKS ON Orderdb","generated":"SHOW LINKS ON Orderdb"}
+{"sql":"SHOW LOAD ERRORS","generated":"SHOW LOAD ERRORS"}
+{"sql":"SHOW LOAD WARNINGS","generated":"SHOW LOAD WARNINGS"}
+{"sql":"SHOW PARTITIONS ON memsql_demo","generated":"SHOW PARTITIONS ON memsql_demo"}
+{"sql":"SHOW PIPELINES","generated":"SHOW PIPELINES"}
+{"sql":"SHOW PLAN JSON 25","generated":"SHOW PLAN JSON 25"}
+{"sql":"SHOW PLAN 25","generated":"SHOW PLAN 25"}
+{"sql":"SHOW PLANCACHE","generated":"SHOW PLANCACHE"}
+{"sql":"SHOW PROCEDURES FROM dbExample","generated":"SHOW PROCEDURES FROM dbExample"}
+{"sql":"SHOW PROCEDURES LIKE '%sp%'","generated":"SHOW PROCEDURES LIKE '%sp%'"}
+{"sql":"SHOW PROJECTIONS ON TABLE t","generated":"SHOW PROJECTIONS ON TABLE t"}
+{"sql":"SHOW PROJECTIONS","generated":"SHOW PROJECTIONS"}
+{"sql":"SHOW REPLICATION STATUS","generated":"SHOW REPLICATION STATUS"}
+{"sql":"SHOW REPRODUCTION","generated":"SHOW REPRODUCTION"}
+{"sql":"SHOW REPRODUCTION INTO OUTFILE 'a'","generated":"SHOW REPRODUCTION INTO OUTFILE 'a'"}
+{"sql":"SHOW RESOURCE POOLS","generated":"SHOW RESOURCE POOLS"}
+{"sql":"SHOW ROLES LIKE 'xyz'","generated":"SHOW ROLES LIKE 'xyz'"}
+{"sql":"SHOW ROLES FOR GROUP 'group_0'","generated":"SHOW ROLES FOR GROUP 'group_0'"}
+{"sql":"SHOW ROLES FOR USER 'root'","generated":"SHOW ROLES FOR USER 'root'"}
+{"sql":"SHOW STATUS","generated":"SHOW STATUS"}
+{"sql":"SHOW USERS","generated":"SHOW USERS"}
+{"sql":"SHOW USERS FOR GROUP 'group_name'","generated":"SHOW USERS FOR GROUP 'group_name'"}
+{"sql":"SHOW USERS FOR ROLE 'role_name'","generated":"SHOW USERS FOR ROLE 'role_name'"}
+{"sql":"SELECT 1","generated":"SELECT 1"}
+{"sql":"SELECT * FROM `users` ORDER BY ALL","generated":"SELECT * FROM `users` ORDER BY ALL"}
+{"sql":"SELECT ELT(2, 'foo', 'bar', 'baz')","generated":"SELECT ELT(2, 'foo', 'bar', 'baz')"}
+{"sql":"SELECT CHARSET(CHAR(100 USING utf8))","generated":"SELECT CHARSET(CHAR(100 USING utf8))"}
+{"sql":"SELECT TO_JSON(ROW(1, 2) :> RECORD(a INT, b INT))","generated":"SELECT TO_JSON(ROW(1, 2) :> RECORD(a INT, b INT))"}
+{"sql":"JSON_KEYS(json_doc, 'a', 'b', 'c', 2)","generated":"JSON_KEYS(json_doc, 'a', 'b', 'c', 2)"}
+{"sql":"SELECT VERSION()","generated":"SELECT VERSION()"}
+{"sql":"SELECT CURTIME()","generated":"SELECT CURRENT_TIME()"}
+{"sql":"SELECT 'a' REGEXP 'b'","generated":"SELECT 'a' RLIKE 'b'"}
+{"sql":"SELECT STR_TO_DATE('March 3rd, 2015', '%M %D, %Y')","generated":"SELECT STR_TO_DATE('March 3rd, 2015', '%M %D, %Y')"}
+{"sql":"SELECT DATE_FORMAT(NOW(), '%Y-%m-%d %h:%i:%s')","generated":"SELECT DATE_FORMAT(NOW(), '%Y-%m-%d %h:%i:%s')"}
+{"sql":"SELECT TO_DATE('03/01/2019', 'MM/DD/YYYY') AS `result`","generated":"SELECT TO_DATE('03/01/2019', 'MM/DD/YYYY') AS `result`"}
+{"sql":"SELECT TO_TIMESTAMP('The date and time are 01/01/2018 2:30:15.123456', 'The date and time are MM/DD/YYYY HH12:MI:SS.FF6') AS `result`","generated":"SELECT TO_TIMESTAMP('The date and time are 01/01/2018 2:30:15.123456', 'The date and time are MM/DD/YYYY HH12:MI:SS.FF6') AS `result`"}
+{"sql":"SELECT TO_CHAR('2018-03-01', 'MM/DD')","generated":"SELECT TO_CHAR('2018-03-01', 'MM/DD')"}
+{"sql":"SELECT TIME_FORMAT('12:05:47', '%s, %i, %h')","generated":"SELECT DATE_FORMAT('12:05:47' :> TIME(6), '%s, %i, %h')"}
+{"sql":"SELECT DATE('2019-01-01 05:06')","generated":"SELECT DATE('2019-01-01 05:06')"}
+{"sql":"SELECT CURRENT_TIME(6)","generated":"SELECT CURRENT_TIME(6)"}
+{"sql":"SELECT CURRENT_TIMESTAMP(6)","generated":"SELECT CURRENT_TIMESTAMP(6)"}
+{"sql":"SELECT UTC_TIMESTAMP(6)","generated":"SELECT UTC_TIMESTAMP(6)"}
+{"sql":"SELECT UTC_TIME(6)","generated":"SELECT UTC_TIME(6)"}
+{"sql":"CREATE TABLE testTypes (a TIMESTAMP(6))","generated":"CREATE TABLE testTypes (a TIMESTAMP(6))"}
+{"sql":"SELECT FROM_UNIXTIME(1234567890)","generated":"SELECT FROM_UNIXTIME(1234567890)"}
+{"sql":"SELECT FROM_UNIXTIME(1234567890, '%M %D, %Y')","generated":"SELECT FROM_UNIXTIME(1234567890, '%M %D, %Y')"}
+{"sql":"SELECT UNIX_TIMESTAMP()","generated":"SELECT UNIX_TIMESTAMP()"}
+{"sql":"SELECT UNIX_TIMESTAMP('2009-02-13 23:31:30') AS funday","generated":"SELECT UNIX_TIMESTAMP('2009-02-13 23:31:30') AS funday"}

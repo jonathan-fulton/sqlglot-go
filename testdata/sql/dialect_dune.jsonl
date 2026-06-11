@@ -1,0 +1,2 @@
+{"sql":"CAST(x AS INT256)","generated":"CAST(x AS INT256)"}
+{"sql":"CAST(x AS UINT256)","generated":"CAST(x AS UINT256)"}

@@ -79,7 +79,9 @@ def corpus_goldens(corpus: str, statements: list[str], dialect: str = "") -> Non
     asts, sqls = [], []
     for sql in statements:
         try:
-            asts.append(ast_payload(sql, dialect))
+            ast = ast_payload(sql, dialect)
+            json.dumps(ast, ensure_ascii=False)  # some ASTs embed non-serializable objects
+            asts.append(ast)
             sqls.append(sql_payload(sql, dialect))
         except Exception as e:  # pragma: no cover - corpus must parse upstream
             print(f"  SKIP (python failed): {sql[:80]!r}: {e}")
@@ -98,6 +100,20 @@ def main() -> None:
     with open(os.path.join(FIXTURES, "identity.sql"), encoding="utf-8") as f:
         identity = filter_comments(f.read())
     corpus_goldens("identity", identity)
+
+    # Per-dialect token/AST/SQL goldens over each dialect's identity corpus.
+    dialects_dir = os.path.join(REPO, "testdata", "dialects")
+    if os.path.isdir(dialects_dir):
+        for fname in sorted(os.listdir(dialects_dir)):
+            if not fname.endswith(".json"):
+                continue
+            with open(os.path.join(dialects_dir, fname), encoding="utf-8") as f:
+                corpus = json.load(f)
+            dialect = corpus.get("dialect") or ""
+            statements = [case["sql"] for case in corpus.get("identity", [])]
+            if statements:
+                name = fname[: -len(".json")]
+                corpus_goldens(f"dialect_{name}", statements, dialect)
 
     version = {
         "commit": subprocess.run(

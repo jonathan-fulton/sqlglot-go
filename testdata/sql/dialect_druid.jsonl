@@ -1,0 +1,9 @@
+{"sql":"SELECT MOD(1000, 60)","generated":"SELECT MOD(1000, 60)"}
+{"sql":"SELECT CEIL(__time TO WEEK) FROM t","generated":"SELECT CEIL(__time TO WEEK) FROM t"}
+{"sql":"SELECT CEIL(col) FROM t","generated":"SELECT CEIL(col) FROM t"}
+{"sql":"SELECT CEIL(price, 2) AS rounded_price FROM t","generated":"SELECT CEIL(price, 2) AS rounded_price FROM t"}
+{"sql":"SELECT FLOOR(__time TO WEEK) FROM t","generated":"SELECT FLOOR(__time TO WEEK) FROM t"}
+{"sql":"SELECT FLOOR(col) FROM t","generated":"SELECT FLOOR(col) FROM t"}
+{"sql":"SELECT FLOOR(price, 2) AS rounded_price FROM t","generated":"SELECT FLOOR(price, 2) AS rounded_price FROM t"}
+{"sql":"SELECT CURRENT_TIMESTAMP","generated":"SELECT CURRENT_TIMESTAMP"}
+{"sql":"SELECT ARRAY[1, 2, 3]","generated":"SELECT ARRAY[1, 2, 3]"}

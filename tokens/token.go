@@ -15,14 +15,16 @@ type Token struct {
 	Comments []string
 }
 
-// tokenTypeNames maps TokenType to its Python TokenType name. Replaced by
-// the generated table in Phase 2.
-var tokenTypeNames []string
-
 // String returns the Python TokenType name (e.g. "L_PAREN").
 func (t TokenType) String() string {
-	if int(t) >= 0 && int(t) < len(tokenTypeNames) {
-		return tokenTypeNames[t]
+	if name, ok := tokenTypeNames[t]; ok {
+		return name
 	}
 	return "UNKNOWN"
+}
+
+// TokenTypeByName resolves a Python TokenType name; ok is false if unknown.
+func TokenTypeByName(name string) (TokenType, bool) {
+	tt, ok := tokenTypesByName[name]
+	return tt, ok
 }

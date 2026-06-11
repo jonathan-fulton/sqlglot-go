@@ -1,0 +1,205 @@
+{"sql":"ANALYZE TABLE tbl","generated":"ANALYZE TABLE tbl"}
+{"sql":"ANALYZE INDEX ndx","generated":"ANALYZE INDEX ndx"}
+{"sql":"ANALYZE TABLE db.tbl PARTITION(foo = 'foo', bar = 'bar')","generated":"ANALYZE TABLE db.tbl PARTITION(foo = 'foo', bar = 'bar')"}
+{"sql":"ANALYZE TABLE db.tbl SUBPARTITION(foo = 'foo', bar = 'bar')","generated":"ANALYZE TABLE db.tbl SUBPARTITION(foo = 'foo', bar = 'bar')"}
+{"sql":"ANALYZE INDEX db.ndx PARTITION(foo = 'foo', bar = 'bar')","generated":"ANALYZE INDEX db.ndx PARTITION(foo = 'foo', bar = 'bar')"}
+{"sql":"ANALYZE INDEX db.ndx PARTITION(part1)","generated":"ANALYZE INDEX db.ndx PARTITION(part1)"}
+{"sql":"ANALYZE CLUSTER db.cluster","generated":"ANALYZE CLUSTER db.cluster"}
+{"sql":"ANALYZE TABLE tbl VALIDATE REF UPDATE","generated":"ANALYZE TABLE tbl VALIDATE REF UPDATE"}
+{"sql":"ANALYZE LIST CHAINED ROWS","generated":"ANALYZE LIST CHAINED ROWS"}
+{"sql":"ANALYZE LIST CHAINED ROWS INTO tbl","generated":"ANALYZE LIST CHAINED ROWS INTO tbl"}
+{"sql":"ANALYZE DELETE STATISTICS","generated":"ANALYZE DELETE STATISTICS"}
+{"sql":"ANALYZE DELETE SYSTEM STATISTICS","generated":"ANALYZE DELETE SYSTEM STATISTICS"}
+{"sql":"ANALYZE VALIDATE REF UPDATE","generated":"ANALYZE VALIDATE REF UPDATE"}
+{"sql":"ANALYZE VALIDATE REF UPDATE SET DANGLING TO NULL","generated":"ANALYZE VALIDATE REF UPDATE SET DANGLING TO NULL"}
+{"sql":"ANALYZE VALIDATE STRUCTURE","generated":"ANALYZE VALIDATE STRUCTURE"}
+{"sql":"ANALYZE VALIDATE STRUCTURE CASCADE FAST","generated":"ANALYZE VALIDATE STRUCTURE CASCADE FAST"}
+{"sql":"ANALYZE TABLE tbl VALIDATE STRUCTURE CASCADE COMPLETE ONLINE INTO db.tbl","generated":"ANALYZE TABLE tbl VALIDATE STRUCTURE CASCADE COMPLETE ONLINE INTO db.tbl"}
+{"sql":"ANALYZE TABLE tbl VALIDATE STRUCTURE CASCADE COMPLETE OFFLINE INTO db.tbl","generated":"ANALYZE TABLE tbl VALIDATE STRUCTURE CASCADE COMPLETE OFFLINE INTO db.tbl"}
+{"sql":"SELECT CHR(187 USING NCHAR_CS)","generated":"SELECT CHR(187 USING NCHAR_CS)"}
+{"sql":"SELECT CHR(187)","generated":"SELECT CHR(187)"}
+{"sql":"\n            SELECT last_name \"Employee\",\n            LEVEL, SYS_CONNECT_BY_PATH(last_name, '/') \"Path\"\n            FROM employees\n            WHERE level <= 3 AND department_id = 80\n        START WITH last_name = 'King'CONNECT BY PRIOR employee_id = manager_id AND LEVEL <= 4","generated":"SELECT last_name AS \"Employee\", LEVEL, SYS_CONNECT_BY_PATH(last_name, '/') AS \"Path\" FROM employees WHERE level <= 3 AND department_id = 80 START WITH last_name = 'King' CONNECT BY PRIOR employee_id = manager_id AND LEVEL <= 4"}
+{"sql":"\n            SELECT last_name \"Employee\",\n            LEVEL, SYS_CONNECT_BY_PATH(last_name, '/') \"Path\"\n            FROM employees\n            WHERE level <= 3 AND department_id = 80\n        CONNECT BY PRIOR employee_id = manager_id AND LEVEL <= 4START WITH last_name = 'King'","generated":"SELECT last_name AS \"Employee\", LEVEL, SYS_CONNECT_BY_PATH(last_name, '/') AS \"Path\" FROM employees WHERE level <= 3 AND department_id = 80 START WITH last_name = 'King' CONNECT BY PRIOR employee_id = manager_id AND LEVEL <= 4"}
+{"sql":"CREATE TRIGGER check_salary BEFORE INSERT ON employees FOR EACH ROW BEGIN :NEW.status := 'PENDING' END","generated":"CREATE TRIGGER check_salary BEFORE INSERT ON employees FOR EACH ROW BEGIN :NEW.status := 'PENDING' END"}
+{"sql":"CREATE TRIGGER audit_trigger AFTER UPDATE ON accounts FOR EACH ROW BEGIN INSERT INTO audit_log (user_id, old_balance, new_balance, changed_at) VALUES (:OLD.id, :OLD.balance, :NEW.balance, SYSDATE) END","generated":"CREATE TRIGGER audit_trigger AFTER UPDATE ON accounts FOR EACH ROW BEGIN INSERT INTO audit_log (user_id, old_balance, new_balance, changed_at) VALUES (:OLD.id, :OLD.balance, :NEW.balance, SYSDATE) END"}
+{"sql":"CREATE TRIGGER view_insert INSTEAD OF INSERT ON employee_view FOR EACH ROW BEGIN INSERT INTO employees (id, name, dept_id) VALUES (:NEW.id, :NEW.name, :NEW.dept_id) END","generated":"CREATE TRIGGER view_insert INSTEAD OF INSERT ON employee_view FOR EACH ROW BEGIN INSERT INTO employees (id, name, dept_id) VALUES (:NEW.id, :NEW.name, :NEW.dept_id) END"}
+{"sql":"TRUNC(x, 'Q')","generated":"TRUNC(x, 'Q')"}
+{"sql":"TRUNC(x, 'W')","generated":"TRUNC(x, 'W')"}
+{"sql":"GRANT purchases_reader_role TO george, maria","generated":"GRANT purchases_reader_role TO george, maria"}
+{"sql":"GRANT USAGE ON TYPE price TO finance_role","generated":"GRANT USAGE ON TYPE price TO finance_role"}
+{"sql":"GRANT USAGE ON DERBY AGGREGATE types.maxPrice TO sales_role","generated":"GRANT USAGE ON DERBY AGGREGATE types.maxPrice TO sales_role"}
+{"sql":"GRANT SELECT ON TABLE t TO maria, harry","generated":"GRANT SELECT ON TABLE t TO maria, harry"}
+{"sql":"GRANT SELECT ON TABLE s.v TO PUBLIC","generated":"GRANT SELECT ON TABLE s.v TO PUBLIC"}
+{"sql":"GRANT SELECT ON TABLE t TO purchases_reader_role","generated":"GRANT SELECT ON TABLE t TO purchases_reader_role"}
+{"sql":"GRANT UPDATE, TRIGGER ON TABLE t TO anita, zhi","generated":"GRANT UPDATE, TRIGGER ON TABLE t TO anita, zhi"}
+{"sql":"GRANT EXECUTE ON PROCEDURE p TO george","generated":"GRANT EXECUTE ON PROCEDURE p TO george"}
+{"sql":"GRANT USAGE ON SEQUENCE order_id TO sales_role","generated":"GRANT USAGE ON SEQUENCE order_id TO sales_role"}
+{"sql":"SELECT /*+ USE_NL(A B) */ A.COL_TEST FROM TABLE_A A, TABLE_B B","generated":"SELECT /*+ USE_NL(A B) */ A.COL_TEST FROM TABLE_A A, TABLE_B B"}
+{"sql":"SELECT /*+ INDEX(v.j jhist_employee_ix (employee_id start_date)) */ * FROM v","generated":"SELECT /*+ INDEX(v.j jhist_employee_ix (employee_id start_date)) */ * FROM v"}
+{"sql":"SELECT /*+ USE_NL(A B C) */ A.COL_TEST FROM TABLE_A A, TABLE_B B, TABLE_C C","generated":"SELECT /*+ USE_NL(A B C) */ A.COL_TEST FROM TABLE_A A, TABLE_B B, TABLE_C C"}
+{"sql":"SELECT /*+ NO_INDEX(employees emp_empid) */ employee_id FROM employees WHERE employee_id > 200","generated":"SELECT /*+ NO_INDEX(employees emp_empid) */ employee_id FROM employees WHERE employee_id > 200"}
+{"sql":"SELECT /*+ NO_INDEX_FFS(items item_order_ix) */ order_id FROM order_items items","generated":"SELECT /*+ NO_INDEX_FFS(items item_order_ix) */ order_id FROM order_items items"}
+{"sql":"SELECT /*+ LEADING(e j) */ * FROM employees e, departments d, job_history j WHERE e.department_id = d.department_id AND e.hire_date = j.start_date","generated":"SELECT /*+ LEADING(e j) */ * FROM employees e, departments d, job_history j WHERE e.department_id = d.department_id AND e.hire_date = j.start_date"}
+{"sql":"INSERT /*+ APPEND */ INTO IAP_TBL (id, col1) VALUES (2, 'test2')","generated":"INSERT /*+ APPEND */ INTO IAP_TBL (id, col1) VALUES (2, 'test2')"}
+{"sql":"INSERT /*+ APPEND_VALUES */ INTO dest_table VALUES (i, 'Value')","generated":"INSERT /*+ APPEND_VALUES */ INTO dest_table VALUES (i, 'Value')"}
+{"sql":"INSERT /*+ APPEND(d) */ INTO dest d VALUES (i, 'Value')","generated":"INSERT /*+ APPEND(d) */ INTO dest d VALUES (i, 'Value')"}
+{"sql":"INSERT /*+ APPEND(d) */ INTO dest d (i, value) SELECT 1, 'value' FROM dual","generated":"INSERT /*+ APPEND(d) */ INTO dest d (i, value) SELECT 1, 'value' FROM dual"}
+{"sql":"SELECT /*+ LEADING(departments employees) USE_NL(employees) */ * FROM employees JOIN departments ON employees.department_id = departments.department_id","generated":"SELECT /*+ LEADING(departments employees) USE_NL(employees) */ * FROM employees JOIN departments ON employees.department_id = departments.department_id"}
+{"sql":"SELECT /*+ USE_NL(bbbbbbbbbbbbbbbbbbbbbbbb) LEADING(aaaaaaaaaaaaaaaaaaaaaaaa bbbbbbbbbbbbbbbbbbbbbbbb cccccccccccccccccccccccc dddddddddddddddddddddddd) INDEX(cccccccccccccccccccccccc) */ * FROM aaaaaaaaaaaaaaaaaaaaaaaa JOIN bbbbbbbbbbbbbbbbbbbbbbbb ON aaaaaaaaaaaaaaaaaaaaaaaa.id = bbbbbbbbbbbbbbbbbbbbbbbb.a_id JOIN cccccccccccccccccccccccc ON bbbbbbbbbbbbbbbbbbbbbbbb.id = cccccccccccccccccccccccc.b_id JOIN dddddddddddddddddddddddd ON cccccccccccccccccccccccc.id = dddddddddddddddddddddddd.c_id","generated":"SELECT /*+ USE_NL(bbbbbbbbbbbbbbbbbbbbbbbb) LEADING(aaaaaaaaaaaaaaaaaaaaaaaa bbbbbbbbbbbbbbbbbbbbbbbb cccccccccccccccccccccccc dddddddddddddddddddddddd) INDEX(cccccccccccccccccccccccc) */ * FROM aaaaaaaaaaaaaaaaaaaaaaaa JOIN bbbbbbbbbbbbbbbbbbbbbbbb ON aaaaaaaaaaaaaaaaaaaaaaaa.id = bbbbbbbbbbbbbbbbbbbbbbbb.a_id JOIN cccccccccccccccccccccccc ON bbbbbbbbbbbbbbbbbbbbbbbb.id = cccccccccccccccccccccccc.b_id JOIN dddddddddddddddddddddddd ON cccccccccccccccccccccccc.id = dddddddddddddddddddddddd.c_id"}
+{"sql":"SELECT /*+ USE_NL(bbbbbbbbbbbbbbbbbbbbbbbb) LEADING(aaaaaaaaaaaaaaaaaaaaaaaa bbbbbbbbbbbbbbbbbbbbbbbb cccccccccccccccccccccccc dddddddddddddddddddddddd) INDEX(cccccccccccccccccccccccc) */ * FROM aaaaaaaaaaaaaaaaaaaaaaaa JOIN bbbbbbbbbbbbbbbbbbbbbbbb ON aaaaaaaaaaaaaaaaaaaaaaaa.id = bbbbbbbbbbbbbbbbbbbbbbbb.a_id JOIN cccccccccccccccccccccccc ON bbbbbbbbbbbbbbbbbbbbbbbb.id = cccccccccccccccccccccccc.b_id JOIN dddddddddddddddddddddddd ON cccccccccccccccccccccccc.id = dddddddddddddddddddddddd.c_id","generated":"SELECT /*+ USE_NL(bbbbbbbbbbbbbbbbbbbbbbbb) LEADING(aaaaaaaaaaaaaaaaaaaaaaaa bbbbbbbbbbbbbbbbbbbbbbbb cccccccccccccccccccccccc dddddddddddddddddddddddd) INDEX(cccccccccccccccccccccccc) */ * FROM aaaaaaaaaaaaaaaaaaaaaaaa JOIN bbbbbbbbbbbbbbbbbbbbbbbb ON aaaaaaaaaaaaaaaaaaaaaaaa.id = bbbbbbbbbbbbbbbbbbbbbbbb.a_id JOIN cccccccccccccccccccccccc ON bbbbbbbbbbbbbbbbbbbbbbbb.id = cccccccccccccccccccccccc.b_id JOIN dddddddddddddddddddddddd ON cccccccccccccccccccccccc.id = dddddddddddddddddddddddd.c_id"}
+{"sql":"SELECT /*+ LEADING(departments employees) USE_NL(employees) select where group by is order by */ * FROM employees JOIN departments ON employees.department_id = departments.department_id","generated":"SELECT /*+ LEADING(departments employees) USE_NL(employees) select where group by is order by */ * FROM employees JOIN departments ON employees.department_id = departments.department_id"}
+{"sql":"SELECT /*+ LEADING(departments, employees) */ * FROM employees JOIN departments ON employees.department_id = departments.department_id","generated":"SELECT /*+ LEADING(departments, employees) */ * FROM employees JOIN departments ON employees.department_id = departments.department_id"}
+{"sql":"SELECT /*+ LEADING(departments select) */ * FROM employees JOIN departments ON employees.department_id = departments.department_id","generated":"SELECT /*+ LEADING(departments select) */ * FROM employees JOIN departments ON employees.department_id = departments.department_id"}
+{"sql":"SELECT e1.x, e2.x FROM e e1, e e2 WHERE e1.y (+) = e2.y","generated":"SELECT e1.x, e2.x FROM e e1, e e2 WHERE e1.y (+) = e2.y"}
+{"sql":"SELECT * FROM t WHERE JSON_EXISTS(name, '$[1].middle')","generated":"SELECT * FROM t WHERE JSON_EXISTS(name, '$[1].middle')"}
+{"sql":"SELECT * FROM t WHERE JSON_EXISTS(name, '$[1].middle' PASSING 'name1' AS \"var1\", 'name2' AS \"var2\")","generated":"SELECT * FROM t WHERE JSON_EXISTS(name, '$[1].middle' PASSING 'name1' AS \"var1\", 'name2' AS \"var2\")"}
+{"sql":"SELECT * FROM t WHERE JSON_EXISTS(name, '$[1].middle' TRUE ON ERROR)","generated":"SELECT * FROM t WHERE JSON_EXISTS(name, '$[1].middle' TRUE ON ERROR)"}
+{"sql":"SELECT * FROM t WHERE JSON_EXISTS(name, '$[1].middle' PASSING 'name1' AS \"var1\", 'name2' AS \"var2\" TRUE ON ERROR)","generated":"SELECT * FROM t WHERE JSON_EXISTS(name, '$[1].middle' PASSING 'name1' AS \"var1\", 'name2' AS \"var2\" TRUE ON ERROR)"}
+{"sql":"SELECT * FROM t WHERE JSON_EXISTS(name, '$[1].middle' NULL ON EMPTY)","generated":"SELECT * FROM t WHERE JSON_EXISTS(name, '$[1].middle' NULL ON EMPTY)"}
+{"sql":"SELECT * FROM t WHERE JSON_EXISTS(name, '$[1].middle' PASSING 'name1' AS \"var1\", 'name2' AS \"var2\" NULL ON EMPTY)","generated":"SELECT * FROM t WHERE JSON_EXISTS(name, '$[1].middle' PASSING 'name1' AS \"var1\", 'name2' AS \"var2\" NULL ON EMPTY)"}
+{"sql":"SELECT * FROM t WHERE JSON_EXISTS(name, '$[1].middle' DEFAULT 1 ON ERROR TRUE ON EMPTY)","generated":"SELECT * FROM t WHERE JSON_EXISTS(name, '$[1].middle' DEFAULT 1 ON ERROR TRUE ON EMPTY)"}
+{"sql":"SELECT * FROM t WHERE JSON_EXISTS(name, '$[1].middle' PASSING 'name1' AS \"var1\", 'name2' AS \"var2\" DEFAULT 1 ON ERROR TRUE ON EMPTY)","generated":"SELECT * FROM t WHERE JSON_EXISTS(name, '$[1].middle' PASSING 'name1' AS \"var1\", 'name2' AS \"var2\" DEFAULT 1 ON ERROR TRUE ON EMPTY)"}
+{"sql":"SELECT * FROM t WHERE JSON_EXISTS(name FORMAT JSON, '$[1].middle')","generated":"SELECT * FROM t WHERE JSON_EXISTS(name FORMAT JSON, '$[1].middle')"}
+{"sql":"SELECT * FROM t WHERE JSON_EXISTS(name FORMAT JSON, '$[1].middle' PASSING 'name1' AS \"var1\", 'name2' AS \"var2\")","generated":"SELECT * FROM t WHERE JSON_EXISTS(name FORMAT JSON, '$[1].middle' PASSING 'name1' AS \"var1\", 'name2' AS \"var2\")"}
+{"sql":"SELECT * FROM t WHERE JSON_EXISTS(name FORMAT JSON, '$[1].middle' TRUE ON ERROR)","generated":"SELECT * FROM t WHERE JSON_EXISTS(name FORMAT JSON, '$[1].middle' TRUE ON ERROR)"}
+{"sql":"SELECT * FROM t WHERE JSON_EXISTS(name FORMAT JSON, '$[1].middle' PASSING 'name1' AS \"var1\", 'name2' AS \"var2\" TRUE ON ERROR)","generated":"SELECT * FROM t WHERE JSON_EXISTS(name FORMAT JSON, '$[1].middle' PASSING 'name1' AS \"var1\", 'name2' AS \"var2\" TRUE ON ERROR)"}
+{"sql":"SELECT * FROM t WHERE JSON_EXISTS(name FORMAT JSON, '$[1].middle' NULL ON EMPTY)","generated":"SELECT * FROM t WHERE JSON_EXISTS(name FORMAT JSON, '$[1].middle' NULL ON EMPTY)"}
+{"sql":"SELECT * FROM t WHERE JSON_EXISTS(name FORMAT JSON, '$[1].middle' PASSING 'name1' AS \"var1\", 'name2' AS \"var2\" NULL ON EMPTY)","generated":"SELECT * FROM t WHERE JSON_EXISTS(name FORMAT JSON, '$[1].middle' PASSING 'name1' AS \"var1\", 'name2' AS \"var2\" NULL ON EMPTY)"}
+{"sql":"SELECT * FROM t WHERE JSON_EXISTS(name FORMAT JSON, '$[1].middle' DEFAULT 1 ON ERROR TRUE ON EMPTY)","generated":"SELECT * FROM t WHERE JSON_EXISTS(name FORMAT JSON, '$[1].middle' DEFAULT 1 ON ERROR TRUE ON EMPTY)"}
+{"sql":"SELECT * FROM t WHERE JSON_EXISTS(name FORMAT JSON, '$[1].middle' PASSING 'name1' AS \"var1\", 'name2' AS \"var2\" DEFAULT 1 ON ERROR TRUE ON EMPTY)","generated":"SELECT * FROM t WHERE JSON_EXISTS(name FORMAT JSON, '$[1].middle' PASSING 'name1' AS \"var1\", 'name2' AS \"var2\" DEFAULT 1 ON ERROR TRUE ON EMPTY)"}
+{"sql":"SELECT * FROM JSON_TABLE(foo FORMAT JSON, 'bla' ERROR ON ERROR NULL ON EMPTY COLUMNS(foo PATH 'bar'))","generated":"SELECT * FROM JSON_TABLE(foo FORMAT JSON, 'bla' ERROR ON ERROR NULL ON EMPTY COLUMNS(foo PATH 'bar'))"}
+{"sql":"SELECT * FROM JSON_TABLE(foo FORMAT JSON, 'bla' ERROR ON ERROR NULL ON EMPTY COLUMNS foo PATH 'bar')","generated":"SELECT * FROM JSON_TABLE(foo FORMAT JSON, 'bla' ERROR ON ERROR NULL ON EMPTY COLUMNS(foo PATH 'bar'))"}
+{"sql":"SELECT\n  CASE WHEN DBMS_LOB.GETLENGTH(info) < 32000 THEN DBMS_LOB.SUBSTR(info) END AS info_txt,\n  info AS info_clob\nFROM schemaname.tablename ar\nINNER JOIN JSON_TABLE(:emps, '$[*]' COLUMNS(empno NUMBER PATH '$')) jt\n  ON ar.empno = jt.empno","generated":"SELECT CASE WHEN DBMS_LOB.GETLENGTH(info) < 32000 THEN DBMS_LOB.SUBSTR(info) END AS info_txt, info AS info_clob FROM schemaname.tablename ar INNER JOIN JSON_TABLE(:emps, '$[*]' COLUMNS(empno NUMBER PATH '$')) jt ON ar.empno = jt.empno"}
+{"sql":"SELECT\n  *\nFROM JSON_TABLE(res, '$.info[*]' COLUMNS(\n  tempid NUMBER PATH '$.tempid',\n  NESTED PATH '$.calid[*]' COLUMNS(last_dt PATH '$.last_dt ')\n)) src","generated":"SELECT * FROM JSON_TABLE(res, '$.info[*]' COLUMNS(tempid NUMBER PATH '$.tempid', NESTED PATH '$.calid[*]' COLUMNS(last_dt PATH '$.last_dt '))) src"}
+{"sql":"SELECT * FROM JSON_TABLE(my_doc, '$.data[*]' COLUMNS(NAME VARCHAR2(200) PATH '$.name', DATA CLOB FORMAT JSON PATH '$.data')) j","generated":"SELECT * FROM JSON_TABLE(my_doc, '$.data[*]' COLUMNS(NAME VARCHAR2(200) PATH '$.name', DATA CLOB FORMAT JSON PATH '$.data')) j"}
+{"sql":"CONVERT('foo', 'dst')","generated":"CONVERT('foo', 'dst')"}
+{"sql":"CONVERT('foo', 'dst', 'src')","generated":"CONVERT('foo', 'dst', 'src')"}
+{"sql":"SELECT LISTAGG(last_name, '; ' ON OVERFLOW TRUNCATE '...' WITH COUNT) WITHIN GROUP (ORDER BY hire_date) FROM employees","generated":"SELECT LISTAGG(last_name, '; ' ON OVERFLOW TRUNCATE '...' WITH COUNT) WITHIN GROUP (ORDER BY hire_date) FROM employees"}
+{"sql":"SELECT LISTAGG(last_name, '; ' ON OVERFLOW ERROR) WITHIN GROUP (ORDER BY hire_date) FROM employees","generated":"SELECT LISTAGG(last_name, '; ' ON OVERFLOW ERROR) WITHIN GROUP (ORDER BY hire_date) FROM employees"}
+{"sql":"SELECT\n  *\nFROM sales_history\nMATCH_RECOGNIZE (\n  PARTITION BY product\n  ORDER BY\n    tstamp\n  MEASURES\n    STRT.tstamp AS start_tstamp,\n    LAST(UP.tstamp) AS peak_tstamp,\n    LAST(DOWN.tstamp) AS end_tstamp,\n    MATCH_NUMBER() AS mno\n  ONE ROW PER MATCH\n  AFTER MATCH SKIP TO LAST DOWN\n  PATTERN (STRT UP+ FLAT* DOWN+)\n  DEFINE\n    UP AS UP.units_sold > PREV(UP.units_sold),\n    FLAT AS FLAT.units_sold = PREV(FLAT.units_sold),\n    DOWN AS DOWN.units_sold < PREV(DOWN.units_sold)\n) MR","generated":"SELECT * FROM sales_history MATCH_RECOGNIZE (PARTITION BY product ORDER BY tstamp MEASURES STRT.tstamp AS start_tstamp, LAST(UP.tstamp) AS peak_tstamp, LAST(DOWN.tstamp) AS end_tstamp, MATCH_NUMBER() AS mno ONE ROW PER MATCH AFTER MATCH SKIP TO LAST DOWN PATTERN (STRT UP+ FLAT* DOWN+) DEFINE UP AS UP.units_sold > PREV(UP.units_sold), FLAT AS FLAT.units_sold = PREV(FLAT.units_sold), DOWN AS DOWN.units_sold < PREV(DOWN.units_sold)) MR"}
+{"sql":"INSERT ALL INTO dest_tab1 (id, description) VALUES (id, description) INTO dest_tab2 (id, description) VALUES (id, description) INTO dest_tab3 (id, description) VALUES (id, description) SELECT id, description FROM source_tab","generated":"INSERT ALL INTO dest_tab1 (id, description) VALUES (id, description) INTO dest_tab2 (id, description) VALUES (id, description) INTO dest_tab3 (id, description) VALUES (id, description) SELECT id, description FROM source_tab"}
+{"sql":"INSERT ALL INTO pivot_dest (id, day, val) VALUES (id, 'mon', mon_val) INTO pivot_dest (id, day, val) VALUES (id, 'tue', tue_val) INTO pivot_dest (id, day, val) VALUES (id, 'wed', wed_val) INTO pivot_dest (id, day, val) VALUES (id, 'thu', thu_val) INTO pivot_dest (id, day, val) VALUES (id, 'fri', fri_val) SELECT * FROM pivot_source","generated":"INSERT ALL INTO pivot_dest (id, day, val) VALUES (id, 'mon', mon_val) INTO pivot_dest (id, day, val) VALUES (id, 'tue', tue_val) INTO pivot_dest (id, day, val) VALUES (id, 'wed', wed_val) INTO pivot_dest (id, day, val) VALUES (id, 'thu', thu_val) INTO pivot_dest (id, day, val) VALUES (id, 'fri', fri_val) SELECT * FROM pivot_source"}
+{"sql":"INSERT ALL WHEN id <= 3 THEN INTO dest_tab1 (id, description) VALUES (id, description) WHEN id BETWEEN 4 AND 7 THEN INTO dest_tab2 (id, description) VALUES (id, description) WHEN id >= 8 THEN INTO dest_tab3 (id, description) VALUES (id, description) SELECT id, description FROM source_tab","generated":"INSERT ALL WHEN id <= 3 THEN INTO dest_tab1 (id, description) VALUES (id, description) WHEN id BETWEEN 4 AND 7 THEN INTO dest_tab2 (id, description) VALUES (id, description) WHEN id >= 8 THEN INTO dest_tab3 (id, description) VALUES (id, description) SELECT id, description FROM source_tab"}
+{"sql":"INSERT ALL WHEN id <= 3 THEN INTO dest_tab1 (id, description) VALUES (id, description) WHEN id BETWEEN 4 AND 7 THEN INTO dest_tab2 (id, description) VALUES (id, description) WHEN 1 = 1 THEN INTO dest_tab3 (id, description) VALUES (id, description) SELECT id, description FROM source_tab","generated":"INSERT ALL WHEN id <= 3 THEN INTO dest_tab1 (id, description) VALUES (id, description) WHEN id BETWEEN 4 AND 7 THEN INTO dest_tab2 (id, description) VALUES (id, description) WHEN 1 = 1 THEN INTO dest_tab3 (id, description) VALUES (id, description) SELECT id, description FROM source_tab"}
+{"sql":"INSERT FIRST WHEN id <= 3 THEN INTO dest_tab1 (id, description) VALUES (id, description) WHEN id <= 5 THEN INTO dest_tab2 (id, description) VALUES (id, description) ELSE INTO dest_tab3 (id, description) VALUES (id, description) SELECT id, description FROM source_tab","generated":"INSERT FIRST WHEN id <= 3 THEN INTO dest_tab1 (id, description) VALUES (id, description) WHEN id <= 5 THEN INTO dest_tab2 (id, description) VALUES (id, description) ELSE INTO dest_tab3 (id, description) VALUES (id, description) SELECT id, description FROM source_tab"}
+{"sql":"INSERT FIRST WHEN id <= 3 THEN INTO dest_tab1 (id, description) VALUES (id, description) ELSE INTO dest_tab2 (id, description) VALUES (id, description) INTO dest_tab3 (id, description) VALUES (id, description) SELECT id, description FROM source_tab","generated":"INSERT FIRST WHEN id <= 3 THEN INTO dest_tab1 (id, description) VALUES (id, description) ELSE INTO dest_tab2 (id, description) VALUES (id, description) INTO dest_tab3 (id, description) VALUES (id, description) SELECT id, description FROM source_tab"}
+{"sql":"/* COMMENT */ INSERT FIRST WHEN salary > 4000 THEN INTO emp2 WHEN salary > 5000 THEN INTO emp3 WHEN salary > 6000 THEN INTO emp4 SELECT salary FROM employees","generated":"/* COMMENT */ INSERT FIRST WHEN salary > 4000 THEN INTO emp2 WHEN salary > 5000 THEN INTO emp3 WHEN salary > 6000 THEN INTO emp4 SELECT salary FROM employees"}
+{"sql":"1 /* /* */","generated":"1 /* / * */"}
+{"sql":"XMLELEMENT(EVALNAME foo + bar)","generated":"XMLELEMENT(EVALNAME foo + bar)"}
+{"sql":"SELECT BITMAP_BUCKET_NUMBER(32769)","generated":"SELECT BITMAP_BUCKET_NUMBER(32769)"}
+{"sql":"SELECT BITMAP_CONSTRUCT_AGG(value)","generated":"SELECT BITMAP_CONSTRUCT_AGG(value)"}
+{"sql":"DBMS_RANDOM.NORMAL","generated":"DBMS_RANDOM.NORMAL"}
+{"sql":"DBMS_RANDOM.VALUE(low, high)","generated":"DBMS_RANDOM.VALUE(low, high)"}
+{"sql":"DBMS_RANDOM.VALUE()","generated":"DBMS_RANDOM.VALUE()"}
+{"sql":"CAST(value AS NUMBER DEFAULT 0 ON CONVERSION ERROR)","generated":"CAST(value AS NUMBER DEFAULT 0 ON CONVERSION ERROR)"}
+{"sql":"SYSDATE","generated":"SYSDATE"}
+{"sql":"CREATE GLOBAL TEMPORARY TABLE t AS SELECT * FROM orders","generated":"CREATE GLOBAL TEMPORARY TABLE t AS SELECT * FROM orders"}
+{"sql":"CREATE PRIVATE TEMPORARY TABLE t AS SELECT * FROM orders","generated":"CREATE PRIVATE TEMPORARY TABLE t AS SELECT * FROM orders"}
+{"sql":"REGEXP_REPLACE('source', 'search')","generated":"REGEXP_REPLACE('source', 'search')"}
+{"sql":"TIMESTAMP(3) WITH TIME ZONE","generated":"TIMESTAMP(3) WITH TIME ZONE"}
+{"sql":"SYSTIMESTAMP","generated":"SYSTIMESTAMP"}
+{"sql":"SELECT SYSTIMESTAMP AT TIME ZONE 'UTC'","generated":"SELECT SYSTIMESTAMP AT TIME ZONE 'UTC'"}
+{"sql":"CURRENT_TIMESTAMP(precision)","generated":"CURRENT_TIMESTAMP(precision)"}
+{"sql":"ALTER TABLE tbl_name DROP FOREIGN KEY fk_symbol","generated":"ALTER TABLE tbl_name DROP FOREIGN KEY fk_symbol"}
+{"sql":"ALTER TABLE Payments ADD Stock NUMBER NOT NULL","generated":"ALTER TABLE Payments ADD Stock NUMBER NOT NULL"}
+{"sql":"SELECT x FROM t WHERE cond FOR UPDATE","generated":"SELECT x FROM t WHERE cond FOR UPDATE"}
+{"sql":"SELECT JSON_OBJECT(k1: v1 FORMAT JSON, k2: v2 FORMAT JSON)","generated":"SELECT JSON_OBJECT(k1: v1 FORMAT JSON, k2: v2 FORMAT JSON)"}
+{"sql":"SELECT JSON_OBJECT('name': first_name || ' ' || last_name) FROM t","generated":"SELECT JSON_OBJECT('name': first_name || ' ' || last_name) FROM t"}
+{"sql":"COALESCE(c1, c2, c3)","generated":"COALESCE(c1, c2, c3)"}
+{"sql":"SELECT * FROM TABLE(foo)","generated":"SELECT * FROM TABLE(foo)"}
+{"sql":"SELECT a$x#b","generated":"SELECT a$x#b"}
+{"sql":"SELECT :OBJECT","generated":"SELECT :OBJECT"}
+{"sql":"SELECT * FROM t FOR UPDATE","generated":"SELECT * FROM t FOR UPDATE"}
+{"sql":"SELECT * FROM t FOR UPDATE WAIT 5","generated":"SELECT * FROM t FOR UPDATE WAIT 5"}
+{"sql":"SELECT * FROM t FOR UPDATE NOWAIT","generated":"SELECT * FROM t FOR UPDATE NOWAIT"}
+{"sql":"SELECT * FROM t FOR UPDATE SKIP LOCKED","generated":"SELECT * FROM t FOR UPDATE SKIP LOCKED"}
+{"sql":"SELECT * FROM t FOR UPDATE OF s.t.c, s.t.v","generated":"SELECT * FROM t FOR UPDATE OF s.t.c, s.t.v"}
+{"sql":"SELECT * FROM t FOR UPDATE OF s.t.c, s.t.v NOWAIT","generated":"SELECT * FROM t FOR UPDATE OF s.t.c, s.t.v NOWAIT"}
+{"sql":"SELECT * FROM t FOR UPDATE OF s.t.c, s.t.v SKIP LOCKED","generated":"SELECT * FROM t FOR UPDATE OF s.t.c, s.t.v SKIP LOCKED"}
+{"sql":"SELECT STANDARD_HASH('hello')","generated":"SELECT STANDARD_HASH('hello')"}
+{"sql":"SELECT STANDARD_HASH('hello', 'MD5')","generated":"SELECT STANDARD_HASH('hello', 'MD5')"}
+{"sql":"SELECT * FROM table_name@dblink_name.database_link_domain","generated":"SELECT * FROM table_name@dblink_name.database_link_domain"}
+{"sql":"SELECT * FROM table_name SAMPLE (25) s","generated":"SELECT * FROM table_name SAMPLE (25) s"}
+{"sql":"SELECT COUNT(*) * 10 FROM orders SAMPLE (10) SEED (1)","generated":"SELECT COUNT(*) * 10 FROM orders SAMPLE (10) SEED (1)"}
+{"sql":"SELECT * FROM V$SESSION","generated":"SELECT * FROM V$SESSION"}
+{"sql":"SELECT TO_DATE('January 15, 1989, 11:00 A.M.')","generated":"SELECT TO_DATE('January 15, 1989, 11:00 A.M.')"}
+{"sql":"SELECT INSTR(haystack, needle)","generated":"SELECT INSTR(haystack, needle)"}
+{"sql":"SELECT (TIMESTAMP '2025-12-30 20:00:00' - TIMESTAMP '2025-12-29 14:30:00') DAY TO SECOND","generated":"SELECT (TO_TIMESTAMP('2025-12-30 20:00:00', 'YYYY-MM-DD HH24:MI:SS.FF6') - TO_TIMESTAMP('2025-12-29 14:30:00', 'YYYY-MM-DD HH24:MI:SS.FF6')) DAY TO SECOND"}
+{"sql":"SELECT (SYSTIMESTAMP - order_date) DAY(9) TO SECOND FROM orders","generated":"SELECT (SYSTIMESTAMP - order_date) DAY(9) TO SECOND FROM orders"}
+{"sql":"SELECT (SYSTIMESTAMP - order_date) DAY(9) TO SECOND(3) FROM orders","generated":"SELECT (SYSTIMESTAMP - order_date) DAY(9) TO SECOND(3) FROM orders"}
+{"sql":"SELECT * FROM consumer LEFT JOIN groceries ON consumer.groceries_id = consumer.id PIVOT(MAX(type_id) FOR consumer_type IN (1, 2, 3, 4))","generated":"SELECT * FROM consumer LEFT JOIN groceries ON consumer.groceries_id = consumer.id PIVOT(MAX(type_id) FOR consumer_type IN (1, 2, 3, 4))"}
+{"sql":"SELECT * FROM test UNPIVOT INCLUDE NULLS (value FOR Description IN (col AS 'PREFIX ' || CHR(38) || ' SUFFIX'))","generated":"SELECT * FROM test UNPIVOT INCLUDE NULLS (value FOR Description IN (col AS 'PREFIX ' || CHR(38) || ' SUFFIX'))"}
+{"sql":"SELECT last_name, employee_id, manager_id, LEVEL FROM employees START WITH employee_id = 100 CONNECT BY PRIOR employee_id = manager_id ORDER SIBLINGS BY last_name","generated":"SELECT last_name, employee_id, manager_id, LEVEL FROM employees START WITH employee_id = 100 CONNECT BY PRIOR employee_id = manager_id ORDER SIBLINGS BY last_name"}
+{"sql":"ALTER TABLE Payments ADD (Stock NUMBER NOT NULL, dropid VARCHAR2(500) NOT NULL)","generated":"ALTER TABLE Payments ADD (Stock NUMBER NOT NULL, dropid VARCHAR2(500) NOT NULL)"}
+{"sql":"SELECT JSON_ARRAYAGG(JSON_OBJECT('RNK': RNK, 'RATING_CODE': RATING_CODE, 'DATE_VALUE': DATE_VALUE, 'AGENT_ID': AGENT_ID RETURNING CLOB) RETURNING CLOB) AS JSON_DATA FROM tablename","generated":"SELECT JSON_ARRAYAGG(JSON_OBJECT('RNK': RNK, 'RATING_CODE': RATING_CODE, 'DATE_VALUE': DATE_VALUE, 'AGENT_ID': AGENT_ID RETURNING CLOB) RETURNING CLOB) AS JSON_DATA FROM tablename"}
+{"sql":"SELECT JSON_ARRAY(FOO() FORMAT JSON, BAR() NULL ON NULL RETURNING CLOB STRICT)","generated":"SELECT JSON_ARRAY(FOO() FORMAT JSON, BAR() NULL ON NULL RETURNING CLOB STRICT)"}
+{"sql":"SELECT JSON_ARRAYAGG(FOO() FORMAT JSON ORDER BY bar NULL ON NULL RETURNING CLOB STRICT)","generated":"SELECT JSON_ARRAYAGG(FOO() FORMAT JSON ORDER BY bar NULL ON NULL RETURNING CLOB STRICT)"}
+{"sql":"SELECT COUNT(1) INTO V_Temp FROM TABLE(CAST(somelist AS data_list)) WHERE col LIKE '%contact'","generated":"SELECT COUNT(1) INTO V_Temp FROM TABLE(CAST(somelist AS data_list)) WHERE col LIKE '%contact'"}
+{"sql":"SELECT * FROM t WHERE c LIKE (:v)","generated":"SELECT * FROM t WHERE c LIKE (:v)"}
+{"sql":"SELECT department_id INTO v_department_id FROM departments FETCH FIRST 1 ROWS ONLY","generated":"SELECT department_id INTO v_department_id FROM departments FETCH FIRST 1 ROWS ONLY"}
+{"sql":"SELECT department_id BULK COLLECT INTO v_department_ids FROM departments","generated":"SELECT department_id BULK COLLECT INTO v_department_ids FROM departments"}
+{"sql":"SELECT department_id, department_name BULK COLLECT INTO v_department_ids, v_department_names FROM departments","generated":"SELECT department_id, department_name BULK COLLECT INTO v_department_ids, v_department_names FROM departments"}
+{"sql":"SELECT MIN(column_name) KEEP (DENSE_RANK FIRST ORDER BY column_name DESC) FROM table_name","generated":"SELECT MIN(column_name) KEEP (DENSE_RANK FIRST ORDER BY column_name DESC) FROM table_name"}
+{"sql":"XMLELEMENT(\"ImageID\", image.id)","generated":"XMLELEMENT(NAME \"ImageID\", image.id)"}
+{"sql":"SELECT CAST('January 15, 1989, 11:00 A.M.' AS DATE DEFAULT NULL ON CONVERSION ERROR, 'Month dd, YYYY, HH:MI A.M.') FROM DUAL","generated":"SELECT TO_DATE('January 15, 1989, 11:00 A.M.', 'Month dd, YYYY, HH12:MI A.M.') FROM DUAL"}
+{"sql":"SELECT TRUNC(SYSDATE)","generated":"SELECT TRUNC(SYSDATE, 'DD')"}
+{"sql":"SELECT JSON_OBJECT(KEY 'key1' IS emp.column1, KEY 'key2' IS emp.column1) \"emp_key\" FROM emp","generated":"SELECT JSON_OBJECT('key1': emp.column1, 'key2': emp.column1) AS \"emp_key\" FROM emp"}
+{"sql":"SELECT JSON_OBJECTAGG(KEY department_name VALUE department_id) FROM dep WHERE id <= 30","generated":"SELECT JSON_OBJECTAGG(department_name: department_id) FROM dep WHERE id <= 30"}
+{"sql":"SELECT last_name, department_id, salary, MIN(salary) KEEP (DENSE_RANK FIRST ORDER BY commission_pct) OVER (PARTITION BY department_id) AS \"Worst\", MAX(salary) KEEP (DENSE_RANK LAST ORDER BY commission_pct) OVER (PARTITION BY department_id) AS \"Best\" FROM employees ORDER BY department_id, salary, last_name","generated":"SELECT last_name, department_id, salary, MIN(salary) KEEP (DENSE_RANK FIRST ORDER BY commission_pct) OVER (PARTITION BY department_id) AS \"Worst\", MAX(salary) KEEP (DENSE_RANK LAST ORDER BY commission_pct) OVER (PARTITION BY department_id) AS \"Best\" FROM employees ORDER BY department_id, salary, last_name"}
+{"sql":"SELECT UNIQUE col1, col2 FROM table","generated":"SELECT DISTINCT col1, col2 FROM table"}
+{"sql":"SELECT * FROM T ORDER BY I OFFSET NVL(:variable1, 10) ROWS FETCH NEXT NVL(:variable2, 10) ROWS ONLY","generated":"SELECT * FROM T ORDER BY I OFFSET NVL(:variable1, 10) ROWS FETCH NEXT NVL(:variable2, 10) ROWS ONLY"}
+{"sql":"SELECT * FROM t SAMPLE (.25)","generated":"SELECT * FROM t SAMPLE (0.25)"}
+{"sql":"SELECT TO_CHAR(-100, 'L99', 'NL_CURRENCY = '' AusDollars '' ')","generated":"SELECT TO_CHAR(-100, 'L99', 'NL_CURRENCY = '' AusDollars '' ')"}
+{"sql":"SELECT * FROM t START WITH col CONNECT BY NOCYCLE PRIOR col1 = col2","generated":"SELECT * FROM t START WITH col CONNECT BY NOCYCLE PRIOR col1 = col2"}
+{"sql":"TO_NUMBER('dino' DEFAULT 0 ON CONVERSION ERROR)","generated":"TO_NUMBER('dino' DEFAULT 0 ON CONVERSION ERROR)"}
+{"sql":"TO_NUMBER('dino' DEFAULT 0 ON CONVERSION ERROR, '9999')","generated":"TO_NUMBER('dino' DEFAULT 0 ON CONVERSION ERROR, '9999')"}
+{"sql":"TO_NUMBER('dino' DEFAULT 0 ON CONVERSION ERROR, '9999', 'NLS_NUMERIC_CHARACTERS = ''.,''')","generated":"TO_NUMBER('dino' DEFAULT 0 ON CONVERSION ERROR, '9999', 'NLS_NUMERIC_CHARACTERS = ''.,''')"}
+{"sql":"SELECT * FROM t ORDER BY a ASC NULLS LAST, b ASC NULLS FIRST, c DESC NULLS LAST, d DESC NULLS FIRST","generated":"SELECT * FROM t ORDER BY a ASC, b ASC NULLS FIRST, c DESC NULLS LAST, d DESC"}
+{"sql":"SELECT /*+ ORDERED */* FROM tbl","generated":"SELECT /*+ ORDERED */ * FROM tbl"}
+{"sql":"SELECT /* test */ /*+ ORDERED */* FROM tbl","generated":"/* test */ SELECT /*+ ORDERED */ * FROM tbl"}
+{"sql":"SELECT /*+ ORDERED */*/* test */ FROM tbl","generated":"SELECT /*+ ORDERED */ * /* test */ FROM tbl"}
+{"sql":"CREATE OR REPLACE FORCE VIEW foo1.foo2","generated":"CREATE OR REPLACE FORCE VIEW foo1.foo2"}
+{"sql":"TO_TIMESTAMP('foo')","generated":"TO_TIMESTAMP('foo')"}
+{"sql":"SELECT TO_TIMESTAMP('05 Dec 2000 10:00 AM', 'DD Mon YYYY HH12:MI AM')","generated":"SELECT TO_TIMESTAMP('05 Dec 2000 10:00 AM', 'DD Mon YYYY HH12:MI AM')"}
+{"sql":"SELECT TO_TIMESTAMP('05 Dec 2000 10:00 PM', 'DD Mon YYYY HH12:MI PM')","generated":"SELECT TO_TIMESTAMP('05 Dec 2000 10:00 PM', 'DD Mon YYYY HH12:MI PM')"}
+{"sql":"SELECT TO_TIMESTAMP('05 Dec 2000 10:00 A.M.', 'DD Mon YYYY HH12:MI A.M.')","generated":"SELECT TO_TIMESTAMP('05 Dec 2000 10:00 A.M.', 'DD Mon YYYY HH12:MI A.M.')"}
+{"sql":"SELECT TO_TIMESTAMP('05 Dec 2000 10:00 P.M.', 'DD Mon YYYY HH12:MI P.M.')","generated":"SELECT TO_TIMESTAMP('05 Dec 2000 10:00 P.M.', 'DD Mon YYYY HH12:MI P.M.')"}
+{"sql":"SELECT CUME_DIST(15, 0.05) WITHIN GROUP (ORDER BY col1, col2) FROM t","generated":"SELECT CUME_DIST(15, 0.05) WITHIN GROUP (ORDER BY col1, col2) FROM t"}
+{"sql":"SELECT DENSE_RANK(15, 0.05) WITHIN GROUP (ORDER BY col1, col2) FROM t","generated":"SELECT DENSE_RANK(15, 0.05) WITHIN GROUP (ORDER BY col1, col2) FROM t"}
+{"sql":"SELECT RANK(15, 0.05) WITHIN GROUP (ORDER BY col1, col2) FROM t","generated":"SELECT RANK(15, 0.05) WITHIN GROUP (ORDER BY col1, col2) FROM t"}
+{"sql":"SELECT PERCENT_RANK(15, 0.05) WITHIN GROUP (ORDER BY col1, col2) FROM t","generated":"SELECT PERCENT_RANK(15, 0.05) WITHIN GROUP (ORDER BY col1, col2) FROM t"}
+{"sql":"L2_DISTANCE(x, y)","generated":"L2_DISTANCE(x, y)"}
+{"sql":"BITMAP_OR_AGG(x)","generated":"BITMAP_OR_AGG(x)"}
+{"sql":"SELECT id, PRIOR name AS parent_name, name FROM tree CONNECT BY NOCYCLE PRIOR id = parent_id","generated":"SELECT id, PRIOR name AS parent_name, name FROM tree CONNECT BY NOCYCLE PRIOR id = parent_id"}
+{"sql":"WITH t AS (SELECT 1 AS COL) SELECT col, ROWID FROM t WHERE ROWNUM = 1","generated":"WITH t AS (SELECT 1 AS COL) SELECT col, ROWID FROM t WHERE ROWNUM = 1"}
+{"sql":"SELECT * FROM tbl WITH READ ONLY CONSTRAINT name","generated":"SELECT * FROM tbl WITH READ ONLY CONSTRAINT name"}
+{"sql":"CREATE VIEW view AS SELECT * FROM tbl WITH READ ONLY CONSTRAINT name","generated":"CREATE VIEW view AS SELECT * FROM tbl WITH READ ONLY CONSTRAINT name"}
+{"sql":"SELECT * FROM tbl WITH READ ONLY","generated":"SELECT * FROM tbl WITH READ ONLY"}
+{"sql":"CREATE VIEW view AS SELECT * FROM tbl WITH READ ONLY","generated":"CREATE VIEW view AS SELECT * FROM tbl WITH READ ONLY"}
+{"sql":"SELECT * FROM tbl WITH CHECK OPTION CONSTRAINT name","generated":"SELECT * FROM tbl WITH CHECK OPTION CONSTRAINT name"}
+{"sql":"CREATE VIEW view AS SELECT * FROM tbl WITH CHECK OPTION CONSTRAINT name","generated":"CREATE VIEW view AS SELECT * FROM tbl WITH CHECK OPTION CONSTRAINT name"}
+{"sql":"SELECT * FROM tbl WITH CHECK OPTION","generated":"SELECT * FROM tbl WITH CHECK OPTION"}
+{"sql":"CREATE VIEW view AS SELECT * FROM tbl WITH CHECK OPTION","generated":"CREATE VIEW view AS SELECT * FROM tbl WITH CHECK OPTION"}
+{"sql":"REVOKE purchases_reader_role FROM george, maria","generated":"REVOKE purchases_reader_role FROM george, maria"}
+{"sql":"REVOKE USAGE ON TYPE price FROM finance_role","generated":"REVOKE USAGE ON TYPE price FROM finance_role"}
+{"sql":"REVOKE USAGE ON DERBY AGGREGATE types.maxPrice FROM sales_role","generated":"REVOKE USAGE ON DERBY AGGREGATE types.maxPrice FROM sales_role"}
+{"sql":"REVOKE SELECT ON TABLE t FROM maria, harry","generated":"REVOKE SELECT ON TABLE t FROM maria, harry"}
+{"sql":"REVOKE SELECT ON TABLE s.v FROM PUBLIC","generated":"REVOKE SELECT ON TABLE s.v FROM PUBLIC"}
+{"sql":"REVOKE SELECT ON TABLE t FROM purchases_reader_role","generated":"REVOKE SELECT ON TABLE t FROM purchases_reader_role"}
+{"sql":"REVOKE UPDATE, TRIGGER ON TABLE t FROM anita, zhi","generated":"REVOKE UPDATE, TRIGGER ON TABLE t FROM anita, zhi"}
+{"sql":"REVOKE EXECUTE ON PROCEDURE p FROM george","generated":"REVOKE EXECUTE ON PROCEDURE p FROM george"}
+{"sql":"REVOKE USAGE ON SEQUENCE order_id FROM sales_role","generated":"REVOKE USAGE ON SEQUENCE order_id FROM sales_role"}
+{"sql":"TRUNC(3.14159)","generated":"TRUNC(3.14159)"}
+{"sql":"TRUNC(3.14159, 2)","generated":"TRUNC(3.14159, 2)"}
+{"sql":"TRUNC(price, 0)","generated":"TRUNC(price, 0)"}
+{"sql":"TRUNC(foo, bar)","generated":"TRUNC(foo, bar)"}
+{"sql":"UTC_TIME()","generated":"UTC_TIME()"}
+{"sql":"UTC_TIME(6)","generated":"UTC_TIME(6)"}
+{"sql":"UTC_TIMESTAMP()","generated":"UTC_TIMESTAMP()"}
+{"sql":"UTC_TIMESTAMP(6)","generated":"UTC_TIMESTAMP(6)"}
+{"sql":"XMLTABLE('x')","generated":"XMLTABLE('x')"}
+{"sql":"XMLTABLE('x' RETURNING SEQUENCE BY REF)","generated":"XMLTABLE('x' RETURNING SEQUENCE BY REF)"}
+{"sql":"XMLTABLE('x' PASSING y)","generated":"XMLTABLE('x' PASSING y)"}
+{"sql":"XMLTABLE('x' PASSING y RETURNING SEQUENCE BY REF)","generated":"XMLTABLE('x' PASSING y RETURNING SEQUENCE BY REF)"}
+{"sql":"XMLTABLE('x' RETURNING SEQUENCE BY REF COLUMNS a VARCHAR2, b FLOAT)","generated":"XMLTABLE('x' RETURNING SEQUENCE BY REF COLUMNS a VARCHAR2, b FLOAT)"}
+{"sql":"SELECT x.* FROM example t, XMLTABLE(XMLNAMESPACES(DEFAULT 'http://example.com/default', 'http://example.com/ns1' AS \"ns1\"), '/root/data' PASSING t.xml COLUMNS id NUMBER PATH '@id', value VARCHAR2(100) PATH 'ns1:value/text()') x","generated":"SELECT x.* FROM example t, XMLTABLE(XMLNAMESPACES(DEFAULT 'http://example.com/default', 'http://example.com/ns1' AS \"ns1\"), '/root/data' PASSING t.xml COLUMNS id NUMBER PATH '@id', value VARCHAR2(100) PATH 'ns1:value/text()') x"}

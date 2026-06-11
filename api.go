@@ -1,6 +1,8 @@
 package sqlglot
 
 import (
+	"fmt"
+
 	"github.com/jonathanfulton/sqlglot-go/tokens"
 )
 
@@ -15,7 +17,14 @@ type Options struct {
 
 // Tokenize lexes sql with the tokenizer of the opts.Read dialect.
 func Tokenize(sql string, opts Options) ([]tokens.Token, error) {
-	return nil, ErrNotImplemented
+	if opts.Read == "athena" {
+		return athenaTokenize(sql)
+	}
+	settings := tokens.SettingsFor(opts.Read)
+	if settings == nil {
+		return nil, fmt.Errorf("sqlglot: unknown dialect %q", opts.Read)
+	}
+	return tokens.NewTokenizer(settings).Tokenize(sql)
 }
 
 // Transpile parses sql with the opts.Read dialect and generates one SQL

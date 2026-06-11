@@ -1,0 +1,105 @@
+{"sql":"ANALYZE TABLE tbl COMPUTE STATISTICS NOSCAN","generated":"ANALYZE TABLE tbl COMPUTE STATISTICS NOSCAN"}
+{"sql":"ANALYZE TABLE tbl COMPUTE STATISTICS FOR ALL COLUMNS","generated":"ANALYZE TABLE tbl COMPUTE STATISTICS FOR ALL COLUMNS"}
+{"sql":"ANALYZE TABLE tbl COMPUTE STATISTICS FOR COLUMNS foo, bar","generated":"ANALYZE TABLE tbl COMPUTE STATISTICS FOR COLUMNS foo, bar"}
+{"sql":"ANALYZE TABLE ctlg.db.tbl COMPUTE STATISTICS NOSCAN","generated":"ANALYZE TABLE ctlg.db.tbl COMPUTE STATISTICS NOSCAN"}
+{"sql":"ANALYZE TABLES COMPUTE STATISTICS NOSCAN","generated":"ANALYZE TABLES COMPUTE STATISTICS NOSCAN"}
+{"sql":"ANALYZE TABLES FROM db COMPUTE STATISTICS","generated":"ANALYZE TABLES FROM db COMPUTE STATISTICS"}
+{"sql":"ANALYZE TABLES IN db COMPUTE STATISTICS","generated":"ANALYZE TABLES IN db COMPUTE STATISTICS"}
+{"sql":"ANALYZE TABLE ctlg.db.tbl PARTITION(foo = 'foo', bar = 'bar') COMPUTE STATISTICS NOSCAN","generated":"ANALYZE TABLE ctlg.db.tbl PARTITION(foo = 'foo', bar = 'bar') COMPUTE STATISTICS NOSCAN"}
+{"sql":"PERCENTILE_APPROX(DISTINCT col, 0.3)","generated":"PERCENTILE_APPROX(DISTINCT col, 0.3)"}
+{"sql":"PERCENTILE_APPROX(DISTINCT col, 0.3, 200)","generated":"PERCENTILE_APPROX(DISTINCT col, 0.3, 200)"}
+{"sql":"DAYOFWEEK(TO_DATE(x))","generated":"DAYOFWEEK(TO_DATE(x))"}
+{"sql":"DAYOFMONTH(TO_DATE(x))","generated":"DAYOFMONTH(TO_DATE(x))"}
+{"sql":"DAYOFYEAR(TO_DATE(x))","generated":"DAYOFYEAR(TO_DATE(x))"}
+{"sql":"WEEKOFYEAR(TO_DATE(x))","generated":"WEEKOFYEAR(TO_DATE(x))"}
+{"sql":"SELECT MODE(category)","generated":"SELECT MODE(category)"}
+{"sql":"SELECT MODE(price, TRUE) AS deterministic_mode FROM products","generated":"SELECT MODE(price, TRUE) AS deterministic_mode FROM products"}
+{"sql":"SELECT MODE() WITHIN GROUP (ORDER BY status) FROM orders","generated":"SELECT MODE() WITHIN GROUP (ORDER BY status) FROM orders"}
+{"sql":"DROP NAMESPACE my_catalog.my_namespace","generated":"DROP NAMESPACE my_catalog.my_namespace"}
+{"sql":"CREATE NAMESPACE my_catalog.my_namespace","generated":"CREATE NAMESPACE my_catalog.my_namespace"}
+{"sql":"INSERT OVERWRITE TABLE db1.tb1 TABLE db2.tb2","generated":"INSERT OVERWRITE TABLE db1.tb1 TABLE db2.tb2"}
+{"sql":"CREATE TABLE foo AS WITH t AS (SELECT 1 AS col) SELECT col FROM t","generated":"CREATE TABLE foo AS WITH t AS (SELECT 1 AS col) SELECT col FROM t"}
+{"sql":"CREATE TEMPORARY VIEW test AS SELECT 1","generated":"CREATE TEMPORARY VIEW test AS SELECT 1"}
+{"sql":"CREATE TABLE foo (col VARCHAR(50))","generated":"CREATE TABLE foo (col VARCHAR(50))"}
+{"sql":"CREATE TABLE foo (col STRUCT<struct_col_a: VARCHAR((50))>)","generated":"CREATE TABLE foo (col STRUCT<struct_col_a: VARCHAR((50))>)"}
+{"sql":"CREATE TABLE foo (col STRING) CLUSTERED BY (col) INTO 10 BUCKETS","generated":"CREATE TABLE foo (col STRING) CLUSTERED BY (col) INTO 10 BUCKETS"}
+{"sql":"CREATE TABLE foo (col STRING) CLUSTERED BY (col) SORTED BY (col) INTO 10 BUCKETS","generated":"CREATE TABLE foo (col STRING) CLUSTERED BY (col) SORTED BY (col) INTO 10 BUCKETS"}
+{"sql":"TRUNCATE TABLE t1 PARTITION(age = 10, name = 'test', address)","generated":"TRUNCATE TABLE t1 PARTITION(age = 10, name = 'test', address)"}
+{"sql":"ALTER VIEW StudentInfoView AS SELECT * FROM StudentInfo","generated":"ALTER VIEW StudentInfoView AS SELECT * FROM StudentInfo"}
+{"sql":"ALTER VIEW StudentInfoView AS SELECT LastName FROM StudentInfo","generated":"ALTER VIEW StudentInfoView AS SELECT LastName FROM StudentInfo"}
+{"sql":"ALTER VIEW StudentInfoView RENAME TO StudentInfoViewRenamed","generated":"ALTER VIEW StudentInfoView RENAME TO StudentInfoViewRenamed"}
+{"sql":"ALTER VIEW StudentInfoView SET TBLPROPERTIES ('key1'='val1', 'key2'='val2')","generated":"ALTER VIEW StudentInfoView SET TBLPROPERTIES ('key1'='val1', 'key2'='val2')"}
+{"sql":"ALTER VIEW StudentInfoView UNSET TBLPROPERTIES ('key1', 'key2')","generated":"ALTER VIEW StudentInfoView UNSET TBLPROPERTIES ('key1', 'key2')"}
+{"sql":"DECLARE VAR x INT","generated":"DECLARE x INT"}
+{"sql":"DECLARE x INT","generated":"DECLARE x INT"}
+{"sql":"DECLARE VARIABLE myvar INT DEFAULT 5","generated":"DECLARE myvar INT = 5"}
+{"sql":"DECLARE x, y, z INT DEFAULT 1","generated":"DECLARE x, y, z INT = 1"}
+{"sql":"DECLARE x INT = 5","generated":"DECLARE x INT = 5"}
+{"sql":"DECLARE five = 5","generated":"DECLARE five = 5"}
+{"sql":"DECLARE OR REPLACE five = 55","generated":"DECLARE OR REPLACE five = 55"}
+{"sql":"DECLARE VARIABLE size DEFAULT 6","generated":"DECLARE size = 6"}
+{"sql":"DECLARE some_var STRING","generated":"DECLARE some_var STRING"}
+{"sql":"CREATE VIEW emp_v WITH SCHEMA BINDING AS SELECT * FROM emp","generated":"CREATE VIEW emp_v WITH SCHEMA BINDING AS SELECT * FROM emp"}
+{"sql":"CREATE VIEW emp_v WITH SCHEMA COMPENSATION AS SELECT * FROM emp","generated":"CREATE VIEW emp_v WITH SCHEMA COMPENSATION AS SELECT * FROM emp"}
+{"sql":"CREATE VIEW emp_v WITH SCHEMA TYPE EVOLUTION AS SELECT * FROM emp","generated":"CREATE VIEW emp_v WITH SCHEMA TYPE EVOLUTION AS SELECT * FROM emp"}
+{"sql":"CREATE VIEW emp_v WITH SCHEMA EVOLUTION AS SELECT * FROM emp","generated":"CREATE VIEW emp_v WITH SCHEMA EVOLUTION AS SELECT * FROM emp"}
+{"sql":"SELECT CAST('a' AS CHAR(10) COLLATE UTF8_BINARY)","generated":"SELECT CAST('a' AS STRING COLLATE UTF8_BINARY)"}
+{"sql":"SELECT CAST('a' AS VARCHAR(10) COLLATE UTF8_BINARY)","generated":"SELECT CAST('a' AS STRING COLLATE UTF8_BINARY)"}
+{"sql":"TRUNC(date_col, 'MM')","generated":"TRUNC(date_col, 'MM')"}
+{"sql":"SELECT APPROX_TOP_K_ACCUMULATE(col, 10)","generated":"SELECT APPROX_TOP_K_ACCUMULATE(col, 10)"}
+{"sql":"SELECT APPROX_TOP_K_ACCUMULATE(col)","generated":"SELECT APPROX_TOP_K_ACCUMULATE(col)"}
+{"sql":"SELECT BITMAP_BIT_POSITION(10)","generated":"SELECT BITMAP_BIT_POSITION(10)"}
+{"sql":"SELECT BITMAP_CONSTRUCT_AGG(value)","generated":"SELECT BITMAP_CONSTRUCT_AGG(value)"}
+{"sql":"ALTER TABLE foo ADD PARTITION(event = 'click')","generated":"ALTER TABLE foo ADD PARTITION(event = 'click')"}
+{"sql":"ALTER TABLE foo ADD IF NOT EXISTS PARTITION(event = 'click')","generated":"ALTER TABLE foo ADD IF NOT EXISTS PARTITION(event = 'click')"}
+{"sql":"IF(cond, foo AS bar, bla AS baz)","generated":"IF(cond, foo AS bar, bla AS baz)"}
+{"sql":"any_value(col, true)","generated":"ANY_VALUE(col) IGNORE NULLS"}
+{"sql":"first(col, true)","generated":"FIRST(col) IGNORE NULLS"}
+{"sql":"first_value(col, true)","generated":"FIRST_VALUE(col) IGNORE NULLS"}
+{"sql":"last(col, true)","generated":"LAST(col) IGNORE NULLS"}
+{"sql":"last_value(col, true)","generated":"LAST_VALUE(col) IGNORE NULLS"}
+{"sql":"DESCRIBE EXTENDED db.tbl","generated":"DESCRIBE EXTENDED db.tbl"}
+{"sql":"SELECT * FROM test TABLESAMPLE (50 PERCENT)","generated":"SELECT * FROM test TABLESAMPLE (50 PERCENT)"}
+{"sql":"SELECT * FROM test TABLESAMPLE (5 ROWS)","generated":"SELECT * FROM test TABLESAMPLE (5 ROWS)"}
+{"sql":"SELECT * FROM test TABLESAMPLE (BUCKET 4 OUT OF 10)","generated":"SELECT * FROM test TABLESAMPLE (BUCKET 4 OUT OF 10)"}
+{"sql":"REFRESH 'hdfs://path/to/table'","generated":"REFRESH 'hdfs://path/to/table'"}
+{"sql":"REFRESH TABLE tempDB.view1","generated":"REFRESH TABLE tempDB.view1"}
+{"sql":"SELECT CASE WHEN a = NULL THEN 1 ELSE 2 END","generated":"SELECT CASE WHEN a = NULL THEN 1 ELSE 2 END"}
+{"sql":"SELECT * FROM t1 SEMI JOIN t2 ON t1.x = t2.x","generated":"SELECT * FROM t1 SEMI JOIN t2 ON t1.x = t2.x"}
+{"sql":"SELECT TRANSFORM(ARRAY(1, 2, 3), x -> x + 1)","generated":"SELECT TRANSFORM(ARRAY(1, 2, 3), x -> x + 1)"}
+{"sql":"SELECT TRANSFORM(ARRAY(1, 2, 3), (x, i) -> x + i)","generated":"SELECT TRANSFORM(ARRAY(1, 2, 3), (x, i) -> x + i)"}
+{"sql":"REFRESH TABLE a.b.c","generated":"REFRESH TABLE a.b.c"}
+{"sql":"INTERVAL '-86' DAYS","generated":"INTERVAL '-86' DAYS"}
+{"sql":"TRIM('    SparkSQL   ')","generated":"TRIM('    SparkSQL   ')"}
+{"sql":"TRIM(BOTH 'SL' FROM 'SSparkSQLS')","generated":"TRIM(BOTH 'SL' FROM 'SSparkSQLS')"}
+{"sql":"TRIM(LEADING 'SL' FROM 'SSparkSQLS')","generated":"TRIM(LEADING 'SL' FROM 'SSparkSQLS')"}
+{"sql":"TRIM(TRAILING 'SL' FROM 'SSparkSQLS')","generated":"TRIM(TRAILING 'SL' FROM 'SSparkSQLS')"}
+{"sql":"SPLIT(str, pattern, lim)","generated":"SPLIT(str, pattern, lim)"}
+{"sql":"SELECT * FROM t1, t2","generated":"SELECT * FROM t1 CROSS JOIN t2"}
+{"sql":"SELECT 1 limit","generated":"SELECT 1 AS limit"}
+{"sql":"SELECT 1 offset","generated":"SELECT 1 AS offset"}
+{"sql":"SELECT UNIX_TIMESTAMP()","generated":"SELECT UNIX_TIMESTAMP(CURRENT_TIMESTAMP())"}
+{"sql":"SELECT CAST('2023-01-01' AS TIMESTAMP) + INTERVAL 23 HOUR + 59 MINUTE + 59 SECONDS","generated":"SELECT CAST('2023-01-01' AS TIMESTAMP) + INTERVAL '23' HOUR + INTERVAL '59' MINUTE + INTERVAL '59' SECONDS"}
+{"sql":"SELECT CAST('2023-01-01' AS TIMESTAMP) + INTERVAL '23' HOUR + '59' MINUTE + '59' SECONDS","generated":"SELECT CAST('2023-01-01' AS TIMESTAMP) + INTERVAL '23' HOUR + INTERVAL '59' MINUTE + INTERVAL '59' SECONDS"}
+{"sql":"SELECT INTERVAL '5' HOURS '30' MINUTES '5' SECONDS '6' MILLISECONDS '7' MICROSECONDS","generated":"SELECT INTERVAL '5' HOURS + INTERVAL '30' MINUTES + INTERVAL '5' SECONDS + INTERVAL '6' MILLISECONDS + INTERVAL '7' MICROSECONDS"}
+{"sql":"SELECT INTERVAL 5 HOURS 30 MINUTES 5 SECONDS 6 MILLISECONDS 7 MICROSECONDS","generated":"SELECT INTERVAL '5' HOURS + INTERVAL '30' MINUTES + INTERVAL '5' SECONDS + INTERVAL '6' MILLISECONDS + INTERVAL '7' MICROSECONDS"}
+{"sql":"SELECT REGEXP_REPLACE('100-200', r'([^0-9])', '')","generated":"SELECT REGEXP_REPLACE('100-200', '([^0-9])', '')"}
+{"sql":"SELECT REGEXP_REPLACE('100-200', R'([^0-9])', '')","generated":"SELECT REGEXP_REPLACE('100-200', '([^0-9])', '')"}
+{"sql":"SELECT STR_TO_MAP('a:1,b:2,c:3')","generated":"SELECT STR_TO_MAP('a:1,b:2,c:3', ',', ':')"}
+{"sql":"SELECT SUBSTR('Spark' FROM 5 FOR 1)","generated":"SELECT SUBSTRING('Spark', 5, 1)"}
+{"sql":"SELECT SUBSTR('Spark SQL', 5)","generated":"SELECT SUBSTRING('Spark SQL', 5)"}
+{"sql":"SELECT SUBSTR(ENCODE('Spark SQL', 'utf-8'), 5)","generated":"SELECT SUBSTRING(ENCODE('Spark SQL', 'utf-8'), 5)"}
+{"sql":"DESCRIBE schema.test PARTITION(ds = '2024-01-01')","generated":"DESCRIBE schema.test PARTITION(ds = '2024-01-01')"}
+{"sql":"BIT_GET(11, 0)","generated":"GETBIT(11, 0)"}
+{"sql":"BITMAP_OR_AGG(x)","generated":"BITMAP_OR_AGG(x)"}
+{"sql":"SELECT ELT(2, 'foo', 'bar', 'baz') AS Result","generated":"SELECT ELT(2, 'foo', 'bar', 'baz') AS Result"}
+{"sql":"SELECT MAKE_INTERVAL(100, 11, 12, 13, 14, 14, 15)","generated":"SELECT MAKE_INTERVAL(100, 11, 12, 13, 14, 14, 15)"}
+{"sql":"SELECT name, GROUPING_ID() FROM customer GROUP BY ROLLUP (name)","generated":"SELECT name, GROUPING_ID() FROM customer GROUP BY ROLLUP (name)"}
+{"sql":"SELECT MAKE_TIMESTAMP(2014, 12, 28, 6, 30, 45.887)","generated":"SELECT MAKE_TIMESTAMP(2014, 12, 28, 6, 30, 45.887)"}
+{"sql":"SELECT CURDATE()","generated":"SELECT CURRENT_DATE"}
+{"sql":"SELECT TRANSFORM(x) USING 'x' AS (x INT) FROM t","generated":"SELECT TRANSFORM(x) USING 'x' AS (x INT) FROM t"}
+{"sql":"SELECT TRANSFORM(zip_code, name, age) USING 'cat' AS (a, b, c) FROM person WHERE zip_code > 94511","generated":"SELECT TRANSFORM(zip_code, name, age) USING 'cat' AS (a, b, c) FROM person WHERE zip_code > 94511"}
+{"sql":"SELECT TRANSFORM(zip_code, name, age) USING 'cat' AS (a STRING, b STRING, c STRING) FROM person WHERE zip_code > 94511","generated":"SELECT TRANSFORM(zip_code, name, age) USING 'cat' AS (a STRING, b STRING, c STRING) FROM person WHERE zip_code > 94511"}
+{"sql":"SELECT TRANSFORM(name, age) ROW FORMAT DELIMITED FIELDS TERMINATED BY ',' LINES TERMINATED BY '\\n' NULL DEFINED AS 'NULL' USING 'cat' AS (name_age STRING) ROW FORMAT DELIMITED FIELDS TERMINATED BY '@' LINES TERMINATED BY '\\n' NULL DEFINED AS 'NULL' FROM person","generated":"SELECT TRANSFORM(name, age) ROW FORMAT DELIMITED FIELDS TERMINATED BY ',' LINES TERMINATED BY '\\n' NULL DEFINED AS 'NULL' USING 'cat' AS (name_age STRING) ROW FORMAT DELIMITED FIELDS TERMINATED BY '@' LINES TERMINATED BY '\\n' NULL DEFINED AS 'NULL' FROM person"}
+{"sql":"SELECT TRANSFORM(zip_code, name, age) ROW FORMAT SERDE 'org.apache.hadoop.hive.serde2.lazy.LazySimpleSerDe' WITH SERDEPROPERTIES ('field.delim'='\\t') USING 'cat' AS (a STRING, b STRING, c STRING) ROW FORMAT SERDE 'org.apache.hadoop.hive.serde2.lazy.LazySimpleSerDe' WITH SERDEPROPERTIES ('field.delim'='\\t') FROM person WHERE zip_code > 94511","generated":"SELECT TRANSFORM(zip_code, name, age) ROW FORMAT SERDE 'org.apache.hadoop.hive.serde2.lazy.LazySimpleSerDe' WITH SERDEPROPERTIES ('field.delim'='\\t') USING 'cat' AS (a STRING, b STRING, c STRING) ROW FORMAT SERDE 'org.apache.hadoop.hive.serde2.lazy.LazySimpleSerDe' WITH SERDEPROPERTIES ('field.delim'='\\t') FROM person WHERE zip_code > 94511"}
+{"sql":"SELECT TRANSFORM(zip_code, name, age) USING 'cat' FROM person WHERE zip_code > 94500","generated":"SELECT TRANSFORM(zip_code, name, age) USING 'cat' FROM person WHERE zip_code > 94500"}

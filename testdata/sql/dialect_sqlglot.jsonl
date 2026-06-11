@@ -1,0 +1,136 @@
+{"sql":"SELECT ARRAY_INTERSECT(x, y, z)","generated":"SELECT ARRAY_INTERSECT(x, y, z)"}
+{"sql":"CREATE TABLE foo (bar INT AS (foo))","generated":"CREATE TABLE foo (bar INT AS (foo))"}
+{"sql":"CREATE TABLE foo (t1 INT, t2 INT, bar INT AS (t1 * t2 * 2))","generated":"CREATE TABLE foo (t1 INT, t2 INT, bar INT AS (t1 * t2 * 2))"}
+{"sql":"CAST(x AS some_udt(1234))","generated":"CAST(x AS some_udt(1234))"}
+{"sql":"COUNT_IF(DISTINCT cond)","generated":"COUNT_IF(DISTINCT cond)"}
+{"sql":"CREATE SEQUENCE seq","generated":"CREATE SEQUENCE seq"}
+{"sql":"CREATE TEMPORARY SEQUENCE seq AS SMALLINT START WITH 3 INCREMENT BY 2 MINVALUE 1 MAXVALUE 10 CACHE 1 NO CYCLE OWNED BY table.col","generated":"CREATE TEMPORARY SEQUENCE seq AS SMALLINT START WITH 3 INCREMENT BY 2 MINVALUE 1 MAXVALUE 10 CACHE 1 NO CYCLE OWNED BY table.col"}
+{"sql":"CREATE SEQUENCE seq START WITH 1 NO MINVALUE NO MAXVALUE CYCLE NO CACHE","generated":"CREATE SEQUENCE seq START WITH 1 NO MINVALUE NO MAXVALUE CYCLE NO CACHE"}
+{"sql":"CREATE OR REPLACE TEMPORARY SEQUENCE seq INCREMENT BY 1 NO CYCLE","generated":"CREATE OR REPLACE TEMPORARY SEQUENCE seq INCREMENT BY 1 NO CYCLE"}
+{"sql":"CREATE OR REPLACE SEQUENCE IF NOT EXISTS seq COMMENT='test comment' ORDER","generated":"CREATE OR REPLACE SEQUENCE IF NOT EXISTS seq COMMENT='test comment' ORDER"}
+{"sql":"CREATE SEQUENCE schema.seq SHARING=METADATA NOORDER NOKEEP SCALE EXTEND SHARD EXTEND SESSION","generated":"CREATE SEQUENCE schema.seq SHARING=METADATA NOORDER NOKEEP SCALE EXTEND SHARD EXTEND SESSION"}
+{"sql":"CREATE SEQUENCE schema.seq SHARING=DATA ORDER KEEP NOSCALE NOSHARD GLOBAL","generated":"CREATE SEQUENCE schema.seq SHARING=DATA ORDER KEEP NOSCALE NOSHARD GLOBAL"}
+{"sql":"CREATE SEQUENCE schema.seq SHARING=DATA NOCACHE NOCYCLE SCALE NOEXTEND","generated":"CREATE SEQUENCE schema.seq SHARING=DATA NOCACHE NOCYCLE SCALE NOEXTEND"}
+{"sql":"CREATE TEMPORARY SEQUENCE seq AS BIGINT INCREMENT BY 2 MINVALUE 1 CACHE 1 NOMAXVALUE NO CYCLE OWNED BY NONE","generated":"CREATE TEMPORARY SEQUENCE seq AS BIGINT INCREMENT BY 2 MINVALUE 1 CACHE 1 NOMAXVALUE NO CYCLE"}
+{"sql":"CREATE TEMPORARY SEQUENCE seq START 1","generated":"CREATE TEMPORARY SEQUENCE seq START WITH 1"}
+{"sql":"CREATE TEMPORARY SEQUENCE seq START WITH = 1 INCREMENT BY = 2","generated":"CREATE TEMPORARY SEQUENCE seq START WITH 1 INCREMENT BY 2"}
+{"sql":"DECODE(bin, charset)","generated":"DECODE(bin, charset)"}
+{"sql":"SELECT interval '00:00:01'::interval AS foo","generated":"SELECT CAST(INTERVAL '00:00:01' AS INTERVAL) AS foo"}
+{"sql":"SELECT ROW_NUMBER() OVER(PARTITION BY event_time + interval '00:00:01'::interval) AS foo FROM t","generated":"SELECT ROW_NUMBER() OVER (PARTITION BY event_time + CAST(INTERVAL '00:00:01' AS INTERVAL)) AS foo FROM t"}
+{"sql":"SELECT art FROM tbl1 INNER JOIN LATERAL (SELECT art FROM tbl2) AS tbl2 ON tbl1.art = tbl2.art","generated":"SELECT art FROM tbl1 INNER JOIN LATERAL (SELECT art FROM tbl2) AS tbl2 ON tbl1.art = tbl2.art"}
+{"sql":"SELECT * FROM tbl AS t LEFT JOIN LATERAL (SELECT * FROM b WHERE b.t_id = t.t_id) AS t ON TRUE","generated":"SELECT * FROM tbl AS t LEFT JOIN LATERAL (SELECT * FROM b WHERE b.t_id = t.t_id) AS t ON TRUE"}
+{"sql":"WITH t AS (SELECT 1 AS all) SELECT 1 FROM t LIMIT all","generated":"WITH t AS (SELECT 1 AS all) SELECT 1 FROM t LIMIT all"}
+{"sql":"SELECT LOCALTIME","generated":"SELECT LOCALTIME"}
+{"sql":"SELECT LOCALTIME(2)","generated":"SELECT LOCALTIME(2)"}
+{"sql":"SELECT LOCALTIMESTAMP","generated":"SELECT LOCALTIMESTAMP"}
+{"sql":"SELECT LOCALTIMESTAMP(2)","generated":"SELECT LOCALTIMESTAMP(2)"}
+{"sql":"1 OPERATOR(+) 2 OPERATOR(*) 3","generated":"1 OPERATOR(+) 2 OPERATOR(*) 3"}
+{"sql":"SELECT operator FROM t","generated":"SELECT operator FROM t"}
+{"sql":"SELECT 1 OPERATOR(+) 2","generated":"SELECT 1 OPERATOR(+) 2"}
+{"sql":"SELECT 1 OPERATOR(+) /* foo */ 2","generated":"SELECT 1 OPERATOR(+) /* foo */ 2"}
+{"sql":"SELECT 1 OPERATOR(pg_catalog.+) 2","generated":"SELECT 1 OPERATOR(pg_catalog.+) 2"}
+{"sql":"some.column LIKE 'foo' || another.column || 'bar' || LOWER(x)","generated":"some.column LIKE 'foo' || another.column || 'bar' || LOWER(x)"}
+{"sql":"some.column LIKE 'foo' + another.column + 'bar'","generated":"some.column LIKE 'foo' + another.column + 'bar'"}
+{"sql":"SELECT c FROM t ORDER BY a, b,","generated":"SELECT c FROM t ORDER BY a, b"}
+{"sql":"SELECT * FROM t ORDER BY ALL","generated":"SELECT * FROM t ORDER BY ALL"}
+{"sql":"SELECT CAST('2001-02-17 08:38:40' AS TIMESTAMP) AT TIME ZONE 'UTC' AT TIME ZONE 'Asia/Tokyo'","generated":"SELECT CAST('2001-02-17 08:38:40' AS TIMESTAMP) AT TIME ZONE 'UTC' AT TIME ZONE 'Asia/Tokyo'"}
+{"sql":"SELECT CAST('2001-02-17 08:38:40' AS TIMESTAMP) AT TIME ZONE INTERVAL '3' HOURS AT TIME ZONE 'Asia/Tokyo'","generated":"SELECT CAST('2001-02-17 08:38:40' AS TIMESTAMP) AT TIME ZONE INTERVAL '3' HOURS AT TIME ZONE 'Asia/Tokyo'"}
+{"sql":"SELECT partition.d FROM t PARTITION (d)","generated":"SELECT partition.d FROM t AS PARTITION(d)"}
+{"sql":"WITH sub_query AS (SELECT a FROM table) (SELECT a FROM sub_query)","generated":"WITH sub_query AS (SELECT a FROM table) SELECT a FROM sub_query"}
+{"sql":"WITH sub_query AS (SELECT a FROM table) ((((SELECT a FROM sub_query))))","generated":"WITH sub_query AS (SELECT a FROM table) SELECT a FROM sub_query"}
+{"sql":"TRUNCATE TABLE table","generated":"TRUNCATE TABLE table"}
+{"sql":"TRUNCATE TABLE db.schema.test","generated":"TRUNCATE TABLE db.schema.test"}
+{"sql":"TRUNCATE TABLE IF EXISTS db.schema.test","generated":"TRUNCATE TABLE IF EXISTS db.schema.test"}
+{"sql":"TRUNCATE TABLE t1, t2, t3","generated":"TRUNCATE TABLE t1, t2, t3"}
+{"sql":"FROM x |> AGGREGATE SUM(x1), MAX(x2), MIN(x3)","generated":"WITH __tmp1 AS (SELECT SUM(x1), MAX(x2), MIN(x3) FROM x) SELECT * FROM __tmp1"}
+{"sql":"FROM x |> AGGREGATE SUM(x1) AS s_x1 |> SELECT s_x1","generated":"WITH __tmp1 AS (SELECT SUM(x1) AS s_x1 FROM x), __tmp2 AS (SELECT s_x1 FROM __tmp1) SELECT * FROM __tmp2"}
+{"sql":"FROM x |> AGGREGATE SUM(x1), MAX(x2), MIN(x3) GROUP BY x4, x5","generated":"WITH __tmp1 AS (SELECT x4, x5, SUM(x1), MAX(x2), MIN(x3) FROM x GROUP BY x4, x5) SELECT * FROM __tmp1"}
+{"sql":"FROM x |> AGGREGATE SUM(x1), MAX(x2), MIN(x3) GROUP BY x4 AS a_x4, x5 AS a_x5","generated":"WITH __tmp1 AS (SELECT x4 AS a_x4, x5 AS a_x5, SUM(x1), MAX(x2), MIN(x3) FROM x GROUP BY a_x4, a_x5) SELECT * FROM __tmp1"}
+{"sql":"FROM x |> AGGREGATE SUM(x1) as s_x1 GROUP BY x1 |> SELECT s_x1, x1 as ss_x1","generated":"WITH __tmp1 AS (SELECT x1, SUM(x1) AS s_x1 FROM x GROUP BY x1), __tmp2 AS (SELECT s_x1, x1 AS ss_x1 FROM __tmp1) SELECT * FROM __tmp2"}
+{"sql":"FROM x |> AGGREGATE SUM(x1) GROUP","generated":"WITH __tmp1 AS (SELECT SUM(x1) AS GROUP FROM x) SELECT * FROM __tmp1"}
+{"sql":"FROM x |> AGGREGATE SUM(x1) as s_x1 GROUP BY x2 as g_x2 |> WHERE s_x1 > 0","generated":"WITH __tmp1 AS (SELECT x2 AS g_x2, SUM(x1) AS s_x1 FROM x GROUP BY g_x2) SELECT * FROM __tmp1 WHERE s_x1 > 0"}
+{"sql":"FROM x |> AS a_x |> WHERE a_x.x1 > 0","generated":"WITH a_x AS (SELECT * FROM x) SELECT * FROM a_x WHERE a_x.x1 > 0"}
+{"sql":"FROM x AS t |> AGGREGATE SUM(x1) AS s_x1 GROUP BY id, x2 |> AS t1 |> JOIN y AS t2 ON t1.id = t2.id |> SELECT t2.id, s_x1","generated":"WITH __tmp1 AS (SELECT id, x2, SUM(x1) AS s_x1 FROM x AS t GROUP BY id, x2), t1 AS (SELECT * FROM __tmp1), __tmp2 AS (SELECT t2.id, s_x1 FROM t1 JOIN y AS t2 ON t1.id = t2.id) SELECT * FROM __tmp2"}
+{"sql":"FROM x |> JOIN y ON x.x1 = y.y1 |> AS a |> WHERE a.x2 > 1","generated":"WITH a AS (SELECT * FROM x JOIN y ON x.x1 = y.y1) SELECT * FROM a WHERE a.x2 > 1"}
+{"sql":"SELECT 1 AS col1 UNION ALL SELECT 1 AS col1 |> DISTINCT","generated":"SELECT DISTINCT * FROM (SELECT 1 AS col1 UNION ALL SELECT 1 AS col1)"}
+{"sql":"FROM x |> DISTINCT","generated":"SELECT DISTINCT * FROM x"}
+{"sql":"FROM x |> DISTINCT |> WHERE x1 > 1","generated":"SELECT DISTINCT * FROM x WHERE x1 > 1"}
+{"sql":"FROM x |> SELECT x1, x2 |> DISTINCT","generated":"WITH __tmp1 AS (SELECT x1, x2 FROM x) SELECT DISTINCT * FROM __tmp1"}
+{"sql":"FROM x |> EXTEND id IN (1, 2) AS is_1_2, id + 1 as a_id","generated":"WITH __tmp1 AS (SELECT *, id IN (1, 2) AS is_1_2, id + 1 AS a_id FROM x) SELECT * FROM __tmp1"}
+{"sql":"FROM x |> SELECT x.x1, x.x2 |> EXTEND x1 + 1 as x1_1, x2 + 1 as x2_1 |> WHERE x1_1 > 0 AND x2_1 > 0","generated":"WITH __tmp1 AS (SELECT x.x1, x.x2 FROM x), __tmp2 AS (SELECT *, x1 + 1 AS x1_1, x2 + 1 AS x2_1 FROM __tmp1) SELECT * FROM __tmp2 WHERE x1_1 > 0 AND x2_1 > 0"}
+{"sql":"FROM (SELECT 'foo1' AS item1, 2 AS item2 UNION ALL SELECT 'foo2' AS item1, 5 AS item2) |> EXTEND SUM(item2) OVER() AS item2_sum","generated":"SELECT * FROM (WITH __tmp1 AS (SELECT *, SUM(item2) OVER () AS item2_sum FROM (SELECT 'foo1' AS item1, 2 AS item2 UNION ALL SELECT 'foo2' AS item1, 5 AS item2)) SELECT * FROM __tmp1)"}
+{"sql":"FROM x |> CROSS JOIN y","generated":"SELECT * FROM x CROSS JOIN y"}
+{"sql":"FROM x |> JOIN y ON x.id = y.id","generated":"SELECT * FROM x JOIN y ON x.id = y.id"}
+{"sql":"FROM x |> SELECT id |> JOIN y ON x.id = y.id","generated":"WITH __tmp1 AS (SELECT id FROM x) SELECT * FROM __tmp1 JOIN y ON x.id = y.id"}
+{"sql":"FROM x |> JOIN y ON x.id = y.id |> SELECT x1 as a_x1, x2 |> UNION ALL (SELECT 1, 2) |> WHERE a_x1 > 0","generated":"WITH __tmp1 AS (SELECT x1 AS a_x1, x2 FROM x JOIN y ON x.id = y.id), __tmp2 AS (SELECT * FROM __tmp1), __tmp3 AS (SELECT * FROM __tmp2 UNION ALL SELECT 1, 2) SELECT * FROM __tmp3 WHERE a_x1 > 0"}
+{"sql":"FROM x |> INNER JOIN y ON x.id = y.id","generated":"SELECT * FROM x INNER JOIN y ON x.id = y.id"}
+{"sql":"FROM x |> SELECT id |> INNER JOIN y ON x.id = y.id","generated":"WITH __tmp1 AS (SELECT id FROM x) SELECT * FROM __tmp1 INNER JOIN y ON x.id = y.id"}
+{"sql":"FROM x |> INNER JOIN y ON x.id = y.id |> SELECT x1 as a_x1, x2 |> UNION ALL (SELECT 1, 2) |> WHERE a_x1 > 0","generated":"WITH __tmp1 AS (SELECT x1 AS a_x1, x2 FROM x INNER JOIN y ON x.id = y.id), __tmp2 AS (SELECT * FROM __tmp1), __tmp3 AS (SELECT * FROM __tmp2 UNION ALL SELECT 1, 2) SELECT * FROM __tmp3 WHERE a_x1 > 0"}
+{"sql":"FROM x |> FULL JOIN y ON x.id = y.id","generated":"SELECT * FROM x FULL JOIN y ON x.id = y.id"}
+{"sql":"FROM x |> SELECT id |> FULL JOIN y ON x.id = y.id","generated":"WITH __tmp1 AS (SELECT id FROM x) SELECT * FROM __tmp1 FULL JOIN y ON x.id = y.id"}
+{"sql":"FROM x |> FULL JOIN y ON x.id = y.id |> SELECT x1 as a_x1, x2 |> UNION ALL (SELECT 1, 2) |> WHERE a_x1 > 0","generated":"WITH __tmp1 AS (SELECT x1 AS a_x1, x2 FROM x FULL JOIN y ON x.id = y.id), __tmp2 AS (SELECT * FROM __tmp1), __tmp3 AS (SELECT * FROM __tmp2 UNION ALL SELECT 1, 2) SELECT * FROM __tmp3 WHERE a_x1 > 0"}
+{"sql":"FROM x |> FULL OUTER JOIN y ON x.id = y.id","generated":"SELECT * FROM x FULL OUTER JOIN y ON x.id = y.id"}
+{"sql":"FROM x |> SELECT id |> FULL OUTER JOIN y ON x.id = y.id","generated":"WITH __tmp1 AS (SELECT id FROM x) SELECT * FROM __tmp1 FULL OUTER JOIN y ON x.id = y.id"}
+{"sql":"FROM x |> FULL OUTER JOIN y ON x.id = y.id |> SELECT x1 as a_x1, x2 |> UNION ALL (SELECT 1, 2) |> WHERE a_x1 > 0","generated":"WITH __tmp1 AS (SELECT x1 AS a_x1, x2 FROM x FULL OUTER JOIN y ON x.id = y.id), __tmp2 AS (SELECT * FROM __tmp1), __tmp3 AS (SELECT * FROM __tmp2 UNION ALL SELECT 1, 2) SELECT * FROM __tmp3 WHERE a_x1 > 0"}
+{"sql":"FROM x |> LEFT JOIN y ON x.id = y.id","generated":"SELECT * FROM x LEFT JOIN y ON x.id = y.id"}
+{"sql":"FROM x |> SELECT id |> LEFT JOIN y ON x.id = y.id","generated":"WITH __tmp1 AS (SELECT id FROM x) SELECT * FROM __tmp1 LEFT JOIN y ON x.id = y.id"}
+{"sql":"FROM x |> LEFT JOIN y ON x.id = y.id |> SELECT x1 as a_x1, x2 |> UNION ALL (SELECT 1, 2) |> WHERE a_x1 > 0","generated":"WITH __tmp1 AS (SELECT x1 AS a_x1, x2 FROM x LEFT JOIN y ON x.id = y.id), __tmp2 AS (SELECT * FROM __tmp1), __tmp3 AS (SELECT * FROM __tmp2 UNION ALL SELECT 1, 2) SELECT * FROM __tmp3 WHERE a_x1 > 0"}
+{"sql":"FROM x |> LEFT OUTER JOIN y ON x.id = y.id","generated":"SELECT * FROM x LEFT OUTER JOIN y ON x.id = y.id"}
+{"sql":"FROM x |> SELECT id |> LEFT OUTER JOIN y ON x.id = y.id","generated":"WITH __tmp1 AS (SELECT id FROM x) SELECT * FROM __tmp1 LEFT OUTER JOIN y ON x.id = y.id"}
+{"sql":"FROM x |> LEFT OUTER JOIN y ON x.id = y.id |> SELECT x1 as a_x1, x2 |> UNION ALL (SELECT 1, 2) |> WHERE a_x1 > 0","generated":"WITH __tmp1 AS (SELECT x1 AS a_x1, x2 FROM x LEFT OUTER JOIN y ON x.id = y.id), __tmp2 AS (SELECT * FROM __tmp1), __tmp3 AS (SELECT * FROM __tmp2 UNION ALL SELECT 1, 2) SELECT * FROM __tmp3 WHERE a_x1 > 0"}
+{"sql":"FROM x |> RIGHT JOIN y ON x.id = y.id","generated":"SELECT * FROM x RIGHT JOIN y ON x.id = y.id"}
+{"sql":"FROM x |> SELECT id |> RIGHT JOIN y ON x.id = y.id","generated":"WITH __tmp1 AS (SELECT id FROM x) SELECT * FROM __tmp1 RIGHT JOIN y ON x.id = y.id"}
+{"sql":"FROM x |> RIGHT JOIN y ON x.id = y.id |> SELECT x1 as a_x1, x2 |> UNION ALL (SELECT 1, 2) |> WHERE a_x1 > 0","generated":"WITH __tmp1 AS (SELECT x1 AS a_x1, x2 FROM x RIGHT JOIN y ON x.id = y.id), __tmp2 AS (SELECT * FROM __tmp1), __tmp3 AS (SELECT * FROM __tmp2 UNION ALL SELECT 1, 2) SELECT * FROM __tmp3 WHERE a_x1 > 0"}
+{"sql":"FROM x |> RIGHT OUTER JOIN y ON x.id = y.id","generated":"SELECT * FROM x RIGHT OUTER JOIN y ON x.id = y.id"}
+{"sql":"FROM x |> SELECT id |> RIGHT OUTER JOIN y ON x.id = y.id","generated":"WITH __tmp1 AS (SELECT id FROM x) SELECT * FROM __tmp1 RIGHT OUTER JOIN y ON x.id = y.id"}
+{"sql":"FROM x |> RIGHT OUTER JOIN y ON x.id = y.id |> SELECT x1 as a_x1, x2 |> UNION ALL (SELECT 1, 2) |> WHERE a_x1 > 0","generated":"WITH __tmp1 AS (SELECT x1 AS a_x1, x2 FROM x RIGHT OUTER JOIN y ON x.id = y.id), __tmp2 AS (SELECT * FROM __tmp1), __tmp3 AS (SELECT * FROM __tmp2 UNION ALL SELECT 1, 2) SELECT * FROM __tmp3 WHERE a_x1 > 0"}
+{"sql":"FROM x |> LIMIT 1","generated":"SELECT * FROM x LIMIT 1"}
+{"sql":"FROM x |> LIMIT 1","generated":"SELECT * FROM x LIMIT 1"}
+{"sql":"FROM x |> LIMIT 1 |> SELECT x1, x2 |> WHERE x1 > 0 |> WHERE x2 > 0  |> ORDER BY x1, x2","generated":"WITH __tmp1 AS (SELECT x1, x2 FROM x LIMIT 1) SELECT * FROM __tmp1 WHERE x1 > 0 AND x2 > 0 ORDER BY x1, x2"}
+{"sql":"FROM x |> SELECT x1, x2 |> WHERE x1 > 0 |> WHERE x2 > 0  |> ORDER BY x1, x2 |> LIMIT 1","generated":"WITH __tmp1 AS (SELECT x1, x2 FROM x) SELECT * FROM __tmp1 WHERE x1 > 0 AND x2 > 0 ORDER BY x1, x2 LIMIT 1"}
+{"sql":"FROM x |> LIMIT 1 OFFSET 2","generated":"SELECT * FROM x LIMIT 1 OFFSET 2"}
+{"sql":"FROM x |> LIMIT 1 OFFSET 2","generated":"SELECT * FROM x LIMIT 1 OFFSET 2"}
+{"sql":"FROM x |> LIMIT 1 OFFSET 2 |> SELECT x1, x2 |> WHERE x1 > 0 |> WHERE x2 > 0  |> ORDER BY x1, x2","generated":"WITH __tmp1 AS (SELECT x1, x2 FROM x LIMIT 1 OFFSET 2) SELECT * FROM __tmp1 WHERE x1 > 0 AND x2 > 0 ORDER BY x1, x2"}
+{"sql":"FROM x |> SELECT x1, x2 |> WHERE x1 > 0 |> WHERE x2 > 0  |> ORDER BY x1, x2 |> LIMIT 1 OFFSET 2","generated":"WITH __tmp1 AS (SELECT x1, x2 FROM x) SELECT * FROM __tmp1 WHERE x1 > 0 AND x2 > 0 ORDER BY x1, x2 LIMIT 1 OFFSET 2"}
+{"sql":"FROM x |> SELECT x1, x2 |> LIMIT 2 |> LIMIT 4","generated":"WITH __tmp1 AS (SELECT x1, x2 FROM x) SELECT * FROM __tmp1 LIMIT 2"}
+{"sql":"FROM x |> SELECT x1, x2 |> LIMIT 2 OFFSET 2 |> LIMIT 4 OFFSET 2","generated":"WITH __tmp1 AS (SELECT x1, x2 FROM x) SELECT * FROM __tmp1 LIMIT 2 OFFSET 4"}
+{"sql":"FROM x |> ORDER BY x1","generated":"SELECT * FROM x ORDER BY x1"}
+{"sql":"FROM x |> ORDER BY x1 |> ORDER BY x2","generated":"SELECT * FROM x ORDER BY x2"}
+{"sql":"FROM x |> ORDER BY x1 |> WHERE x1 > 0 OR x1 != 1 |> ORDER BY x2 |> WHERE x2 > 0 AND x2 != 1 |> SELECT x1, x2","generated":"WITH __tmp1 AS (SELECT x1, x2 FROM x WHERE (x1 > 0 OR x1 <> 1) AND (x2 > 0 AND x2 <> 1) ORDER BY x2) SELECT * FROM __tmp1"}
+{"sql":"FROM x |> ORDER BY x1 |> WHERE x1 > 0 |> SELECT x1","generated":"WITH __tmp1 AS (SELECT x1 FROM x WHERE x1 > 0 ORDER BY x1) SELECT * FROM __tmp1"}
+{"sql":"FROM x |> WHERE x1 > 0 |> SELECT x1 |> ORDER BY x1","generated":"WITH __tmp1 AS (SELECT x1 FROM x WHERE x1 > 0) SELECT * FROM __tmp1 ORDER BY x1"}
+{"sql":"FROM x |> SELECT x1, x2, x3 |> ORDER BY x1 DESC NULLS FIRST, x2 ASC NULLS LAST, x3","generated":"WITH __tmp1 AS (SELECT x1, x2, x3 FROM x) SELECT * FROM __tmp1 ORDER BY x1 DESC NULLS FIRST, x2 ASC NULLS LAST, x3"}
+{"sql":"FROM x |> PIVOT(SUM(x1) FOR quarter IN ('foo1', 'foo2'))","generated":"WITH __tmp1 AS (SELECT * FROM x PIVOT(SUM(x1) FOR quarter IN ('foo1', 'foo2'))) SELECT * FROM __tmp1"}
+{"sql":"FROM x |> JOIN y on x.id = y.id |> PIVOT(SUM(x1) FOR quarter IN ('foo1', 'foo2'))","generated":"WITH __tmp1 AS (SELECT * FROM x PIVOT(SUM(x1) FOR quarter IN ('foo1', 'foo2')) JOIN y ON x.id = y.id) SELECT * FROM __tmp1"}
+{"sql":"FROM x |> UNPIVOT(col FOR item IN (foo1, foo2))","generated":"WITH __tmp1 AS (SELECT * FROM x UNPIVOT(col FOR item IN (foo1, foo2))) SELECT * FROM __tmp1"}
+{"sql":"FROM x |> JOIN y on x.id = y.id |> UNPIVOT(col FOR item IN (foo1, foo2))","generated":"WITH __tmp1 AS (SELECT * FROM x UNPIVOT(col FOR item IN (foo1, foo2)) JOIN y ON x.id = y.id) SELECT * FROM __tmp1"}
+{"sql":"FROM x","generated":"SELECT * FROM x"}
+{"sql":"FROM x |> SELECT x1, x2","generated":"WITH __tmp1 AS (SELECT x1, x2 FROM x) SELECT * FROM __tmp1"}
+{"sql":"FROM x |> SELECT x.x1, x.x2","generated":"WITH __tmp1 AS (SELECT x.x1, x.x2 FROM x) SELECT * FROM __tmp1"}
+{"sql":"FROM x |> SELECT x1 as c1, x2 as c2","generated":"WITH __tmp1 AS (SELECT x1 AS c1, x2 AS c2 FROM x) SELECT * FROM __tmp1"}
+{"sql":"FROM x |> SELECT x1 + 1 as x1_a, x2 - 1 as x2_a |> WHERE x1_a > 1","generated":"WITH __tmp1 AS (SELECT x1 + 1 AS x1_a, x2 - 1 AS x2_a FROM x) SELECT * FROM __tmp1 WHERE x1_a > 1"}
+{"sql":"FROM x |> SELECT x1 + 1 as x1_a, x2 - 1 as x2_a |> WHERE x1_a > 1 |> SELECT x2_a","generated":"WITH __tmp1 AS (SELECT x1 + 1 AS x1_a, x2 - 1 AS x2_a FROM x), __tmp2 AS (SELECT x2_a FROM __tmp1 WHERE x1_a > 1) SELECT * FROM __tmp2"}
+{"sql":"FROM x |> WHERE x1 > 0 OR x2 > 0 |> WHERE x3 > 1 AND x4 > 1 |> SELECT x1, x4","generated":"WITH __tmp1 AS (SELECT x1, x4 FROM x WHERE (x1 > 0 OR x2 > 0) AND (x3 > 1 AND x4 > 1)) SELECT * FROM __tmp1"}
+{"sql":"FROM x |> WHERE x1 > 1 |> WHERE x2 > 2 |> SELECT x1 as gt1, x2 as gt2","generated":"WITH __tmp1 AS (SELECT x1 AS gt1, x2 AS gt2 FROM x WHERE x1 > 1 AND x2 > 2) SELECT * FROM __tmp1"}
+{"sql":"FROM x |> WHERE x1 > 1 AND x2 > 2 |> SELECT x1 as gt1, x2 as gt2 |> SELECT gt1 * 2 + gt2 * 2 AS gt2_2","generated":"WITH __tmp1 AS (SELECT x1 AS gt1, x2 AS gt2 FROM x WHERE x1 > 1 AND x2 > 2), __tmp2 AS (SELECT gt1 * 2 + gt2 * 2 AS gt2_2 FROM __tmp1) SELECT * FROM __tmp2"}
+{"sql":"SELECT 1 AS y, 2 AS x |> SELECT x, y","generated":"WITH __tmp1 AS (SELECT x, y FROM (SELECT 1 AS y, 2 AS x)) SELECT * FROM __tmp1"}
+{"sql":"SELECT x1, x2, x3 FROM x |> AS a_x |> WHERE a_x.x1 > 0","generated":"WITH a_x AS (SELECT x1, x2, x3 FROM x) SELECT * FROM a_x WHERE a_x.x1 > 0"}
+{"sql":"SELECT x,y FROM (SELECT 1 as x, 2 as y) |> SELECT x, y","generated":"WITH __tmp1 AS (SELECT x, y FROM (SELECT 1 AS x, 2 AS y)) SELECT * FROM __tmp1"}
+{"sql":"SELECT 'foo1' AS item1, 2 AS item2 UNION ALL SELECT 'foo2' AS item1, 5 AS item2 |> EXTEND SUM(item2) OVER() AS item2_sum","generated":"WITH __tmp1 AS (SELECT *, SUM(item2) OVER () AS item2_sum FROM (SELECT 'foo1' AS item1, 2 AS item2 UNION ALL SELECT 'foo2' AS item1, 5 AS item2)) SELECT * FROM __tmp1"}
+{"sql":"SELECT x, x1 FROM (FROM (SELECT 1 as x, 2 as x1) |> AGGREGATE SUM(x1) as xx GROUP BY x,x1) |> SELECT x","generated":"WITH __tmp2 AS (SELECT x FROM (SELECT * FROM (WITH __tmp1 AS (SELECT x, x1, SUM(x1) AS xx FROM (SELECT 1 AS x, 2 AS x1) GROUP BY x, x1) SELECT * FROM __tmp1))) SELECT * FROM __tmp2"}
+{"sql":"FROM (SELECT 1 as x1) AS x |> SELECT x.x1 |> UNION ALL (FROM (SELECT 1 AS c) |> SELECT c) |> SELECT x1","generated":"SELECT * FROM (WITH __tmp1 AS (SELECT x.x1 FROM (SELECT 1 AS x1) AS x), __tmp3 AS (SELECT * FROM __tmp1), __tmp4 AS (SELECT * FROM __tmp3 UNION ALL SELECT * FROM (WITH __tmp2 AS (SELECT c FROM (SELECT 1 AS c)) SELECT * FROM __tmp2)), __tmp5 AS (SELECT x1 FROM __tmp4) SELECT * FROM __tmp5)"}
+{"sql":"FROM (SELECT x1 FROM (SELECT 1 as x1) |> SELECT x1) |> SELECT x1","generated":"SELECT * FROM (WITH __tmp2 AS (SELECT x1 FROM ((WITH __tmp1 AS (SELECT x1 FROM (SELECT 1 AS x1)) SELECT * FROM __tmp1))) SELECT * FROM __tmp2)"}
+{"sql":"SELECT * FROM (FROM t2 |> SELECT id)","generated":"SELECT * FROM (WITH __tmp1 AS (SELECT id FROM t2) SELECT * FROM __tmp1)"}
+{"sql":"SELECT * FROM t1 LEFT JOIN (FROM t2 |> SELECT id) ON TRUE","generated":"SELECT * FROM t1 LEFT JOIN (WITH __tmp1 AS (SELECT id FROM t2) SELECT * FROM __tmp1) ON TRUE"}
+{"sql":"(SELECT 1 AS col1) |> EXTEND col1 + 1 AS col2","generated":"WITH __tmp1 AS (SELECT *, col1 + 1 AS col2 FROM (SELECT 1 AS col1)) SELECT * FROM __tmp1"}
+{"sql":"WITH x AS (SELECT 1 AS x1) FROM x |> SELECT x1, 2 AS x2","generated":"WITH x AS (SELECT 1 AS x1), __tmp1 AS (SELECT x1, 2 AS x2 FROM x) SELECT * FROM __tmp1"}
+{"sql":"WITH x AS (SELECT 1 AS x1) FROM x |> SELECT x1 AS a |> SELECT a AS b","generated":"WITH x AS (SELECT 1 AS x1), __tmp1 AS (SELECT x1 AS a FROM x), __tmp2 AS (SELECT a AS b FROM __tmp1) SELECT * FROM __tmp2"}
+{"sql":"WITH RECURSIVE x AS (SELECT 1 AS x1 UNION ALL SELECT x1 + 1 FROM x WHERE x1 < 5) FROM x |> SELECT x1, 2 AS x2","generated":"WITH RECURSIVE x AS (SELECT 1 AS x1 UNION ALL SELECT x1 + 1 FROM x WHERE x1 < 5), __tmp1 AS (SELECT x1, 2 AS x2 FROM x) SELECT * FROM __tmp1"}
+{"sql":"WITH RECURSIVE r AS (SELECT 1 AS n UNION ALL SELECT n + 1 FROM r WHERE n < 5) FROM r |> SELECT n |> EXTEND n * 2 AS m","generated":"WITH RECURSIVE r AS (SELECT 1 AS n UNION ALL SELECT n + 1 FROM r WHERE n < 5), __tmp1 AS (SELECT n FROM r), __tmp2 AS (SELECT *, n * 2 AS m FROM __tmp1) SELECT * FROM __tmp2"}
+{"sql":"FROM x |> SELECT x.x1 |> UNION ALL (SELECT 1 AS c)","generated":"WITH __tmp1 AS (SELECT x.x1 FROM x), __tmp2 AS (SELECT * FROM __tmp1), __tmp3 AS (SELECT * FROM __tmp2 UNION ALL SELECT 1 AS c) SELECT * FROM __tmp3"}
+{"sql":"FROM d.x |> SELECT x.x1 |> UNION (SELECT 2 AS a1) |> SELECT x1 |> UNION (SELECT 3 as a2) |> SELECT x1 |> WHERE x1 > 100","generated":"WITH __tmp1 AS (SELECT x.x1 FROM d.x), __tmp2 AS (SELECT * FROM __tmp1), __tmp3 AS (SELECT * FROM __tmp2 UNION SELECT 2 AS a1), __tmp4 AS (SELECT x1 FROM __tmp3), __tmp5 AS (SELECT * FROM __tmp4), __tmp6 AS (SELECT * FROM __tmp5 UNION SELECT 3 AS a2), __tmp7 AS (SELECT x1 FROM __tmp6) SELECT * FROM __tmp7 WHERE x1 > 100"}
+{"sql":"FROM c.x |> UNION ALL (SELECT 2 AS a1, '2' as a2) |> AGGREGATE AVG(x1) as m_x1 |> SELECT * |> UNION ALL (SELECT y1 FROM c.y) |> SELECT m_x1","generated":"WITH __tmp1 AS (SELECT * FROM c.x), __tmp2 AS (SELECT * FROM __tmp1 UNION ALL SELECT 2 AS a1, '2' AS a2), __tmp3 AS (SELECT AVG(x1) AS m_x1 FROM __tmp2), __tmp4 AS (SELECT * FROM __tmp3), __tmp5 AS (SELECT * FROM __tmp4), __tmp6 AS (SELECT * FROM __tmp5 UNION ALL SELECT y1 FROM c.y), __tmp7 AS (SELECT m_x1 FROM __tmp6) SELECT * FROM __tmp7"}
+{"sql":"FROM c.x |> UNION ALL (SELECT 2 AS a1, '2' as a2) |> UNION ALL (SELECT y1 FROM c.y) |> WHERE x > 200","generated":"WITH __tmp1 AS (SELECT * FROM c.x), __tmp2 AS (SELECT * FROM __tmp1 UNION ALL SELECT 2 AS a1, '2' AS a2), __tmp3 AS (SELECT * FROM __tmp2), __tmp4 AS (SELECT * FROM __tmp3 UNION ALL SELECT y1 FROM c.y) SELECT * FROM __tmp4 WHERE x > 200"}
+{"sql":"FROM x |> TABLESAMPLE SYSTEM (1 PERCENT)","generated":"SELECT * FROM x TABLESAMPLE SYSTEM (1 PERCENT)"}
+{"sql":"FROM x |> SELECT x.x1 |> TABLESAMPLE SYSTEM (1 PERCENT)","generated":"WITH __tmp1 AS (SELECT x.x1 FROM x TABLESAMPLE SYSTEM (1 PERCENT)) SELECT * FROM __tmp1"}
+{"sql":"FROM x |> TABLESAMPLE SYSTEM (1 PERCENT) |> WHERE x.x1 > 0 |> SELECT x1, x2","generated":"WITH __tmp1 AS (SELECT x1, x2 FROM x WHERE x.x1 > 0 TABLESAMPLE SYSTEM (1 PERCENT)) SELECT * FROM __tmp1"}

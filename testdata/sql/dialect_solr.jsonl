@@ -1,0 +1,3 @@
+{"sql":"SELECT `default`.column FROM t","generated":"SELECT `default`.column FROM t"}
+{"sql":"SELECT column FROM t WHERE column = 'val'","generated":"SELECT column FROM t WHERE column = 'val'"}
+{"sql":"a || b","generated":"a OR b"}

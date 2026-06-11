@@ -1,0 +1,384 @@
+{"sql":"SELECT approx_top_sum(column, weight) FROM t","generated":"SELECT approx_top_sum(column, weight) FROM t"}
+{"sql":"SELECT approx_top_sum(N)(column, weight) FROM t","generated":"SELECT approx_top_sum(N)(column, weight) FROM t"}
+{"sql":"SELECT approx_top_sum(N, reserved)(column, weight) FROM t","generated":"SELECT approx_top_sum(N, reserved)(column, weight) FROM t"}
+{"sql":"SELECT uniqExactIf(x, y) FROM t","generated":"SELECT uniqExactIf(x, y) FROM t"}
+{"sql":"SELECT countIfMerge(state) FROM t","generated":"SELECT countIfMerge(state) FROM t"}
+{"sql":"SELECT uniqExactIfMerge(state) FROM t","generated":"SELECT uniqExactIfMerge(state) FROM t"}
+{"sql":"SELECT avgArgMinIfState(x, y) FROM t","generated":"SELECT avgArgMinIfState(x, y) FROM t"}
+{"sql":"SELECT quantileIfState(0.5)(col, cond) FROM t","generated":"SELECT quantileIfState(0.5)(col, cond) FROM t"}
+{"sql":"SELECT sumMap(k, v) FROM t","generated":"SELECT sumMap(k, v) FROM t"}
+{"sql":"SELECT minMap(k, v) FROM t","generated":"SELECT minMap(k, v) FROM t"}
+{"sql":"SELECT maxMap(k, v) FROM t","generated":"SELECT maxMap(k, v) FROM t"}
+{"sql":"SELECT sumMapIf(k, v, cond) FROM t","generated":"SELECT sumMapIf(k, v, cond) FROM t"}
+{"sql":"SELECT minMapIf(k, v, cond) FROM t","generated":"SELECT minMapIf(k, v, cond) FROM t"}
+{"sql":"SELECT maxMapIf(k, v, cond) FROM t","generated":"SELECT maxMapIf(k, v, cond) FROM t"}
+{"sql":"SELECT sumMapState(k, v) FROM t","generated":"SELECT sumMapState(k, v) FROM t"}
+{"sql":"SELECT sumMapIfState(k, v, cond) FROM t","generated":"SELECT sumMapIfState(k, v, cond) FROM t"}
+{"sql":"SELECT sumMergeIfMerge(s) FROM (SELECT sumMergeIfState(agg, 1 = 1) AS s FROM (SELECT sumState(toFloat64(number)) AS agg FROM numbers(10)))","generated":"SELECT sumMergeIfMerge(s) FROM (SELECT sumMergeIfState(agg, 1 = 1) AS s FROM (SELECT sumState(toFloat64(number)) AS agg FROM numbers(10)))"}
+{"sql":"SELECT * FROM arrays_test ARRAY JOIN arr1, arrays_test.arr2 AS foo, ['a', 'b', 'c'] AS elem","generated":"SELECT * FROM arrays_test ARRAY JOIN arr1, arrays_test.arr2 AS foo, ['a', 'b', 'c'] AS elem"}
+{"sql":"SELECT s, arr FROM arrays_test ARRAY JOIN arr","generated":"SELECT s, arr FROM arrays_test ARRAY JOIN arr"}
+{"sql":"SELECT s, arr, a FROM arrays_test LEFT ARRAY JOIN arr AS a","generated":"SELECT s, arr, a FROM arrays_test LEFT ARRAY JOIN arr AS a"}
+{"sql":"SELECT s, arr_external FROM arrays_test ARRAY JOIN [1, 2, 3] AS arr_external","generated":"SELECT s, arr_external FROM arrays_test ARRAY JOIN [1, 2, 3] AS arr_external"}
+{"sql":"SELECT * FROM arrays_test ARRAY JOIN [1, 2, 3] AS arr_external1, ['a', 'b', 'c'] AS arr_external2, splitByString(',', 'asd,qwerty,zxc') AS arr_external3","generated":"SELECT * FROM arrays_test ARRAY JOIN [1, 2, 3] AS arr_external1, ['a', 'b', 'c'] AS arr_external2, splitByString(',', 'asd,qwerty,zxc') AS arr_external3"}
+{"sql":"SELECT col.^nested, t.col2.^nested, t.col3.^nested.twice FROM t","generated":"SELECT col.^nested, t.col2.^nested, t.col3.^nested.twice FROM t"}
+{"sql":"cast(notEmpty(report_task_id)?report_task_id:'-1' AS text)","generated":"CAST(CASE WHEN notEmpty(report_task_id) THEN report_task_id ELSE '-1' END AS String)"}
+{"sql":"CAST(x AS BLOB)","generated":"CAST(x AS String)"}
+{"sql":"CAST(x AS CHAR)","generated":"CAST(x AS String)"}
+{"sql":"CAST(x AS LONGBLOB)","generated":"CAST(x AS String)"}
+{"sql":"CAST(x AS LONGTEXT)","generated":"CAST(x AS String)"}
+{"sql":"CAST(x AS MEDIUMBLOB)","generated":"CAST(x AS String)"}
+{"sql":"CAST(x AS MEDIUMTEXT)","generated":"CAST(x AS String)"}
+{"sql":"CAST(x AS TINYBLOB)","generated":"CAST(x AS String)"}
+{"sql":"CAST(x AS TINYTEXT)","generated":"CAST(x AS String)"}
+{"sql":"CAST(x AS TEXT)","generated":"CAST(x AS String)"}
+{"sql":"CAST(x AS VARBINARY)","generated":"CAST(x AS String)"}
+{"sql":"CAST(x AS VARCHAR)","generated":"CAST(x AS String)"}
+{"sql":"SELECT DISTINCT ON (\"id\") * FROM t","generated":"SELECT DISTINCT ON (\"id\") * FROM t"}
+{"sql":"SELECT 1 OR (1 = 2)","generated":"SELECT 1 OR (1 = 2)"}
+{"sql":"SELECT 1 AND (1 = 2)","generated":"SELECT 1 AND (1 = 2)"}
+{"sql":"SELECT json.a.:Int64","generated":"SELECT json.a.:Int64"}
+{"sql":"SELECT json.a.:JSON.b.:Int64","generated":"SELECT json.a.:JSON.b.:Int64"}
+{"sql":"SELECT json.a.b.:\"Array(JSON)\".c","generated":"SELECT json.a.b.:\"Array(JSON)\".c"}
+{"sql":"SELECT json.a.b.:\"Array(Array(JSON))\".c","generated":"SELECT json.a.b.:\"Array(Array(JSON))\".c"}
+{"sql":"WITH arrayJoin([(1, [2, 3])]) AS arr SELECT arr","generated":"WITH arrayJoin([(1, [2, 3])]) AS arr SELECT arr"}
+{"sql":"CAST(1 AS Bool)","generated":"CAST(1 AS Bool)"}
+{"sql":"SELECT toString(CHAR(104.1, 101, 108.9, 108.9, 111, 32))","generated":"SELECT toString(CHAR(104.1, 101, 108.9, 108.9, 111, 32))"}
+{"sql":"@macro","generated":"@macro"}
+{"sql":"SELECT toFloat(like)","generated":"SELECT toFloat(like)"}
+{"sql":"SELECT like","generated":"SELECT like"}
+{"sql":"SELECT STR_TO_DATE(str, fmt, tz)","generated":"SELECT STR_TO_DATE(str, fmt, tz)"}
+{"sql":"SELECT STR_TO_DATE('05 12 2000', '%d %m %Y')","generated":"SELECT STR_TO_DATE('05 12 2000', '%d %m %Y')"}
+{"sql":"SELECT EXTRACT(YEAR FROM toDateTime('2023-02-01'))","generated":"SELECT EXTRACT(YEAR FROM toDateTime('2023-02-01'))"}
+{"sql":"extract(haystack, pattern)","generated":"extract(haystack, pattern)"}
+{"sql":"SELECT * FROM x LIMIT 1 UNION ALL SELECT * FROM y","generated":"SELECT * FROM x LIMIT 1 UNION ALL SELECT * FROM y"}
+{"sql":"SELECT CAST(x AS Tuple(String, Array(Nullable(Float64))))","generated":"SELECT CAST(x AS Tuple(String, Array(Nullable(Float64))))"}
+{"sql":"countIf(x, y)","generated":"countIf(x, y)"}
+{"sql":"x = y","generated":"x = y"}
+{"sql":"x <> y","generated":"x <> y"}
+{"sql":"SELECT * FROM (SELECT a FROM b SAMPLE 0.01)","generated":"SELECT * FROM (SELECT a FROM b SAMPLE 0.01)"}
+{"sql":"SELECT * FROM (SELECT a FROM b SAMPLE 1 / 10 OFFSET 1 / 2)","generated":"SELECT * FROM (SELECT a FROM b SAMPLE 1 / 10 OFFSET 1 / 2)"}
+{"sql":"SELECT sum(foo * bar) FROM bla SAMPLE 10000000","generated":"SELECT sum(foo * bar) FROM bla SAMPLE 10000000"}
+{"sql":"CAST(x AS Nested(ID UInt32, Serial UInt32, EventTime DateTime))","generated":"CAST(x AS Nested(ID UInt32, Serial UInt32, EventTime DateTime))"}
+{"sql":"CAST(x AS Enum('hello' = 1, 'world' = 2))","generated":"CAST(x AS Enum('hello' = 1, 'world' = 2))"}
+{"sql":"CAST(x AS Enum('hello', 'world'))","generated":"CAST(x AS Enum('hello', 'world'))"}
+{"sql":"CAST(x AS Enum('hello' = 1, 'world'))","generated":"CAST(x AS Enum('hello' = 1, 'world'))"}
+{"sql":"CAST(x AS Enum8('hello' = -123, 'world'))","generated":"CAST(x AS Enum8('hello' = -123, 'world'))"}
+{"sql":"CAST(x AS FixedString(1))","generated":"CAST(x AS FixedString(1))"}
+{"sql":"CAST(x AS LowCardinality(FixedString))","generated":"CAST(x AS LowCardinality(FixedString))"}
+{"sql":"SELECT isNaN(1.0)","generated":"SELECT isNaN(1.0)"}
+{"sql":"SELECT startsWith('Spider-Man', 'Spi')","generated":"SELECT startsWith('Spider-Man', 'Spi')"}
+{"sql":"SELECT xor(TRUE, FALSE)","generated":"SELECT xor(TRUE, FALSE)"}
+{"sql":"CAST(['hello'], 'Array(Enum8(''hello'' = 1))')","generated":"CAST(['hello'], 'Array(Enum8(''hello'' = 1))')"}
+{"sql":"SELECT x, COUNT() FROM y GROUP BY x WITH TOTALS","generated":"SELECT x, COUNT() FROM y GROUP BY x WITH TOTALS"}
+{"sql":"SELECT INTERVAL t.days DAY","generated":"SELECT INTERVAL t.days DAY"}
+{"sql":"SELECT match('abc', '([a-z]+)')","generated":"SELECT match('abc', '([a-z]+)')"}
+{"sql":"dictGet(x, 'y')","generated":"dictGet(x, 'y')"}
+{"sql":"WITH final AS (SELECT 1) SELECT * FROM final","generated":"WITH final AS (SELECT 1) SELECT * FROM final"}
+{"sql":"SELECT * FROM x FINAL","generated":"SELECT * FROM x FINAL"}
+{"sql":"SELECT * FROM x AS y FINAL","generated":"SELECT * FROM x AS y FINAL"}
+{"sql":"'a' IN mapKeys(map('a', 1, 'b', 2))","generated":"'a' IN mapKeys(map('a', 1, 'b', 2))"}
+{"sql":"CAST((1, 2) AS Tuple(a Int8, b Int16))","generated":"CAST((1, 2) AS Tuple(a Int8, b Int16))"}
+{"sql":"SELECT * FROM foo LEFT ANY JOIN bla","generated":"SELECT * FROM foo LEFT ANY JOIN bla"}
+{"sql":"SELECT * FROM foo LEFT ASOF JOIN bla","generated":"SELECT * FROM foo LEFT ASOF JOIN bla"}
+{"sql":"SELECT * FROM foo ASOF JOIN bla","generated":"SELECT * FROM foo ASOF JOIN bla"}
+{"sql":"SELECT * FROM foo ANY JOIN bla","generated":"SELECT * FROM foo ANY JOIN bla"}
+{"sql":"SELECT * FROM foo GLOBAL ANY JOIN bla","generated":"SELECT * FROM foo GLOBAL ANY JOIN bla"}
+{"sql":"SELECT * FROM foo GLOBAL LEFT ANY JOIN bla","generated":"SELECT * FROM foo GLOBAL LEFT ANY JOIN bla"}
+{"sql":"SELECT quantile(0.5)(a)","generated":"SELECT quantile(0.5)(a)"}
+{"sql":"SELECT quantiles(0.5)(a) AS x FROM t","generated":"SELECT quantiles(0.5)(a) AS x FROM t"}
+{"sql":"SELECT quantilesIf(0.5)(a, a > 1) AS x FROM t","generated":"SELECT quantilesIf(0.5)(a, a > 1) AS x FROM t"}
+{"sql":"SELECT quantileState(0.5)(a) AS x FROM t","generated":"SELECT quantileState(0.5)(a) AS x FROM t"}
+{"sql":"SELECT deltaSumMerge(a) AS x FROM t","generated":"SELECT deltaSumMerge(a) AS x FROM t"}
+{"sql":"SELECT quantiles(0.1, 0.2, 0.3)(a)","generated":"SELECT quantiles(0.1, 0.2, 0.3)(a)"}
+{"sql":"SELECT quantileTiming(0.5)(RANGE(100))","generated":"SELECT quantileTiming(0.5)(RANGE(100))"}
+{"sql":"SELECT histogram(5)(a)","generated":"SELECT histogram(5)(a)"}
+{"sql":"SELECT groupUniqArray(2)(a)","generated":"SELECT groupUniqArray(2)(a)"}
+{"sql":"SELECT exponentialTimeDecayedAvg(60)(a, b)","generated":"SELECT exponentialTimeDecayedAvg(60)(a, b)"}
+{"sql":"levenshteinDistance(col1, col2)","generated":"editDistance(col1, col2)"}
+{"sql":"jaroWinklerSimilarity('hello', 'world')","generated":"jaroWinklerSimilarity('hello', 'world')"}
+{"sql":"SELECT * FROM foo WHERE x GLOBAL IN (SELECT * FROM bar)","generated":"SELECT * FROM foo WHERE x GLOBAL IN (SELECT * FROM bar)"}
+{"sql":"SELECT * FROM foo WHERE x GLOBAL NOT IN (SELECT * FROM bar)","generated":"SELECT * FROM foo WHERE x GLOBAL NOT IN (SELECT * FROM bar)"}
+{"sql":"POSITION(haystack, needle)","generated":"POSITION(haystack, needle)"}
+{"sql":"POSITION(haystack, needle, position)","generated":"POSITION(haystack, needle, position)"}
+{"sql":"CAST(x AS DATETIME)","generated":"CAST(x AS DateTime)"}
+{"sql":"CAST(x AS TIMESTAMPTZ)","generated":"CAST(x AS DateTime)"}
+{"sql":"CAST(x as MEDIUMINT)","generated":"CAST(x AS Int32)"}
+{"sql":"CAST(x AS DECIMAL(38, 2))","generated":"CAST(x AS Decimal(38, 2))"}
+{"sql":"SELECT arrayJoin([1, 2, 3] AS src) AS dst, 'Hello', src","generated":"SELECT arrayJoin([1, 2, 3] AS src) AS dst, 'Hello', src"}
+{"sql":"SELECT JSONExtractString('{\"x\": {\"y\": 1}}', 'x', 'y')","generated":"SELECT JSONExtractString('{\"x\": {\"y\": 1}}', 'x', 'y')"}
+{"sql":"SELECT * FROM table LIMIT 1 BY a, b","generated":"SELECT * FROM table LIMIT 1 BY a, b"}
+{"sql":"SELECT * FROM table LIMIT 2 OFFSET 1 BY a, b","generated":"SELECT * FROM table LIMIT 2 OFFSET 1 BY a, b"}
+{"sql":"TRUNCATE TABLE t1 ON CLUSTER test_cluster","generated":"TRUNCATE TABLE t1 ON CLUSTER test_cluster"}
+{"sql":"TRUNCATE TABLE t1 ON CLUSTER '{cluster}'","generated":"TRUNCATE TABLE t1 ON CLUSTER '{cluster}'"}
+{"sql":"TRUNCATE DATABASE db","generated":"TRUNCATE DATABASE db"}
+{"sql":"TRUNCATE DATABASE db ON CLUSTER test_cluster","generated":"TRUNCATE DATABASE db ON CLUSTER test_cluster"}
+{"sql":"TRUNCATE DATABASE db ON CLUSTER '{cluster}'","generated":"TRUNCATE DATABASE db ON CLUSTER '{cluster}'"}
+{"sql":"trunc(3.14159, 2)","generated":"trunc(3.14159, 2)"}
+{"sql":"trunc(3.14159)","generated":"trunc(3.14159)"}
+{"sql":"EXCHANGE TABLES x.a AND y.b","generated":"EXCHANGE TABLES x.a AND y.b"}
+{"sql":"CREATE TABLE test (id UInt8) ENGINE=Null()","generated":"CREATE TABLE test (id UInt8) ENGINE=Null()"}
+{"sql":"SELECT * FROM foo ORDER BY bar OFFSET 0 ROWS FETCH NEXT 10 ROWS WITH TIES","generated":"SELECT * FROM foo ORDER BY bar OFFSET 0 ROWS FETCH NEXT 10 ROWS WITH TIES"}
+{"sql":"SELECT DATE_BIN(toDateTime('2023-01-01 14:45:00'), INTERVAL '1' MINUTE, toDateTime('2023-01-01 14:35:30'), 'UTC')","generated":"SELECT DATE_BIN(toDateTime('2023-01-01 14:45:00'), INTERVAL '1' MINUTE, toDateTime('2023-01-01 14:35:30'), 'UTC')"}
+{"sql":"SELECT CAST(1730098800 AS DateTime64) AS DATETIME, 'test' AS interp ORDER BY DATETIME WITH FILL FROM toDateTime64(1730098800, 3) - INTERVAL '7' HOUR TO toDateTime64(1730185140, 3) - INTERVAL '7' HOUR STEP toIntervalSecond(900) INTERPOLATE (interp)","generated":"SELECT CAST(1730098800 AS DateTime64) AS DATETIME, 'test' AS interp ORDER BY DATETIME WITH FILL FROM toDateTime64(1730098800, 3) - INTERVAL '7' HOUR TO toDateTime64(1730185140, 3) - INTERVAL '7' HOUR STEP toIntervalSecond(900) INTERPOLATE (interp)"}
+{"sql":"SELECT number, COUNT() OVER (PARTITION BY number % 3) AS partition_count FROM numbers(10) WINDOW window_name AS (PARTITION BY number) QUALIFY partition_count = 4 ORDER BY number","generated":"SELECT number, COUNT() OVER (PARTITION BY number % 3) AS partition_count FROM numbers(10) WINDOW window_name AS (PARTITION BY number) QUALIFY partition_count = 4 ORDER BY number"}
+{"sql":"SELECT id, quantileGK(100, 0.95)(reading) OVER (PARTITION BY id ORDER BY id RANGE BETWEEN 30000 PRECEDING AND CURRENT ROW) AS window FROM table","generated":"SELECT id, quantileGK(100, 0.95)(reading) OVER (PARTITION BY id ORDER BY id RANGE BETWEEN 30000 PRECEDING AND CURRENT ROW) AS window FROM table"}
+{"sql":"SELECT * FROM table LIMIT 1 BY CONCAT(datalayerVariantNo, datalayerProductId, warehouse)","generated":"SELECT * FROM table LIMIT 1 BY CONCAT(datalayerVariantNo, datalayerProductId, warehouse)"}
+{"sql":"SELECT JSONExtractString('{\"a\": \"hello\", \"b\": [-100, 200.0, 300]}', 'a')","generated":"SELECT JSONExtractString('{\"a\": \"hello\", \"b\": [-100, 200.0, 300]}', 'a')"}
+{"sql":"ATTACH DATABASE DEFAULT ENGINE = ORDINARY","generated":"ATTACH DATABASE DEFAULT ENGINE = ORDINARY"}
+{"sql":"SELECT n, source FROM (SELECT toFloat32(number % 10) AS n, 'original' AS source FROM numbers(10) WHERE number % 3 = 1) ORDER BY n WITH FILL","generated":"SELECT n, source FROM (SELECT toFloat32(number % 10) AS n, 'original' AS source FROM numbers(10) WHERE number % 3 = 1) ORDER BY n WITH FILL"}
+{"sql":"SELECT n, source FROM (SELECT toFloat32(number % 10) AS n, 'original' AS source FROM numbers(10) WHERE number % 3 = 1) ORDER BY n WITH FILL FROM 0 TO 5.51 STEP 0.5","generated":"SELECT n, source FROM (SELECT toFloat32(number % 10) AS n, 'original' AS source FROM numbers(10) WHERE number % 3 = 1) ORDER BY n WITH FILL FROM 0 TO 5.51 STEP 0.5"}
+{"sql":"SELECT toDate((number * 10) * 86400) AS d1, toDate(number * 86400) AS d2, 'original' AS source FROM numbers(10) WHERE (number % 3) = 1 ORDER BY d2 WITH FILL, d1 WITH FILL STEP 5","generated":"SELECT toDate((number * 10) * 86400) AS d1, toDate(number * 86400) AS d2, 'original' AS source FROM numbers(10) WHERE (number % 3) = 1 ORDER BY d2 WITH FILL, d1 WITH FILL STEP 5"}
+{"sql":"SELECT n, source, inter FROM (SELECT toFloat32(number % 10) AS n, 'original' AS source, number AS inter FROM numbers(10) WHERE number % 3 = 1) ORDER BY n WITH FILL FROM 0 TO 5.51 STEP 0.5 INTERPOLATE (inter AS inter + 1)","generated":"SELECT n, source, inter FROM (SELECT toFloat32(number % 10) AS n, 'original' AS source, number AS inter FROM numbers(10) WHERE number % 3 = 1) ORDER BY n WITH FILL FROM 0 TO 5.51 STEP 0.5 INTERPOLATE (inter AS inter + 1)"}
+{"sql":"SELECT SUM(1) AS impressions, arrayJoin(cities) AS city, arrayJoin(browsers) AS browser FROM (SELECT ['Istanbul', 'Berlin', 'Bobruisk'] AS cities, ['Firefox', 'Chrome', 'Chrome'] AS browsers) GROUP BY 2, 3","generated":"SELECT SUM(1) AS impressions, arrayJoin(cities) AS city, arrayJoin(browsers) AS browser FROM (SELECT ['Istanbul', 'Berlin', 'Bobruisk'] AS cities, ['Firefox', 'Chrome', 'Chrome'] AS browsers) GROUP BY 2, 3"}
+{"sql":"SELECT sum(1) AS impressions, (arrayJoin(arrayZip(cities, browsers)) AS t).1 AS city, t.2 AS browser FROM (SELECT ['Istanbul', 'Berlin', 'Bobruisk'] AS cities, ['Firefox', 'Chrome', 'Chrome'] AS browsers) GROUP BY 2, 3","generated":"SELECT sum(1) AS impressions, (arrayJoin(arrayZip(cities, browsers)) AS t).1 AS city, t.2 AS browser FROM (SELECT ['Istanbul', 'Berlin', 'Bobruisk'] AS cities, ['Firefox', 'Chrome', 'Chrome'] AS browsers) GROUP BY 2, 3"}
+{"sql":"SELECT CAST(tuple(1 AS \"a\", 2 AS \"b\", 3.0 AS \"c\").2 AS Nullable(String))","generated":"SELECT CAST(tuple(1 AS \"a\", 2 AS \"b\", 3.0 AS \"c\").2 AS Nullable(String))"}
+{"sql":"CREATE TABLE test (id UInt8) ENGINE=AggregatingMergeTree() ORDER BY tuple()","generated":"CREATE TABLE test (id UInt8) ENGINE=AggregatingMergeTree() ORDER BY tuple()"}
+{"sql":"CREATE TABLE test UUID '28f1c61c-2970-457a-bffe-454156ddcfef' (n UInt64) ENGINE=MergeTree","generated":"CREATE TABLE test UUID '28f1c61c-2970-457a-bffe-454156ddcfef' (n UInt64) ENGINE=MergeTree"}
+{"sql":"CREATE TABLE test ON CLUSTER default (id UInt8) ENGINE=AggregatingMergeTree() ORDER BY tuple()","generated":"CREATE TABLE test ON CLUSTER default (id UInt8) ENGINE=AggregatingMergeTree() ORDER BY tuple()"}
+{"sql":"CREATE TABLE test ON CLUSTER '{cluster}' (id UInt8) ENGINE=AggregatingMergeTree() ORDER BY tuple()","generated":"CREATE TABLE test ON CLUSTER '{cluster}' (id UInt8) ENGINE=AggregatingMergeTree() ORDER BY tuple()"}
+{"sql":"CREATE MATERIALIZED VIEW test_view ON CLUSTER cl1 (id UInt8) ENGINE=AggregatingMergeTree() ORDER BY tuple() AS SELECT * FROM test_data","generated":"CREATE MATERIALIZED VIEW test_view ON CLUSTER cl1 (id UInt8) ENGINE=AggregatingMergeTree() ORDER BY tuple() AS SELECT * FROM test_data"}
+{"sql":"CREATE MATERIALIZED VIEW test_view ON CLUSTER '{cluster}' (id UInt8) ENGINE=AggregatingMergeTree() ORDER BY tuple() AS SELECT * FROM test_data","generated":"CREATE MATERIALIZED VIEW test_view ON CLUSTER '{cluster}' (id UInt8) ENGINE=AggregatingMergeTree() ORDER BY tuple() AS SELECT * FROM test_data"}
+{"sql":"CREATE MATERIALIZED VIEW test_view ON CLUSTER cl1 TO table1 AS SELECT * FROM test_data","generated":"CREATE MATERIALIZED VIEW test_view ON CLUSTER cl1 TO table1 AS SELECT * FROM test_data"}
+{"sql":"CREATE MATERIALIZED VIEW test_view ON CLUSTER '{cluster}' TO table1 AS SELECT * FROM test_data","generated":"CREATE MATERIALIZED VIEW test_view ON CLUSTER '{cluster}' TO table1 AS SELECT * FROM test_data"}
+{"sql":"CREATE MATERIALIZED VIEW test_view TO db.table1 (id UInt8) AS SELECT * FROM test_data","generated":"CREATE MATERIALIZED VIEW test_view TO db.table1 (id UInt8) AS SELECT * FROM test_data"}
+{"sql":"CREATE TABLE t (foo String CODEC(LZ4HC(9), ZSTD, DELTA), size String ALIAS formatReadableSize(size_bytes), INDEX idx1 a TYPE bloom_filter(0.001) GRANULARITY 1, INDEX idx2 a TYPE set(100) GRANULARITY 2, INDEX idx3 a TYPE minmax GRANULARITY 3)","generated":"CREATE TABLE t (foo String CODEC(LZ4HC(9), ZSTD, DELTA), size String ALIAS formatReadableSize(size_bytes), INDEX idx1 a TYPE bloom_filter(0.001) GRANULARITY 1, INDEX idx2 a TYPE set(100) GRANULARITY 2, INDEX idx3 a TYPE minmax GRANULARITY 3)"}
+{"sql":"SELECT generate_series FROM generate_series(0, 10) AS g(x)","generated":"SELECT generate_series FROM generate_series(0, 10) AS g(x)"}
+{"sql":"SELECT t.c FROM (SELECT arrayJoin([1,2,3,4,5]) AS c) AS t WHERE (t.c + 0) NOT IN (1,2)","generated":"SELECT t.c FROM (SELECT arrayJoin([1, 2, 3, 4, 5]) AS c) AS t WHERE NOT ((t.c + 0) IN (1, 2))"}
+{"sql":"SELECT * FROM t1, t2","generated":"SELECT * FROM t1 CROSS JOIN t2"}
+{"sql":"SELECT and(1, 2)","generated":"SELECT 1 AND 2"}
+{"sql":"SELECT or(1, 2)","generated":"SELECT 1 OR 2"}
+{"sql":"SELECT generate_series FROM generate_series(0, 10) AS g","generated":"SELECT generate_series FROM generate_series(0, 10) AS g(generate_series)"}
+{"sql":"INSERT INTO tab VALUES ({'key1': 1, 'key2': 10}), ({'key1': 2, 'key2': 20}), ({'key1': 3, 'key2': 30})","generated":"INSERT INTO tab VALUES ((map('key1', 1, 'key2', 10))), ((map('key1', 2, 'key2', 20))), ((map('key1', 3, 'key2', 30)))"}
+{"sql":"SELECT (toUInt8('1') + toUInt8('2')) IS NOT NULL","generated":"SELECT NOT ((toUInt8('1') + toUInt8('2')) IS NULL)"}
+{"sql":"SELECT $1$foo$1$","generated":"SELECT 'foo'"}
+{"sql":"SELECT * FROM table LIMIT 1, 2 BY a, b","generated":"SELECT * FROM table LIMIT 2 OFFSET 1 BY a, b"}
+{"sql":"SELECT SUM(1) AS impressions FROM (SELECT ['Istanbul', 'Berlin', 'Bobruisk'] AS cities) WHERE arrayJoin(cities) IN ['Istanbul', 'Berlin']","generated":"SELECT SUM(1) AS impressions FROM (SELECT ['Istanbul', 'Berlin', 'Bobruisk'] AS cities) WHERE arrayJoin(cities) IN ('Istanbul', 'Berlin')"}
+{"sql":"SELECT SUBSTRING_INDEX(str, delim, count)","generated":"SELECT SUBSTRING_INDEX(str, delim, count)"}
+{"sql":"SELECT SUBSTRING_INDEX('a.b.c.d', '.', 2)","generated":"SELECT SUBSTRING_INDEX('a.b.c.d', '.', 2)"}
+{"sql":"SELECT SUBSTRING_INDEX('a.b.c.d', '.', -2)","generated":"SELECT SUBSTRING_INDEX('a.b.c.d', '.', -2)"}
+{"sql":"SELECT xor(0, 1, 1, 0)","generated":"SELECT xor(xor(xor(0, 1), 1), 0)"}
+{"sql":"SELECT POSITION(needle IN haystack)","generated":"SELECT POSITION(haystack, needle)"}
+{"sql":"SELECT * FROM x LIMIT 10 SETTINGS max_results = 100, result = 'break'","generated":"SELECT * FROM x LIMIT 10 SETTINGS max_results = 100, result = 'break'"}
+{"sql":"SELECT * FROM x LIMIT 10 SETTINGS max_results = 100, result_","generated":"SELECT * FROM x LIMIT 10 SETTINGS max_results = 100, result_"}
+{"sql":"SELECT * FROM x FORMAT PrettyCompact","generated":"SELECT * FROM x FORMAT PrettyCompact"}
+{"sql":"SELECT * FROM x LIMIT 10 SETTINGS max_results = 100, result_ FORMAT PrettyCompact","generated":"SELECT * FROM x LIMIT 10 SETTINGS max_results = 100, result_ FORMAT PrettyCompact"}
+{"sql":"SELECT isNaN(x)","generated":"SELECT isNaN(x)"}
+{"sql":"SELECT startsWith('a', 'b')","generated":"SELECT startsWith('a', 'b')"}
+{"sql":"SYSTEM STOP MERGES foo.bar","generated":"SYSTEM STOP MERGES foo.bar"}
+{"sql":"INSERT INTO FUNCTION s3('url', 'CSV', 'name String, value UInt32', 'gzip') SELECT name, value FROM existing_table","generated":"INSERT INTO FUNCTION s3('url', 'CSV', 'name String, value UInt32', 'gzip') SELECT name, value FROM existing_table"}
+{"sql":"INSERT INTO FUNCTION remote('localhost', default.simple_table) VALUES (100, 'inserted via remote()')","generated":"INSERT INTO FUNCTION remote('localhost', default.simple_table) VALUES ((100), ('inserted via remote()'))"}
+{"sql":"INSERT INTO TABLE FUNCTION hdfs('hdfs://hdfs1:9000/test', 'TSV', 'name String, column2 UInt32, column3 UInt32') VALUES ('test', 1, 2)","generated":"INSERT INTO FUNCTION hdfs('hdfs://hdfs1:9000/test', 'TSV', 'name String, column2 UInt32, column3 UInt32') VALUES (('test'), (1), (2))"}
+{"sql":"INSERT INTO t (n.a, n.b) VALUES (1, [1, 2])","generated":"INSERT INTO t (n.a, n.b) VALUES ((1), ([1, 2]))"}
+{"sql":"SELECT 1 FORMAT TabSeparated","generated":"SELECT 1 FORMAT TabSeparated"}
+{"sql":"SELECT * FROM t FORMAT TabSeparated","generated":"SELECT * FROM t FORMAT TabSeparated"}
+{"sql":"SELECT FORMAT","generated":"SELECT FORMAT"}
+{"sql":"1 AS FORMAT","generated":"1 AS FORMAT"}
+{"sql":"SELECT formatDateTime(NOW(), '%Y-%m-%d', '%T')","generated":"SELECT formatDateTime(NOW(), '%Y-%m-%d', '%T')"}
+{"sql":"ALTER TABLE visits DROP PARTITION 201901","generated":"ALTER TABLE visits DROP PARTITION 201901"}
+{"sql":"ALTER TABLE visits DROP PARTITION ALL","generated":"ALTER TABLE visits DROP PARTITION ALL"}
+{"sql":"ALTER TABLE visits DROP PARTITION tuple(toYYYYMM(toDate('2019-01-25')))","generated":"ALTER TABLE visits DROP PARTITION tuple(toYYYYMM(toDate('2019-01-25')))"}
+{"sql":"ALTER TABLE visits DROP PARTITION ID '201901'","generated":"ALTER TABLE visits DROP PARTITION ID '201901'"}
+{"sql":"ALTER TABLE visits REPLACE PARTITION 201901 FROM visits_tmp","generated":"ALTER TABLE visits REPLACE PARTITION 201901 FROM visits_tmp"}
+{"sql":"ALTER TABLE visits REPLACE PARTITION ALL FROM visits_tmp","generated":"ALTER TABLE visits REPLACE PARTITION ALL FROM visits_tmp"}
+{"sql":"ALTER TABLE visits REPLACE PARTITION tuple(toYYYYMM(toDate('2019-01-25'))) FROM visits_tmp","generated":"ALTER TABLE visits REPLACE PARTITION tuple(toYYYYMM(toDate('2019-01-25'))) FROM visits_tmp"}
+{"sql":"ALTER TABLE visits REPLACE PARTITION ID '201901' FROM visits_tmp","generated":"ALTER TABLE visits REPLACE PARTITION ID '201901' FROM visits_tmp"}
+{"sql":"ALTER TABLE visits ON CLUSTER test_cluster DROP COLUMN col1","generated":"ALTER TABLE visits ON CLUSTER test_cluster DROP COLUMN col1"}
+{"sql":"ALTER TABLE visits ON CLUSTER '{cluster}' DROP COLUMN col1","generated":"ALTER TABLE visits ON CLUSTER '{cluster}' DROP COLUMN col1"}
+{"sql":"DELETE FROM tbl ON CLUSTER test_cluster WHERE date = '2019-01-01'","generated":"DELETE FROM tbl ON CLUSTER test_cluster WHERE date = '2019-01-01'"}
+{"sql":"DELETE FROM tbl ON CLUSTER '{cluster}' WHERE date = '2019-01-01'","generated":"DELETE FROM tbl ON CLUSTER '{cluster}' WHERE date = '2019-01-01'"}
+{"sql":"INSERT INTO t (col1, col2) VALUES ('abcd', 1234)","generated":"INSERT INTO t (col1, col2) VALUES (('abcd'), (1234))"}
+{"sql":"SELECT TRIM(TRAILING ')' FROM '(   Hello, world!   )')","generated":"SELECT TRIM(TRAILING ')' FROM '(   Hello, world!   )')"}
+{"sql":"SELECT TRIM(LEADING '(' FROM '(   Hello, world!   )')","generated":"SELECT TRIM(LEADING '(' FROM '(   Hello, world!   )')"}
+{"sql":"current_timestamp","generated":"current_timestamp"}
+{"sql":"SELECT * APPLY(sum) FROM columns_transformers","generated":"SELECT * APPLY(sum) FROM columns_transformers"}
+{"sql":"SELECT COLUMNS('[jk]') APPLY(toString) FROM columns_transformers","generated":"SELECT COLUMNS('[jk]') APPLY(toString) FROM columns_transformers"}
+{"sql":"SELECT COLUMNS('[jk]') APPLY(toString) APPLY(length) APPLY(max) FROM columns_transformers","generated":"SELECT COLUMNS('[jk]') APPLY(toString) APPLY(length) APPLY(max) FROM columns_transformers"}
+{"sql":"SELECT * APPLY(sum), COLUMNS('col') APPLY(sum) APPLY(avg) FROM t","generated":"SELECT * APPLY(sum), COLUMNS('col') APPLY(sum) APPLY(avg) FROM t"}
+{"sql":"SELECT * FROM ABC WHERE hasAny(COLUMNS('.*field') APPLY(toUInt64) APPLY(to), (SELECT groupUniqArray(toUInt64(field))))","generated":"SELECT * FROM ABC WHERE hasAny(COLUMNS('.*field') APPLY(toUInt64) APPLY(to), (SELECT groupUniqArray(toUInt64(field))))"}
+{"sql":"SELECT col apply","generated":"SELECT col AS apply"}
+{"sql":"SELECT name FROM data WHERE (SELECT DISTINCT name FROM data) IS NOT NULL","generated":"SELECT name FROM data WHERE NOT ((SELECT DISTINCT name FROM data) IS NULL)"}
+{"sql":"SELECT 1_2_3_4_5","generated":"SELECT 12345"}
+{"sql":"SELECT 1_b","generated":"SELECT 1_b"}
+{"sql":"SELECT COUNT(1) FROM table SETTINGS additional_table_filters = {'a': 'b', 'c': 'd'}","generated":"SELECT COUNT(1) FROM table SETTINGS additional_table_filters = {'a': 'b', 'c': 'd'}"}
+{"sql":"SELECT arrayConcat([1, 2], [3, 4])","generated":"SELECT arrayConcat([1, 2], [3, 4])"}
+{"sql":"SELECT parseDateTime('2021-01-04+23:00:00', '%Y-%m-%d+%H:%i:%s')","generated":"SELECT parseDateTime('2021-01-04+23:00:00', '%Y-%m-%d+%H:%i:%s')"}
+{"sql":"SELECT parseDateTime('2021-01-04+23:00:00', '%Y-%m-%d+%H:%i:%s', 'Asia/Istanbul')","generated":"SELECT parseDateTime('2021-01-04+23:00:00', '%Y-%m-%d+%H:%i:%s', 'Asia/Istanbul')"}
+{"sql":"farmFingerprint64(x1, x2, x3)","generated":"farmFingerprint64(x1, x2, x3)"}
+{"sql":"cityHash64()","generated":"cityHash64()"}
+{"sql":"cityHash64(x)","generated":"cityHash64(x)"}
+{"sql":"cityHash64(x, y, z)","generated":"cityHash64(x, y, z)"}
+{"sql":"cosineDistance(x, y)","generated":"cosineDistance(x, y)"}
+{"sql":"L2Distance(x, y)","generated":"L2Distance(x, y)"}
+{"sql":"tuple(1 = 1, 'foo' = 'foo')","generated":"tuple(1 = 1, 'foo' = 'foo')"}
+{"sql":"SELECT LIKE(a, b)","generated":"SELECT a LIKE b"}
+{"sql":"SELECT notLike(a, b)","generated":"SELECT NOT a LIKE b"}
+{"sql":"SELECT ilike(a, b)","generated":"SELECT a ILIKE b"}
+{"sql":"currentDatabase()","generated":"CURRENT_DATABASE()"}
+{"sql":"currentSchemas(TRUE)","generated":"CURRENT_SCHEMAS(TRUE)"}
+{"sql":"VERSION()","generated":"VERSION()"}
+{"sql":"SELECT quantilesExactExclusive(0.25, 0.5, 0.75)(x) AS y FROM (SELECT number AS x FROM num)","generated":"SELECT quantilesExactExclusive(0.25, 0.5, 0.75)(x) AS y FROM (SELECT number AS x FROM num)"}
+{"sql":"SELECT or(0, 1, -2)","generated":"SELECT 0 OR 1 OR -2"}
+{"sql":"SELECT and(1, 2, 3)","generated":"SELECT 1 AND 2 AND 3"}
+{"sql":"SELECT or(and(3, 0), 5)","generated":"SELECT (3 AND 0) OR 5"}
+{"sql":"arrayCompact([1, 1, nan, nan, 2, 3, 3, 3])","generated":"arrayCompact([1, 1, nan, nan, 2, 3, 3, 3])"}
+{"sql":"arrayConcat([1, 2], [3, 4])","generated":"arrayConcat([1, 2], [3, 4])"}
+{"sql":"arrayDistinct([1, 2, 2, 3, 1])","generated":"arrayDistinct([1, 2, 2, 3, 1])"}
+{"sql":"arrayExcept([1, 2, 3, 2, 4], [3, 5])","generated":"arrayExcept([1, 2, 3, 2, 4], [3, 5])"}
+{"sql":"SELECT UTCTimestamp()","generated":"SELECT CURRENT_TIMESTAMP('UTC')"}
+{"sql":"SELECT * FROM foo1 ANY JOIN foo2 ON foo1.id = foo2.id","generated":"SELECT * FROM foo1 ANY JOIN foo2 ON foo1.id = foo2.id"}
+{"sql":"SELECT * FROM foo1 ALL JOIN foo2 ON foo1.id = foo2.id","generated":"SELECT * FROM foo1 ALL JOIN foo2 ON foo1.id = foo2.id"}
+{"sql":"SELECT * FROM foo1 LEFT ANY JOIN foo2 ON foo1.id = foo2.id","generated":"SELECT * FROM foo1 LEFT ANY JOIN foo2 ON foo1.id = foo2.id"}
+{"sql":"SELECT * FROM foo1 LEFT ALL JOIN foo2 ON foo1.id = foo2.id","generated":"SELECT * FROM foo1 LEFT ALL JOIN foo2 ON foo1.id = foo2.id"}
+{"sql":"SELECT * FROM foo1 RIGHT ANY JOIN foo2 ON foo1.id = foo2.id","generated":"SELECT * FROM foo1 RIGHT ANY JOIN foo2 ON foo1.id = foo2.id"}
+{"sql":"SELECT * FROM foo1 RIGHT ALL JOIN foo2 ON foo1.id = foo2.id","generated":"SELECT * FROM foo1 RIGHT ALL JOIN foo2 ON foo1.id = foo2.id"}
+{"sql":"SELECT * FROM foo1 FULL ANY JOIN foo2 ON foo1.id = foo2.id","generated":"SELECT * FROM foo1 FULL ANY JOIN foo2 ON foo1.id = foo2.id"}
+{"sql":"SELECT * FROM foo1 FULL ALL JOIN foo2 ON foo1.id = foo2.id","generated":"SELECT * FROM foo1 FULL ALL JOIN foo2 ON foo1.id = foo2.id"}
+{"sql":"SELECT * FROM foo1 GLOBAL ANY JOIN foo2 ON foo1.id = foo2.id","generated":"SELECT * FROM foo1 GLOBAL ANY JOIN foo2 ON foo1.id = foo2.id"}
+{"sql":"SELECT * FROM foo1 GLOBAL ALL JOIN foo2 ON foo1.id = foo2.id","generated":"SELECT * FROM foo1 GLOBAL ALL JOIN foo2 ON foo1.id = foo2.id"}
+{"sql":"SELECT * FROM foo1 GLOBAL LEFT ANY JOIN foo2 ON foo1.id = foo2.id","generated":"SELECT * FROM foo1 GLOBAL LEFT ANY JOIN foo2 ON foo1.id = foo2.id"}
+{"sql":"SELECT * FROM foo1 GLOBAL LEFT ALL JOIN foo2 ON foo1.id = foo2.id","generated":"SELECT * FROM foo1 GLOBAL LEFT ALL JOIN foo2 ON foo1.id = foo2.id"}
+{"sql":"SELECT * FROM foo1 GLOBAL RIGHT ANY JOIN foo2 ON foo1.id = foo2.id","generated":"SELECT * FROM foo1 GLOBAL RIGHT ANY JOIN foo2 ON foo1.id = foo2.id"}
+{"sql":"SELECT * FROM foo1 GLOBAL RIGHT ALL JOIN foo2 ON foo1.id = foo2.id","generated":"SELECT * FROM foo1 GLOBAL RIGHT ALL JOIN foo2 ON foo1.id = foo2.id"}
+{"sql":"SELECT * FROM foo1 GLOBAL FULL ANY JOIN foo2 ON foo1.id = foo2.id","generated":"SELECT * FROM foo1 GLOBAL FULL ANY JOIN foo2 ON foo1.id = foo2.id"}
+{"sql":"SELECT * FROM foo1 GLOBAL FULL ALL JOIN foo2 ON foo1.id = foo2.id","generated":"SELECT * FROM foo1 GLOBAL FULL ALL JOIN foo2 ON foo1.id = foo2.id"}
+{"sql":"SELECT []","generated":"SELECT []"}
+{"sql":"SELECT * FROM VALUES ((1, 1), (2, 1), (3, 1), (4, 1))","generated":"SELECT * FROM VALUES ((1, 1), (2, 1), (3, 1), (4, 1))"}
+{"sql":"SELECT type, id FROM VALUES ('id Int, type Int', (1, 1), (2, 1), (3, 1), (4, 1))","generated":"SELECT type, id FROM VALUES ('id Int, type Int', (1, 1), (2, 1), (3, 1), (4, 1))"}
+{"sql":"INSERT INTO t (col1, col2) VALUES ('abcd', 1234)","generated":"INSERT INTO t (col1, col2) VALUES (('abcd'), (1234))"}
+{"sql":"INSERT INTO t (col1, col2) FORMAT Values('abcd', 1234)","generated":"INSERT INTO t (col1, col2) VALUES (('abcd'), (1234))"}
+{"sql":"CREATE TABLE my_db.my_table AS another_db.another_table","generated":"CREATE TABLE my_db.my_table AS another_db.another_table"}
+{"sql":"WITH 'x' AS foo SELECT foo","generated":"WITH 'x' AS foo SELECT foo"}
+{"sql":"WITH ['c'] AS field_names SELECT field_names","generated":"WITH ['c'] AS field_names SELECT field_names"}
+{"sql":"WITH SUM(bytes) AS foo SELECT foo FROM system.parts","generated":"WITH SUM(bytes) AS foo SELECT foo FROM system.parts"}
+{"sql":"WITH (SELECT foo) AS bar SELECT bar + 5","generated":"WITH (SELECT foo) AS bar SELECT bar + 5"}
+{"sql":"WITH test1 AS (SELECT i + 1, j + 1 FROM test1) SELECT * FROM test1","generated":"WITH test1 AS (SELECT i + 1, j + 1 FROM test1) SELECT * FROM test1"}
+{"sql":"arraySlice(x, 1)","generated":"arraySlice(x, 1)"}
+{"sql":"SELECT DATE_SUB(date, INTERVAL '3' YEAR)","generated":"SELECT DATE_SUB(date, INTERVAL '3' YEAR)"}
+{"sql":"SELECT DATESUB(date, INTERVAL '3' YEAR)","generated":"SELECT DATE_SUB(date, INTERVAL '3' YEAR)"}
+{"sql":"SELECT DATE_ADD(date, INTERVAL '3' YEAR)","generated":"SELECT DATE_ADD(date, INTERVAL '3' YEAR)"}
+{"sql":"SELECT DATEADD(date, INTERVAL '3' YEAR)","generated":"SELECT DATE_ADD(date, INTERVAL '3' YEAR)"}
+{"sql":"SELECT TIMESTAMP_ADD(date, INTERVAL '3' YEAR)","generated":"SELECT TIMESTAMP_ADD(date, INTERVAL '3' YEAR)"}
+{"sql":"SELECT TIMESTAMPADD(date, INTERVAL '3' YEAR)","generated":"SELECT TIMESTAMP_ADD(date, INTERVAL '3' YEAR)"}
+{"sql":"SELECT DATE_SUB(SECOND, 1, bar)","generated":"SELECT DATE_SUB(SECOND, 1, bar)"}
+{"sql":"SELECT DATESUB(SECOND, 1, bar)","generated":"SELECT DATE_SUB(SECOND, 1, bar)"}
+{"sql":"SELECT DATE_ADD(SECOND, 1, bar)","generated":"SELECT DATE_ADD(SECOND, 1, bar)"}
+{"sql":"SELECT DATEADD(SECOND, 1, bar)","generated":"SELECT DATE_ADD(SECOND, 1, bar)"}
+{"sql":"SELECT DATE_DIFF(SECOND, 1, bar)","generated":"SELECT DATE_DIFF(SECOND, 1, bar)"}
+{"sql":"SELECT DATEDIFF(SECOND, 1, bar)","generated":"SELECT DATE_DIFF(SECOND, 1, bar)"}
+{"sql":"SELECT TIMESTAMP_SUB(SECOND, 1, bar)","generated":"SELECT TIMESTAMP_SUB(SECOND, 1, bar)"}
+{"sql":"SELECT TIMESTAMPSUB(SECOND, 1, bar)","generated":"SELECT TIMESTAMP_SUB(SECOND, 1, bar)"}
+{"sql":"SELECT DATE_DIFF(SECOND, 1, bar, 'UTC')","generated":"SELECT DATE_DIFF(SECOND, 1, bar, 'UTC')"}
+{"sql":"SELECT DATEDIFF(SECOND, 1, bar, 'UTC')","generated":"SELECT DATE_DIFF(SECOND, 1, bar, 'UTC')"}
+{"sql":"CREATE FUNCTION linear_equation AS (x, k, b) -> k * x + b","generated":"CREATE FUNCTION linear_equation AS (x, k, b) -> k * x + b"}
+{"sql":"CREATE MATERIALIZED VIEW a.b TO a.c (c Int32) AS SELECT * FROM a.d","generated":"CREATE MATERIALIZED VIEW a.b TO a.c (c Int32) AS SELECT * FROM a.d"}
+{"sql":"CREATE TABLE ip_data (ip4 IPv4, ip6 IPv6) ENGINE=TinyLog()","generated":"CREATE TABLE ip_data (ip4 IPv4, ip6 IPv6) ENGINE=TinyLog()"}
+{"sql":"CREATE TABLE dates (dt1 Date32) ENGINE=TinyLog()","generated":"CREATE TABLE dates (dt1 Date32) ENGINE=TinyLog()"}
+{"sql":"CREATE TABLE named_tuples (a Tuple(select String, i Int64))","generated":"CREATE TABLE named_tuples (a Tuple(select String, i Int64))"}
+{"sql":"CREATE TABLE t (a String) EMPTY AS SELECT * FROM dummy","generated":"CREATE TABLE t (a String) EMPTY AS SELECT * FROM dummy"}
+{"sql":"CREATE TABLE t1 (a String EPHEMERAL, b String EPHEMERAL func(), c String MATERIALIZED func(), d String ALIAS func()) ENGINE=TinyLog()","generated":"CREATE TABLE t1 (a String EPHEMERAL, b String EPHEMERAL func(), c String MATERIALIZED func(), d String ALIAS func()) ENGINE=TinyLog()"}
+{"sql":"CREATE TABLE t (a String, b String, c UInt64, PROJECTION p1 (SELECT a, sum(c) GROUP BY a, b), PROJECTION p2 (SELECT b, sum(c) GROUP BY b)) ENGINE=MergeTree()","generated":"CREATE TABLE t (a String, b String, c UInt64, PROJECTION p1 (SELECT a, sum(c) GROUP BY a, b), PROJECTION p2 (SELECT b, sum(c) GROUP BY b)) ENGINE=MergeTree()"}
+{"sql":"CREATE TABLE xyz (ts DateTime, data String) ENGINE=MergeTree() ORDER BY ts SETTINGS index_granularity = 8192 COMMENT '{\"key\": \"value\"}'","generated":"CREATE TABLE xyz (ts DateTime, data String) ENGINE=MergeTree() ORDER BY ts SETTINGS index_granularity = 8192 COMMENT '{\"key\": \"value\"}'"}
+{"sql":"INSERT INTO FUNCTION s3('a', 'b', 'c', 'd', 'e') PARTITION BY CONCAT(s1, s2, s3, s4) SETTINGS set1 = 1, set2 = '2' SELECT * FROM some_table SETTINGS foo = 3","generated":"INSERT INTO FUNCTION s3('a', 'b', 'c', 'd', 'e') PARTITION BY CONCAT(s1, s2, s3, s4) SETTINGS set1 = 1, set2 = '2' SELECT * FROM some_table SETTINGS foo = 3"}
+{"sql":"CREATE TABLE data5 (\"x\" UInt32, \"y\" UInt32) ENGINE=MergeTree ORDER BY (round(y / 1000000000), cityHash64(x)) SAMPLE BY cityHash64(x)","generated":"CREATE TABLE data5 (\"x\" UInt32, \"y\" UInt32) ENGINE=MergeTree ORDER BY (round(y / 1000000000), cityHash64(x)) SAMPLE BY cityHash64(x)"}
+{"sql":"CREATE TABLE foo (x UInt32) TTL time_column + INTERVAL '1' MONTH DELETE WHERE column = 'value'","generated":"CREATE TABLE foo (x UInt32) TTL time_column + INTERVAL '1' MONTH DELETE WHERE column = 'value'"}
+{"sql":"CREATE FUNCTION parity_str AS (n) -> IF(n % 2, 'odd', 'even')","generated":"CREATE FUNCTION parity_str AS n -> CASE WHEN n % 2 THEN 'odd' ELSE 'even' END"}
+{"sql":"CREATE TABLE a ENGINE=Memory AS SELECT 1 AS c COMMENT 'foo'","generated":"CREATE TABLE a ENGINE=Memory AS (SELECT 1 AS c) COMMENT 'foo'"}
+{"sql":"CREATE TABLE t1 (\"x\" UInt32, \"y\" Dynamic, \"z\" Dynamic(max_types = 10)) ENGINE=MergeTree ORDER BY x","generated":"CREATE TABLE t1 (\"x\" UInt32, \"y\" Dynamic, \"z\" Dynamic(max_types = 10)) ENGINE=MergeTree ORDER BY x"}
+{"sql":"CREATE TABLE test_table (id Int32, name String) ENGINE=MergeTree PRIMARY KEY id","generated":"CREATE TABLE test_table (id Int32, name String) ENGINE=MergeTree PRIMARY KEY (id)"}
+{"sql":"CREATE TABLE test_table (id Int32, name String) ENGINE=MergeTree PRIMARY KEY tuple()","generated":"CREATE TABLE test_table (id Int32, name String) ENGINE=MergeTree PRIMARY KEY (tuple())"}
+{"sql":"CREATE TABLE t (a UInt32, CONSTRAINT a_constraint CHECK (a < 10)) ENGINE=MergeTree ORDER BY a","generated":"CREATE TABLE t (a UInt32, CONSTRAINT a_constraint CHECK (a < 10)) ENGINE=MergeTree ORDER BY a"}
+{"sql":"CREATE TABLE t (a UInt32, CONSTRAINT c1 ASSUME (a > 5)) ENGINE=MergeTree ORDER BY a","generated":"CREATE TABLE t (a UInt32, CONSTRAINT c1 ASSUME (a > 5)) ENGINE=MergeTree ORDER BY a"}
+{"sql":"CREATE TABLE t (a UInt32, CONSTRAINT a_constraint CHECK a < 10) ENGINE=MergeTree ORDER BY a","generated":"CREATE TABLE t (a UInt32, CONSTRAINT a_constraint CHECK (a < 10)) ENGINE=MergeTree ORDER BY a"}
+{"sql":"CREATE TABLE t (a UInt32, CONSTRAINT c1 ASSUME a > 5) ENGINE=MergeTree ORDER BY a","generated":"CREATE TABLE t (a UInt32, CONSTRAINT c1 ASSUME (a > 5)) ENGINE=MergeTree ORDER BY a"}
+{"sql":"CREATE TABLE t (a UInt32, CONSTRAINT t CHECK (SELECT 1)) ENGINE=MergeTree ORDER BY a","generated":"CREATE TABLE t (a UInt32, CONSTRAINT t CHECK (SELECT 1)) ENGINE=MergeTree ORDER BY a"}
+{"sql":"CREATE TABLE t (a UInt32, CONSTRAINT t ASSUME (SELECT 1)) ENGINE=MergeTree ORDER BY a","generated":"CREATE TABLE t (a UInt32, CONSTRAINT t ASSUME (SELECT 1)) ENGINE=MergeTree ORDER BY a"}
+{"sql":"CREATE TABLE t (check UInt32)","generated":"CREATE TABLE t (check UInt32)"}
+{"sql":"CREATE TABLE t (assume UInt32)","generated":"CREATE TABLE t (assume UInt32)"}
+{"sql":"CREATE DICTIONARY dict1 (key UInt64) PRIMARY KEY (key) SOURCE(CLICKHOUSE(HOST 'localhost' PORT tcpPort() USER 'default' DB CURRENT_DATABASE())) LIFETIME(MIN 1 MAX 10) LAYOUT(FLAT())","generated":"CREATE DICTIONARY dict1 (key UInt64) PRIMARY KEY (key) SOURCE(CLICKHOUSE(HOST 'localhost' PORT tcpPort() USER 'default' DB CURRENT_DATABASE())) LIFETIME(MIN 1 MAX 10) LAYOUT(FLAT())"}
+{"sql":"CREATE DICTIONARY dict1 (key UInt64) PRIMARY KEY (key) SOURCE(FILE(PATH '/tmp/test.csv' FORMAT CSVWithNames)) LIFETIME(MIN 0 MAX 1) LAYOUT(FLAT())","generated":"CREATE DICTIONARY dict1 (key UInt64) PRIMARY KEY (key) SOURCE(FILE(PATH '/tmp/test.csv' FORMAT CSVWithNames)) LIFETIME(MIN 0 MAX 1) LAYOUT(FLAT())"}
+{"sql":"CREATE DICTIONARY dict1 (key UInt64) PRIMARY KEY (key) SOURCE(NULL()) LAYOUT(CACHE(SIZE_IN_CELLS 1000)) LIFETIME(MIN 0 MAX 1)","generated":"CREATE DICTIONARY dict1 (key UInt64) PRIMARY KEY (key) SOURCE(NULL()) LAYOUT(CACHE(SIZE_IN_CELLS 1000)) LIFETIME(MIN 0 MAX 1)"}
+{"sql":"CREATE DICTIONARY dict1 (key UInt64) PRIMARY KEY (key) SOURCE(EXECUTABLE(COMMAND 'echo \"1\"' FORMAT TabSeparated)) LIFETIME(MIN 0 MAX 1) LAYOUT(FLAT())","generated":"CREATE DICTIONARY dict1 (key UInt64) PRIMARY KEY (key) SOURCE(EXECUTABLE(COMMAND 'echo \"1\"' FORMAT TabSeparated)) LIFETIME(MIN 0 MAX 1) LAYOUT(FLAT())"}
+{"sql":"CREATE TABLE t1 (a String MATERIALIZED func())","generated":"CREATE TABLE t1 (a String MATERIALIZED func())"}
+{"sql":"DROP TABLE t SYNC","generated":"DROP TABLE t SYNC"}
+{"sql":"DROP DATABASE IF EXISTS d SYNC","generated":"DROP DATABASE IF EXISTS d SYNC"}
+{"sql":"DETACH TABLE t","generated":"DETACH TABLE t"}
+{"sql":"DETACH TABLE IF EXISTS t","generated":"DETACH TABLE IF EXISTS t"}
+{"sql":"DETACH TABLE IF EXISTS db.t","generated":"DETACH TABLE IF EXISTS db.t"}
+{"sql":"DETACH TABLE t ON CLUSTER c","generated":"DETACH TABLE t ON CLUSTER c"}
+{"sql":"DETACH TABLE t PERMANENTLY","generated":"DETACH TABLE t PERMANENTLY"}
+{"sql":"DETACH TABLE t SYNC","generated":"DETACH TABLE t SYNC"}
+{"sql":"DETACH TABLE IF EXISTS db.t ON CLUSTER c PERMANENTLY SYNC","generated":"DETACH TABLE IF EXISTS db.t ON CLUSTER c PERMANENTLY SYNC"}
+{"sql":"DETACH VIEW t","generated":"DETACH VIEW t"}
+{"sql":"DETACH VIEW IF EXISTS t","generated":"DETACH VIEW IF EXISTS t"}
+{"sql":"DETACH VIEW IF EXISTS db.t","generated":"DETACH VIEW IF EXISTS db.t"}
+{"sql":"DETACH VIEW t ON CLUSTER c","generated":"DETACH VIEW t ON CLUSTER c"}
+{"sql":"DETACH VIEW t PERMANENTLY","generated":"DETACH VIEW t PERMANENTLY"}
+{"sql":"DETACH VIEW t SYNC","generated":"DETACH VIEW t SYNC"}
+{"sql":"DETACH VIEW IF EXISTS db.t ON CLUSTER c PERMANENTLY SYNC","generated":"DETACH VIEW IF EXISTS db.t ON CLUSTER c PERMANENTLY SYNC"}
+{"sql":"DETACH DICTIONARY t","generated":"DETACH DICTIONARY t"}
+{"sql":"DETACH DICTIONARY IF EXISTS t","generated":"DETACH DICTIONARY IF EXISTS t"}
+{"sql":"DETACH DICTIONARY IF EXISTS db.t","generated":"DETACH DICTIONARY IF EXISTS db.t"}
+{"sql":"DETACH DICTIONARY t ON CLUSTER c","generated":"DETACH DICTIONARY t ON CLUSTER c"}
+{"sql":"DETACH DICTIONARY t PERMANENTLY","generated":"DETACH DICTIONARY t PERMANENTLY"}
+{"sql":"DETACH DICTIONARY t SYNC","generated":"DETACH DICTIONARY t SYNC"}
+{"sql":"DETACH DICTIONARY IF EXISTS db.t ON CLUSTER c PERMANENTLY SYNC","generated":"DETACH DICTIONARY IF EXISTS db.t ON CLUSTER c PERMANENTLY SYNC"}
+{"sql":"DETACH DATABASE t","generated":"DETACH DATABASE t"}
+{"sql":"DETACH DATABASE IF EXISTS t","generated":"DETACH DATABASE IF EXISTS t"}
+{"sql":"DETACH DATABASE IF EXISTS db.t","generated":"DETACH DATABASE IF EXISTS db.t"}
+{"sql":"DETACH DATABASE t ON CLUSTER c","generated":"DETACH DATABASE t ON CLUSTER c"}
+{"sql":"DETACH DATABASE t PERMANENTLY","generated":"DETACH DATABASE t PERMANENTLY"}
+{"sql":"DETACH DATABASE t SYNC","generated":"DETACH DATABASE t SYNC"}
+{"sql":"DETACH DATABASE IF EXISTS db.t ON CLUSTER c PERMANENTLY SYNC","generated":"DETACH DATABASE IF EXISTS db.t ON CLUSTER c PERMANENTLY SYNC"}
+{"sql":"DROP DATABASE test ON CLUSTER test_cluster","generated":"DROP DATABASE test ON CLUSTER test_cluster"}
+{"sql":"DROP DATABASE test ON CLUSTER '{cluster}'","generated":"DROP DATABASE test ON CLUSTER '{cluster}'"}
+{"sql":"DROP TABLE test ON CLUSTER test_cluster","generated":"DROP TABLE test ON CLUSTER test_cluster"}
+{"sql":"DROP TABLE test ON CLUSTER '{cluster}'","generated":"DROP TABLE test ON CLUSTER '{cluster}'"}
+{"sql":"DROP VIEW test ON CLUSTER test_cluster","generated":"DROP VIEW test ON CLUSTER test_cluster"}
+{"sql":"DROP VIEW test ON CLUSTER '{cluster}'","generated":"DROP VIEW test ON CLUSTER '{cluster}'"}
+{"sql":"DROP DICTIONARY test ON CLUSTER test_cluster","generated":"DROP DICTIONARY test ON CLUSTER test_cluster"}
+{"sql":"DROP DICTIONARY test ON CLUSTER '{cluster}'","generated":"DROP DICTIONARY test ON CLUSTER '{cluster}'"}
+{"sql":"DROP FUNCTION test ON CLUSTER test_cluster","generated":"DROP FUNCTION test ON CLUSTER test_cluster"}
+{"sql":"DROP FUNCTION test ON CLUSTER '{cluster}'","generated":"DROP FUNCTION test ON CLUSTER '{cluster}'"}
+{"sql":"SELECT TRANSFORM(foo, [1, 2], ['first', 'second']) FROM table","generated":"SELECT TRANSFORM(foo, [1, 2], ['first', 'second']) FROM table"}
+{"sql":"SELECT TRANSFORM(foo, [1, 2], ['first', 'second'], 'default') FROM table","generated":"SELECT TRANSFORM(foo, [1, 2], ['first', 'second'], 'default') FROM table"}
+{"sql":"SELECT CAST(val AS Point)","generated":"SELECT CAST(val AS Point)"}
+{"sql":"SELECT CAST(val AS Ring)","generated":"SELECT CAST(val AS Ring)"}
+{"sql":"SELECT CAST(val AS LineString)","generated":"SELECT CAST(val AS LineString)"}
+{"sql":"SELECT CAST(val AS MultiLineString)","generated":"SELECT CAST(val AS MultiLineString)"}
+{"sql":"SELECT CAST(val AS Polygon)","generated":"SELECT CAST(val AS Polygon)"}
+{"sql":"SELECT CAST(val AS MultiPolygon)","generated":"SELECT CAST(val AS MultiPolygon)"}
+{"sql":"GRANT SELECT(x, y) ON db.table TO john WITH GRANT OPTION","generated":"GRANT SELECT(x, y) ON db.table TO john WITH GRANT OPTION"}
+{"sql":"GRANT INSERT(x, y) ON db.table TO john","generated":"GRANT INSERT(x, y) ON db.table TO john"}
+{"sql":"SELECT groupConcat(', ')(part_name) FROM system.parts","generated":"SELECT groupConcat(', ')(part_name) FROM system.parts"}
+{"sql":"SELECT groupConcat(part_name) FROM t","generated":"SELECT groupConcat(part_name) FROM t"}
+{"sql":"SELECT groupConcat(', ', 2)(part_name) FROM t","generated":"SELECT groupConcat(', ', 2)(part_name) FROM t"}
+{"sql":"SELECT groupConcatIf(x, cond) FROM t","generated":"SELECT groupConcatIf(x, cond) FROM t"}
+{"sql":"SELECT groupConcatIf(', ')(x, cond) FROM t","generated":"SELECT groupConcatIf(', ')(x, cond) FROM t"}
+{"sql":"SELECT CAST(val AS JSON)","generated":"SELECT CAST(val AS JSON)"}
+{"sql":"SELECT CAST(val AS JSON(col1 String, SKIP col2))","generated":"SELECT CAST(val AS JSON(col1 String, SKIP col2))"}
+{"sql":"SELECT CAST(val AS JSON(col1 String, SKIP REGEXP 'col[0-9]+'))","generated":"SELECT CAST(val AS JSON(col1 String, SKIP REGEXP 'col[0-9]+'))"}
+{"sql":"SELECT CAST(val AS JSON(col1 String, max_dynamic_paths = 2))","generated":"SELECT CAST(val AS JSON(col1 String, max_dynamic_paths = 2))"}
+{"sql":"SELECT CAST(val AS JSON(col1.nested String, SKIP col2.nested))","generated":"SELECT CAST(val AS JSON(col1.nested String, SKIP col2.nested))"}
+{"sql":"SELECT CAST(val as JSON())","generated":"SELECT CAST(val AS JSON)"}
+{"sql":"SELECT CAST(val AS JSON(\n                col1 String,\n                skip col2,\n                max_dynamic_paths=2\n            ))","generated":"SELECT CAST(val AS JSON(col1 String, SKIP col2, max_dynamic_paths = 2))"}
+{"sql":"SELECT CAST(val AS JSON(col1 String, col2 JSON(colA String, SKIP colB)))","generated":"SELECT CAST(val AS JSON(col1 String, col2 JSON(colA String, SKIP colB)))"}
+{"sql":"SELECT CAST(val AS Nothing)","generated":"SELECT CAST(val AS Nothing)"}
+{"sql":"SELECT CAST(val AS Nullable(Nothing))","generated":"SELECT CAST(val AS Nullable(Nothing))"}
+{"sql":"REVOKE SELECT(x, y) ON db.table FROM john","generated":"REVOKE SELECT(x, y) ON db.table FROM john"}
+{"sql":"REVOKE INSERT(x, y) ON db.table FROM john","generated":"REVOKE INSERT(x, y) ON db.table FROM john"}
+{"sql":"CREATE VIEW v DEFINER='alice' SQL SECURITY DEFINER AS SELECT 1","generated":"CREATE VIEW v DEFINER='alice' SQL SECURITY DEFINER AS SELECT 1"}
+{"sql":"CREATE VIEW v SQL SECURITY DEFINER DEFINER='alice' AS SELECT 1","generated":"CREATE VIEW v SQL SECURITY DEFINER DEFINER='alice' AS SELECT 1"}
+{"sql":"CREATE VIEW v SQL SECURITY DEFINER DEFINER=CURRENT_USER AS SELECT 1","generated":"CREATE VIEW v SQL SECURITY DEFINER DEFINER=CURRENT_USER AS SELECT 1"}
+{"sql":"CREATE VIEW v SQL SECURITY INVOKER AS SELECT 1","generated":"CREATE VIEW v SQL SECURITY INVOKER AS SELECT 1"}
+{"sql":"CREATE VIEW v SQL SECURITY NONE AS SELECT 1","generated":"CREATE VIEW v SQL SECURITY NONE AS SELECT 1"}
+{"sql":"CREATE MATERIALIZED VIEW v TO t SQL SECURITY DEFINER DEFINER='alice' AS SELECT 1","generated":"CREATE MATERIALIZED VIEW v TO t SQL SECURITY DEFINER DEFINER='alice' AS SELECT 1"}
+{"sql":"CREATE MATERIALIZED VIEW v TO t SQL SECURITY INVOKER AS SELECT 1","generated":"CREATE MATERIALIZED VIEW v TO t SQL SECURITY INVOKER AS SELECT 1"}
+{"sql":"CREATE MATERIALIZED VIEW v TO t SQL SECURITY NONE AS SELECT 1","generated":"CREATE MATERIALIZED VIEW v TO t SQL SECURITY NONE AS SELECT 1"}
+{"sql":"ALTER TABLE v MODIFY SQL SECURITY DEFINER DEFINER='alice'","generated":"ALTER TABLE v MODIFY SQL SECURITY DEFINER DEFINER='alice'"}
+{"sql":"ALTER TABLE v MODIFY SQL SECURITY DEFINER DEFINER=CURRENT_USER","generated":"ALTER TABLE v MODIFY SQL SECURITY DEFINER DEFINER=CURRENT_USER"}
+{"sql":"splitByChar('', x)","generated":"splitByChar('', x)"}
+{"sql":"CREATE VIEW myschema.myview (c1 String NOT NULL) AS SELECT c1 FROM file('base/dir/*.parquet', Parquet)","generated":"CREATE VIEW myschema.myview (c1 String NOT NULL) AS SELECT c1 FROM file('base/dir/*.parquet', Parquet)"}
+{"sql":"SELECT * FROM file('path', Parquet) WHERE x > 1","generated":"SELECT * FROM file('path', Parquet) WHERE x > 1"}
+{"sql":"SELECT * FROM file('path', Parquet)","generated":"SELECT * FROM file('path', Parquet)"}
+{"sql":"SELECT row_number(column1) OVER (PARTITION BY column2 ORDER BY column3) FROM table","generated":"SELECT row_number(column1) OVER (PARTITION BY column2 ORDER BY column3) FROM table"}
+{"sql":"SELECT row_number() OVER (PARTITION BY column2 ORDER BY column3) FROM table","generated":"SELECT row_number() OVER (PARTITION BY column2 ORDER BY column3) FROM table"}

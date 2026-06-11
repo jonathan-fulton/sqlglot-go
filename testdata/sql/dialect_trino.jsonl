@@ -1,0 +1,60 @@
+{"sql":"ANALYZE tbl","generated":"ANALYZE tbl"}
+{"sql":"ANALYZE tbl WITH (prop1=val1, prop2=val2)","generated":"ANALYZE tbl WITH (prop1=val1, prop2=val2)"}
+{"sql":"SELECT ARRAY_FIRST(ARRAY['a', 'b']) FROM tbl","generated":"SELECT ARRAY_FIRST(ARRAY['a', 'b']) FROM tbl"}
+{"sql":"SELECT ARRAY_FIRST(ARRAY['a', 'b'], x -> x = 'b') FROM tbl","generated":"SELECT ARRAY_FIRST(ARRAY['a', 'b'], x -> x = 'b') FROM tbl"}
+{"sql":"ALTER TABLE users RENAME TO people","generated":"ALTER TABLE users RENAME TO people"}
+{"sql":"ALTER TABLE IF EXISTS users RENAME TO people","generated":"ALTER TABLE IF EXISTS users RENAME TO people"}
+{"sql":"ALTER TABLE users ADD COLUMN zip VARCHAR","generated":"ALTER TABLE users ADD COLUMN zip VARCHAR"}
+{"sql":"ALTER TABLE IF EXISTS users ADD COLUMN IF NOT EXISTS zip VARCHAR","generated":"ALTER TABLE IF EXISTS users ADD COLUMN IF NOT EXISTS zip VARCHAR"}
+{"sql":"ALTER TABLE users DROP COLUMN zip","generated":"ALTER TABLE users DROP COLUMN zip"}
+{"sql":"ALTER TABLE IF EXISTS users DROP COLUMN IF EXISTS zip","generated":"ALTER TABLE IF EXISTS users DROP COLUMN IF EXISTS zip"}
+{"sql":"ALTER TABLE users RENAME COLUMN id TO user_id","generated":"ALTER TABLE users RENAME COLUMN id TO user_id"}
+{"sql":"ALTER TABLE IF EXISTS users RENAME COLUMN IF EXISTS id TO user_id","generated":"ALTER TABLE IF EXISTS users RENAME COLUMN IF EXISTS id TO user_id"}
+{"sql":"ALTER TABLE users ALTER COLUMN id SET DATA TYPE BIGINT","generated":"ALTER TABLE users ALTER COLUMN id SET DATA TYPE BIGINT"}
+{"sql":"ALTER TABLE users ALTER COLUMN id DROP NOT NULL","generated":"ALTER TABLE users ALTER COLUMN id DROP NOT NULL"}
+{"sql":"ALTER TABLE people SET AUTHORIZATION alice","generated":"ALTER TABLE people SET AUTHORIZATION alice"}
+{"sql":"ALTER TABLE people SET AUTHORIZATION ROLE PUBLIC","generated":"ALTER TABLE people SET AUTHORIZATION ROLE PUBLIC"}
+{"sql":"ALTER TABLE people SET PROPERTIES x = 'y'","generated":"ALTER TABLE people SET PROPERTIES x = 'y'"}
+{"sql":"ALTER TABLE people SET PROPERTIES foo = 123, 'foo bar' = 456","generated":"ALTER TABLE people SET PROPERTIES foo = 123, 'foo bar' = 456"}
+{"sql":"ALTER TABLE people SET PROPERTIES x = DEFAULT","generated":"ALTER TABLE people SET PROPERTIES x = DEFAULT"}
+{"sql":"ALTER VIEW people RENAME TO users","generated":"ALTER VIEW people RENAME TO users"}
+{"sql":"ALTER VIEW people SET AUTHORIZATION alice","generated":"ALTER VIEW people SET AUTHORIZATION alice"}
+{"sql":"CREATE SCHEMA foo WITH (LOCATION='s3://bucket/foo')","generated":"CREATE SCHEMA foo WITH (LOCATION='s3://bucket/foo')"}
+{"sql":"CREATE TABLE foo.bar WITH (LOCATION='s3://bucket/foo/bar') AS SELECT 1","generated":"CREATE TABLE foo.bar WITH (LOCATION='s3://bucket/foo/bar') AS SELECT 1"}
+{"sql":"CREATE TABLE foo (a VARCHAR, b INTEGER, c DATE) WITH (PARTITIONED_BY=ARRAY['a', 'b'])","generated":"CREATE TABLE foo (a VARCHAR, b INTEGER, c DATE) WITH (PARTITIONED_BY=ARRAY['a', 'b'])"}
+{"sql":"CREATE TABLE \"foo\" (\"a\" VARCHAR, \"b\" INTEGER, \"c\" DATE) WITH (PARTITIONED_BY=ARRAY['a', 'b'])","generated":"CREATE TABLE \"foo\" (\"a\" VARCHAR, \"b\" INTEGER, \"c\" DATE) WITH (PARTITIONED_BY=ARRAY['a', 'b'])"}
+{"sql":"CREATE TABLE foo (a VARCHAR, b INTEGER, c DATE) WITH (PARTITIONING=ARRAY['a', 'bucket(4, b)', 'month(c)'])","generated":"CREATE TABLE foo (a VARCHAR, b INTEGER, c DATE) WITH (PARTITIONING=ARRAY['a', 'bucket(4, b)', 'month(c)'])"}
+{"sql":"CREATE TABLE \"foo\" (\"a\" VARCHAR, \"b\" INTEGER, \"c\" DATE) WITH (PARTITIONING=ARRAY['a', 'bucket(4, b)', 'month(c)'])","generated":"CREATE TABLE \"foo\" (\"a\" VARCHAR, \"b\" INTEGER, \"c\" DATE) WITH (PARTITIONING=ARRAY['a', 'bucket(4, b)', 'month(c)'])"}
+{"sql":"JSON_VALUE(jl.extra_attributes, 'lax $.amount_source' RETURNING VARCHAR)","generated":"JSON_VALUE(jl.extra_attributes, 'lax $.amount_source' RETURNING VARCHAR)"}
+{"sql":"SELECT JSON_VALUE('{\"item\": \"shoes\", \"price\": \"49.95\"}', 'strict $.price')","generated":"SELECT JSON_VALUE('{\"item\": \"shoes\", \"price\": \"49.95\"}', 'strict $.price')"}
+{"sql":"SELECT JSON_VALUE('{\"item\": \"shoes\", \"price\": \"49.95\"}', 'lax $.price' RETURNING DECIMAL(4, 2))","generated":"SELECT JSON_VALUE('{\"item\": \"shoes\", \"price\": \"49.95\"}', 'lax $.price' RETURNING DECIMAL(4, 2))"}
+{"sql":"SELECT JSON_VALUE('{\"item\": \"shoes\", \"price\": \"49.95\"}', 'lax $.price' RETURNING DECIMAL(4, 2) NULL ON EMPTY NULL ON ERROR) AS price","generated":"SELECT JSON_VALUE('{\"item\": \"shoes\", \"price\": \"49.95\"}', 'lax $.price' RETURNING DECIMAL(4, 2) NULL ON EMPTY NULL ON ERROR) AS price"}
+{"sql":"SELECT JSON_VALUE('{\"item\": \"shoes\", \"price\": \"49.95\"}', 'lax $.price' RETURNING DECIMAL(4, 2) ERROR ON EMPTY ERROR ON ERROR) AS price","generated":"SELECT JSON_VALUE('{\"item\": \"shoes\", \"price\": \"49.95\"}', 'lax $.price' RETURNING DECIMAL(4, 2) ERROR ON EMPTY ERROR ON ERROR) AS price"}
+{"sql":"SELECT JSON_VALUE('{\"item\": \"shoes\", \"price\": \"49.95\"}', 'lax $.price' RETURNING DECIMAL(4, 2) DEFAULT 1 ON EMPTY DEFAULT 1 ON ERROR) AS price","generated":"SELECT JSON_VALUE('{\"item\": \"shoes\", \"price\": \"49.95\"}', 'lax $.price' RETURNING DECIMAL(4, 2) DEFAULT 1 ON EMPTY DEFAULT 1 ON ERROR) AS price"}
+{"sql":"SELECT LISTAGG(DISTINCT col, ',') WITHIN GROUP (ORDER BY col ASC) FROM tbl","generated":"SELECT LISTAGG(DISTINCT col, ',') WITHIN GROUP (ORDER BY col ASC) FROM tbl"}
+{"sql":"SELECT LISTAGG(col, '; ' ON OVERFLOW ERROR) WITHIN GROUP (ORDER BY col ASC) FROM tbl","generated":"SELECT LISTAGG(col, '; ' ON OVERFLOW ERROR) WITHIN GROUP (ORDER BY col ASC) FROM tbl"}
+{"sql":"SELECT LISTAGG(col, '; ' ON OVERFLOW TRUNCATE WITH COUNT) WITHIN GROUP (ORDER BY col ASC) FROM tbl","generated":"SELECT LISTAGG(col, '; ' ON OVERFLOW TRUNCATE WITH COUNT) WITHIN GROUP (ORDER BY col ASC) FROM tbl"}
+{"sql":"SELECT LISTAGG(col, '; ' ON OVERFLOW TRUNCATE WITHOUT COUNT) WITHIN GROUP (ORDER BY col ASC) FROM tbl","generated":"SELECT LISTAGG(col, '; ' ON OVERFLOW TRUNCATE WITHOUT COUNT) WITHIN GROUP (ORDER BY col ASC) FROM tbl"}
+{"sql":"SELECT LISTAGG(col, '; ' ON OVERFLOW TRUNCATE '...' WITH COUNT) WITHIN GROUP (ORDER BY col ASC) FROM tbl","generated":"SELECT LISTAGG(col, '; ' ON OVERFLOW TRUNCATE '...' WITH COUNT) WITHIN GROUP (ORDER BY col ASC) FROM tbl"}
+{"sql":"SELECT LISTAGG(col, '; ' ON OVERFLOW TRUNCATE '...' WITHOUT COUNT) WITHIN GROUP (ORDER BY col ASC) FROM tbl","generated":"SELECT LISTAGG(col, '; ' ON OVERFLOW TRUNCATE '...' WITHOUT COUNT) WITHIN GROUP (ORDER BY col ASC) FROM tbl"}
+{"sql":"SELECT LISTAGG(col) WITHIN GROUP (ORDER BY col DESC) FROM tbl","generated":"SELECT LISTAGG(col, ',') WITHIN GROUP (ORDER BY col DESC) FROM tbl"}
+{"sql":"SELECT TRIM('!' FROM '!foo!')","generated":"SELECT TRIM('!' FROM '!foo!')"}
+{"sql":"SELECT TRIM(BOTH '$' FROM '$var$')","generated":"SELECT TRIM(BOTH '$' FROM '$var$')"}
+{"sql":"SELECT TRIM(TRAILING 'ER' FROM UPPER('worker'))","generated":"SELECT TRIM(TRAILING 'ER' FROM UPPER('worker'))"}
+{"sql":"SELECT TRIM(LEADING FROM '  abcd')","generated":"SELECT LTRIM('  abcd')"}
+{"sql":"SELECT TRIM('!foo!', '!')","generated":"SELECT TRIM('!' FROM '!foo!')"}
+{"sql":"REFRESH MATERIALIZED VIEW mynamespace.test_view","generated":"REFRESH MATERIALIZED VIEW mynamespace.test_view"}
+{"sql":"JSON_QUERY(m.properties, 'lax $.area' OMIT QUOTES NULL ON ERROR)","generated":"JSON_QUERY(m.properties, 'lax $.area' OMIT QUOTES NULL ON ERROR)"}
+{"sql":"JSON_EXTRACT(content, json_path)","generated":"JSON_EXTRACT(content, json_path)"}
+{"sql":"JSON_QUERY(content, 'lax $.HY.*')","generated":"JSON_QUERY(content, 'lax $.HY.*')"}
+{"sql":"JSON_QUERY(content, 'strict $.HY.*' WITH WRAPPER)","generated":"JSON_QUERY(content, 'strict $.HY.*' WITH WRAPPER)"}
+{"sql":"JSON_QUERY(content, 'strict $.HY.*' WITH ARRAY WRAPPER)","generated":"JSON_QUERY(content, 'strict $.HY.*' WITH ARRAY WRAPPER)"}
+{"sql":"JSON_QUERY(content, 'strict $.HY.*' WITH UNCONDITIONAL WRAPPER)","generated":"JSON_QUERY(content, 'strict $.HY.*' WITH UNCONDITIONAL WRAPPER)"}
+{"sql":"JSON_QUERY(content, 'strict $.HY.*' WITHOUT CONDITIONAL WRAPPER)","generated":"JSON_QUERY(content, 'strict $.HY.*' WITHOUT CONDITIONAL WRAPPER)"}
+{"sql":"JSON_QUERY(description, 'strict $.comment' KEEP QUOTES)","generated":"JSON_QUERY(description, 'strict $.comment' KEEP QUOTES)"}
+{"sql":"JSON_QUERY(description, 'strict $.comment' OMIT QUOTES ON SCALAR STRING)","generated":"JSON_QUERY(description, 'strict $.comment' OMIT QUOTES ON SCALAR STRING)"}
+{"sql":"JSON_QUERY(content, 'strict $.HY.*' WITH UNCONDITIONAL WRAPPER KEEP QUOTES)","generated":"JSON_QUERY(content, 'strict $.HY.*' WITH UNCONDITIONAL WRAPPER KEEP QUOTES)"}
+{"sql":"SELECT TIMESTAMP '2012-10-31 01:00 -2'","generated":"SELECT CAST('2012-10-31 01:00 -2' AS TIMESTAMP WITH TIME ZONE)"}
+{"sql":"SELECT TIMESTAMP '2012-10-31 01:00 +2'","generated":"SELECT CAST('2012-10-31 01:00 +2' AS TIMESTAMP WITH TIME ZONE)"}
+{"sql":"SELECT * FROM tbl MATCH_RECOGNIZE (PARTITION BY id ORDER BY col MEASURES FIRST(col, 2) AS col1, LAST(col, 2) AS col2 PATTERN (B* A) DEFINE A AS col = 1)","generated":"SELECT * FROM tbl MATCH_RECOGNIZE (PARTITION BY id ORDER BY col MEASURES FIRST(col, 2) AS col1, LAST(col, 2) AS col2 PATTERN (B* A) DEFINE A AS col = 1)"}
+{"sql":"SELECT VERSION()","generated":"SELECT VERSION()"}

@@ -1,0 +1,396 @@
+{"sql":"APPROX_QUANTILES(x, 2)","generated":"APPROX_QUANTILES(x, 2)"}
+{"sql":"APPROX_QUANTILES(FALSE OR TRUE, 2)","generated":"APPROX_QUANTILES(FALSE OR TRUE, 2)"}
+{"sql":"APPROX_QUANTILES((SELECT 1 AS val), CAST(2.1 AS INT64))","generated":"APPROX_QUANTILES((SELECT 1 AS val), CAST(2.1 AS INT64))"}
+{"sql":"APPROX_QUANTILES(DISTINCT x, 2)","generated":"APPROX_QUANTILES(DISTINCT x, 2)"}
+{"sql":"APPROX_QUANTILES(x, 2 RESPECT NULLS)","generated":"APPROX_QUANTILES(x, 2 RESPECT NULLS)"}
+{"sql":"APPROX_QUANTILES(x, 2 IGNORE NULLS)","generated":"APPROX_QUANTILES(x, 2 IGNORE NULLS)"}
+{"sql":"APPROX_QUANTILES(DISTINCT x, 2 RESPECT NULLS)","generated":"APPROX_QUANTILES(DISTINCT x, 2 RESPECT NULLS)"}
+{"sql":"APPROX_QUANTILES(foo, 2)","generated":"APPROX_QUANTILES(foo, 2)"}
+{"sql":"APPROX_QUANTILES(DISTINCT foo, 2 RESPECT NULLS)","generated":"APPROX_QUANTILES(DISTINCT foo, 2 RESPECT NULLS)"}
+{"sql":"APPROX_QUANTILES(DISTINCT foo, 2 IGNORE NULLS)","generated":"APPROX_QUANTILES(DISTINCT foo, 2 IGNORE NULLS)"}
+{"sql":"SELECT * FROM `domain.com:project-id.mydataset.mytable`","generated":"SELECT * FROM `domain.com:project-id.mydataset.mytable`"}
+{"sql":"SELECT * FROM `domain.com:project-id.region-us.INFORMATION_SCHEMA`.JOBS","generated":"SELECT * FROM `domain.com:project-id.region-us.INFORMATION_SCHEMA.JOBS` AS JOBS"}
+{"sql":"SELECT * FROM `domain.com:project-id.region-us.INFORMATION_SCHEMA.JOBS`","generated":"SELECT * FROM `domain.com:project-id.region-us.INFORMATION_SCHEMA.JOBS` AS `domain.com:project-id.region-us.INFORMATION_SCHEMA.JOBS`"}
+{"sql":"SELECT * FROM `a.b.com:project-id.mydataset.mytable`","generated":"SELECT * FROM `a.b.com:project-id.mydataset.mytable`"}
+{"sql":"SELECT * FROM `a.b.com:project-id.region-us.INFORMATION_SCHEMA.JOBS`","generated":"SELECT * FROM `a.b.com:project-id.region-us.INFORMATION_SCHEMA.JOBS` AS `a.b.com:project-id.region-us.INFORMATION_SCHEMA.JOBS`"}
+{"sql":"SAFE.SOME_RANDOM_FUNC(a, b, c)","generated":"SAFE.SOME_RANDOM_FUNC(a, b, c)"}
+{"sql":"SAFE.SUBSTR('foo', 0, -2)","generated":"SAFE.SUBSTR('foo', 0, -2)"}
+{"sql":"SAFE.TIMESTAMP(foo, zone)","generated":"SAFE.TIMESTAMP(foo, zone)"}
+{"sql":"SAFE.PARSE_DATE('%Y-%m-%d', '2024-01-15')","generated":"SAFE.PARSE_DATE('%F', '2024-01-15')"}
+{"sql":"SAFE.PARSE_DATETIME('%Y-%m-%d %H:%M:%S', '2024-01-15 10:30:00')","generated":"SAFE.PARSE_DATETIME('%F %T', '2024-01-15 10:30:00')"}
+{"sql":"SAFE.PARSE_TIMESTAMP('%Y-%m-%d %H:%M:%S', '2024-01-15 10:30:00')","generated":"SAFE.PARSE_TIMESTAMP('%F %T', '2024-01-15 10:30:00')"}
+{"sql":"TIMESTAMP(foo, zone)","generated":"TIMESTAMP(foo, zone)"}
+{"sql":"SELECT * FROM x-0.y","generated":"SELECT * FROM x-0.y"}
+{"sql":"SELECT `db.t`.`c` FROM `db.t`","generated":"SELECT `db.t`.`c` FROM `db.t`"}
+{"sql":"SELECT `p.d.UdF`(data) FROM `p.d.t`","generated":"SELECT `p.d.UdF`(data) FROM `p.d.t`"}
+{"sql":"SELECT EXP(1)","generated":"SELECT EXP(1)"}
+{"sql":"NET.HOST('http://example.com')","generated":"NET.HOST('http://example.com')"}
+{"sql":"NET.REG_DOMAIN('http://example.com')","generated":"NET.REG_DOMAIN('http://example.com')"}
+{"sql":"DATE_TRUNC(x, @foo)","generated":"DATE_TRUNC(x, @foo)"}
+{"sql":"ARRAY_CONCAT_AGG(x ORDER BY ARRAY_LENGTH(x) LIMIT 2)","generated":"ARRAY_CONCAT_AGG(x ORDER BY ARRAY_LENGTH(x) LIMIT 2)"}
+{"sql":"ARRAY_CONCAT_AGG(x LIMIT 2)","generated":"ARRAY_CONCAT_AGG(x LIMIT 2)"}
+{"sql":"ARRAY_CONCAT_AGG(x ORDER BY ARRAY_LENGTH(x))","generated":"ARRAY_CONCAT_AGG(x ORDER BY ARRAY_LENGTH(x))"}
+{"sql":"ARRAY_CONCAT_AGG(x)","generated":"ARRAY_CONCAT_AGG(x)"}
+{"sql":"PARSE_TIMESTAMP('%FT%H:%M:%E*S%z', x)","generated":"PARSE_TIMESTAMP('%FT%H:%M:%E*S%z', x)"}
+{"sql":"SELECT ARRAY_CONCAT([1])","generated":"SELECT ARRAY_CONCAT([1])"}
+{"sql":"SELECT * FROM READ_CSV('bla.csv')","generated":"SELECT * FROM READ_CSV('bla.csv')"}
+{"sql":"CAST(x AS STRUCT<list ARRAY<INT64>>)","generated":"CAST(x AS STRUCT<list ARRAY<INT64>>)"}
+{"sql":"assert.true(1 = 1)","generated":"assert.true(1 = 1)"}
+{"sql":"SELECT jsondoc['some_key']","generated":"SELECT jsondoc['some_key']"}
+{"sql":"SELECT `p.d.UdF`(data).* FROM `p.d.t`","generated":"SELECT `p.d.UdF`(data).* FROM `p.d.t`"}
+{"sql":"SELECT * FROM `my-project.my-dataset.my-table`","generated":"SELECT * FROM `my-project.my-dataset.my-table`"}
+{"sql":"CREATE OR REPLACE TABLE `a.b.c` CLONE `a.b.d`","generated":"CREATE OR REPLACE TABLE `a.b.c` CLONE `a.b.d`"}
+{"sql":"SELECT x, 1 AS y GROUP BY 1 ORDER BY 1","generated":"SELECT x, 1 AS y GROUP BY 1 ORDER BY 1"}
+{"sql":"SELECT * FROM x.*","generated":"SELECT * FROM x.*"}
+{"sql":"SELECT * FROM x.y*","generated":"SELECT * FROM x.y*"}
+{"sql":"CASE A WHEN 90 THEN 'red' WHEN 50 THEN 'blue' ELSE 'green' END","generated":"CASE A WHEN 90 THEN 'red' WHEN 50 THEN 'blue' ELSE 'green' END"}
+{"sql":"CREATE SCHEMA x DEFAULT COLLATE 'en'","generated":"CREATE SCHEMA x DEFAULT COLLATE 'en'"}
+{"sql":"CREATE TABLE x (y INT64) DEFAULT COLLATE 'en'","generated":"CREATE TABLE x (y INT64) DEFAULT COLLATE 'en'"}
+{"sql":"PARSE_JSON('{}', wide_number_mode => 'exact')","generated":"PARSE_JSON('{}', wide_number_mode => 'exact')"}
+{"sql":"FOO(values)","generated":"FOO(values)"}
+{"sql":"STRUCT(values AS value)","generated":"STRUCT(values AS value)"}
+{"sql":"SELECT SEARCH(data_to_search, 'search_query')","generated":"SELECT SEARCH(data_to_search, 'search_query')"}
+{"sql":"SELECT SEARCH(data_to_search, 'search_query', json_scope => 'JSON_KEYS_AND_VALUES')","generated":"SELECT SEARCH(data_to_search, 'search_query', json_scope => 'JSON_KEYS_AND_VALUES')"}
+{"sql":"SELECT SEARCH(data_to_search, 'search_query', analyzer => 'PATTERN_ANALYZER')","generated":"SELECT SEARCH(data_to_search, 'search_query', analyzer => 'PATTERN_ANALYZER')"}
+{"sql":"SELECT SEARCH(data_to_search, 'search_query', analyzer_options => 'analyzer_options_values')","generated":"SELECT SEARCH(data_to_search, 'search_query', analyzer_options => 'analyzer_options_values')"}
+{"sql":"SELECT SEARCH(data_to_search, 'search_query', json_scope => 'JSON_VALUES', analyzer => 'LOG_ANALYZER')","generated":"SELECT SEARCH(data_to_search, 'search_query', json_scope => 'JSON_VALUES', analyzer => 'LOG_ANALYZER')"}
+{"sql":"SELECT SEARCH(data_to_search, 'search_query', analyzer => 'PATTERN_ANALYZER', analyzer_options => 'options')","generated":"SELECT SEARCH(data_to_search, 'search_query', analyzer => 'PATTERN_ANALYZER', analyzer_options => 'options')"}
+{"sql":"ARRAY_AGG(x IGNORE NULLS LIMIT 1)","generated":"ARRAY_AGG(x IGNORE NULLS LIMIT 1)"}
+{"sql":"ARRAY_AGG(x IGNORE NULLS ORDER BY x LIMIT 1)","generated":"ARRAY_AGG(x IGNORE NULLS ORDER BY x LIMIT 1)"}
+{"sql":"ARRAY_AGG(DISTINCT x IGNORE NULLS ORDER BY x LIMIT 1)","generated":"ARRAY_AGG(DISTINCT x IGNORE NULLS ORDER BY x LIMIT 1)"}
+{"sql":"ARRAY_AGG(x IGNORE NULLS)","generated":"ARRAY_AGG(x IGNORE NULLS)"}
+{"sql":"ARRAY_AGG(DISTINCT x IGNORE NULLS HAVING MAX x ORDER BY x LIMIT 1)","generated":"ARRAY_AGG(DISTINCT x IGNORE NULLS HAVING MAX x ORDER BY x LIMIT 1)"}
+{"sql":"SELECT * FROM dataset.my_table TABLESAMPLE SYSTEM (10 PERCENT)","generated":"SELECT * FROM dataset.my_table TABLESAMPLE SYSTEM (10 PERCENT)"}
+{"sql":"TIME('2008-12-25 15:30:00+08')","generated":"TIME('2008-12-25 15:30:00+08')"}
+{"sql":"TIME('2008-12-25 15:30:00+08', 'America/Los_Angeles')","generated":"TIME('2008-12-25 15:30:00+08', 'America/Los_Angeles')"}
+{"sql":"SELECT '\\n\\r\\a\\v\\f\\t'","generated":"SELECT '\\n\\r\\a\\v\\f\\t'"}
+{"sql":"SELECT * FROM tbl FOR SYSTEM_TIME AS OF z","generated":"SELECT * FROM tbl FOR SYSTEM_TIME AS OF z"}
+{"sql":"SELECT * FROM tbl FOR SYSTEM TIME AS OF z","generated":"SELECT * FROM tbl FOR SYSTEM_TIME AS OF z"}
+{"sql":"SELECT PARSE_TIMESTAMP('%c', 'Thu Dec 25 07:30:00 2008', 'UTC')","generated":"SELECT PARSE_TIMESTAMP('%c', 'Thu Dec 25 07:30:00 2008', 'UTC')"}
+{"sql":"SELECT ANY_VALUE(fruit HAVING MAX sold) FROM fruits","generated":"SELECT ANY_VALUE(fruit HAVING MAX sold) FROM fruits"}
+{"sql":"SELECT ANY_VALUE(fruit HAVING MIN sold) FROM fruits","generated":"SELECT ANY_VALUE(fruit HAVING MIN sold) FROM fruits"}
+{"sql":"SELECT `project-id`.udfs.func(call.dir)","generated":"SELECT `project-id`.udfs.func(call.dir)"}
+{"sql":"SELECT CAST(CURRENT_DATE AS STRING FORMAT 'DAY') AS current_day","generated":"SELECT CAST(CURRENT_DATE AS STRING FORMAT 'DAY') AS current_day"}
+{"sql":"SAFE_CAST(encrypted_value AS STRING FORMAT 'BASE64')","generated":"SAFE_CAST(encrypted_value AS STRING FORMAT 'BASE64')"}
+{"sql":"CAST(encrypted_value AS STRING FORMAT 'BASE64')","generated":"CAST(encrypted_value AS STRING FORMAT 'BASE64')"}
+{"sql":"CREATE TABLE t CLUSTER BY col1, col2","generated":"CREATE TABLE t CLUSTER BY col1, col2"}
+{"sql":"DATE(2016, 12, 25)","generated":"DATE(2016, 12, 25)"}
+{"sql":"DATE(CAST('2016-12-25 23:59:59' AS DATETIME))","generated":"DATE(CAST('2016-12-25 23:59:59' AS DATETIME))"}
+{"sql":"SELECT foo IN UNNEST(bar) AS bla","generated":"SELECT foo IN UNNEST(bar) AS bla"}
+{"sql":"SELECT * FROM x-0.a","generated":"SELECT * FROM x-0.a"}
+{"sql":"SELECT * FROM pivot CROSS JOIN foo","generated":"SELECT * FROM pivot CROSS JOIN foo"}
+{"sql":"SAFE_CAST(x AS STRING)","generated":"SAFE_CAST(x AS STRING)"}
+{"sql":"SELECT * FROM a-b-c.mydataset.mytable","generated":"SELECT * FROM a-b-c.mydataset.mytable"}
+{"sql":"SELECT * FROM abc-def-ghi","generated":"SELECT * FROM abc-def-ghi"}
+{"sql":"SELECT * FROM a-b-c","generated":"SELECT * FROM a-b-c"}
+{"sql":"SELECT * FROM my-table","generated":"SELECT * FROM my-table"}
+{"sql":"SELECT * FROM my-project.mydataset.mytable","generated":"SELECT * FROM my-project.mydataset.mytable"}
+{"sql":"SELECT * FROM pro-ject_id.c.d CROSS JOIN foo-bar","generated":"SELECT * FROM pro-ject_id.c.d CROSS JOIN foo-bar"}
+{"sql":"SELECT * FROM foo.bar.25","generated":"SELECT * FROM foo.bar.`25`"}
+{"sql":"SELECT * FROM foo.bar.25_","generated":"SELECT * FROM foo.bar.`25_`"}
+{"sql":"SELECT * FROM foo.bar.25x a","generated":"SELECT * FROM foo.bar.`25x` AS a"}
+{"sql":"SELECT * FROM foo.bar.25ab c","generated":"SELECT * FROM foo.bar.`25ab` AS c"}
+{"sql":"x <> ''","generated":"x <> ''"}
+{"sql":"DATE_TRUNC(col, WEEK(MONDAY))","generated":"DATE_TRUNC(col, WEEK(MONDAY))"}
+{"sql":"DATE_TRUNC(col, MONTH, 'UTC+8')","generated":"DATE_TRUNC(col, MONTH, 'UTC+8')"}
+{"sql":"SELECT b'abc'","generated":"SELECT b'abc'"}
+{"sql":"SELECT AS STRUCT 1 AS a, 2 AS b","generated":"SELECT AS STRUCT 1 AS a, 2 AS b"}
+{"sql":"SELECT DISTINCT AS STRUCT 1 AS a, 2 AS b","generated":"SELECT DISTINCT AS STRUCT 1 AS a, 2 AS b"}
+{"sql":"SELECT AS VALUE STRUCT(1 AS a, 2 AS b)","generated":"SELECT AS VALUE STRUCT(1 AS a, 2 AS b)"}
+{"sql":"SELECT * FROM q UNPIVOT(values FOR quarter IN (b, c))","generated":"SELECT * FROM q UNPIVOT(values FOR quarter IN (b, c))"}
+{"sql":"CREATE TABLE x (a STRUCT<values ARRAY<INT64>>)","generated":"CREATE TABLE x (a STRUCT<values ARRAY<INT64>>)"}
+{"sql":"CREATE TABLE x (a STRUCT<b STRING OPTIONS (description='b')>)","generated":"CREATE TABLE x (a STRUCT<b STRING OPTIONS (description='b')>)"}
+{"sql":"CAST(x AS TIMESTAMP)","generated":"CAST(x AS TIMESTAMP)"}
+{"sql":"BEGIN DECLARE y INT64","generated":"BEGIN DECLARE y INT64"}
+{"sql":"LOOP SET x = x + 1","generated":"LOOP SET x = x + 1"}
+{"sql":"REPEAT SET x = x + 1","generated":"REPEAT SET x = x + 1"}
+{"sql":"ALTER TABLE foo DROP PRIMARY KEY IF EXISTS","generated":"ALTER TABLE foo DROP PRIMARY KEY IF EXISTS"}
+{"sql":"SELECT MAKE_INTERVAL(100, 11, 1, 12, 30, 10)","generated":"SELECT MAKE_INTERVAL(100, 11, 1, 12, 30, 10)"}
+{"sql":"WHILE i < ARRAY_LENGTH(batches) DO SET x = batches[OFFSET(i)]","generated":"WHILE i < ARRAY_LENGTH(batches) DO SET x = batches[OFFSET(i)]"}
+{"sql":"BEGIN TRANSACTION","generated":"BEGIN TRANSACTION"}
+{"sql":"COMMIT TRANSACTION","generated":"COMMIT TRANSACTION"}
+{"sql":"ROLLBACK TRANSACTION","generated":"ROLLBACK TRANSACTION"}
+{"sql":"LOAD DATA OVERWRITE mydataset.table1 FROM FILES(FORMAT='AVRO', uris=['gs://bucket/path/file.avro'])","generated":"LOAD DATA OVERWRITE mydataset.table1 FROM FILES(FORMAT='AVRO', uris=['gs://bucket/path/file.avro'])"}
+{"sql":"LOAD DATA INTO TABLE mydataset.table1 FROM FILES(FORMAT='AVRO', uris=['gs://bucket/path/file.avro'])","generated":"LOAD DATA INTO TABLE mydataset.table1 FROM FILES(FORMAT='AVRO', uris=['gs://bucket/path/file.avro'])"}
+{"sql":"LOAD DATA INTO TEMP TABLE mydataset.table1 FROM FILES(FORMAT='AVRO', uris=['gs://bucket/path/file.avro'])","generated":"LOAD DATA INTO TEMP TABLE mydataset.table1 FROM FILES(FORMAT='AVRO', uris=['gs://bucket/path/file.avro'])"}
+{"sql":"CAST(x AS BIGNUMERIC)","generated":"CAST(x AS BIGNUMERIC)"}
+{"sql":"SELECT y + 1 FROM x GROUP BY y + 1 ORDER BY 1","generated":"SELECT y + 1 FROM x GROUP BY y + 1 ORDER BY 1"}
+{"sql":"SELECT TIMESTAMP_SECONDS(2) AS t","generated":"SELECT TIMESTAMP_SECONDS(2) AS t"}
+{"sql":"SELECT TIMESTAMP_MILLIS(2) AS t","generated":"SELECT TIMESTAMP_MILLIS(2) AS t"}
+{"sql":"UPDATE x SET y = NULL","generated":"UPDATE x SET y = NULL"}
+{"sql":"LOG(n, b)","generated":"LOG(n, b)"}
+{"sql":"SELECT COUNT(x RESPECT NULLS)","generated":"SELECT COUNT(x RESPECT NULLS)"}
+{"sql":"SELECT LAST_VALUE(x IGNORE NULLS) OVER y AS x","generated":"SELECT LAST_VALUE(x IGNORE NULLS) OVER y AS x"}
+{"sql":"SELECT ARRAY((SELECT AS STRUCT 1 AS a, 2 AS b))","generated":"SELECT ARRAY((SELECT AS STRUCT 1 AS a, 2 AS b))"}
+{"sql":"SELECT ARRAY((SELECT AS STRUCT 1 AS a, 2 AS b) LIMIT 10)","generated":"SELECT ARRAY((SELECT AS STRUCT 1 AS a, 2 AS b) LIMIT 10)"}
+{"sql":"CAST(x AS CHAR)","generated":"CAST(x AS STRING)"}
+{"sql":"CAST(x AS NCHAR)","generated":"CAST(x AS STRING)"}
+{"sql":"CAST(x AS NVARCHAR)","generated":"CAST(x AS STRING)"}
+{"sql":"CAST(x AS TIMESTAMPTZ)","generated":"CAST(x AS TIMESTAMP)"}
+{"sql":"CAST(x AS RECORD)","generated":"CAST(x AS STRUCT)"}
+{"sql":"SELECT * FROM x WHERE x.y >= (SELECT MAX(a) FROM b-c) - 20","generated":"SELECT * FROM x WHERE x.y >= (SELECT MAX(a) FROM b-c) - 20"}
+{"sql":"WITH t AS (SELECT '{\"x-y\": \"z\"}' AS c) SELECT JSON_EXTRACT(c, '$.x-y') FROM t","generated":"WITH t AS (SELECT '{\"x-y\": \"z\"}' AS c) SELECT JSON_EXTRACT(c, '$.x-y') FROM t"}
+{"sql":"SELECT FORMAT_TIMESTAMP('%F %T', CURRENT_TIMESTAMP(), 'Europe/Berlin') AS ts","generated":"SELECT FORMAT_TIMESTAMP('%F %T', CURRENT_TIMESTAMP(), 'Europe/Berlin') AS ts"}
+{"sql":"SELECT cars, apples FROM some_table PIVOT(SUM(total_counts) FOR products IN ('general.cars' AS cars, 'food.apples' AS apples))","generated":"SELECT cars, apples FROM some_table PIVOT(SUM(total_counts) FOR products IN ('general.cars' AS cars, 'food.apples' AS apples))"}
+{"sql":"MERGE INTO dataset.NewArrivals USING (SELECT * FROM UNNEST([('microwave', 10, 'warehouse #1'), ('dryer', 30, 'warehouse #1'), ('oven', 20, 'warehouse #2')])) ON FALSE WHEN NOT MATCHED THEN INSERT ROW WHEN NOT MATCHED BY SOURCE THEN DELETE","generated":"MERGE INTO dataset.NewArrivals USING (SELECT * FROM UNNEST([('microwave', 10, 'warehouse #1'), ('dryer', 30, 'warehouse #1'), ('oven', 20, 'warehouse #2')])) ON FALSE WHEN NOT MATCHED THEN INSERT ROW WHEN NOT MATCHED BY SOURCE THEN DELETE"}
+{"sql":"SELECT * FROM test QUALIFY a IS DISTINCT FROM b WINDOW c AS (PARTITION BY d)","generated":"SELECT * FROM test QUALIFY a IS DISTINCT FROM b WINDOW c AS (PARTITION BY d)"}
+{"sql":"FOR record IN (SELECT word, word_count FROM bigquery-public-data.samples.shakespeare LIMIT 5) DO SELECT record.word, record.word_count","generated":"FOR record IN (SELECT word, word_count FROM bigquery-public-data.samples.shakespeare LIMIT 5) DO SELECT record.word, record.word_count"}
+{"sql":"DATE(CAST('2016-12-25 05:30:00+07' AS DATETIME), 'America/Los_Angeles')","generated":"DATE(CAST('2016-12-25 05:30:00+07' AS DATETIME), 'America/Los_Angeles')"}
+{"sql":"CREATE TABLE x (a STRING OPTIONS (description='x')) OPTIONS (table_expiration_days=1)","generated":"CREATE TABLE x (a STRING OPTIONS (description='x')) OPTIONS (table_expiration_days=1)"}
+{"sql":"SELECT * FROM (SELECT * FROM `t`) AS a UNPIVOT((c) FOR c_name IN (v1, v2))","generated":"SELECT * FROM (SELECT * FROM `t`) AS a UNPIVOT((c) FOR c_name IN (v1, v2))"}
+{"sql":"CREATE TABLE IF NOT EXISTS foo AS SELECT * FROM bla EXCEPT DISTINCT (SELECT * FROM bar) LIMIT 0","generated":"CREATE TABLE IF NOT EXISTS foo AS SELECT * FROM bla EXCEPT DISTINCT (SELECT * FROM bar) LIMIT 0"}
+{"sql":"SELECT ROW() OVER (y ROWS BETWEEN 1 PRECEDING AND 1 FOLLOWING) FROM x WINDOW y AS (PARTITION BY CATEGORY)","generated":"SELECT ROW() OVER (y ROWS BETWEEN 1 PRECEDING AND 1 FOLLOWING) FROM x WINDOW y AS (PARTITION BY CATEGORY)"}
+{"sql":"SELECT item, purchases, LAST_VALUE(item) OVER (item_window ROWS BETWEEN 2 PRECEDING AND 2 FOLLOWING) AS most_popular FROM Produce WINDOW item_window AS (ORDER BY purchases)","generated":"SELECT item, purchases, LAST_VALUE(item) OVER (item_window ROWS BETWEEN 2 PRECEDING AND 2 FOLLOWING) AS most_popular FROM Produce WINDOW item_window AS (ORDER BY purchases)"}
+{"sql":"SELECT LAST_VALUE(a IGNORE NULLS) OVER y FROM x WINDOW y AS (PARTITION BY CATEGORY)","generated":"SELECT LAST_VALUE(a IGNORE NULLS) OVER y FROM x WINDOW y AS (PARTITION BY CATEGORY)"}
+{"sql":"CREATE OR REPLACE VIEW test (tenant_id OPTIONS (description='Test description on table creation')) AS SELECT 1 AS tenant_id, 1 AS customer_id","generated":"CREATE OR REPLACE VIEW test (tenant_id OPTIONS (description='Test description on table creation')) AS SELECT 1 AS tenant_id, 1 AS customer_id"}
+{"sql":"SELECT * FROM foo AS t0 FOR SYSTEM_TIME AS OF '2026-02-12T23:22:21.743416+00:00'","generated":"SELECT * FROM foo AS t0 FOR SYSTEM_TIME AS OF '2026-02-12T23:22:21.743416+00:00'"}
+{"sql":"SELECT b\"\\x0a$'x'00\"","generated":"SELECT b'\\x0a$\\'x\\'00'"}
+{"sql":"--c\nARRAY_AGG(v IGNORE NULLS)","generated":"ARRAY_AGG(v IGNORE NULLS) /* c */"}
+{"sql":"SELECT * FROM t1, t2","generated":"SELECT * FROM t1 CROSS JOIN t2"}
+{"sql":"SELECT r\"\\t\"","generated":"SELECT '\\\\t'"}
+{"sql":"ARRAY(SELECT AS STRUCT e.x AS y, e.z AS bla FROM UNNEST(bob))::ARRAY<STRUCT<y STRING, bro NUMERIC>>","generated":"CAST(ARRAY(SELECT AS STRUCT e.x AS y, e.z AS bla FROM UNNEST(bob)) AS ARRAY<STRUCT<y STRING, bro NUMERIC>>)"}
+{"sql":"SELECT * FROM `proj.dataset.INFORMATION_SCHEMA.SOME_VIEW`","generated":"SELECT * FROM `proj.dataset.INFORMATION_SCHEMA.SOME_VIEW` AS `proj.dataset.INFORMATION_SCHEMA.SOME_VIEW`"}
+{"sql":"SELECT * FROM region_or_dataset.INFORMATION_SCHEMA.TABLES","generated":"SELECT * FROM region_or_dataset.`INFORMATION_SCHEMA.TABLES` AS TABLES"}
+{"sql":"SELECT * FROM region_or_dataset.INFORMATION_SCHEMA.TABLES AS some_name","generated":"SELECT * FROM region_or_dataset.`INFORMATION_SCHEMA.TABLES` AS some_name"}
+{"sql":"SELECT * FROM proj.region_or_dataset.INFORMATION_SCHEMA.TABLES","generated":"SELECT * FROM proj.region_or_dataset.`INFORMATION_SCHEMA.TABLES` AS TABLES"}
+{"sql":"CREATE VIEW `d.v` OPTIONS (expiration_timestamp=TIMESTAMP '2020-01-02T04:05:06.007Z') AS SELECT 1 AS c","generated":"CREATE VIEW `d.v` OPTIONS (expiration_timestamp=CAST('2020-01-02T04:05:06.007Z' AS TIMESTAMP)) AS SELECT 1 AS c"}
+{"sql":"SELECT ARRAY(SELECT AS STRUCT 1 a, 2 b)","generated":"SELECT ARRAY(SELECT AS STRUCT 1 AS a, 2 AS b)"}
+{"sql":"select array_contains([1, 2, 3], 1)","generated":"SELECT EXISTS(SELECT 1 FROM UNNEST([1, 2, 3]) AS _col WHERE _col = 1)"}
+{"sql":"SELECT SPLIT(foo)","generated":"SELECT SPLIT(foo, ',')"}
+{"sql":"SELECT 1 AS hash","generated":"SELECT 1 AS `hash`"}
+{"sql":"SELECT 1 AS at","generated":"SELECT 1 AS `at`"}
+{"sql":"x <> \"\"","generated":"x <> ''"}
+{"sql":"x <> \"\"\"\"\"\"","generated":"x <> ''"}
+{"sql":"x <> ''''''","generated":"x <> ''"}
+{"sql":"SELECT a overlaps","generated":"SELECT a AS overlaps"}
+{"sql":"SELECT y + 1 z FROM x GROUP BY y + 1 ORDER BY z","generated":"SELECT y + 1 AS z FROM x GROUP BY z ORDER BY z"}
+{"sql":"SELECT y + 1 z FROM x GROUP BY y + 1","generated":"SELECT y + 1 AS z FROM x GROUP BY y + 1"}
+{"sql":"SELECT JSON '\"foo\"' AS json_data","generated":"SELECT PARSE_JSON('\"foo\"') AS json_data"}
+{"sql":"SELECT * FROM (SELECT a, b, c FROM test) PIVOT(SUM(b) d, COUNT(*) e FOR c IN ('x', 'y'))","generated":"SELECT * FROM (SELECT a, b, c FROM test) PIVOT(SUM(b) AS d, COUNT(*) AS e FOR c IN ('x', 'y'))"}
+{"sql":"SELECT CAST(1 AS BYTEINT)","generated":"SELECT CAST(1 AS INT64)"}
+{"sql":"CREATE TEMPORARY FUNCTION FOO()\nRETURNS STRING\nLANGUAGE js AS\n'return \"Hello world!\"'","generated":"CREATE TEMPORARY FUNCTION FOO() RETURNS STRING LANGUAGE js AS 'return \"Hello world!\"'"}
+{"sql":"[a, a(1, 2,3,4444444444444444, tttttaoeunthaoentuhaoentuheoantu, toheuntaoheutnahoeunteoahuntaoeh), b(3, 4,5), c, d, tttttttttttttttteeeeeeeeeeeeeett, 12312312312]","generated":"[a, a(1, 2, 3, 4444444444444444, tttttaoeunthaoentuhaoentuheoantu, toheuntaoheutnahoeunteoahuntaoeh), b(3, 4, 5), c, d, tttttttttttttttteeeeeeeeeeeeeett, 12312312312]"}
+{"sql":"CREATE TEMP TABLE foo AS SELECT 1","generated":"CREATE TEMPORARY TABLE foo AS SELECT 1"}
+{"sql":"SELECT * FROM a-b c","generated":"SELECT * FROM a-b AS c"}
+{"sql":"CONTAINS_SUBSTR(a, b, json_scope => 'JSON_KEYS_AND_VALUES')","generated":"CONTAINS_SUBSTR(a, b, json_scope => 'JSON_KEYS_AND_VALUES')"}
+{"sql":"EXPORT DATA OPTIONS (URI='gs://bucket/folder/*.csv') AS (SELECT 1)","generated":"EXPORT DATA OPTIONS (URI='gs://bucket/folder/*.csv') AS (SELECT 1)"}
+{"sql":"EXPORT DATA OPTIONS (URI='gs://path*.csv.gz', FORMAT='CSV') AS SELECT * FROM all_rows","generated":"EXPORT DATA OPTIONS (URI='gs://path*.csv.gz', FORMAT='CSV') AS SELECT * FROM all_rows"}
+{"sql":"EXPORT DATA WITH CONNECTION myproject.us.myconnection OPTIONS (URI='gs://path*.csv.gz', FORMAT='CSV') AS SELECT * FROM all_rows","generated":"EXPORT DATA WITH CONNECTION myproject.us.myconnection OPTIONS (URI='gs://path*.csv.gz', FORMAT='CSV') AS SELECT * FROM all_rows"}
+{"sql":"ARRAY_FIRST(['a', 'b'])","generated":"ARRAY_FIRST(['a', 'b'])"}
+{"sql":"ARRAY_LAST(['a', 'b'])","generated":"ARRAY_LAST(['a', 'b'])"}
+{"sql":"JSON_TYPE(PARSE_JSON('1'))","generated":"JSON_TYPE(PARSE_JSON('1'))"}
+{"sql":"SELECT PARSE_DATETIME('%a %b %e %I:%M:%S %Y', 'Thu Dec 25 07:30:00 2008')","generated":"SELECT PARSE_DATETIME('%a %b %e %I:%M:%S %Y', 'Thu Dec 25 07:30:00 2008')"}
+{"sql":"FORMAT_TIME('%R', CAST('15:30:00' AS TIME))","generated":"FORMAT_TIME('%R', CAST('15:30:00' AS TIME))"}
+{"sql":"PARSE_TIME('%I:%M:%S', '07:30:00')","generated":"PARSE_TIME('%I:%M:%S', '07:30:00')"}
+{"sql":"BYTE_LENGTH('foo')","generated":"BYTE_LENGTH('foo')"}
+{"sql":"BYTE_LENGTH(b'foo')","generated":"BYTE_LENGTH(b'foo')"}
+{"sql":"CODE_POINTS_TO_STRING([65, 255])","generated":"CODE_POINTS_TO_STRING([65, 255])"}
+{"sql":"APPROX_TOP_COUNT(col, 2)","generated":"APPROX_TOP_COUNT(col, 2)"}
+{"sql":"ARPOX_TOP_SUM(col, 1.5, 2)","generated":"ARPOX_TOP_SUM(col, 1.5, 2)"}
+{"sql":"SAFE_CONVERT_BYTES_TO_STRING(b'Â')","generated":"SAFE_CONVERT_BYTES_TO_STRING(b'Â')"}
+{"sql":"FROM_HEX('foo')","generated":"FROM_HEX('foo')"}
+{"sql":"TO_CODE_POINTS('foo')","generated":"TO_CODE_POINTS('foo')"}
+{"sql":"CODE_POINTS_TO_BYTES([65, 98])","generated":"CODE_POINTS_TO_BYTES([65, 98])"}
+{"sql":"PARSE_BIGNUMERIC('1.2')","generated":"PARSE_BIGNUMERIC('1.2')"}
+{"sql":"PARSE_NUMERIC('1.2')","generated":"PARSE_NUMERIC('1.2')"}
+{"sql":"BOOL(PARSE_JSON('true'))","generated":"BOOL(PARSE_JSON('true'))"}
+{"sql":"FLOAT64(PARSE_JSON('9.8'))","generated":"FLOAT64(PARSE_JSON('9.8'))"}
+{"sql":"FLOAT64(PARSE_JSON('9.8'), wide_number_mode => 'round')","generated":"FLOAT64(PARSE_JSON('9.8'), wide_number_mode => 'round')"}
+{"sql":"FLOAT64(PARSE_JSON('9.8'), wide_number_mode => 'exact')","generated":"FLOAT64(PARSE_JSON('9.8'), wide_number_mode => 'exact')"}
+{"sql":"NORMALIZE_AND_CASEFOLD('foo')","generated":"NORMALIZE_AND_CASEFOLD('foo')"}
+{"sql":"NORMALIZE_AND_CASEFOLD('foo', NFKC)","generated":"NORMALIZE_AND_CASEFOLD('foo', NFKC)"}
+{"sql":"OCTET_LENGTH('foo')","generated":"BYTE_LENGTH('foo')"}
+{"sql":"OCTET_LENGTH(b'foo')","generated":"BYTE_LENGTH(b'foo')"}
+{"sql":"JSON_ARRAY_APPEND(PARSE_JSON('[\"a\", \"b\", \"c\"]'), '$', [1, 2], append_each_element => FALSE)","generated":"JSON_ARRAY_APPEND(PARSE_JSON('[\"a\", \"b\", \"c\"]'), '$', [1, 2], append_each_element => FALSE)"}
+{"sql":"JSON_ARRAY_INSERT(PARSE_JSON('[\"a\", \"b\", \"c\"]'), '$[1]', [1, 2], insert_each_element => FALSE)","generated":"JSON_ARRAY_INSERT(PARSE_JSON('[\"a\", \"b\", \"c\"]'), '$[1]', [1, 2], insert_each_element => FALSE)"}
+{"sql":"JSON_KEYS(PARSE_JSON('{\"a\": {\"b\":1}}'))","generated":"JSON_KEYS(PARSE_JSON('{\"a\": {\"b\":1}}'))"}
+{"sql":"JSON_KEYS(PARSE_JSON('{\"a\": {\"b\":1}}', 1))","generated":"JSON_KEYS(PARSE_JSON('{\"a\": {\"b\":1}}', 1))"}
+{"sql":"JSON_KEYS(PARSE_JSON('{\"a\": {\"b\":1}}'), 1, mode => 'lax')","generated":"JSON_KEYS(PARSE_JSON('{\"a\": {\"b\":1}}'), 1, mode => 'lax')"}
+{"sql":"JSON_SET(PARSE_JSON('{\"a\": 1}'), '$.b', 999, create_if_missing => FALSE)","generated":"JSON_SET(PARSE_JSON('{\"a\": 1}'), '$.b', 999, create_if_missing => FALSE)"}
+{"sql":"JSON_STRIP_NULLS(PARSE_JSON('[1, null, 2, null, [null]]'))","generated":"JSON_STRIP_NULLS(PARSE_JSON('[1, null, 2, null, [null]]'))"}
+{"sql":"JSON_STRIP_NULLS(PARSE_JSON('[1, null, 2, null]'), include_arrays => FALSE)","generated":"JSON_STRIP_NULLS(PARSE_JSON('[1, null, 2, null]'), include_arrays => FALSE)"}
+{"sql":"JSON_STRIP_NULLS(PARSE_JSON('{\"a\": {\"b\": {\"c\": null}}, \"d\": [null], \"e\": [], \"f\": 1}'), include_arrays => FALSE, remove_empty => TRUE)","generated":"JSON_STRIP_NULLS(PARSE_JSON('{\"a\": {\"b\": {\"c\": null}}, \"d\": [null], \"e\": [], \"f\": 1}'), include_arrays => FALSE, remove_empty => TRUE)"}
+{"sql":"JSON_EXTRACT_STRING_ARRAY(PARSE_JSON('{\"fruits\": [\"apples\", \"oranges\", \"grapes\"]}'), '$.fruits')","generated":"JSON_VALUE_ARRAY(PARSE_JSON('{\"fruits\": [\"apples\", \"oranges\", \"grapes\"]}'), '$.fruits')"}
+{"sql":"TO_JSON(STRUCT(1 AS id, [10, 20] AS cords))","generated":"TO_JSON(STRUCT(1 AS id, [10, 20] AS cords))"}
+{"sql":"TO_JSON(9999999999, stringify_wide_numbers => FALSE)","generated":"TO_JSON(9999999999, stringify_wide_numbers => FALSE)"}
+{"sql":"RANGE_BUCKET(20, [0, 10, 20, 30, 40])","generated":"RANGE_BUCKET(20, [0, 10, 20, 30, 40])"}
+{"sql":"SELECT TRANSLATE(MODEL, 'in', 't') FROM (SELECT 'input' AS MODEL)","generated":"SELECT TRANSLATE(MODEL, 'in', 't') FROM (SELECT 'input' AS MODEL)"}
+{"sql":"SELECT GRANT FROM (SELECT 'input' AS GRANT)","generated":"SELECT GRANT FROM (SELECT 'input' AS GRANT)"}
+{"sql":"SELECT CAST('2026-03-24' AS STRING FORMAT ('YYYY'))","generated":"SELECT CAST('2026-03-24' AS STRING FORMAT 'YYYY')"}
+{"sql":"SELECT CAST(date AS STRING FORMAT ('YYYY')) FROM (SELECT DATE('2026-03-24') AS date)","generated":"SELECT CAST(date AS STRING FORMAT 'YYYY') FROM (SELECT DATE('2026-03-24') AS date)"}
+{"sql":"SELECT CAST(date AS STRING FORMAT ('YYYY-MM-DD'))","generated":"SELECT CAST(date AS STRING FORMAT 'YYYY-MM-DD')"}
+{"sql":"SELECT CAST(timestamp AS STRING FORMAT ('YYYY-MM-DD') AT TIME ZONE 'UTC')","generated":"SELECT CAST(timestamp AS STRING FORMAT 'YYYY-MM-DD' AT TIME ZONE 'UTC')"}
+{"sql":"SELECT CAST(date AS TIMESTAMP FORMAT ('YYYY-MM-DD HH24:MI:SS'))","generated":"SELECT PARSE_TIMESTAMP('%F %T', date)"}
+{"sql":"DECLARE X INT64","generated":"DECLARE X INT64"}
+{"sql":"DECLARE X INT64 DEFAULT 1","generated":"DECLARE X INT64 DEFAULT 1"}
+{"sql":"DECLARE X FLOAT64 DEFAULT 0.9","generated":"DECLARE X FLOAT64 DEFAULT 0.9"}
+{"sql":"DECLARE X INT64 DEFAULT (SELECT MAX(col) FROM foo)","generated":"DECLARE X INT64 DEFAULT (SELECT MAX(col) FROM foo)"}
+{"sql":"DECLARE X, Y, Z INT64","generated":"DECLARE X, Y, Z INT64"}
+{"sql":"DECLARE X, Y, Z INT64 DEFAULT 42","generated":"DECLARE X, Y, Z INT64 DEFAULT 42"}
+{"sql":"DECLARE X, Y, Z INT64 DEFAULT (SELECT 42)","generated":"DECLARE X, Y, Z INT64 DEFAULT (SELECT 42)"}
+{"sql":"DECLARE START_DATE DATE DEFAULT CURRENT_DATE - 1","generated":"DECLARE START_DATE DATE DEFAULT CURRENT_DATE - 1"}
+{"sql":"DECLARE TS TIMESTAMP DEFAULT CURRENT_TIMESTAMP() - INTERVAL '1' HOUR","generated":"DECLARE TS TIMESTAMP DEFAULT CURRENT_TIMESTAMP() - INTERVAL '1' HOUR"}
+{"sql":"SELECT * FROM GAP_FILL(TABLE device_data, ts_column => 'time', bucket_width => INTERVAL '1' MINUTE, value_columns => [('signal', 'locf')]) ORDER BY time","generated":"SELECT * FROM GAP_FILL(TABLE device_data, ts_column => 'time', bucket_width => INTERVAL '1' MINUTE, value_columns => [('signal', 'locf')]) ORDER BY time"}
+{"sql":"SELECT a, b, c, d, e FROM GAP_FILL(TABLE foo, ts_column => 'b', partitioning_columns => ['a'], value_columns => [('c', 'bar'), ('d', 'baz'), ('e', 'bla')], bucket_width => INTERVAL '1' DAY)","generated":"SELECT a, b, c, d, e FROM GAP_FILL(TABLE foo, ts_column => 'b', partitioning_columns => ['a'], value_columns => [('c', 'bar'), ('d', 'baz'), ('e', 'bla')], bucket_width => INTERVAL '1' DAY)"}
+{"sql":"SELECT * FROM GAP_FILL(TABLE device_data, ts_column => 'time', bucket_width => INTERVAL '1' MINUTE, value_columns => [('signal', 'linear')], ignore_null_values => FALSE) ORDER BY time","generated":"SELECT * FROM GAP_FILL(TABLE device_data, ts_column => 'time', bucket_width => INTERVAL '1' MINUTE, value_columns => [('signal', 'linear')], ignore_null_values => FALSE) ORDER BY time"}
+{"sql":"SELECT * FROM GAP_FILL(TABLE device_data, ts_column => 'time', bucket_width => INTERVAL '1' MINUTE) ORDER BY time","generated":"SELECT * FROM GAP_FILL(TABLE device_data, ts_column => 'time', bucket_width => INTERVAL '1' MINUTE) ORDER BY time"}
+{"sql":"SELECT * FROM GAP_FILL(TABLE device_data, ts_column => 'time', bucket_width => INTERVAL '1' MINUTE, value_columns => [('signal', 'null')], origin => CAST('2023-11-01 09:30:01' AS DATETIME)) ORDER BY time","generated":"SELECT * FROM GAP_FILL(TABLE device_data, ts_column => 'time', bucket_width => INTERVAL '1' MINUTE, value_columns => [('signal', 'null')], origin => CAST('2023-11-01 09:30:01' AS DATETIME)) ORDER BY time"}
+{"sql":"SELECT * FROM GAP_FILL(TABLE device_data, ts_column => 'time', bucket_width => INTERVAL '1' MINUTE, value_columns => [('signal', 'locf')]) ORDER BY time","generated":"SELECT * FROM GAP_FILL(TABLE device_data, ts_column => 'time', bucket_width => INTERVAL '1' MINUTE, value_columns => [('signal', 'locf')]) ORDER BY time"}
+{"sql":"SELECT STRUCT<ARRAY<STRING>>([\"2023-01-17\"])","generated":"SELECT CAST(STRUCT(['2023-01-17']) AS STRUCT<ARRAY<STRING>>)"}
+{"sql":"SELECT STRUCT<STRING>((SELECT 'foo')).*","generated":"SELECT CAST(STRUCT((SELECT 'foo')) AS STRUCT<STRING>).*"}
+{"sql":"JSON_ARRAY()","generated":"JSON_ARRAY()"}
+{"sql":"JSON_ARRAY(10)","generated":"JSON_ARRAY(10)"}
+{"sql":"JSON_ARRAY([])","generated":"JSON_ARRAY([])"}
+{"sql":"JSON_ARRAY(STRUCT(10 AS a, 'foo' AS b))","generated":"JSON_ARRAY(STRUCT(10 AS a, 'foo' AS b))"}
+{"sql":"JSON_ARRAY(10, ['foo', 'bar'], [20, 30])","generated":"JSON_ARRAY(10, ['foo', 'bar'], [20, 30])"}
+{"sql":"JSON_VALUE(doc, '$. a b c .d')","generated":"JSON_VALUE(doc, '$.\" a b c \".d')"}
+{"sql":"JSON_QUERY(doc, '$. a b c .d')","generated":"JSON_QUERY(doc, '$.\" a b c \".d')"}
+{"sql":"JSON_QUERY_ARRAY(doc, '$. a b c .d')","generated":"JSON_QUERY_ARRAY(doc, '$.\" a b c \".d')"}
+{"sql":"JSON_EXTRACT(doc, '$. a b c .d')","generated":"JSON_EXTRACT(doc, '$[\\' a b c \\'].d')"}
+{"sql":"JSON_EXTRACT_SCALAR(doc, '$. a b c .d')","generated":"JSON_EXTRACT_SCALAR(doc, '$[\\' a b c \\'].d')"}
+{"sql":"JSON_EXTRACT_ARRAY(doc, '$. a b c .d')","generated":"JSON_EXTRACT_ARRAY(doc, '$[\\' a b c \\'].d')"}
+{"sql":"LAX_BOOL(PARSE_JSON('true'))","generated":"LAX_BOOL(PARSE_JSON('true'))"}
+{"sql":"LAX_FLOAT64(PARSE_JSON('9.8'))","generated":"LAX_FLOAT64(PARSE_JSON('9.8'))"}
+{"sql":"LAX_INT64(PARSE_JSON('10'))","generated":"LAX_INT64(PARSE_JSON('10'))"}
+{"sql":"LAX_STRING(PARSE_JSON('\"str\"'))","generated":"LAX_STRING(PARSE_JSON('\"str\"'))"}
+{"sql":"SELECT JSON_OBJECT() AS json_data","generated":"SELECT JSON_OBJECT() AS json_data"}
+{"sql":"SELECT JSON_OBJECT('foo', 10, 'bar', TRUE) AS json_data","generated":"SELECT JSON_OBJECT('foo', 10, 'bar', TRUE) AS json_data"}
+{"sql":"SELECT JSON_OBJECT('foo', 10, 'bar', ['a', 'b']) AS json_data","generated":"SELECT JSON_OBJECT('foo', 10, 'bar', ['a', 'b']) AS json_data"}
+{"sql":"SELECT JSON_OBJECT('a', 10, 'a', 'foo') AS json_data","generated":"SELECT JSON_OBJECT('a', 10, 'a', 'foo') AS json_data"}
+{"sql":"SELECT JSON_OBJECT(['a', 'b'], [10, NULL]) AS json_data","generated":"SELECT JSON_OBJECT('a', 10, 'b', NULL) AS json_data"}
+{"sql":"SELECT JSON_OBJECT(['a', 'b'], [JSON '10', JSON '\"foo\"']) AS json_data","generated":"SELECT JSON_OBJECT('a', PARSE_JSON('10'), 'b', PARSE_JSON('\"foo\"')) AS json_data"}
+{"sql":"SELECT JSON_OBJECT(['a', 'b'], [STRUCT(10 AS id, 'Red' AS color), STRUCT(20 AS id, 'Blue' AS color)]) AS json_data","generated":"SELECT JSON_OBJECT('a', STRUCT(10 AS id, 'Red' AS color), 'b', STRUCT(20 AS id, 'Blue' AS color)) AS json_data"}
+{"sql":"SELECT JSON_OBJECT(['a', 'b'], [TO_JSON(10), TO_JSON(['foo', 'bar'])]) AS json_data","generated":"SELECT JSON_OBJECT('a', TO_JSON(10), 'b', TO_JSON(['foo', 'bar'])) AS json_data"}
+{"sql":"SELECT * FROM ML.PREDICT(MODEL mydataset.mymodel, (SELECT label, column1, column2 FROM mydataset.mytable))","generated":"SELECT * FROM ML.PREDICT(MODEL mydataset.mymodel, (SELECT label, column1, column2 FROM mydataset.mytable))"}
+{"sql":"SELECT label, predicted_label1, predicted_label AS predicted_label2 FROM ML.PREDICT(MODEL mydataset.mymodel2, (SELECT * EXCEPT (predicted_label), predicted_label AS predicted_label1 FROM ML.PREDICT(MODEL mydataset.mymodel1, TABLE mydataset.mytable)))","generated":"SELECT label, predicted_label1, predicted_label AS predicted_label2 FROM ML.PREDICT(MODEL mydataset.mymodel2, (SELECT * EXCEPT (predicted_label), predicted_label AS predicted_label1 FROM ML.PREDICT(MODEL mydataset.mymodel1, TABLE mydataset.mytable)))"}
+{"sql":"SELECT * FROM ML.PREDICT(MODEL mydataset.mymodel, (SELECT custom_label, column1, column2 FROM mydataset.mytable), STRUCT(0.55 AS threshold))","generated":"SELECT * FROM ML.PREDICT(MODEL mydataset.mymodel, (SELECT custom_label, column1, column2 FROM mydataset.mytable), STRUCT(0.55 AS threshold))"}
+{"sql":"SELECT COSH(1.5)","generated":"SELECT COSH(1.5)"}
+{"sql":"SELECT * FROM ML.PREDICT(MODEL `my_project`.my_dataset.my_model, (SELECT * FROM input_data))","generated":"SELECT * FROM ML.PREDICT(MODEL `my_project`.my_dataset.my_model, (SELECT * FROM input_data))"}
+{"sql":"SELECT * FROM ML.PREDICT(MODEL my_dataset.vision_model, (SELECT uri, ML.RESIZE_IMAGE(ML.DECODE_IMAGE(data), 480, 480, FALSE) AS input FROM my_dataset.object_table))","generated":"SELECT * FROM ML.PREDICT(MODEL my_dataset.vision_model, (SELECT uri, ML.RESIZE_IMAGE(ML.DECODE_IMAGE(data), 480, 480, FALSE) AS input FROM my_dataset.object_table))"}
+{"sql":"SELECT * FROM ML.PREDICT(MODEL my_dataset.vision_model, (SELECT uri, ML.CONVERT_COLOR_SPACE(ML.RESIZE_IMAGE(ML.DECODE_IMAGE(data), 224, 280, TRUE), 'YIQ') AS input FROM my_dataset.object_table WHERE content_type = 'image/jpeg'))","generated":"SELECT * FROM ML.PREDICT(MODEL my_dataset.vision_model, (SELECT uri, ML.CONVERT_COLOR_SPACE(ML.RESIZE_IMAGE(ML.DECODE_IMAGE(data), 224, 280, TRUE), 'YIQ') AS input FROM my_dataset.object_table WHERE content_type = 'image/jpeg'))"}
+{"sql":"SELECT * FROM ML.FEATURES_AT_TIME((SELECT 1), num_rows => 1)","generated":"SELECT * FROM ML.FEATURES_AT_TIME((SELECT 1), num_rows => 1)"}
+{"sql":"SELECT * FROM ML.FEATURES_AT_TIME(TABLE mydataset.feature_table, time => '2022-06-11 10:00:00+00', num_rows => 1, ignore_feature_nulls => TRUE)","generated":"SELECT * FROM ML.FEATURES_AT_TIME(TABLE mydataset.feature_table, time => '2022-06-11 10:00:00+00', num_rows => 1, ignore_feature_nulls => TRUE)"}
+{"sql":"SELECT * FROM VECTOR_SEARCH(TABLE mydataset.base_table, 'column_to_search', TABLE mydataset.query_table, 'query_column_to_search', top_k => 2, distance_type => 'cosine', options => '{\"fraction_lists_to_search\":0.15}')","generated":"SELECT * FROM VECTOR_SEARCH(TABLE mydataset.base_table, 'column_to_search', TABLE mydataset.query_table, 'query_column_to_search', top_k => 2, distance_type => 'cosine', options => '{\"fraction_lists_to_search\":0.15}')"}
+{"sql":"SELECT * FROM VECTOR_SEARCH(TABLE mydataset.base_table, 'column_to_search', TABLE mydataset.query_table, query_column_to_search => 'query_column_to_search', top_k => 2, distance_type => 'cosine', options => '{\"fraction_lists_to_search\":0.15}')","generated":"SELECT * FROM VECTOR_SEARCH(TABLE mydataset.base_table, 'column_to_search', TABLE mydataset.query_table, query_column_to_search => 'query_column_to_search', top_k => 2, distance_type => 'cosine', options => '{\"fraction_lists_to_search\":0.15}')"}
+{"sql":"SELECT * FROM VECTOR_SEARCH((SELECT * FROM mydataset.base_table), 'column_to_search', (SELECT * FROM mydataset.query_table), 'query_column_to_search')","generated":"SELECT * FROM VECTOR_SEARCH((SELECT * FROM mydataset.base_table), 'column_to_search', (SELECT * FROM mydataset.query_table), 'query_column_to_search')"}
+{"sql":"SELECT * FROM VECTOR_SEARCH(TABLE mydataset.base_table, 'column_to_search', TABLE mydataset.query_table)","generated":"SELECT * FROM VECTOR_SEARCH(TABLE mydataset.base_table, 'column_to_search', TABLE mydataset.query_table)"}
+{"sql":"SELECT * FROM ML.TRANSLATE(MODEL `mydataset.mytranslatemodel`, TABLE `mydataset.mybqtable`, STRUCT('translate_text' AS translate_mode, 'zh-CN' AS target_language_code))","generated":"SELECT * FROM ML.TRANSLATE(MODEL `mydataset.mytranslatemodel`, TABLE `mydataset.mybqtable`, STRUCT('translate_text' AS translate_mode, 'zh-CN' AS target_language_code))"}
+{"sql":"SELECT * FROM ML.TRANSLATE(MODEL `mydataset.mymodel`, (SELECT comment AS text_content FROM mydataset.mytable), STRUCT('translate_text' AS translate_mode, 'en' AS target_language_code))","generated":"SELECT * FROM ML.TRANSLATE(MODEL `mydataset.mymodel`, (SELECT comment AS text_content FROM mydataset.mytable), STRUCT('translate_text' AS translate_mode, 'en' AS target_language_code))"}
+{"sql":"TRANSLATE(x, y, z)","generated":"TRANSLATE(x, y, z)"}
+{"sql":"SELECT * FROM ML.FORECAST(MODEL `mydataset.mymodel`, STRUCT(2 AS horizon))","generated":"SELECT * FROM ML.FORECAST(MODEL `mydataset.mymodel`, STRUCT(2 AS horizon))"}
+{"sql":"SELECT * FROM ML.FORECAST(MODEL `mydataset.mymodel`, TABLE `mydataset.mybqtable`, STRUCT(2 AS horizon, 4 AS confidence_level))","generated":"SELECT * FROM ML.FORECAST(MODEL `mydataset.mymodel`, TABLE `mydataset.mybqtable`, STRUCT(2 AS horizon, 4 AS confidence_level))"}
+{"sql":"SELECT * FROM ML.FORECAST(MODEL `mydataset.mymodel`, (SELECT * FROM mydataset.query_table), STRUCT())","generated":"SELECT * FROM ML.FORECAST(MODEL `mydataset.mymodel`, (SELECT * FROM mydataset.query_table), STRUCT())"}
+{"sql":"SELECT * FROM AI.FORECAST(TABLE citibike_trips, data_col => 'num_trips', timestamp_col => 'date', horizon => 30)","generated":"SELECT * FROM AI.FORECAST(TABLE citibike_trips, data_col => 'num_trips', timestamp_col => 'date', horizon => 30)"}
+{"sql":"SELECT * FROM AI.FORECAST((SELECT * FROM citibike_trips), data_col => 'num_trips', timestamp_col => 'date', horizon => 30)","generated":"SELECT * FROM AI.FORECAST((SELECT * FROM citibike_trips), data_col => 'num_trips', timestamp_col => 'date', horizon => 30)"}
+{"sql":"SELECT * FROM ML.GENERATE_EMBEDDING(MODEL mydataset.mymodel, (SELECT label, column1, column2 FROM mydataset.mytable))","generated":"SELECT * FROM ML.GENERATE_EMBEDDING(MODEL mydataset.mymodel, (SELECT label, column1, column2 FROM mydataset.mytable))"}
+{"sql":"SELECT * FROM ML.GENERATE_EMBEDDING(MODEL mydataset.mymodel, TABLE mydataset.mytable, STRUCT(TRUE AS flatten_json_output))","generated":"SELECT * FROM ML.GENERATE_EMBEDDING(MODEL mydataset.mymodel, TABLE mydataset.mytable, STRUCT(TRUE AS flatten_json_output))"}
+{"sql":"SELECT * FROM ML.GENERATE_TEXT_EMBEDDING(MODEL mydataset.mymodel, (SELECT label, column1, column2 FROM mydataset.mytable))","generated":"SELECT * FROM ML.GENERATE_TEXT_EMBEDDING(MODEL mydataset.mymodel, (SELECT label, column1, column2 FROM mydataset.mytable))"}
+{"sql":"SELECT * FROM ML.GENERATE_TEXT_EMBEDDING(MODEL mydataset.mymodel, TABLE mydataset.mytable, STRUCT(TRUE AS flatten_json_output))","generated":"SELECT * FROM ML.GENERATE_TEXT_EMBEDDING(MODEL mydataset.mymodel, TABLE mydataset.mytable, STRUCT(TRUE AS flatten_json_output))"}
+{"sql":"SELECT * FROM ML.GENERATE_TEXT(MODEL `mydataset.gemini_model`, TABLE `mydataset.prompt_table`, STRUCT(0.15 AS temperature))","generated":"SELECT * FROM ML.GENERATE_TEXT(MODEL `mydataset.gemini_model`, TABLE `mydataset.prompt_table`, STRUCT(0.15 AS temperature))"}
+{"sql":"SELECT * FROM AI.GENERATE_TEXT(MODEL `mydataset.gemini_model`, TABLE `mydataset.prompt_table`, STRUCT(0.15 AS temperature))","generated":"SELECT * FROM AI.GENERATE_TEXT(MODEL `mydataset.gemini_model`, TABLE `mydataset.prompt_table`, STRUCT(0.15 AS temperature))"}
+{"sql":"SELECT * FROM AI.GENERATE_TABLE(MODEL `mydataset.gemini_model`, (SELECT 'Q' AS prompt), STRUCT('name STRING' AS output_schema))","generated":"SELECT * FROM AI.GENERATE_TABLE(MODEL `mydataset.gemini_model`, (SELECT 'Q' AS prompt), STRUCT('name STRING' AS output_schema))"}
+{"sql":"SELECT AI.GENERATE_BOOL(MODEL `mydataset.gemini_model`, 'Is sky blue?')","generated":"SELECT AI.GENERATE_BOOL(MODEL `mydataset.gemini_model`, 'Is sky blue?')"}
+{"sql":"SELECT AI.EMBED('hello')","generated":"SELECT AI.EMBED('hello')"}
+{"sql":"SELECT AI.SIMILARITY('a', 'b')","generated":"SELECT AI.SIMILARITY('a', 'b')"}
+{"sql":"SELECT AI.GENERATE('Write a haiku')","generated":"SELECT AI.GENERATE('Write a haiku')"}
+{"sql":"MOD(a, b)","generated":"MOD(a, b)"}
+{"sql":"MOD('a', b)","generated":"MOD('a', b)"}
+{"sql":"MOD(5, 2)","generated":"MOD(5, 2)"}
+{"sql":"MOD((a + 1) * 8, 5 - 1)","generated":"MOD((a + 1) * 8, 5 - 1)"}
+{"sql":"SELECT MOD((SELECT 1), 2)","generated":"SELECT MOD((SELECT 1), 2)"}
+{"sql":"MOD((a + 1), b)","generated":"MOD(a + 1, b)"}
+{"sql":"CREATE OR REPLACE MODEL foo OPTIONS (model_type='linear_reg') AS SELECT bla FROM foo WHERE cond","generated":"CREATE OR REPLACE MODEL foo OPTIONS (model_type='linear_reg') AS SELECT bla FROM foo WHERE cond"}
+{"sql":"CREATE OR REPLACE MODEL m\nTRANSFORM(\n  ML.FEATURE_CROSS(STRUCT(f1, f2)) AS cross_f,\n  ML.QUANTILE_BUCKETIZE(f3) OVER () AS buckets,\n  label_col\n)\nOPTIONS (\n  model_type='linear_reg',\n  input_label_cols=['label_col']\n) AS\nSELECT\n  *\nFROM t","generated":"CREATE OR REPLACE MODEL m TRANSFORM(ML.FEATURE_CROSS(STRUCT(f1, f2)) AS cross_f, ML.QUANTILE_BUCKETIZE(f3) OVER () AS buckets, label_col) OPTIONS (model_type='linear_reg', input_label_cols=['label_col']) AS SELECT * FROM t"}
+{"sql":"CREATE MODEL project_id.mydataset.mymodel\nINPUT(\n  f1 INT64,\n  f2 FLOAT64,\n  f3 STRING,\n  f4 ARRAY<INT64>\n)\nOUTPUT(\n  out1 INT64,\n  out2 INT64\n)\nREMOTE WITH CONNECTION myproject.us.test_connection\nOPTIONS (\n  ENDPOINT='https://us-central1-aiplatform.googleapis.com/v1/projects/myproject/locations/us-central1/endpoints/1234'\n)","generated":"CREATE MODEL project_id.mydataset.mymodel INPUT(f1 INT64, f2 FLOAT64, f3 STRING, f4 ARRAY<INT64>) OUTPUT(out1 INT64, out2 INT64) REMOTE WITH CONNECTION myproject.us.test_connection OPTIONS (ENDPOINT='https://us-central1-aiplatform.googleapis.com/v1/projects/myproject/locations/us-central1/endpoints/1234')"}
+{"sql":"WITH t AS (SELECT 1 AS id, 2 AS col1) SELECT FIRST_VALUE(col1) OVER (PARTITION BY id ORDER BY col1 ASC NULLS LAST ROWS BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING) FROM t","generated":"WITH t AS (SELECT 1 AS id, 2 AS col1) SELECT FIRST_VALUE(col1) OVER (PARTITION BY id ORDER BY col1 ASC NULLS LAST ROWS BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING) FROM t"}
+{"sql":"WITH t AS (SELECT 1 AS id, 2 AS col1) SELECT FIRST_VALUE(col1) OVER (PARTITION BY id ORDER BY col1 DESC NULLS FIRST ROWS BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING) FROM t","generated":"WITH t AS (SELECT 1 AS id, 2 AS col1) SELECT FIRST_VALUE(col1) OVER (PARTITION BY id ORDER BY col1 DESC NULLS FIRST ROWS BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING) FROM t"}
+{"sql":"WITH t AS (SELECT 1 AS id, 2 AS col1) SELECT LAST_VALUE(col1) OVER (PARTITION BY id ORDER BY col1 ASC NULLS LAST ROWS BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING) FROM t","generated":"WITH t AS (SELECT 1 AS id, 2 AS col1) SELECT LAST_VALUE(col1) OVER (PARTITION BY id ORDER BY col1 ASC NULLS LAST ROWS BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING) FROM t"}
+{"sql":"WITH t AS (SELECT 1 AS id, 2 AS col1) SELECT LAST_VALUE(col1) OVER (PARTITION BY id ORDER BY col1 DESC NULLS FIRST ROWS BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING) FROM t","generated":"WITH t AS (SELECT 1 AS id, 2 AS col1) SELECT LAST_VALUE(col1) OVER (PARTITION BY id ORDER BY col1 DESC NULLS FIRST ROWS BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING) FROM t"}
+{"sql":"WITH t AS (SELECT 1 AS id, 2 AS col1) SELECT NTH_VALUE(col1, 2) OVER (PARTITION BY id ORDER BY col1 ASC NULLS LAST ROWS BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING) FROM t","generated":"WITH t AS (SELECT 1 AS id, 2 AS col1) SELECT NTH_VALUE(col1, 2) OVER (PARTITION BY id ORDER BY col1 ASC NULLS LAST ROWS BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING) FROM t"}
+{"sql":"WITH t AS (SELECT 1 AS id, 2 AS col1) SELECT NTH_VALUE(col1, 2) OVER (PARTITION BY id ORDER BY col1 DESC NULLS FIRST ROWS BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING) FROM t","generated":"WITH t AS (SELECT 1 AS id, 2 AS col1) SELECT NTH_VALUE(col1, 2) OVER (PARTITION BY id ORDER BY col1 DESC NULLS FIRST ROWS BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING) FROM t"}
+{"sql":"WITH t AS (SELECT 1 AS id, 2 AS col1) SELECT LAG(col1) OVER (PARTITION BY id ORDER BY col1 ASC NULLS LAST) FROM t","generated":"WITH t AS (SELECT 1 AS id, 2 AS col1) SELECT LAG(col1) OVER (PARTITION BY id ORDER BY col1 ASC NULLS LAST) FROM t"}
+{"sql":"WITH t AS (SELECT 1 AS id, 2 AS col1) SELECT LAG(col1) OVER (PARTITION BY id ORDER BY col1 DESC NULLS FIRST) FROM t","generated":"WITH t AS (SELECT 1 AS id, 2 AS col1) SELECT LAG(col1) OVER (PARTITION BY id ORDER BY col1 DESC NULLS FIRST) FROM t"}
+{"sql":"WITH t AS (SELECT 1 AS id, 2 AS col1) SELECT LEAD(col1) OVER (PARTITION BY id ORDER BY col1 ASC NULLS LAST) FROM t","generated":"WITH t AS (SELECT 1 AS id, 2 AS col1) SELECT LEAD(col1) OVER (PARTITION BY id ORDER BY col1 ASC NULLS LAST) FROM t"}
+{"sql":"WITH t AS (SELECT 1 AS id, 2 AS col1) SELECT LEAD(col1) OVER (PARTITION BY id ORDER BY col1 DESC NULLS FIRST) FROM t","generated":"WITH t AS (SELECT 1 AS id, 2 AS col1) SELECT LEAD(col1) OVER (PARTITION BY id ORDER BY col1 DESC NULLS FIRST) FROM t"}
+{"sql":"WITH t AS (SELECT 1 AS id, 2 AS col1) SELECT CUME_DIST() OVER (PARTITION BY id ORDER BY col1 ASC NULLS LAST) FROM t","generated":"WITH t AS (SELECT 1 AS id, 2 AS col1) SELECT CUME_DIST() OVER (PARTITION BY id ORDER BY col1 ASC NULLS LAST) FROM t"}
+{"sql":"WITH t AS (SELECT 1 AS id, 2 AS col1) SELECT CUME_DIST() OVER (PARTITION BY id ORDER BY col1 DESC NULLS FIRST) FROM t","generated":"WITH t AS (SELECT 1 AS id, 2 AS col1) SELECT CUME_DIST() OVER (PARTITION BY id ORDER BY col1 DESC NULLS FIRST) FROM t"}
+{"sql":"WITH t AS (SELECT 1 AS id, 2 AS col1) SELECT DENSE_RANK() OVER (PARTITION BY id ORDER BY col1 ASC NULLS LAST) FROM t","generated":"WITH t AS (SELECT 1 AS id, 2 AS col1) SELECT DENSE_RANK() OVER (PARTITION BY id ORDER BY col1 ASC NULLS LAST) FROM t"}
+{"sql":"WITH t AS (SELECT 1 AS id, 2 AS col1) SELECT DENSE_RANK() OVER (PARTITION BY id ORDER BY col1 DESC NULLS FIRST) FROM t","generated":"WITH t AS (SELECT 1 AS id, 2 AS col1) SELECT DENSE_RANK() OVER (PARTITION BY id ORDER BY col1 DESC NULLS FIRST) FROM t"}
+{"sql":"WITH t AS (SELECT 1 AS id, 2 AS col1) SELECT NTILE(4) OVER (PARTITION BY id ORDER BY col1 ASC NULLS LAST) FROM t","generated":"WITH t AS (SELECT 1 AS id, 2 AS col1) SELECT NTILE(4) OVER (PARTITION BY id ORDER BY col1 ASC NULLS LAST) FROM t"}
+{"sql":"WITH t AS (SELECT 1 AS id, 2 AS col1) SELECT NTILE(4) OVER (PARTITION BY id ORDER BY col1 DESC NULLS FIRST) FROM t","generated":"WITH t AS (SELECT 1 AS id, 2 AS col1) SELECT NTILE(4) OVER (PARTITION BY id ORDER BY col1 DESC NULLS FIRST) FROM t"}
+{"sql":"WITH t AS (SELECT 1 AS id, 2 AS col1) SELECT PERCENT_RANK() OVER (PARTITION BY id ORDER BY col1 ASC NULLS LAST) FROM t","generated":"WITH t AS (SELECT 1 AS id, 2 AS col1) SELECT PERCENT_RANK() OVER (PARTITION BY id ORDER BY col1 ASC NULLS LAST) FROM t"}
+{"sql":"WITH t AS (SELECT 1 AS id, 2 AS col1) SELECT PERCENT_RANK() OVER (PARTITION BY id ORDER BY col1 DESC NULLS FIRST) FROM t","generated":"WITH t AS (SELECT 1 AS id, 2 AS col1) SELECT PERCENT_RANK() OVER (PARTITION BY id ORDER BY col1 DESC NULLS FIRST) FROM t"}
+{"sql":"WITH t AS (SELECT 1 AS id, 2 AS col1) SELECT RANK() OVER (PARTITION BY id ORDER BY col1 ASC NULLS LAST) FROM t","generated":"WITH t AS (SELECT 1 AS id, 2 AS col1) SELECT RANK() OVER (PARTITION BY id ORDER BY col1 ASC NULLS LAST) FROM t"}
+{"sql":"WITH t AS (SELECT 1 AS id, 2 AS col1) SELECT RANK() OVER (PARTITION BY id ORDER BY col1 DESC NULLS FIRST) FROM t","generated":"WITH t AS (SELECT 1 AS id, 2 AS col1) SELECT RANK() OVER (PARTITION BY id ORDER BY col1 DESC NULLS FIRST) FROM t"}
+{"sql":"WITH t AS (SELECT 1 AS id, 2 AS col1) SELECT ROW_NUMBER() OVER (PARTITION BY id ORDER BY col1 ASC NULLS LAST) FROM t","generated":"WITH t AS (SELECT 1 AS id, 2 AS col1) SELECT ROW_NUMBER() OVER (PARTITION BY id ORDER BY col1 ASC NULLS LAST) FROM t"}
+{"sql":"WITH t AS (SELECT 1 AS id, 2 AS col1) SELECT ROW_NUMBER() OVER (PARTITION BY id ORDER BY col1 DESC NULLS FIRST) FROM t","generated":"WITH t AS (SELECT 1 AS id, 2 AS col1) SELECT ROW_NUMBER() OVER (PARTITION BY id ORDER BY col1 DESC NULLS FIRST) FROM t"}
+{"sql":"SELECT col FROM t WHERE _PARTITIONTIME BETWEEN a AND b","generated":"SELECT col FROM t WHERE _PARTITIONTIME BETWEEN a AND b"}
+{"sql":"SELECT _DBT_MAX_PARTITION FROM t","generated":"SELECT _DBT_MAX_PARTITION FROM t"}
+{"sql":"SELECT RANGE<DATE> '[2020-01-01, 2020-12-31)'","generated":"SELECT CAST('[2020-01-01, 2020-12-31)' AS RANGE<DATE>)"}
+{"sql":"SELECT RANGE<DATE> '[UNBOUNDED, 2020-12-31)'","generated":"SELECT CAST('[UNBOUNDED, 2020-12-31)' AS RANGE<DATE>)"}
+{"sql":"SELECT RANGE<DATETIME> '[2020-01-01 12:00:00, 2020-12-31 12:00:00)'","generated":"SELECT CAST('[2020-01-01 12:00:00, 2020-12-31 12:00:00)' AS RANGE<DATETIME>)"}
+{"sql":"SELECT RANGE<TIMESTAMP> '[2020-10-01 12:00:00+08, 2020-12-31 12:00:00+08)'","generated":"SELECT CAST('[2020-10-01 12:00:00+08, 2020-12-31 12:00:00+08)' AS RANGE<TIMESTAMP>)"}
+{"sql":"SELECT RANGE(CAST('2022-12-01' AS DATE), CAST('2022-12-31' AS DATE))","generated":"SELECT RANGE(CAST('2022-12-01' AS DATE), CAST('2022-12-31' AS DATE))"}
+{"sql":"SELECT RANGE(NULL, CAST('2022-12-31' AS DATE))","generated":"SELECT RANGE(NULL, CAST('2022-12-31' AS DATE))"}
+{"sql":"SELECT RANGE(CAST('2022-10-01 14:53:27' AS DATETIME), CAST('2022-10-01 16:00:00' AS DATETIME))","generated":"SELECT RANGE(CAST('2022-10-01 14:53:27' AS DATETIME), CAST('2022-10-01 16:00:00' AS DATETIME))"}
+{"sql":"SELECT RANGE(CAST('2022-10-01 14:53:27 America/Los_Angeles' AS TIMESTAMP), CAST('2022-10-01 16:00:00 America/Los_Angeles' AS TIMESTAMP))","generated":"SELECT RANGE(CAST('2022-10-01 14:53:27 America/Los_Angeles' AS TIMESTAMP), CAST('2022-10-01 16:00:00 America/Los_Angeles' AS TIMESTAMP))"}
+{"sql":"REGEXP_EXTRACT(x, '(?<)')","generated":"REGEXP_EXTRACT(x, '(?<)')"}
+{"sql":"REGEXP_EXTRACT(`foo`, 'bar: (.+?)', 1, 1)","generated":"REGEXP_EXTRACT(`foo`, 'bar: (.+?)', 1, 1)"}
+{"sql":"REGEXP_EXTRACT(svc_plugin_output, r'\\\\\\((.*)')","generated":"REGEXP_EXTRACT(svc_plugin_output, '\\\\\\\\\\\\((.*)')"}
+{"sql":"REGEXP_SUBSTR(value, pattern, position, occurrence)","generated":"REGEXP_EXTRACT(value, pattern, position, occurrence)"}
+{"sql":"CREATE TABLE test (a NUMERIC(10, 2))","generated":"CREATE TABLE test (a NUMERIC(10, 2))"}
+{"sql":"INSERT INTO test (cola, colb) VALUES (CAST(7 AS STRING(10)), CAST(14 AS STRING(10)))","generated":"INSERT INTO test (cola, colb) VALUES (CAST(7 AS STRING), CAST(14 AS STRING))"}
+{"sql":"SELECT CAST(1 AS NUMERIC(10, 2))","generated":"SELECT CAST(1 AS NUMERIC)"}
+{"sql":"SELECT CAST('1' AS STRING(10)) UNION ALL SELECT CAST('2' AS STRING(10))","generated":"SELECT CAST('1' AS STRING) UNION ALL SELECT CAST('2' AS STRING)"}
+{"sql":"SELECT cola FROM (SELECT CAST('1' AS STRING(10)) AS cola UNION ALL SELECT CAST('2' AS STRING(10)) AS cola)","generated":"SELECT cola FROM (SELECT CAST('1' AS STRING) AS cola UNION ALL SELECT CAST('2' AS STRING) AS cola)"}
+{"sql":"SAFE_NEGATE(x)","generated":"SAFE_NEGATE(x)"}
+{"sql":"SELECT 1 AS foo INNER UNION ALL SELECT 3 AS foo, 4 AS bar","generated":"SELECT 1 AS foo INNER UNION ALL SELECT 3 AS foo, 4 AS bar"}
+{"sql":"SELECT 1 AS foo UNION ALL SELECT 3 AS foo, 4 AS bar","generated":"SELECT 1 AS foo UNION ALL SELECT 3 AS foo, 4 AS bar"}
+{"sql":"SELECT 1 AS foo UNION ALL BY NAME SELECT 3 AS foo, 4 AS bar","generated":"SELECT 1 AS foo UNION ALL BY NAME SELECT 3 AS foo, 4 AS bar"}
+{"sql":"SELECT 1 AS foo UNION ALL BY NAME ON (foo, bar) SELECT 3 AS foo, 4 AS bar","generated":"SELECT 1 AS foo UNION ALL BY NAME ON (foo, bar) SELECT 3 AS foo, 4 AS bar"}
+{"sql":"SELECT 1 AS foo OUTER UNION ALL SELECT 3 AS foo, 4 AS bar","generated":"SELECT 1 AS foo OUTER UNION ALL SELECT 3 AS foo, 4 AS bar"}
+{"sql":"SELECT 1 AS foo OUTER UNION ALL BY NAME SELECT 3 AS foo, 4 AS bar","generated":"SELECT 1 AS foo OUTER UNION ALL BY NAME SELECT 3 AS foo, 4 AS bar"}
+{"sql":"SELECT 1 AS foo OUTER UNION ALL BY NAME ON (foo, bar) SELECT 3 AS foo, 4 AS bar","generated":"SELECT 1 AS foo OUTER UNION ALL BY NAME ON (foo, bar) SELECT 3 AS foo, 4 AS bar"}
+{"sql":"SELECT 1 AS foo LEFT UNION ALL SELECT 3 AS foo, 4 AS bar","generated":"SELECT 1 AS foo LEFT UNION ALL SELECT 3 AS foo, 4 AS bar"}
+{"sql":"SELECT 1 AS foo LEFT UNION ALL BY NAME SELECT 3 AS foo, 4 AS bar","generated":"SELECT 1 AS foo LEFT UNION ALL BY NAME SELECT 3 AS foo, 4 AS bar"}
+{"sql":"SELECT 1 AS foo LEFT UNION ALL BY NAME ON (foo, bar) SELECT 3 AS foo, 4 AS bar","generated":"SELECT 1 AS foo LEFT UNION ALL BY NAME ON (foo, bar) SELECT 3 AS foo, 4 AS bar"}
+{"sql":"SELECT 1 AS foo LEFT OUTER UNION ALL SELECT 3 AS foo, 4 AS bar","generated":"SELECT 1 AS foo LEFT OUTER UNION ALL SELECT 3 AS foo, 4 AS bar"}
+{"sql":"SELECT 1 AS foo LEFT OUTER UNION ALL BY NAME SELECT 3 AS foo, 4 AS bar","generated":"SELECT 1 AS foo LEFT OUTER UNION ALL BY NAME SELECT 3 AS foo, 4 AS bar"}
+{"sql":"SELECT 1 AS foo LEFT OUTER UNION ALL BY NAME ON (foo, bar) SELECT 3 AS foo, 4 AS bar","generated":"SELECT 1 AS foo LEFT OUTER UNION ALL BY NAME ON (foo, bar) SELECT 3 AS foo, 4 AS bar"}
+{"sql":"SELECT 1 AS foo FULL UNION ALL SELECT 3 AS foo, 4 AS bar","generated":"SELECT 1 AS foo FULL UNION ALL SELECT 3 AS foo, 4 AS bar"}
+{"sql":"SELECT 1 AS foo FULL UNION ALL BY NAME SELECT 3 AS foo, 4 AS bar","generated":"SELECT 1 AS foo FULL UNION ALL BY NAME SELECT 3 AS foo, 4 AS bar"}
+{"sql":"SELECT 1 AS foo FULL UNION ALL BY NAME ON (foo, bar) SELECT 3 AS foo, 4 AS bar","generated":"SELECT 1 AS foo FULL UNION ALL BY NAME ON (foo, bar) SELECT 3 AS foo, 4 AS bar"}
+{"sql":"SELECT 1 AS foo FULL OUTER UNION ALL SELECT 3 AS foo, 4 AS bar","generated":"SELECT 1 AS foo FULL OUTER UNION ALL SELECT 3 AS foo, 4 AS bar"}
+{"sql":"SELECT 1 AS foo FULL OUTER UNION ALL BY NAME SELECT 3 AS foo, 4 AS bar","generated":"SELECT 1 AS foo FULL OUTER UNION ALL BY NAME SELECT 3 AS foo, 4 AS bar"}
+{"sql":"SELECT 1 AS foo FULL OUTER UNION ALL BY NAME ON (foo, bar) SELECT 3 AS foo, 4 AS bar","generated":"SELECT 1 AS foo FULL OUTER UNION ALL BY NAME ON (foo, bar) SELECT 3 AS foo, 4 AS bar"}
+{"sql":"SELECT 1 AS x UNION ALL CORRESPONDING SELECT 2 AS x","generated":"SELECT 1 AS x INNER UNION ALL BY NAME SELECT 2 AS x"}
+{"sql":"SELECT 1 AS x UNION ALL CORRESPONDING BY (foo, bar) SELECT 2 AS x","generated":"SELECT 1 AS x INNER UNION ALL BY NAME ON (foo, bar) SELECT 2 AS x"}
+{"sql":"SELECT 1 AS x LEFT UNION ALL CORRESPONDING SELECT 2 AS x","generated":"SELECT 1 AS x LEFT UNION ALL BY NAME SELECT 2 AS x"}
+{"sql":"SELECT 1 AS x UNION ALL STRICT CORRESPONDING SELECT 2 AS x","generated":"SELECT 1 AS x UNION ALL BY NAME SELECT 2 AS x"}
+{"sql":"SELECT 1 AS x UNION ALL STRICT CORRESPONDING BY (foo, bar) SELECT 2 AS x","generated":"SELECT 1 AS x UNION ALL BY NAME ON (foo, bar) SELECT 2 AS x"}
+{"sql":"STRING_AGG(a, ' & ')","generated":"STRING_AGG(a, ' & ')"}
+{"sql":"STRING_AGG(DISTINCT a, ' & ')","generated":"STRING_AGG(DISTINCT a, ' & ')"}
+{"sql":"STRING_AGG(a, ' & ' ORDER BY LENGTH(a))","generated":"STRING_AGG(a, ' & ' ORDER BY LENGTH(a))"}
+{"sql":"STRING_AGG(foo, b'|' ORDER BY bar)","generated":"STRING_AGG(foo, b'|' ORDER BY bar)"}
+{"sql":"STRING_AGG(a)","generated":"STRING_AGG(a)"}
+{"sql":"STRING_AGG(DISTINCT v, sep LIMIT 3)","generated":"STRING_AGG(DISTINCT v, sep LIMIT 3)"}
+{"sql":"STRING_AGG(DISTINCT a ORDER BY b DESC, c DESC LIMIT 10)","generated":"STRING_AGG(DISTINCT a ORDER BY b DESC, c DESC LIMIT 10)"}
+{"sql":"SELECT a, GROUP_CONCAT(b) FROM table GROUP BY a","generated":"SELECT a, STRING_AGG(b) FROM table GROUP BY a"}
+{"sql":"CREATE TEMPORARY FUNCTION a(x FLOAT64, y FLOAT64) RETURNS FLOAT64 NOT DETERMINISTIC LANGUAGE js AS 'return x*y;'","generated":"CREATE TEMPORARY FUNCTION a(x FLOAT64, y FLOAT64) RETURNS FLOAT64 NOT DETERMINISTIC LANGUAGE js AS 'return x*y;'"}
+{"sql":"CREATE TEMPORARY FUNCTION udf(x ANY TYPE) AS (x)","generated":"CREATE TEMPORARY FUNCTION udf(x ANY TYPE) AS (x)"}
+{"sql":"CREATE TEMPORARY FUNCTION a(x FLOAT64, y FLOAT64) AS ((x + 4) / y)","generated":"CREATE TEMPORARY FUNCTION a(x FLOAT64, y FLOAT64) AS ((x + 4) / y)"}
+{"sql":"CREATE TABLE FUNCTION a(x INT64) RETURNS TABLE <q STRING, r INT64> AS SELECT s, t","generated":"CREATE TABLE FUNCTION a(x INT64) RETURNS TABLE <q STRING, r INT64> AS SELECT s, t"}
+{"sql":"CREATE TEMPORARY FUNCTION string_length_0(strings ARRAY<STRING>) RETURNS FLOAT64 LANGUAGE js AS \"\"\"'use strict'; function string_length(strings) { return _.sum(_.map(strings, ((x) => x.length))); } return string_length(strings);\"\"\" OPTIONS (library=['gs://ibis-testing-libraries/lodash.min.js'])","generated":"CREATE TEMPORARY FUNCTION string_length_0(strings ARRAY<STRING>) RETURNS FLOAT64 LANGUAGE js OPTIONS (library=['gs://ibis-testing-libraries/lodash.min.js']) AS '\\'use strict\\'; function string_length(strings) { return _.sum(_.map(strings, ((x) => x.length))); } return string_length(strings);'"}
+{"sql":"WITH cte(c) AS (SELECT * FROM t) SELECT * FROM cte","generated":"WITH cte AS (SELECT * FROM t) SELECT * FROM cte"}
+{"sql":"DATE_TRUNC(date, WEEK(MONDAY))","generated":"DATE_TRUNC(date, WEEK(MONDAY))"}
+{"sql":"LAST_DAY(DATETIME '2008-11-10 15:30:00', WEEK(SUNDAY))","generated":"LAST_DAY(CAST('2008-11-10 15:30:00' AS DATETIME), WEEK)"}
+{"sql":"DATE_DIFF('2017-12-18', '2017-12-17', WEEK(SATURDAY))","generated":"DATE_DIFF('2017-12-18', '2017-12-17', WEEK(SATURDAY))"}
+{"sql":"DATETIME_DIFF('2017-12-18', '2017-12-17', WEEK(MONDAY))","generated":"DATETIME_DIFF('2017-12-18', '2017-12-17', WEEK(MONDAY))"}
+{"sql":"EXTRACT(WEEK(THURSDAY) FROM DATE '2013-12-25')","generated":"EXTRACT(WEEK(THURSDAY) FROM CAST('2013-12-25' AS DATE))"}
+{"sql":"SELECT * FROM UNNEST(x) WITH OFFSET EXCEPT DISTINCT SELECT * FROM UNNEST(y) WITH OFFSET","generated":"SELECT * FROM UNNEST(x) WITH OFFSET AS offset EXCEPT DISTINCT SELECT * FROM UNNEST(y) WITH OFFSET AS offset"}
+{"sql":"SELECT * FROM t1, UNNEST([1, 2]) AS hit WITH OFFSET LEFT JOIN foo","generated":"SELECT * FROM t1 CROSS JOIN UNNEST([1, 2]) AS hit WITH OFFSET AS offset LEFT JOIN foo"}
+{"sql":"SELECT * FROM t1, UNNEST([1, 2]) AS hit WITH OFFSET RIGHT JOIN foo","generated":"SELECT * FROM t1 CROSS JOIN UNNEST([1, 2]) AS hit WITH OFFSET AS offset RIGHT JOIN foo"}
+{"sql":"SELECT * FROM t1, UNNEST([1, 2]) AS hit WITH OFFSET FULL JOIN foo","generated":"SELECT * FROM t1 CROSS JOIN UNNEST([1, 2]) AS hit WITH OFFSET AS offset FULL JOIN foo"}
+{"sql":"SELECT * FROM t1, UNNEST([1, 2]) AS hit WITH OFFSET NATURAL JOIN foo","generated":"SELECT * FROM t1 CROSS JOIN UNNEST([1, 2]) AS hit WITH OFFSET AS offset NATURAL JOIN foo"}
+{"sql":"SELECT * FROM t1, UNNEST([1, 2]) AS hit WITH OFFSET SEMI JOIN foo","generated":"SELECT * FROM t1 CROSS JOIN UNNEST([1, 2]) AS hit WITH OFFSET AS offset SEMI JOIN foo"}
+{"sql":"SELECT * FROM t1, UNNEST([1, 2]) AS hit WITH OFFSET ANTI JOIN foo","generated":"SELECT * FROM t1 CROSS JOIN UNNEST([1, 2]) AS hit WITH OFFSET AS offset ANTI JOIN foo"}

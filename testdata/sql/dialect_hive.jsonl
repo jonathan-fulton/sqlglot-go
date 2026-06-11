@@ -1,0 +1,59 @@
+{"sql":"CREATE FUNCTION my_func AS 'com.example.MyFunc' USING JAR 'hdfs://path/to/my.jar'","generated":"CREATE FUNCTION my_func AS 'com.example.MyFunc' USING JAR 'hdfs://path/to/my.jar'"}
+{"sql":"CREATE OR REPLACE TEMPORARY FUNCTION some_func AS 'my_jar.SomeFunctionUDF' USING JAR 's3://bucket/my.jar'","generated":"CREATE OR REPLACE TEMPORARY FUNCTION some_func AS 'my_jar.SomeFunctionUDF' USING JAR 's3://bucket/my.jar'"}
+{"sql":"CREATE FUNCTION my_func AS 'com.example.MyFunc' USING FILE 'hdfs://path/to/file.py'","generated":"CREATE FUNCTION my_func AS 'com.example.MyFunc' USING FILE 'hdfs://path/to/file.py'"}
+{"sql":"CREATE FUNCTION my_func AS 'com.example.MyFunc' USING ARCHIVE 'hdfs://path/to/archive.zip'","generated":"CREATE FUNCTION my_func AS 'com.example.MyFunc' USING ARCHIVE 'hdfs://path/to/archive.zip'"}
+{"sql":"ALTER TABLE x PARTITION(y = z) ADD COLUMN a VARCHAR(10)","generated":"ALTER TABLE x PARTITION(y = z) ADD COLUMN a VARCHAR(10)"}
+{"sql":"ALTER TABLE x CHANGE a a VARCHAR(10)","generated":"ALTER TABLE x CHANGE COLUMN a a VARCHAR(10)"}
+{"sql":"ALTER TABLE X ADD COLUMNS (y INT, z STRING)","generated":"ALTER TABLE X ADD COLUMNS (y INT, z STRING)"}
+{"sql":"ALTER TABLE X ADD COLUMNS (y INT, z STRING) CASCADE","generated":"ALTER TABLE X ADD COLUMNS (y INT, z STRING) CASCADE"}
+{"sql":"CREATE EXTERNAL TABLE x (y INT) ROW FORMAT SERDE 'serde' ROW FORMAT DELIMITED FIELDS TERMINATED BY '1' WITH SERDEPROPERTIES ('input.regex'='')","generated":"CREATE EXTERNAL TABLE x (y INT) ROW FORMAT SERDE 'serde' ROW FORMAT DELIMITED FIELDS TERMINATED BY '1' WITH SERDEPROPERTIES ('input.regex'='')"}
+{"sql":"CREATE EXTERNAL TABLE `my_table` (`a7` ARRAY<DATE>) ROW FORMAT SERDE 'a' STORED AS INPUTFORMAT 'b' OUTPUTFORMAT 'c' LOCATION 'd' TBLPROPERTIES ('e'='f')","generated":"CREATE EXTERNAL TABLE `my_table` (`a7` ARRAY<DATE>) ROW FORMAT SERDE 'a' STORED AS INPUTFORMAT 'b' OUTPUTFORMAT 'c' LOCATION 'd' TBLPROPERTIES ('e'='f')"}
+{"sql":"CREATE EXTERNAL TABLE X (y INT) STORED BY 'x'","generated":"CREATE EXTERNAL TABLE X (y INT) STORED BY 'x'"}
+{"sql":"ALTER VIEW v1 AS SELECT x, UPPER(s) AS s FROM t2","generated":"ALTER VIEW v1 AS SELECT x, UPPER(s) AS s FROM t2"}
+{"sql":"ALTER VIEW v1 (c1, c2) AS SELECT x, UPPER(s) AS s FROM t2","generated":"ALTER VIEW v1 (c1, c2) AS SELECT x, UPPER(s) AS s FROM t2"}
+{"sql":"ALTER VIEW v7 (c1 COMMENT 'Comment for c1', c2) AS SELECT t1.c1, t1.c2 FROM t1","generated":"ALTER VIEW v7 (c1 COMMENT 'Comment for c1', c2) AS SELECT t1.c1, t1.c2 FROM t1"}
+{"sql":"ALTER VIEW db1.v1 RENAME TO db2.v2","generated":"ALTER VIEW db1.v1 RENAME TO db2.v2"}
+{"sql":"ALTER VIEW v1 SET TBLPROPERTIES ('tblp1'='1', 'tblp2'='2')","generated":"ALTER VIEW v1 SET TBLPROPERTIES ('tblp1'='1', 'tblp2'='2')"}
+{"sql":"ALTER VIEW v1 UNSET TBLPROPERTIES ('tblp1', 'tblp2')","generated":"ALTER VIEW v1 UNSET TBLPROPERTIES ('tblp1', 'tblp2')"}
+{"sql":"CREATE TABLE foo (col STRUCT<struct_col_a: VARCHAR((50))>)","generated":"CREATE TABLE foo (col STRUCT<struct_col_a: VARCHAR((50))>)"}
+{"sql":"'\n'","generated":"'\\n'"}
+{"sql":"'\\n'","generated":"'\\n'"}
+{"sql":"'\\\n'","generated":"'\\\\\\n'"}
+{"sql":"'\\\\n'","generated":"'\\\\n'"}
+{"sql":"''","generated":"''"}
+{"sql":"'\\\\'","generated":"'\\\\'"}
+{"sql":"'\\\\z'","generated":"'\\\\z'"}
+{"sql":"TO_DATE(TO_DATE(x))","generated":"TO_DATE(TO_DATE(x))"}
+{"sql":"DAY(TO_DATE(x))","generated":"DAY(TO_DATE(x))"}
+{"sql":"SELECT * FROM t WHERE col IN ('stream')","generated":"SELECT * FROM t WHERE col IN ('stream')"}
+{"sql":"SET hiveconf:some_var = 5","generated":"SET hiveconf:some_var = 5"}
+{"sql":"(VALUES (1 AS a, 2 AS b, 3))","generated":"(VALUES (1 AS a, 2 AS b, 3))"}
+{"sql":"SELECT * FROM my_table TIMESTAMP AS OF DATE_ADD(CURRENT_DATE, -1)","generated":"SELECT * FROM my_table TIMESTAMP AS OF DATE_ADD(CURRENT_DATE, -1)"}
+{"sql":"SELECT * FROM my_table VERSION AS OF DATE_ADD(CURRENT_DATE, -1)","generated":"SELECT * FROM my_table VERSION AS OF DATE_ADD(CURRENT_DATE, -1)"}
+{"sql":"SELECT WEEKOFYEAR('2024-05-22'), DAYOFMONTH('2024-05-22'), DAYOFWEEK('2024-05-22')","generated":"SELECT WEEKOFYEAR('2024-05-22'), DAYOFMONTH('2024-05-22'), DAYOFWEEK('2024-05-22')"}
+{"sql":"SELECT ROW() OVER (DISTRIBUTE BY x SORT BY y)","generated":"SELECT ROW() OVER (PARTITION BY x ORDER BY y)"}
+{"sql":"SELECT transform","generated":"SELECT transform"}
+{"sql":"SELECT * FROM test DISTRIBUTE BY y SORT BY x DESC ORDER BY l","generated":"SELECT * FROM test DISTRIBUTE BY y SORT BY x DESC ORDER BY l"}
+{"sql":"SELECT * FROM test WHERE RAND() <= 0.1 DISTRIBUTE BY RAND() SORT BY RAND()","generated":"SELECT * FROM test WHERE RAND() <= 0.1 DISTRIBUTE BY RAND() SORT BY RAND()"}
+{"sql":"(SELECT 1 UNION SELECT 2) DISTRIBUTE BY z","generated":"(SELECT 1 UNION SELECT 2) DISTRIBUTE BY z"}
+{"sql":"(SELECT 1 UNION SELECT 2) DISTRIBUTE BY z SORT BY x","generated":"(SELECT 1 UNION SELECT 2) DISTRIBUTE BY z SORT BY x"}
+{"sql":"(SELECT 1 UNION SELECT 2) CLUSTER BY y","generated":"(SELECT 1 UNION SELECT 2) CLUSTER BY y"}
+{"sql":"SELECT * FROM test CLUSTER BY y","generated":"SELECT * FROM test CLUSTER BY y"}
+{"sql":"(SELECT 1 UNION SELECT 2) SORT BY z","generated":"(SELECT 1 UNION SELECT 2) SORT BY z"}
+{"sql":"INSERT OVERWRITE TABLE zipcodes PARTITION(state = '0') VALUES (896, 'US', 'TAMPA', 33607)","generated":"INSERT OVERWRITE TABLE zipcodes PARTITION(state = '0') VALUES (896, 'US', 'TAMPA', 33607)"}
+{"sql":"INSERT OVERWRITE TABLE zipcodes PARTITION(state = 0) VALUES (896, 'US', 'TAMPA', 33607)","generated":"INSERT OVERWRITE TABLE zipcodes PARTITION(state = 0) VALUES (896, 'US', 'TAMPA', 33607)"}
+{"sql":"INSERT OVERWRITE DIRECTORY 'x' ROW FORMAT DELIMITED FIELDS TERMINATED BY '\u0001' COLLECTION ITEMS TERMINATED BY ',' MAP KEYS TERMINATED BY ':' LINES TERMINATED BY '' STORED AS TEXTFILE SELECT * FROM `a`.`b`","generated":"INSERT OVERWRITE DIRECTORY 'x' ROW FORMAT DELIMITED FIELDS TERMINATED BY '\u0001' COLLECTION ITEMS TERMINATED BY ',' MAP KEYS TERMINATED BY ':' LINES TERMINATED BY '' STORED AS TEXTFILE SELECT * FROM `a`.`b`"}
+{"sql":"SELECT a, b, SUM(c) FROM tabl AS t GROUP BY a, b, GROUPING SETS ((a, b), a)","generated":"SELECT a, b, SUM(c) FROM tabl AS t GROUP BY a, b, GROUPING SETS ((a, b), a)"}
+{"sql":"SELECT a, b, SUM(c) FROM tabl AS t GROUP BY a, b, GROUPING SETS ((t.a, b), a)","generated":"SELECT a, b, SUM(c) FROM tabl AS t GROUP BY a, b, GROUPING SETS ((t.a, b), a)"}
+{"sql":"SELECT a, b, SUM(c) FROM tabl AS t GROUP BY a, FOO(b), GROUPING SETS ((a, FOO(b)), a)","generated":"SELECT a, b, SUM(c) FROM tabl AS t GROUP BY a, FOO(b), GROUPING SETS ((a, FOO(b)), a)"}
+{"sql":"SELECT key, value, GROUPING__ID, COUNT(*) FROM T1 GROUP BY key, value WITH CUBE","generated":"SELECT key, value, GROUPING__ID, COUNT(*) FROM T1 GROUP BY key, value WITH CUBE"}
+{"sql":"SELECT key, value, GROUPING__ID, COUNT(*) FROM T1 GROUP BY key, value WITH ROLLUP","generated":"SELECT key, value, GROUPING__ID, COUNT(*) FROM T1 GROUP BY key, value WITH ROLLUP"}
+{"sql":"TRUNCATE TABLE t1 PARTITION(age = 10, name = 'test', address = 'abc')","generated":"TRUNCATE TABLE t1 PARTITION(age = 10, name = 'test', address = 'abc')"}
+{"sql":"SELECT * FROM t1, t2","generated":"SELECT * FROM t1 CROSS JOIN t2"}
+{"sql":"TRUNC(date_col, 'MM')","generated":"TRUNC(date_col, 'MM')"}
+{"sql":"EXISTS(col, x -> x % 2 = 0)","generated":"EXISTS(col, x -> x % 2 = 0)"}
+{"sql":"SELECT 1_2","generated":"SELECT 1_2"}
+{"sql":"DATE_SUB(CURRENT_DATE, 1 + 1)","generated":"DATE_ADD(CURRENT_DATE, (1 + 1) * -1)"}
+{"sql":"SELECT ELT(2, 'foo', 'bar', 'baz') AS Result","generated":"SELECT ELT(2, 'foo', 'bar', 'baz') AS Result"}
+{"sql":"PERCENTILE(DISTINCT x, 0.5)","generated":"PERCENTILE(DISTINCT x, 0.5)"}
+{"sql":"PERCENTILE(ALL x, 0.5)","generated":"PERCENTILE(x, 0.5)"}
