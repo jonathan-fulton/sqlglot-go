@@ -2,6 +2,7 @@ package generator
 
 import (
 	"fmt"
+	"strconv"
 	"strings"
 
 	"github.com/jonathanfulton/sqlglot-go/dialect"
@@ -113,6 +114,7 @@ type Generator struct {
 	quoteJSONPathKeyUsingBrackets bool
 
 	nameCounter int
+	version     []int // parsed "version=" dialect setting (nil = unset)
 
 	handlers map[exp.Kind]handler
 	virtual  GenVirtual
@@ -125,8 +127,53 @@ type Options struct {
 	Safe     bool // identify="safe"
 }
 
+// splitDialectVersion parses Python Dialect.get_or_raise's "name, key=value"
+// settings syntax; only the version setting is consumed (nil = unset, which
+// Python defaults to sys.maxsize). Versions keep at most three numeric parts.
+func splitDialectVersion(dialectName string) (string, []int) {
+	name, rest, ok := strings.Cut(dialectName, ",")
+	if !ok {
+		return dialectName, nil
+	}
+	var version []int
+	for _, kv := range strings.Split(rest, ",") {
+		k, v, hasValue := strings.Cut(kv, "=")
+		if !hasValue || strings.TrimSpace(k) != "version" {
+			continue
+		}
+		for i, part := range strings.Split(strings.TrimSpace(v), ".") {
+			if i == 3 {
+				break
+			}
+			n, err := strconv.Atoi(part)
+			if err != nil {
+				return strings.TrimSpace(name), nil
+			}
+			version = append(version, n)
+		}
+	}
+	return strings.TrimSpace(name), version
+}
+
+// versionLess mirrors Python's self.dialect.version < (parts,) tuple
+// comparison; an unset version is sys.maxsize and never compares less.
+func (g *Generator) versionLess(parts ...int) bool {
+	if g.version == nil {
+		return false
+	}
+	for i := 0; i < len(g.version) && i < len(parts); i++ {
+		if g.version[i] != parts[i] {
+			return g.version[i] < parts[i]
+		}
+	}
+	return len(g.version) < len(parts)
+}
+
 // New creates a generator for a dialect name ("" = base sqlglot dialect).
+// Dialect settings ("postgres, version=16") follow Python's
+// Dialect.get_or_raise syntax; only the version setting is supported.
 func New(dialectName string, opts Options) (*Generator, error) {
+	dialectName, version := splitDialectVersion(dialectName)
 	settings := SettingsFor(dialectName)
 	flags := dialect.FlagsFor(dialectName)
 	tokSettings := tokens.SettingsFor(dialectName)
@@ -154,6 +201,7 @@ func New(dialectName string, opts Options) (*Generator, error) {
 		DialectName:        dialectName,
 		settings:           settings,
 		flags:              flags,
+		version:            version,
 
 		identifierStart:               flags.IdentifierStart,
 		identifierEnd:                 flags.IdentifierEnd,
